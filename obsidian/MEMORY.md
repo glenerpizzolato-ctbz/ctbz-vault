@@ -13,6 +13,7 @@
 - [Padrões](padroes/_padroes-indice.md) — convenções e defaults técnicos que valem para qualquer serviço (nomenclatura, frameworks, logs, credenciais, dependências)
 - [Fluxo de trabalho](fluxo-de-trabalho/_fluxo-de-trabalho-indice.md) — como conduzir cards do Jira, MRs, commits, deploy e evidências de teste
 - [CI e Sonar](ci/_ci-indice.md) — armadilhas de pipeline e do quality gate do Sonar e como diagnosticar
+- [Design System](design-system/_design-system-indice.md) — Design System CTBZ: tokens (Sentinela), padrão visual das telas, MCP Flow Design (como o Claude acessa) e docs no Outline
 - [Bibliotecas](bibliotecas/_bibliotecas-indice.md) — comportamentos inesperados de bibliotecas (zod, event-workers) e como contornar
 - [Infra](infra/_infra-indice.md) — catálogo GCP: onde cada serviço roda (GKE, Cloud Run/functions), Pub/Sub com consumidores, Scheduler e Cloud Tasks, com repositórios que citam cada recurso
 - [Bancos de dados](db/_db-indice.md) — bancos Cloud SQL Postgres por ambiente (dev/prd): instância, porta do proxy, database e como consultar via psql
