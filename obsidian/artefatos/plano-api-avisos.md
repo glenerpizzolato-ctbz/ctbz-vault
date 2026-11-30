@@ -10,8 +10,8 @@ tags:
 link: https://claude.ai/artifact/7mfamWLKVGnosybWnbo3Pe
 arquivo: arquivos/plano-api-avisos.html
 criado_em: 2026-11-27
-atualizado_em: 2026-11-27
-retrato: "atendimento-zendesk e20a15a20 (master) · protótipo 'Cadastro de Avisos e Mensagens — versão final.html' · descrição do PRD-179389 (backup de 26/11/2026) com RN01–RN22"
+atualizado_em: 2026-11-30
+retrato: "atendimento-zendesk f9d76cc9b (master, com !270 e !271) · seção 3 refeita em 30/11/2026 com as fontes implementadas; demais seções são o plano de 27/11/2026"
 ---
 
 # Plano da API de Avisos e Mensagens
@@ -20,7 +20,7 @@ Plano do back-end do Cadastro de Avisos e Mensagens no `atendimento-zendesk` ([[
 
 1. **Rota principal**: `GET /zendeskapps/warnings-and-messages/tickets/:ticketId/avisos`. É a rota central, por decisão do usuário em 27/11/2026. Ela vai do ticket (tabela `tickets`, ou a API do Zendesk se ele ainda não sincronizou) aos dados atuais do cliente e do guardião, avalia as mensagens no ar (em memória, recarregadas quando alguém salva) e ordena pela RN22.
 2. **Regras**: OU de E, com é/não é. É a forma do protótipo (`ruleHitsC`/`condHits`): sem aninhamento livre, mas expressa qualquer combinação. São 16 critérios, com um motor único.
-3. **Dependências** (adicionada em 27/11/2026): tabela por critério com a fonte na consulta por ticket (crm-web, plataforma, Zendesk; clients prontos) e na base para o alcance (só `dw_contabilizeiapp.Empresa` via manifest novo no `painel-sync`; o `saude_empresa.empresa` foi descartado por ser mensal). Em 27/11/2026 a consulta por ticket passou a não usar BigQuery: natureza jurídica e tipo de contrato vêm em tempo real da rota `{cnpj}/dados-cliente` do crm-web, com o pedido de uma rota enxuta, marcando o que está pronto, parcial ou faltando. O processo de abertura de ticket sem CNPJ sai das tags `processo_id:`/`processo:` (conferido em prod em 27/11/2026). Detalhes em [[fontes-dados-cliente]].
+3. **Dependências** (refeita em 30/11/2026 com o que foi implementado): um cartão por critério das regras de cliente (14) e de atendente (2), cada um respondendo de onde vêm as opções na tela, de onde e como vem o dado na consulta do ticket e o que conta no alcance. Exemplos: **UF** tem as 27 UFs fixas no catálogo, com a quantidade contada na base do painel; na consulta, sai dos 2 primeiros dígitos do `codMuncipioIbge` do crm-web `dados-cliente`; no alcance, de `cliente_resumo.uf`. **Certificadora** só tem Certisign; na consulta, vem do crm-web `.../dados-cliente/certificado/emissor?cnpj=` (que repassa o `contabilizei-certificados`), chamado só quando alguma mensagem no ar usa o critério, e qualquer resposta diferente de CERTISIGN vale 'sem certificadora'; fica fora da base do alcance. As fontes: tabela `tickets` (Postgres próprio), crm-web e notas-worker (App Engine `contabilizeiapp`), contabilizei-abertura, Zendesk e o `painel_assessor`, carregado do BigQuery pelo `painel-sync`. A API não consulta o BigQuery diretamente. Detalhes em [[fontes-dados-cliente]].
 4. **Persistência**: `regras jsonb` (`{schemaVersion, rules:[{conds:[{criterio, op, valores}]}]}`), com as colunas derivadas `criterios[]` e `planos[]` para os filtros, `versao` para concorrência e histórico só de inserção. Tabelas normalizadas e JSON Logic foram descartadas.
 5. **Rotas**: consulta por ticket, CRUD de `/mensagens` (sem exclusão, com `PATCH /status` e `/historico`), `/criterios/:id/valores`, `/planilhas` e `/alcance`. Os caminhos são proposta e ainda serão combinados com o PRD-179460. O `GET /criterios` (catálogo servido pela API) foi retirado: a lista dos 16 critérios fica fixa no front.
 6. **Alcance e planilha**:
