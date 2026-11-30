@@ -86,6 +86,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Entregas
 
+- [[2026-11-30-telas-avisos-e-mensagens|Telas do Cadastro de Avisos e Mensagens: conformidade com o design system e E2E]] — 2026QD3, impacto alto
 - [[2026-11-27-api-avisos-e-mensagens|API do Cadastro de Avisos e Mensagens (motor de regras, consulta por ticket e alcance)]] — 2026QD3, impacto alto
 - [[2026-10-29-agrupamento-guias-bp|Agrupamento de guias para o plano BP (e separação Experts SN/LP)]] — 2026QD3, impacto alto
 - [[2026-10-15-agrupamento-guias-service-redesenho|Redesenho da notificação do agrupamento de guias (agrupamento-guias-service)]] — 2026QD3, impacto alto
