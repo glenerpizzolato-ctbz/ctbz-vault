@@ -29,3 +29,5 @@ O caminho oficial para o Claude usar o design system é o MCP **Flow Design** (`
 No `zendeskapp-warnings-and-messages` (`ctbz/atendimento/geral/zendeskapp-warnings-and-messages`): serviço na v0.1.42, trilha web ligada, GitLab conectado com leitura e escrita, mas `tudoCerto: false` com `PRECONDITION_FAILED` ("este projeto usa React para navegador"). Para incluir o projeto, pedir suporte ao time que mantém o Flow Design.
 
 Docs no Outline: [[outline-design-system-ctbz]].
+
+Outros MCPs internos: [[_mcps-indice|MCPs]].

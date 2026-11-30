@@ -14,6 +14,7 @@
 - [Fluxo de trabalho](fluxo-de-trabalho/_fluxo-de-trabalho-indice.md) — como conduzir cards do Jira, MRs, commits, deploy e evidências de teste
 - [CI e Sonar](ci/_ci-indice.md) — armadilhas de pipeline e do quality gate do Sonar e como diagnosticar
 - [Bots](bots/_bots-indice.md) — bots e plataformas automáticas internas do time Plataforma IA: Bolt (correção autônoma com MR) e Heat (gestão visual de projetos e portfólio)
+- [MCPs](mcps/_mcps-indice.md) — MCPs e ferramentas de IA internas usadas com o Claude: Vibecoding, Flow Design e Flow (SDD), e como autenticar os conectores da organização
 - [Design System](design-system/_design-system-indice.md) — Design System CTBZ: tokens (Sentinela), padrão visual das telas, MCP Flow Design (como o Claude acessa) e docs no Outline
 - [Bibliotecas](bibliotecas/_bibliotecas-indice.md) — comportamentos inesperados de bibliotecas (zod, event-workers) e como contornar
 - [Infra](infra/_infra-indice.md) — catálogo GCP: onde cada serviço roda (GKE, Cloud Run/functions), Pub/Sub com consumidores, Scheduler e Cloud Tasks, com repositórios que citam cada recurso
