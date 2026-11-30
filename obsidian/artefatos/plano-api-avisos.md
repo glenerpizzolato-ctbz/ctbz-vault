@@ -27,7 +27,7 @@ Plano do back-end do Cadastro de Avisos e Mensagens no `atendimento-zendesk` ([[
    - O alcance é calculado por `POST /alcance` com debounce de cerca de 300 ms, contando sobre um retrato da base de clientes. Nada é gravado.
    - A planilha é lida e descartada, **sem bucket**. Só o nome do arquivo e os aceitos entram na regra; os recusados voltam com o motivo.
 7. **MRs**: 7, com a consulta por ticket em 3º.
-8. **Em aberto**: a fonte dos dados do cliente e a base do alcance; os grupos de Publicador e Leitor; o que fazer quando a fonte cai.
+8. **Decidido em 27/11/2026**: dados do cliente pela rota `{cnpj}/dados-cliente` do crm-web (sem rota nova), grupos de Publicador e Leitor os de [[instalacao-e-grupos]], e crm-web fora do ar devolve erro tratado (502) de falha ao contatar um serviço consumido. **Em aberto**: certificadora (fonte sem o padrão "SOLUTI"; fora da 1ª entrega, na sub-task PRD-179805), status "Migrada" e o comportamento com cliente em ativação.
 
 O que é RN e o que é proposta: só o alcance tem RN numerada (RN14). Planilha e valores dos critérios vêm de outras seções da especificação (tabela "Critérios disponíveis" e "Considerações"). Os caminhos e formatos das rotas são proposta, inclusive o da consulta.
 

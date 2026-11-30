@@ -126,6 +126,7 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
       <li>Nada no ar: listas vazias (não é erro).</li>
       <li>Ticket sem cliente: lista do cliente vazia com aviso.</li>
       <li>Ticket inexistente: 404.</li>
+      <li>crm-web (ou outra fonte) fora do ar ou com erro: 502 tratado, avisando que houve erro ao contatar um serviço consumido.</li>
       <li>Prévia com <code>?cnpj=</code> / <code>?guardiao=</code>: só Publicador e Leitor.</li>
       <li>Não devolve regras, autor nem histórico.</li>
     </ul>
@@ -184,11 +185,11 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
       <tr><td>UF e cidade</td><td>crm-web <code>codMunicipioIbge</code> (UF = 2 primeiros dígitos)</td><td><span class="tag y">Pronto</span></td><td><code>dw_contabilizeiapp.Empresa.enderecoEmpresa_codIbge</code>; lista de cidades no crm-web<small>plataforma-crm-web/municipios-atendidos</small></td><td><span class="tag q">Parcial</span></td></tr>
       <tr><td>Grupo de atendimento</td><td>Grupos do assignee no Zendesk<small>zendesk/agent-groups</small></td><td><span class="tag y">Pronto</span></td><td>Grupos e membros do Zendesk<small>zendesk/grupos-atendimento-zendesk</small></td><td><span class="tag y">Pronto</span></td></tr>
       <tr><td>Guardião</td><td><code>assignee_id</code> do ticket</td><td><span class="tag y">Pronto</span></td><td>Agentes ativos do Zendesk<small>zendesk/agentes</small></td><td><span class="tag y">Pronto</span></td></tr>
-      <tr><td><b>Papel Publicador/Leitor</b></td><td>Grupos do usuário logado no Zendesk<small>zendesk/agent-groups</small></td><td><span class="tag y">Pronto</span></td><td>—</td><td></td></tr>
+      <tr><td><b>Papel Publicador/Leitor</b></td><td>Grupos do usuário logado no Zendesk: Editor = Publicador (prd <code>32134947702940</code>, dev <code>32135080911900</code>), Leitor (prd <code>32134932901532</code>, dev <code>32135065202332</code>); Publicador vence se tiver os dois<small>zendesk/agent-groups</small></td><td><span class="tag y">Pronto</span></td><td>—</td><td></td></tr>
     </tbody>
   </table></div>
   <ul class="plain">
-    <li><b>Consulta sem BigQuery:</b> o crm-web lê o cadastro da empresa em tempo real. A rota <code>{cnpj}/dados-cliente</code> já traz natureza jurídica e <code>abertura</code>, mas devolve também senha da prefeitura, chave do Simples, sócios e contas. Pedir ao crm-web uma rota enxuta (ou somar <code>naturezaJuridica</code>, <code>abertura</code> e <code>processoMigracaoPendente</code> à <code>basico-padrao</code>); até lá, usar a atual sem logar o corpo.</li>
+    <li><b>Consulta sem BigQuery:</b> o crm-web lê o cadastro da empresa em tempo real. Decidido: usar a rota <code>{cnpj}/dados-cliente</code>, sem criar outra. Ela devolve também senha da prefeitura, chave do Simples, sócios e contas, então o client mapeia só os campos usados e nunca loga o corpo.</li>
     <li><b>Base do alcance:</b> o alcance é uma estimativa ("recebem hoje"), então aceita uma cópia. Usar <code>dw_contabilizeiapp.Empresa</code> (atualizada em 27/11 às 10h10; cadência a confirmar). O <code>saude_empresa.empresa</code> está descartado: é um retrato mensal (última carga em 01/11).</li>
     <li><b>Se a cópia ficar velha demais:</b> manter uma réplica local com carga inicial do BigQuery e atualização pelo tópico <code>alteracao-empresa</code> da plataforma (payload e projeto de prod a confirmar).</li>
     <li><b>Processo do ticket:</b> pelas tags <code>processo_id:</code> e <code>processo:</code> (o <code>ObterProcessoDoTicketService</code> atual só reconhece a segunda e precisa aceitar as duas). O crm-web <code>processo/telefone</code> fica como reserva.</li>
@@ -287,15 +288,11 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
 <section>
   <div class="sec-head"><div class="eyebrow">8 · Em aberto</div><h2>O que precisa de resposta antes de codar</h2></div>
   <ul class="plain">
-    <li>Rota enxuta no crm-web com tudo da empresa numa chamada: plano, status, regime, ramos, IBGE, natureza, <code>abertura</code>, <code>processoMigracaoPendente</code> e CNAEs (a <code>{cnpj}/dados-cliente</code> expõe dados sensíveis). Quem faz e quando.</li>
-    <li>Certificadora: ler o <code>contabilizei-certificados</code> sem o padrão "SOLUTI" e mapear GVS, Outra e Sem certificado (talvez com <code>utilizaCertificadoDigital</code>).</li>
+    <li><b>Certificadora — fora da 1ª entrega</b>, na sub-task PRD-179805. A API recusa o critério (400) e o front o esconde até a fonte ser definida. Falta: ler o <code>contabilizei-certificados</code> sem o padrão "SOLUTI" e mapear GVS, Outra e Sem certificado (talvez com <code>utilizaCertificadoDigital</code>). Para o alcance não há fonte no BigQuery.</li>
     <li>Status da empresa: como as 5 opções da especificação saem dos campos (Em ativação = processo; Em migração = <code>processoMigracaoPendente</code>; Migrada = ?).</li>
     <li>Cliente em ativação (só processo): critérios sem dado contam como ausentes, e "UF não é SP" passaria a valer para todos eles. Definir se isso é esperado.</li>
     <li>Cadência real do <code>dw_contabilizeiapp.Empresa</code> no BigQuery, que define o atraso do alcance.</li>
-    <li>Certificadora: a fonte só distingue Certisign e Soluti; GVS, Outra e Sem certificado não têm origem.</li>
-    <li>Status "Em migração" e "Migrada": de qual campo saem.</li>
-    <li>Quais grupos do Zendesk são Publicador e Leitor.</li>
-    <li>Se a fonte de dados cair durante a consulta: não exibir (sugestão) ou exibir.</li>
+
   </ul>
 </section>
 
