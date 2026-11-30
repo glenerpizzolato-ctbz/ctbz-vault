@@ -14,3 +14,6 @@ tags:
 - 2026-11-26: MR !2 `chore/PRD-179523` — PRD-179523 Corrige a grafia do nome do projeto (messages)
 - 2026-11-26: MR !3 `feat/PRD-179552` — PRD-179552 Botão Testar conexão com o atendimento-zendesk
 - 2026-11-26: MR !4 `feat/PRD-179580` — PRD-179580 Usa o gateway novo (kong-config) para chamar o atendimento-zendesk
+- 2026-11-30: MR !8 `fix/PRD-179460-4-ds-telas` — PRD-179460 (4/4) Tabelas, títulos de seção e cartões no padrão do DS (aberto)
+- 2026-11-30: MR !5 `feat/PRD-179460` — PRD-179460 (1/4) Telas de lista e cadastro de avisos e mensagens (aberto)
+- 2026-11-30: MR !6 `fix/PRD-179460-2-ds-primitivas` — PRD-179460 (2/4) Botão de link, modais e aviso flutuante no padrão do DS (aberto)

@@ -70,3 +70,13 @@ Branch `feat/PRD-179460` (até `9749283`) conferida contra [[padrao-visual-telas
 - **Conforme:** nenhuma cor em hex ou arbitrária nas telas; todas as classes usadas geram CSS no build (conferido cruzando as classes dos `.tsx` com o CSS do `pnpm build`); botão em cápsula de 40 px, campo de 40 px com canto de 4 px, cartão de 16 px com `shadow-card`, etiqueta de 11 px em negrito.
 - **Desvios achados:** `Button variant="link" size="sm"` sai com 34 px de altura e `px-4`, porque o `size` vem depois do `variant` no cva e o tailwind-merge mantém o último (`h-auto px-0` perde); o mesmo faz o `ghost` ficar com `px-5` em vez de `px-3`. O link fica sublinhado sempre, e o `.link` do whatsapp-ativo só sublinha no hover. O cabeçalho da `TabelaMensagens` mistura 11 px em caixa alta (colunas ordenáveis) com 12 px normal ("Destinatários"), e a tabela de recusados do upload repete o 12 px. Os `<select>` nativos da regra não têm o chevron nem o `appearance: none` do `.select-wrap`. O estilo de "controle" está copiado em 6 lugares e já divergiu (foco sem `border-ring` nos gatilhos, texto em `heading` no select). Os títulos de seção usam 18 px em navy, e o padrão usa o `.sec-title` (12 px, caixa alta, slate-700). Os modais usam overlay preto a 50% e título de 18 px, e o `.wa-modal` usa overlay navy a 35%, título de 20 px e cabeçalho e rodapé com divisória.
 - Da paleta `--c-*`, só `#002868` (`--colors-primitive-blue900`) e `#ffffff` existem como token no Sentinela 0.1.6. O azul de ação do padrão (`#0033b7`) é diferente do `interaction` do Sentinela (`#0e53c0`).
+
+### Correções (2026-11-30)
+
+Todos os desvios acima foram corrigidos numa corrente de MRs sobre o MR das telas (!5, `feat/PRD-179460`, sub-task PRD-179411):
+
+- !6 `fix/PRD-179460-2-ds-primitivas` (PRD-180214): `compoundVariants` no `Button` (link `h-auto px-0`, ghost `px-3`, teste em `button.spec.tsx`), modais e painel lateral no padrão do `.wa-modal` (com `DialogBody`) e ação do aviso em cápsula.
+- !7 `fix/PRD-179460-3-ds-campos` (PRD-180215): `src/components/ui/control.ts` (`controlClasses` e `controlBoxClasses`), a fonte única do campo, e o `NativeSelect` com chevron. **Campo novo usa esses estilos, nunca uma cópia das classes.**
+- !8 `fix/PRD-179460-4-ds-telas` (PRD-180216): tabelas nas primitivas de `ui/table`, títulos de seção no `.sec-title` e cartões de 16 px com sombra.
+
+Armadilha: no cva, o `size` vem depois do `variant` e o tailwind-merge mantém a última classe em conflito; uma variante que precise ignorar o tamanho (link) tem de ir em `compoundVariants`.
