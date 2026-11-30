@@ -9,9 +9,10 @@ tags:
 
 # Bots
 
-Bots e plataformas automáticas internas da Contabilizei (não os bots de atendimento ao cliente, que ficam em `ultimate/`). Os dois são do time Plataforma IA e ficam em `processos.ctbz.com.br`.
+Bots e plataformas automáticas internas da Contabilizei (não os bots de atendimento ao cliente, que ficam em `ultimate/`). Bolt e Heat são do time Plataforma IA (`processos.ctbz.com.br`); o Rovo é a IA da Atlassian dentro do Jira.
 
 - [[bolt|Bolt]] — corrige sozinho Defeitos, ACRs e Demandas Técnicas do PRD e PRCs abertos pelo @Bolt no Chat, abrindo MR para revisão; painel, quando não abre MR e como tratar a MR
+- [[rovo|Rovo]] — IA da Atlassian no Jira: comenta sozinho todo PRC novo (relatório de qualidade da abertura e análise com squad sugerida e chamados parecidos), agentes de QA nos cards (QAdson, Guardião da Qualidade) e plano de ação de incidentes
 - [[heat|Heat]] — gestão visual de projetos e portfólio: estratégia e OKRs, discovery (CSD), WBS e roadmap sincronizados com o Jira, com MCP próprio
 
 MCPs internos (Vibecoding, Flow Design, Flow): [[_mcps-indice|MCPs]].
