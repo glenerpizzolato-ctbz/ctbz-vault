@@ -19,6 +19,7 @@ Roteiros para preparar massa de teste, disparar fluxos e conferir o resultado no
 ## Regras gerais
 
 - **Testes de WhatsApp: não acessar o WhatsApp Web do Glener.** O Claude não abre o WhatsApp Web (claude-in-chrome), não lê conversas e não envia mensagens. Pedir ao Glener para enviar ou responder (texto exato e, se importar, o momento) e aguardar a confirmação dele antes de seguir; conferir o resultado pelo Zendesk e pela Ultimate. Receita em [[testar-bot-whatsapp]].
+- **E2E com Cypress/Chrome no Linux: o idioma do navegador vem do ambiente.** O Chrome usa `LANG`/`LANGUAGE` (a flag `--lang` e `intl.accept_languages` não mudam o idioma de widgets como o Zendesk Messaging). As imagens de CI costumam fixar `LANG=pt_BR`, então seletores por texto/`aria-label`/`title` que passam numa máquina em inglês quebram na pipeline. Rodar local com `LANGUAGE=pt_BR:pt LANG=pt_BR.UTF-8` para ficar igual ao CI. Caso real em [[rodar-testes-e2e-plataforma-crm]].
 
 ## Estrutura
 
