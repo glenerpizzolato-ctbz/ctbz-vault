@@ -28,7 +28,7 @@ Como o `jwtSecretKey` e o `ZENDESK_OAUTH_TOKEN` chegam na instalação e no Kong
 
 ## Papéis
 
-Parâmetros `permissionGpPublicador` e `permissionGpLeitor` (ids de grupos, vários por vírgula). Publicador vence se o usuário tiver os dois. Sem papel, `client.invoke('hide')` tira o ícone (o iframe do nav_bar carrega junto com o Zendesk). Os grupos reais ainda estão em aberto no card.
+Parâmetros `permissionGpPublicador` e `permissionGpLeitor` (ids de grupos, vários por vírgula). Publicador vence se o usuário tiver os dois. Sem papel, `client.invoke('hide')` tira o ícone (o iframe do nav_bar carrega junto com o Zendesk). Os ids dos grupos de prd e dev estão em [[instalacao-e-grupos]].
 
 ## Armadilhas
 

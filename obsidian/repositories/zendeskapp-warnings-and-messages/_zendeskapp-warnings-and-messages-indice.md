@@ -19,3 +19,4 @@ Repositório em `~/repositories/zendeskapp-warnings-and-messages`. Notas sobre e
 - [[historico-mrs-zendeskapp-warnings-and-messages|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
 - [[instalacao-e-grupos]] — instalação no Zendesk por ambiente (app_id prd 1321150, dev 1321165) e os grupos de permissão Leitor e Editor/Publicador com os ids
 - [[plano-testes-e2e]] — plano de testes E2E da base (PRD-179547): pipelines dev/prd, permissões por grupo, chamada autenticada pelo Kong, e os pré-requisitos que faltavam
+- [[telas-e-design-system]] — telas de lista e cadastro sobre o DS Sentinela (Tailwind com escalas zeradas, shadcn/Radix do admin), API falsa do pnpm dev e dos testes, lacunas da API e armadilhas
