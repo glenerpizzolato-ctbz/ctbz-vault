@@ -17,7 +17,7 @@ O que o `atendimento-zendesk` consome e quem o consome (padrão em [[dependencia
 
 ### Repositórios internos
 
-- `plataforma-crm-web`: `GET /auth/atendimento/v2/bots/whatsapp/dados-cliente/basico-padrao` e `/experts` (dados da empresa), `GET /auth/atendimento/processo/telefone` (processo de abertura), `GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor`, `GET /auth/atendimento/v2/apps/gerenciamento-faqs/municipios` — `src/infra/clients/plataforma-crm-web/` (ver [[fontes-dados-cliente]])
+- `plataforma-crm-web`: `GET /auth/atendimento/v2/bots/whatsapp/dados-cliente/basico-padrao` e `/experts` (dados da empresa), `GET /auth/atendimento/processo/telefone` (processo de abertura), `GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor`, `GET /auth/atendimento/v2/apps/gerenciamento-faqs/municipios`, `GET /auth/atendimento/{cnpj}/dados-cliente` (cadastro completo da empresa, usado pelo Avisos e Mensagens; o client só repassa os campos usados, em `dados-cliente-atendimento/`) — `src/infra/clients/plataforma-crm-web/` (ver [[fontes-dados-cliente]])
 - `plataforma-web` (contabilizeiapp): `GET /empresa/auth/getByCnpj` e `GET /nfse/rest/cnae-empresa/listar/{id}` — `src/infra/clients/plataforma-notas-worker/empresas`, `.../cnaes`
 
 ### Libs internas
@@ -34,7 +34,7 @@ _Nada confirmado ainda._
 
 ### Terceiros
 
-- Zendesk: `api/v2/tickets/:id`, `api/v2/users/:id/group_memberships`, `api/v2/groups`, `api/v2/users` — `src/infra/clients/zendesk/`
+- Zendesk: `api/v2/tickets/:id`, `api/v2/users/:id/group_memberships`, `api/v2/group_memberships` (todas as associações, alcance do Avisos e Mensagens), `api/v2/groups`, `api/v2/users` — `src/infra/clients/zendesk/`
 
 ## Consumido por
 

@@ -59,7 +59,11 @@ O crm-web e a plataforma (`getByCnpj`, `cnae-empresa`) leem o cadastro no Datast
 - Natureza jurídica e tipo de contrato (abertura x migração) em tempo real só pela rota `{cnpj}/dados-cliente` do crm-web, que expõe dados sensíveis: o ideal é uma rota enxuta.
 - "Em migração": a plataforma tem `processoMigracaoPendente` no `EmpresaDTO` (`plataforma-web`), mas nenhuma rota do crm-web devolve.
 - Atualização quase em tempo real da base: o tópico `alteracao-empresa` (publicado pela plataforma; visto em `contabilizeiapp-dev-02`) poderia alimentar uma réplica local; payload e projeto de prod não conferidos.
-- Certificadora: a API só distingue Certisign e Soluti; não há fonte geral para GVS, outra ou sem certificado.
+- Certificadora: a API só distingue Certisign e Soluti; não há fonte geral para GVS, outra ou sem certificado. O épico PRD-164638 (Avisos e Mensagens) não define a fonte: "Fonte oficial de cada dado do cliente" consta como ponto em aberto (lido em 27/11/2026). Soluti, Certisign, GVS, Outra certificadora e Sem certificado são valores do critério Certificadora (emissora do certificado digital do cliente), não status. Decidido em 27/11/2026 (validado com o Luiz Nascimento, da demanda de certificado digital, e fechado com o Cigoline): o critério só oferece Certisign, lido do `certificado/emissor`; qualquer outra resposta, inclusive o padrão SOLUTI, conta como "não é Certisign". MR !267 (PRD-179805).
 - Status "Em migração" e "Migrada" não aparecem nas fontes acima: falta descobrir o campo.
 - Não há busca de processo de abertura por id.
 - O `back-worker` (`/experts/dados-empresa`) não é chamado direto pelo atendimento-zendesk: só o `experts-nfs` o usa.
+
+## Base do alcance já existe no painel-assessor (27/11/2026)
+
+O alcance do Avisos e Mensagens (PRD-179459) não precisou de manifest novo: o banco do painel-assessor já recebe do painel-sync, no grupo diário e para **todos os clientes ativos** (`status_atual = 'ATIVO'` na `tb_matriz_clientes_painel_assessor`), as tabelas `cliente_resumo` (plano, tipo_cadastro, regime_tributario, natureza_juridica, uf, cidade por nome) e `dim_cnae_cliente` (codigo_cnae). Lacunas: sem código IBGE da cidade, sem ramo de atividade, sem clientes inativos ou em ativação. O formato dos valores (ex.: plano "Premium" x "PREMIUM") não foi conferido em prd: o usuário não tem acesso ao dataset `contabilizei-contabilake.expert_dm_painel_assessor` no BigQuery, e o banco do painel-assessor não está no `~/.pg_service.conf`.
