@@ -13,7 +13,7 @@ sistemas:
   - email-service
   - atendimento-zendesk
 skill: regressao-notificacoes-agrupamento
-atualizado_em: 2026-11-10
+atualizado_em: 2026-11-30
 ---
 
 # Testes de regressão das notificações do agrupamento
@@ -173,6 +173,7 @@ Para disparar só uma rota sem alcançar os outros grupos (ex: reproduzir um cen
 
 ## Histórico de execuções
 
+- **2026-11-30 (IAM do Pub/Sub por recurso, vault-roleset !764/!765, sem Jira ainda):** master no pod de dev (`76f89764cf-*`, SA nova `vaultmicrosservicoa-1796052857`), todas as rotas, 22 grupos. 45 OK e 1 FALHA (SN-11 WhatsApp `DADOS_INCOMPLETO`, armadilha conhecida). Os 17 e-mails com `external_id` e callback, os 17 ativos no atendimento-zendesk de dev (3 `ENTREGUE`, os outros em `SOLICITADA` pela fila do telefone). Antes de rodar, o `TPL` do script estava com os UUIDs anteriores ao !103 e acusava FALHA em todo e-mail: atualizado. Evidência em [[validacao-iam-pubsub-por-recurso]].
 - **2026-11-12 (PRD-177099/PRD-177100, !103, troca dos templates de e-mail):** local (porta 3070) com banco de dev e envio no email-service de prd, sem deploy em dev ([[rodar-testes-localmente#Validar troca de template de e-mail (local)]]). Só SN-02, SN-04, SN-06, LP-03, BP-01 e BP-03 elegíveis (os outros grupos e o grupo 3 da empresa 5775972832378880, mais os grupos 1 e 71795 dela, em `PROCESSANDO`). Os 6 saíram `SENT` em prd com `default-v5`, `diag-fatur-v2`, `exp-empacotamento-lp2` e `bpm-empacotamento-lp3`, `nomeGuia` igual ao catálogo. O render foi conferido com o `html_content` de prd + as `variables` do `email_replications` de prd e Chrome headless. Observação: o `diag-fatur-v2` não lista as guias e repete o bloco "Atenção ao vencimento". Evidências na pasta `tests/w4x` da feature do BahCode.
 - **2026-11-11 (PRD-176856, !102, validade do WhatsApp em fim de semana):** só a rota WhatsApp. Os 16 ativos chegaram ao atendimento-zendesk com `validade_em_minutos = 4320`. Para simular o fim de semana, voltei o `criado_em` em 50h (`update mensagem_ativa set criado_em = criado_em - interval '50 hours'`, no dev) e consultei a rota do bot (`GET https://api-gateway-dev.contabilizei.com/zendesk/api/v1/bots/whatsapp/mensagem/ativa?telefoneCliente=5555996981032&fluxo=EXPERTS&cnpj=<cnpj>`, com headers `client_id`/`access_token` de `client_id_exp_dev`/`access_token_exp_dev` do `.env` de `~/repositories/experts-bruno/atendimento-zendesk`). Com 4320, o ativo foi reconhecido; com 1440, não; com 73h, também não. Numa resposta real, o ativo 2966 virou `RESPONDIDA`. Evidências na PRD-176859.
 - **2026-11-11 (PRD-176511/PRD-176512, !101 já no master em dev):** só a rota WhatsApp, conferindo os `metadados` em `mensagem_ativa.metadados` do atendimento-zendesk de dev contra o esperado calculado do banco. Os 16 grupos enviados deram OK (só guias, só parcelas, misto, Experts e BP LP), e o menor vencimento entre guia e parcela foi confirmado com um reenvio do LP-03. O SN-11 ficou em `DADOS_INCOMPLETO` (ver armadilhas). Evidências na pasta `tests/w4t` da feature do BahCode.

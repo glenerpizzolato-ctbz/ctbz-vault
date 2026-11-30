@@ -49,8 +49,14 @@ O pod roda no `contabilizei-private-cluster-dev-01` (namespace `atendimento-cana
 - Rolesets legados em `impostos-prd` sem pod rodando (sem logs em 24h em 27/11/2026): candidatos a remoção (o script só processa arquivo existente; apagar exige ação manual no Vault).
 - SA ativa (27/11/2026): prd `vaultmicrosservicoa-1784663022@contabilizei-prod-01` (a única com `cloudsql.instances.connect` no `atendimento-canais-prd` em 30 dias); dev `vaultmicrosservicoa-1784662999@contabilizei-dev-01`. Restos de 01/04/2026 com `pubsub.*` de projeto e sem uso: `-1775050887` (dev), `-1775050936` e `-1775050998` (prd). O dev não tem `iam.serviceAccounts.get` nelas; a identificação é por `get-iam-policy` do projeto + audit log (`protoPayload.authenticationInfo.principalEmail`).
 - O configmap de prd (`k8s-configmap/.../atendimento-canais-prd/microsservico-agrupamento-guias.yaml`) lê os secrets `microsservicoagrupamentoguiasimpostospdp_*`, do roleset `impostos-prd`: apagar esse roleset exige antes migrar os secrets.
-- Dev: PRD-179744, vault-roleset!764 (draft), worktree `~/repositories/vault-roleset.wt/prd-179714-pubsub-sa-agrupamento`.
-- Prd: PRD-179753, vault-roleset!765 (draft até validar o !764 em dev), worktree `~/repositories/vault-roleset.wt/prd-179714-pubsub-sa-agrupamento-prd`. Depois do merge, reiniciar o deployment em `atendimento-canais-prd` (SA recriada).
+- Mapeamento reconferido em 30/11/2026 (`master` @ `98f09d59` + `gcloud pubsub subscriptions list` + `get-iam-policy` dos projetos): segue igual, 7 tópicos de publish e 9 subscriptions por ambiente; o texto do chamado para DevOps foi montado a partir dele.
+- SA do Terraform é outra (conferido em 30/11/2026 pelo audit log de Create/Update/DeleteSubscription): o job `terraform-resources` do pipeline (`TERRAFORM_RESOURCES_BEFORE_SCRIPT: $PREPARE_SA_SCRIPT` → `autentica-cloud`, em `pipeline/custom/ctbz/experts.yml`) usa a SA do roleset de pipeline do projeto, `vaultpipeline-kuber-<epoch>@atendimento-canais-<env>` (prd `-1794339869`, dev `-1794264482`; o epoch muda, antes era `-1786109926`/`-1786109894`). Ela é compartilhada pelos repos de atendimento-canais e tem `pubsub.editor` em `atendimento-canais-<env>` e `contabilizei-crm(-dev)` e `pubsub.subscriber` em `contabilizei-impostos(-teste)` e `fintech-228118` (attach das subs cross-project). Restringir a SA de runtime não afeta a criação de tópicos/subs; a do pipeline fica fora do chamado. `pubsub.editor` não tem `setIamPolicy`, então ela também não conseguiria aplicar binding por recurso via Terraform sem um papel a mais.
+- Dev: PRD-179744, vault-roleset!764. Prd: PRD-179753, vault-roleset!765. Fechados e depois **mergeados em 30/11/2026** (!764 às 15:24 UTC, !765 às 15:37 UTC); validação em dev e prd em [[validacao-iam-pubsub-por-recurso]].
+
+> [!NOTE] Binding por recurso no vault-roleset (30/11/2026)
+> Chegou-se a achar que o vault-roleset não aplicava binding de Pub/Sub por tópico ou subscription, e os MRs !764/!765 foram fechados. Depois de validar com o DevOps, eles foram reabertos e mergeados no mesmo dia: o roleset aceita `resource "//pubsub.googleapis.com/projects/<p>/topics/<t>"` e `.../subscriptions/<s>` e aplica os bindings (conferido pelo Cloud Asset). O merge recria a SA (o epoch do nome muda) e o pod antigo fica alguns minutos com `UNAUTHENTICATED` até a troca. Evidência em [[validacao-iam-pubsub-por-recurso]].
+>
+> **Precisou de ação manual do DevOps:** só funcionou porque o DevOps aplicou manualmente permissão na SA do Vault para ela conseguir setar o IAM nos tópicos e subscriptions. Numa próxima mudança (tópico/subscription novo, outro serviço), o merge sozinho não aplica o binding e essa ação manual precisa ser repetida. Detalhe em [[vault-roleset-binding-por-recurso]].
 
 ## Subscriptions cross-project (conferido em 2026-11-27)
 
@@ -62,13 +68,13 @@ As 9 subscriptions do serviço ficam todas em `atendimento-canais-<env>`, mas al
 - `ms-agrupamento-guias.sub.send-wpp-callback` → `projects/contabilizei-crm/topics/atendimento-zendesk.whatsapp-ativo-status`
 - As demais apontam para tópicos do próprio `atendimento-canais-prd`.
 
-Para fazer pull e ack, o GCP só checa `pubsub.subscriptions.consume` na subscription, sem olhar o projeto do tópico. Por isso o `roles/pubsub.subscriber` no projeto `contabilizei-impostos` não é necessário para consumir. Quem precisa de `pubsub.topics.attachSubscription` no tópico é quem cria a subscription (o Terraform), e não a SA do app: o `PubSubInitConfig` só roda com `@Profile("local")`. O binding de `pubsub.googleapis.com` por recurso não tinha precedente no vault-roleset, e o dev (!764) é o primeiro teste.
+Para fazer pull e ack, o GCP só checa `pubsub.subscriptions.consume` na subscription, sem olhar o projeto do tópico. Por isso o `roles/pubsub.subscriber` no projeto `contabilizei-impostos` não é necessário para consumir. Quem precisa de `pubsub.topics.attachSubscription` no tópico é quem cria a subscription (o Terraform), e não a SA do app: o `PubSubInitConfig` só roda com `@Profile("local")`. O binding de `pubsub.googleapis.com` por recurso é feito pelo vault-roleset, mas depende de ação manual do DevOps na SA do Vault (ver o aviso acima).
 
 ## Recomendações do relatório do Farol (seção 9, versão 1 de 27/11/2026)
 
 1. Remover o `PubSubApi` ou pôr `@Profile("local")`. Feito no !105.
 2. Bloquear `/pubsub` explicitamente no Kong. Não feito; com as rotas removidas, vira só defesa extra.
-3. Restringir o `pubsub.topics.publish` da SA de **produção** aos tópicos publicados pela lógica de negócio. Feito no vault-roleset!765 (prd) e testado antes em dev (!764).
+3. Restringir o `pubsub.topics.publish` da SA de **produção** aos tópicos publicados pela lógica de negócio. Feito em 30/11/2026 (vault-roleset !764/!765, publisher por tópico e subscriber por subscription); validação em [[validacao-iam-pubsub-por-recurso]]. Ainda restam 3 SAs de rolesets legados do agrupamento com Pub/Sub no projeto inteiro (tabela em [[validacao-iam-pubsub-por-recurso#Pendências]]).
 4. Desativar o deployment legado em `impostos-prd`, se não for mais usado. Pendente.
 
 O relatório não fala em restringir subscriber por subscription. Isso foi um acréscimo nosso nos MRs !764 e !765.

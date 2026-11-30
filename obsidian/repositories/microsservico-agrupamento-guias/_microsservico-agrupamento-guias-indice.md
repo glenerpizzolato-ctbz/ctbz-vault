@@ -29,5 +29,7 @@ Repositório em `~/repositories/microsservico-agrupamento-guias`. Notas sobre el
 A parte de notificação foi portada para o [[_agrupamento-guias-service-indice|agrupamento-guias-service]] em 2026-10-15 (ver [[arquitetura-e-migracao|arquitetura e migração]]); até a virada, as duas implementações coexistem.
 
 - [[rota-pubsub-sem-autenticacao|Rota /pubsub sem autenticação (Farol P0)]] — o que está exposto de fato (Kong key-auth+ACL com 5 consumers, rede do cluster sem nada) e a correção
+- [[validacao-iam-pubsub-por-recurso|Validação do IAM do Pub/Sub por recurso]] — evidência de 30/11/2026 depois do vault-roleset !764/!765: bindings por tópico e subscription, troca da SA nos pods (janela de ~2 min de `UNAUTHENTICATED` em prd), regressão em dev 45/46 OK, tráfego em prd e como revalidar no dia 15
+- [[vault-roleset-binding-por-recurso|Binding por recurso no vault-roleset (genérica)]] — funciona, mas exige ação manual do DevOps na SA do Vault a cada mudança de tópico/subscription
 - [[historico-mrs-microsservico-agrupamento-guias|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
 - [[dependencias-microsservico-agrupamento-guias|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
