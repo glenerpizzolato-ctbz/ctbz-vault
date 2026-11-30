@@ -12,9 +12,10 @@ caminho: ~/repositories/atendimento-zendesk
 
 # atendimento-zendesk
 
-- [[corujao-fila-noturna-experts]] — crons `transf-hub-corujao`/`transf-corujao-default`/`exp-expediente-extend` (módulo transferencia-atendimento): critérios, tags e horários
 Repositório em `~/repositories/atendimento-zendesk`. Notas sobre ele (como rodar localmente, como testar, como funciona cada fluxo, particularidades), uma linha por nota.
 
+- [[install-local]] — install numa worktree (pnpm 9.15.9 do Dockerfile + token do registry privado), testes com cobertura de um módulo só e o e2e que sobe o WebModule
+- [[corujao-fila-noturna-experts]] — crons `transf-hub-corujao`/`transf-corujao-default`/`exp-expediente-extend` (módulo transferencia-atendimento): critérios, tags e horários
 - [[categoria-plano-autenticacao-whatsapp]] — valores do enum `categoriaPlano` no endpoint de autenticação basico-padrao do WhatsApp, como o plano do CRM é normalizado como o statusBot e o quantidadeEmpresas são calculados e o histórico da área OUVIDORIA (removida em 2026-11)
 - [[contagem-processos-abertura-por-telefone]] — contagem de processos de abertura por telefone do bot (rota da abertura pelo telefone do sócio) e por que dá zero (SOCI Finalizado ou telefone do sócio gravado errado no cadastro)
 - [[api-gateway-bots-whatsapp]] (em `apis/`) — como chamar a `autenticacao/basico-padrao` pelo gateway (`/atendimento/zendesk/bots/whatsapp/fluxo/interacao`) com a `x-api-key` da `zendeskbot-config`
