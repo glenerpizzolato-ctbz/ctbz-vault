@@ -15,9 +15,10 @@ tags:
 - 2026-11-10: MR !217 `feat/PRD-176511` — Draft: PRD-176511 (2/2) declara as properties das parcelas no evento whatsapp_ativo
 - 2026-11-19: MR !252 `feat/optout-survey-nome-template` — Draft: Opt-out de pesquisa para templates com nps ou csat no nome
 - 2026-11-26: MR !255 `feat/PRD-179551` — Draft: PRD-179551 Módulo do app Avisos e Mensagens com rota ping
-- 2026-11-27: MR !266 `feat/PRD-179459` — Draft: PRD-179459 (7/7) valores dos critérios e planilha (aberto)
+- 2026-11-27: MR !266 `feat/PRD-179459` — Draft: PRD-179459 (7/7) valores dos critérios e planilha
 - 2026-11-27: MR !265 `feat/PRD-179459-1-modelo` — PRD-179459 (1/7) tabelas, histórico e repositório (aberto)
 - 2026-11-27: MR !261 `feat/PRD-179459-3-consulta` — PRD-179459 (3/7) consulta das mensagens no ar por ticket (aberto)
 - 2026-11-27: MR !262 `feat/PRD-179459-4-cadastro` — PRD-179459 (4/7) cadastro, edição, status e histórico (aberto)
 - 2026-11-27: MR !263 `feat/PRD-179459-5-listagem` — PRD-179459 (5/7) lista com busca, filtros e ordenação (aberto)
 - 2026-11-27: MR !264 `feat/PRD-179459-6-alcance` — PRD-179459 (6/7) alcance por regra (aberto)
+- 2026-11-30: MR !267 `feat/PRD-179459-8-certificadora` — Draft: PRD-179459 (8/8) critério certificadora (só Certisign) (aberto)
