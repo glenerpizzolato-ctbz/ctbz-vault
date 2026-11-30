@@ -39,7 +39,7 @@ ORIGEM = "regressao-notificacoes"
 CONTATO_TESTE = {"nome": "NOME TESTE", "email": "glener.pizzolato@contabilizei.com.br", "telefone": "55996981032"}
 
 # Templates de e-mail de DEV (application-dev.yml). Experts LP usa o mesmo de Experts SN em DEV.
-TPL = {"EXP_SN": "8d278fab", "EXP_LP": "8d278fab", "BP_LP": "c9085510", "DIAG_FAT": "7c837342"}
+TPL = {"EXP_SN": "4947c568", "EXP_LP": "cdd471af", "BP_LP": "0efa5f10", "DIAG_FAT": "e1ddf12d"}  # UUIDs de dev (application-dev.yml, !103)
 BUG_WPP_PARCELA = "PRD-176440"
 
 SN, LP = "SIMPLES", "LUCRO_PRESUMIDO"
