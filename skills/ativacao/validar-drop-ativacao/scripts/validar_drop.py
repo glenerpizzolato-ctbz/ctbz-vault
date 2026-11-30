@@ -122,7 +122,7 @@ def fetch_ativos(ids: list[str]) -> list[dict]:
 # ---------- transcript ----------
 
 BLOCK_RE = re.compile(r"Atualizado por: (?P<autor>[^\n]+?), (?P<data>\d{1,2} de [^,]+ de \d{4}), (?P<hora>\d{1,2}:\d{2})(?P<priv> \(privado\))?\n")
-TRANSFER_RE = re.compile(r"Transferência de ticket via app \{grupo: (\d+) - ([^,]+), agente: ([^}]+)\} para \{grupo: (\d+) - ([^,]+), agente: ([^}]+)\}")
+TRANSFER_RE = re.compile(r"Transferência de ticket via app(?:, realizada por [^{]*?:)?\s*\{grupo: (\d+) - ([^,]+), agente: ([^}]+)\} para \{grupo: (\d+) - ([^,]+), agente: ([^}]+)\}")
 
 
 def parse_blocks(text: str | None) -> list[dict]:

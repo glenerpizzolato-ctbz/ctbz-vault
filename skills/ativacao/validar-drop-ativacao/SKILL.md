@@ -63,6 +63,7 @@ No retorno de CSAT sem CNPJ, a nova identificação passa por um Init session, q
 ## Armadilhas
 
 - **Transferência que não ficou**: mais de uma transferência saindo do mesmo grupo e o ticket de volta nele indica que algo devolveu o grupo, provavelmente um gatilho do Zendesk pelas tags `sys_grupo_*` que o bot gravou. Confirmar no histórico de eventos (BigQuery, D-1) antes de afirmar.
+- **Formato da nota de transferência**: a nota pode vir como `Transferência de ticket via app {grupo: …}` ou `Transferência de ticket via app, realizada por <email> | <id> (agente que transferiu): {grupo: …}`. Se o script não reconhecer a nota, ele toma o grupo atual como drop do bot e o veredito sai errado: conferir na transcrição o grupo de origem da primeira transferência.
 - **Duas respostas de tema** (ex: "Novo assunto" e logo depois "Mesmo tema"): o bot segue a primeira; a segunda cai na sessão nova.
 
 - **Estado atual x estado na hora**: empresa, processo, plano e status vêm das rotas de hoje. Tickets antigos exigem o changelog do SOCI; a trilha do load balancer fica 30 dias.
