@@ -23,7 +23,7 @@ Sub-task de teste: [PRD-179547](https://contabilizeicontabilidade.atlassian.net/
 
 ## Execução (2026-11-26)
 
-Resultado no comentário da PRD-179547, com prints (cópia local em `~/Downloads/e2e-PRD-179547/`). Card concluído.
+Resultado no comentário da PRD-179547, com prints (cópia local em `~/Downloads/tests/e2e-PRD-179547/`). Card concluído.
 
 - **A (pipelines)**: MR verde; merge na master com release; `deploy-dev` e `deploy-prd` manuais atualizaram só o app do próprio ambiente (app_id 1321165 e 1321150), sem segredo no log; instalações conferidas pela API (`env`, `baseUrl` do Kong novo, grupos, restrição).
 - **B (permissões)**, em dev e prd: dois grupos → Publicador; só Editor → Publicador; só Leitor → Leitor; nenhum → ícone some (mesmo para admin).

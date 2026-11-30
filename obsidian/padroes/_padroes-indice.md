@@ -22,3 +22,4 @@ Convenções que valem para qualquer serviço, uma nota por padrão.
 - [[pino-objeto-antes-da-mensagem|Pino: objeto antes da mensagem]] — `logger.x('msg', {campos})` descarta os campos em silêncio; usar `logger.x({campos}, 'msg')` e `err` para erro
 - [[credenciais-separadas-infra-e-usuario|Credenciais: infraestrutura e usuário]] — identity token do GCP/`apikey` do Kong e JWT do usuário nunca compartilham variável nem header, na aplicação e no Bruno (`gcp_token` × `jwt_token`); sem `X-Serverless-Authorization` pelo Kong
 - [[validar-grafia-do-que-o-usuario-manda]] — conferir a grafia do que o usuário manda (principalmente entre aspas e crases) e avisar antes de usar; regra nas instruções comuns dos agentes
+- [[organizacao-downloads|Organização do ~/Downloads]] — arquivos gerados pelos agentes vão para uma pasta principal em inglês (`artifacts/`, `tests/`, `skills/`, `analyses/`, `reports/`), nunca soltos na raiz
