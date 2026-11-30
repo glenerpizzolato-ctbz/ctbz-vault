@@ -1,0 +1,16 @@
+---
+name: atendimento-canais-admin-auditoria
+description: Onde fica a trilha de auditoria do atendimento-canais-admin (coleção auditoria do Firestore canais-admin, mais linha no stdout) e como a tela /admin/auditoria a mostra
+metadata:
+  type: reference
+tags: [atendimento-canais-admin, auditoria]
+---
+
+# Auditoria do atendimento-canais-admin
+
+- **Onde fica**: não é tabela SQL. É a coleção `auditoria` do Firestore, banco `canais-admin`, nos projetos `atendimento-canais-dev` e `atendimento-canais-prd`. Um documento por evento, id automático, só inclusão (append-only). Uma coleção para todos os domínios, separados pelo campo `dominio`, com os dados do domínio em `detalhes`.
+- **Cópia no log**: `registrarAuditoria` (`src/server/audit.ts`) emite antes a linha no stdout (Cloud Logging, com os campos do domínio na raiz do `jsonPayload`), que fica só 30 dias no bucket `_Default`. A gravação no Firestore nunca derruba a operação: se falhar, sobra a linha do log.
+- **Filtrar por domínio** exige o índice composto `dominio asc + ts desc` na coleção `auditoria` (comando no topo de `audit.ts`).
+- **Tela**: `/admin/auditoria` lê pela rota `src/routes/api/admin/auditoria.tsx` uma janela de eventos (50 por padrão) e mostra num componente de tabela (`-TabelaAuditoria.tsx`, TanStack Table, com linhas expansíveis para `alteracoes`/`envolvidos`, 25 por página). Busca e filtros rodam no cliente, sobre a janela já carregada (`-janela.ts`).
+
+Relacionadas: [[status-template-email]], [[sustentacao-zendesk-merge-usuarios]].
