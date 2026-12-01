@@ -33,7 +33,9 @@ Dividi o gasto por categoria: a pasta de cada sessão diz de onde ela veio (work
 
 O histórico ainda com transcript foi reclassificado sozinho: nos últimos 7 dias, US$ 439 em features (a maior, US$ 119 numa só), US$ 371 em Claude interativo e US$ 12 nas abas. O custo das execuções nos MRs, que não entrava no total, passou a ser contado e separado entre os meus MRs e os dos colegas.
 
+Em 2026-12-01, cada aba virou categoria própria (Attention, Opportunities, Nexts, PRCs, com cada conversa como item) e o Claude rodado no terminal de uma feature fora da worktree dela passou a contar na feature, pelo registro de sessões do hook `SessionStart` e por um vigia dos Claudes vivos.
+
 ## Evidências
 
-- Commits `2df5a25` e `c73a1d4` do ide-bahcode (`feat(spend)`)
+- Commits `2df5a25`, `c73a1d4`, `bdb53fd` e `82ec54d` do ide-bahcode (`feat(spend)`)
 - Nota do repositório: `repositories/ide-bahcode/gasto-claude.md` (vault pessoal)
