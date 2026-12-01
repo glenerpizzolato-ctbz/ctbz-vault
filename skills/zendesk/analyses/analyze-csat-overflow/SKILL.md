@@ -26,11 +26,11 @@ O script `scripts/analisar_csat_transbordo.py` faz a análise toda:
 2. Rodar (aceita ids ou links, separados por espaço, ou um arquivo com `--file`):
 
     ```bash
-    python3 -I ~/.claude/skills/analyze-csat-overflow/scripts/analisar_csat_transbordo.py 30257371 30349105 [--file ids.txt] [--freshness 30d] [--out ~/Downloads/csat-transbordo.csv]
+    python3 -I ~/.claude/skills/analyze-csat-overflow/scripts/analisar_csat_transbordo.py 30257371 30349105 [--file ids.txt] [--freshness 30d] [--out ~/Downloads/skills/analyze-csat-overflow/csat-transbordo.csv]
     ```
 
     - `--freshness` é a janela de logs (padrão `30d`, que é a retenção do bucket `_Default`). Uma janela menor deixa a consulta mais rápida: o tempo vai quase todo nas leituras do Cloud Logging (~2 min por lote de 15 tickets).
-    - A saída é sempre em `~/Downloads`: `~/Downloads/csat-transbordo-<data>.csv`, com o relatório `.md` ao lado. Só passar `--out` se o usuário pedir outro lugar.
+    - A saída é sempre em `~/Downloads/skills/analyze-csat-overflow/`: `~/Downloads/skills/analyze-csat-overflow/csat-transbordo-<data>.csv`, com o relatório `.md` ao lado. Só passar `--out` se o usuário pedir outro lugar.
     - `--no-db` usa só os logs (sem reavaliar Jiras e tickets off).
 3. Derrubar só os proxies que o passo 1 subiu: `zsh -ic '_sql_proxy_kill_alias sql_<dominio>_prd'`.
 4. Confirmar as causas que dependem do histórico do Jira (ver abaixo) e responder ao usuário.
@@ -40,7 +40,7 @@ O script `scripts/analisar_csat_transbordo.py` faz a análise toda:
 - Mostrar o resumo que o script imprime (por ticket: motor, origem, CSAT enviado, transbordo segurou e a causa) e os caminhos da planilha e do relatório. Para um ticket só, resumir o checklist do `.md` (o que passou e onde bloqueou).
 - **Confirmar no Jira o que mudou depois do motor.** O `ticket_jira` guarda só o estado atual. Nos códigos `DUE_DATE_PREENCHIDO_APOS_MOTOR`, `JIRA_ESTADO_MUDOU` e nos que dizem "o Jira mudou depois do motor", abrir o changelog com o MCP do Atlassian (`getJiraIssue`, `cloudId: contabilizeicontabilidade.atlassian.net`, `fields: ["duedate","status","created"]`, `expand: "changelog"`) e comparar o horário de cada mudança (`duedate`, `status`, `Demanda preventiva`) com o "motor decidiu". O `due_date` dos EXPBKO é preenchido pelo usuário "SVC - Experts" (automação de SLA, `[SLA] Retorno da automação` passa de `SEM_SLA` para `VIGENTE`), só depois que o BKO preenche o "Tipo de Solicitação".
 - Se o ticket informado é a resposta do cliente à pesquisa (`TICKET_DE_RESPOSTA_CSAT`) ou o ticket off (`TICKET_OFF_DO_TRANSBORDO`), a causa do vazamento está no atendimento que o script aponta: incluí-lo na rodada se não estiver.
-- Quando os tickets vierem de um PRC (atendimento, ticket off e resposta do mesmo caso), gerar um arquivo só daquele PRC (`--out ~/Downloads/csat-transbordo-<PRC>-<data>.csv`) e acrescentar no topo do `.md` uma seção "Conclusão" com a causa raiz e o que o changelog do Jira confirmou.
+- Quando os tickets vierem de um PRC (atendimento, ticket off e resposta do mesmo caso), gerar um arquivo só daquele PRC (`--out ~/Downloads/skills/analyze-csat-overflow/csat-transbordo-<PRC>-<data>.csv`) e acrescentar no topo do `.md` uma seção "Conclusão" com a causa raiz e o que o changelog do Jira confirmou.
 - A planilha tem CNPJ e e-mail de atendente: fica na máquina do usuário. Só publicar ou enviar para outro lugar se ele pedir. No Google Sheets, importar com "Converter texto em números" desmarcado, senão o CNPJ perde os zeros.
 - Causa nova ou regra que mudou no código: atualizar a nota de regras no vault e, se for o caso, o script (padrões de log em `P`, `SS_*` e `SKIP_REASONS`; projetos em `JIRA_PROJECTS`).
 

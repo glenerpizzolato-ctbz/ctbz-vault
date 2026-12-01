@@ -14,7 +14,7 @@ e classifica cada competência com um código de causa (ver CAUSAS) e o que faze
 Uso:
   investigar.py <cnpj> [--desde AAAAMM] [--ate AAAAMM] [--saida DIR] [--sem-bq] [--sem-wpp]
 Padrões: --ate = competência anterior ao mês atual; --desde = 12 competências antes de --ate;
-DIR = ~/Downloads/investigacoes/notificacoes-guias/<cnpj>/<AAAA-MM-DD_HHMM>/ (resumo.md e dados.json).
+DIR = ~/Downloads/skills/analyze-company-tax-notifications/<cnpj>/<AAAA-MM-DD_HHMM>/ (resumo.md e dados.json).
 Proxies de prd: sql_atendimento_prd (5443) e sql_exp_prd (5445) obrigatórios; sql_crm_prd (5444) opcional (WhatsApp ativo).
 Nunca grava e-mail, telefone ou nome de contato nas saídas.
 """
@@ -321,7 +321,7 @@ def main():
     desde = a.desde or comp_add(ate, -11)
     d = coletar(cnpj, desde, ate, not a.sem_bq, not a.sem_wpp)
     por_comp, outras = classificar(d)
-    saida = a.saida or os.path.expanduser(f"~/Downloads/investigacoes/notificacoes-guias/{cnpj}/{dt.datetime.now(TZ):%Y-%m-%d_%H%M}")
+    saida = a.saida or os.path.expanduser(f"~/Downloads/skills/analyze-company-tax-notifications/{cnpj}/{dt.datetime.now(TZ):%Y-%m-%d_%H%M}")
     os.makedirs(saida, exist_ok=True)
     md = resumo(d, por_comp, outras)
     with open(os.path.join(saida, "resumo.md"), "w") as f:

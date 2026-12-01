@@ -14,7 +14,7 @@ I 26120247000135                      # últimas 12 competências
 I 26120247000135 --desde 202512       # a partir de uma competência
 ```
 
-Competência é o mês de apuração; o envio do agrupamento é no dia 15 do mês **seguinte** (ex: "não recebi em outubro" = competência 202609). Leva ~20 s. Grava `resumo.md` e `dados.json` em `~/Downloads/investigacoes/notificacoes-guias/<cnpj>/<AAAA-MM-DD_HHMM>/`.
+Competência é o mês de apuração; o envio do agrupamento é no dia 15 do mês **seguinte** (ex: "não recebi em outubro" = competência 202609). Leva ~20 s. Grava `resumo.md` e `dados.json` em `~/Downloads/skills/analyze-company-tax-notifications/<cnpj>/<AAAA-MM-DD_HHMM>/`.
 
 ## Regras
 

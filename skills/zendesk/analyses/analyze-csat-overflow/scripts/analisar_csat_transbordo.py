@@ -22,7 +22,7 @@ Sources (all read-only, prod; never the Zendesk prod API):
 
 Usage:
   analisar_csat_transbordo.py 30257371 30260000 ... [--file ids.txt] [--freshness 30d]
-                              [--out ~/Downloads/csat-transbordo-<date>.csv] [--no-db]
+                              [--out ~/Downloads/skills/analyze-csat-overflow/csat-transbordo-<date>.csv] [--no-db]
 
 Outputs <out>.csv (one row per ticket) and <out>.md (per-ticket checklist of rules passed / blocked).
 """
@@ -847,7 +847,7 @@ def main():
     if not ids:
         sys.exit("informe ao menos um id de ticket")
 
-    out = Path(args.out).expanduser() if args.out else Path.home() / "Downloads" / f"csat-transbordo-{dt.date.today().isoformat()}.csv"
+    out = Path(args.out).expanduser() if args.out else Path.home() / "Downloads" / "skills" / "analyze-csat-overflow" / f"csat-transbordo-{dt.date.today().isoformat()}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
 
     print(f"Lendo logs de {len(ids)} ticket(s) ({args.freshness})...", file=sys.stderr)
