@@ -80,3 +80,7 @@ Todos os desvios acima foram corrigidos numa corrente de MRs sobre o MR das tela
 - !8 `fix/PRD-179460-4-ds-telas` (PRD-180216): tabelas nas primitivas de `ui/table`, títulos de seção no `.sec-title` e cartões de 16 px com sombra.
 
 Armadilha: no cva, o `size` vem depois do `variant` e o tailwind-merge mantém a última classe em conflito; uma variante que precise ignorar o tamanho (link) tem de ir em `compoundVariants`.
+
+## Listas grandes nos seletores (PRD-180303, 01/12/2026)
+
+CNAE (1.332) e Cidade (5.571) vêm inteiros da API. O `SeletorMultiplo` desenha só `MAXIMO_OPCOES_VISIVEIS` (200) por vez, com aviso para usar a busca, e aceita `filtroGrupo` (o "Todas as UFs" da Cidade, sobre o `grupo` de cada opção) e `resumo` na opção (campo fechado com "São Paulo/SP"). As opções de cada critério ficam no cache por sessão `valoresEmCache` (`hooks.ts`), dividido entre a lista (nomes nas regras) e o cadastro.

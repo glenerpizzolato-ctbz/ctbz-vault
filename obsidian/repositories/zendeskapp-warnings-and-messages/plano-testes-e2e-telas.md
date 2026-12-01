@@ -66,3 +66,11 @@ Uma task por defeito no sub-terminal `w42` da feature, sem sub-task do Jira:
 | DT3, busca por nome do guardião, grupo e critério | atendimento-zendesk !273 | `1796070124136` |
 
 Ponto importante do DT4: a causa não era só o `responseText`, mas também o envelope `errors[0].details` da API. Ver [[erros-da-api-no-client-request]].
+
+## Reteste depois das correções (30/11/2026, rodada 4)
+
+Resultado no comentário da PRD-180244. Em dev, depois do deploy dos !9 a !12: DT4, DT1, DT2, D10 e F2 confirmados. O DT3 (busca por nome, atendimento-zendesk !273) está no ar em prd (revision 93, só pods novos), mas **não deu para retestar**: a lista de prd está vazia e o dev desse serviço só recebe a correção pela `develop`. Para fechar, buscar por nome de guardião, de grupo e de critério onde houver mensagens (dev depois do deploy da `develop`, ou prd quando houver cadastro).
+
+**DT5 (novo, front):** o `POST /alcance` devolve `criteriosForaDaBase` e `aproximado` para Processo, Planilha de processo, Ramo, Cidade e Certificadora (sem dado na base do alcance); o total é só um piso e a RN14 fica com o front, mas a tela ignora esses campos e **bloqueia o Salvar** com "Ninguém recebe esta mensagem". Sub-task PRD-180293, task `1796076179311` no `w42`.
+
+Acompanhar o rollout em prd sem VPN: o cluster privado só responde com a VPN e os eventos do Kubernetes não vão para o Cloud Logging, mas os logs dos contêineres vão. Listar os pods que logam (`resource.type="k8s_container"`, `namespace_name="crm-prd"`, `pod_name:"atendimento-zendesk-prd"`) numa janela de 2 a 3 minutos: o rollout acabou quando só o ReplicaSet novo aparece.
