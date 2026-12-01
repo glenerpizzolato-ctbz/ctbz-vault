@@ -11,16 +11,9 @@ tags:
 
 Épicos ordenados pela demanda mais recente. Cada épico também tem sua própria nota em `epicos/`.
 
-## [[PRD-164638]] — Apoio ATD-104 (5)
+## [[PRD-165450]] — [2026-QD3] CTS - Eng Canais (51)
 
-- [[PRD-180391]] — Avisos e Mensagens: ajustes visuais nas telas do cadastro · backlog · 2026QD3
-- [[PRD-180303]] — Avisos e Mensagens: ordenar por Destinatários, CNAE com descrição e listas de Natureza jurídica e Cidade · backlog · 2026QD3
-- [[PRD-179460]] — Cadastro de Avisos e Mensagens: telas e regras no app Zendesk · backlog · 2026QD3
-- [[PRD-179459]] — Cadastro de Avisos e Mensagens: API no atendimento-zendesk · backlog · 2026QD3
-- [[PRD-179389]] — Cadastro de Avisos e Mensagens: repositório e configuração do app Zendesk · backlog · 2026QD3
-
-## [[PRD-165450]] — [2026-QD3] CTS - Eng Canais (50)
-
+- [[PRD-180493]] — Cliente não recebe e-mail do atendimento por cadastro duplicado no Zendesk (conversa paralela aberta pelo perfil do WhatsApp sem e-mail) · pronto · 2026QD3
 - [[PRD-180167]] — Segurança: restringir o Pub/Sub da SA do microsservico-agrupamento-guias aos tópicos e subscriptions que ele usa · pronto · 2026QD3
 - [[PRD-179714]] — Segurança P0: remover as rotas /pubsub do microsservico-agrupamento-guias que publicam em qualquer tópico sem autenticação · backlog · 2026QD3
 - [[PRD-179702]] — Cliente não recebe notificação do agrupamento de guias por troca de plano e guia duplicada travando o grupo · pronto · 2026QD3
@@ -71,6 +64,14 @@ tags:
 - [[PRD-165453]] — Listagem e envio de email no front de atnd-canais · pronto · 2026QD3
 - [[PRD-165484]] — Troca de assessor sem registro de autor · resolvido-outro-dev · 2026QD3
 - [[PRD-157829]] — Inconsistência na Sincronização de Telefones (Plataforma vs. Zendesk) · resolvido-outro-dev · 2026QD2
+
+## [[PRD-164638]] — Apoio ATD-104 (5)
+
+- [[PRD-180391]] — Avisos e Mensagens: ajustes visuais nas telas do cadastro · backlog · 2026QD3
+- [[PRD-180303]] — Avisos e Mensagens: ordenar por Destinatários, CNAE com descrição e listas de Natureza jurídica e Cidade · backlog · 2026QD3
+- [[PRD-179460]] — Cadastro de Avisos e Mensagens: telas e regras no app Zendesk · backlog · 2026QD3
+- [[PRD-179459]] — Cadastro de Avisos e Mensagens: API no atendimento-zendesk · backlog · 2026QD3
+- [[PRD-179389]] — Cadastro de Avisos e Mensagens: repositório e configuração do app Zendesk · backlog · 2026QD3
 
 ## [[PRD-124863]] — Evoluções pesquisa CSAT (7)
 
