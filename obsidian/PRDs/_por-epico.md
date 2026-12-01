@@ -64,8 +64,9 @@ tags:
 - [[PRD-165484]] — Troca de assessor sem registro de autor · resolvido-outro-dev · 2026QD3
 - [[PRD-157829]] — Inconsistência na Sincronização de Telefones (Plataforma vs. Zendesk) · resolvido-outro-dev · 2026QD2
 
-## [[PRD-164638]] — Apoio ATD-104 (3)
+## [[PRD-164638]] — Apoio ATD-104 (4)
 
+- [[PRD-180303]] — Avisos e Mensagens: ordenar por Destinatários, CNAE com descrição e listas de Natureza jurídica e Cidade · backlog · 2026QD3
 - [[PRD-179460]] — Cadastro de Avisos e Mensagens: telas e regras no app Zendesk · backlog · 2026QD3
 - [[PRD-179459]] — Cadastro de Avisos e Mensagens: API no atendimento-zendesk · backlog · 2026QD3
 - [[PRD-179389]] — Cadastro de Avisos e Mensagens: repositório e configuração do app Zendesk · backlog · 2026QD3

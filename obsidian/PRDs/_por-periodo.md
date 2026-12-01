@@ -11,8 +11,9 @@ tags:
 
 Períodos em quadrimestres: QD1 = jan–abr, QD2 = mai–ago, QD3 = set–dez. A data de referência é a data de pronto (ou fim, início, teste; sem nenhuma, a criação do card no Jira). O mês (`AAAAMM`) fica na propriedade `mes` de cada nota.
 
-## 2026QD3 (77)
+## 2026QD3 (78)
 
+- [[PRD-180303]] — Avisos e Mensagens: ordenar por Destinatários, CNAE com descrição e listas de Natureza jurídica e Cidade · backlog · 2026QD3
 - [[PRD-180167]] — Segurança: restringir o Pub/Sub da SA do microsservico-agrupamento-guias aos tópicos e subscriptions que ele usa · pronto · 2026QD3
 - [[PRD-179714]] — Segurança P0: remover as rotas /pubsub do microsservico-agrupamento-guias que publicam em qualquer tópico sem autenticação · backlog · 2026QD3
 - [[PRD-179702]] — Cliente não recebe notificação do agrupamento de guias por troca de plano e guia duplicada travando o grupo · pronto · 2026QD3
