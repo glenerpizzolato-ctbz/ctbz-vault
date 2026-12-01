@@ -11,7 +11,7 @@ repositorio: teste-e2e-plataforma-crm
 
 # Dependências do teste-e2e-plataforma-crm
 
-O que o `teste-e2e-plataforma-crm` consome e quem o consome (padrão em [[dependencias-entre-repositorios]]). As seções **Consome** e **Consumido por** são as confirmadas no código, uma linha por contrato; o **Levantamento automático**, no fim, traz os candidatos achados pela skill `mapear-dependencias`, a conferir.
+O que o `teste-e2e-plataforma-crm` consome e quem o consome (padrão em [[dependencias-entre-repositorios]]). As seções **Consome** e **Consumido por** são as confirmadas no código, uma linha por contrato; o **Levantamento automático**, no fim, traz os candidatos achados pela skill `sync-repo-dependencies`, a conferir.
 
 ## Consome
 
@@ -45,11 +45,11 @@ Quem consome os contratos deste repositório; a revisão de MRs confere se o dif
 
 - Pipelines de `plataforma-web`, `contabilizei-front` e demais repos com `E2E_ENABLED` e `E2E_PLATAFORMA_CRM` ligados (ex.: `custom/ctbz.yml`, `experts.yml`): rodam a imagem deste repo no stage `post-staging`
 
-<!-- deps:auto:inicio (gerado por mapear-dependencias; não editar à mão) -->
+<!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 
 ## Levantamento automático
 
-Gerado em 2026-11-26 sobre `master` @ `ece483c` pela skill `mapear-dependencias`. São **candidatos**: o nome aparece no código, mas citar não prova o uso nem o sentido. Ao confirmar um no código, levar para Consome / Consumido por (acima), com o contrato e o arquivo.
+Gerado em 2026-11-26 sobre `master` @ `ece483c` pela skill `sync-repo-dependencies`. São **candidatos**: o nome aparece no código, mas citar não prova o uso nem o sentido. Ao confirmar um no código, levar para Consome / Consumido por (acima), com o contrato e o arquivo.
 
 ### Repositórios que este cita
 

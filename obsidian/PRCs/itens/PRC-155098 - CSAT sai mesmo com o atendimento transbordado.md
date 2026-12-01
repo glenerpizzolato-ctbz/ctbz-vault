@@ -1,6 +1,6 @@
 ---
 name: prc-csat-sai-mesmo-com-transbordo
-description: PRC — a pesquisa CSAT sai para o cliente mesmo com o atendimento transbordado para ticket off/Jira; achar a regra que liberou com a skill analisar-csat-transbordo
+description: PRC — a pesquisa CSAT sai para o cliente mesmo com o atendimento transbordado para ticket off/Jira; achar a regra que liberou com a skill analyze-csat-overflow
 metadata:
   type: reference
 tags:
@@ -29,7 +29,7 @@ O atendimento de WhatsApp foi transbordado (ticket off aberto, com Jira, campo "
 
 ## Como investigar
 
-Rodar a skill `analisar-csat-transbordo` com os tickets do atendimento (não o ticket off nem o da resposta da pesquisa; se vier o da resposta, a skill aponta o ticket pai). Ela diz qual regra liberou a pesquisa. As regras estão em [[csat-transbordo-regras]].
+Rodar a skill `analyze-csat-overflow` com os tickets do atendimento (não o ticket off nem o da resposta da pesquisa; se vier o da resposta, a skill aponta o ticket pai). Ela diz qual regra liberou a pesquisa. As regras estão em [[csat-transbordo-regras]].
 
 ## Causas encontradas
 

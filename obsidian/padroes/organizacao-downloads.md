@@ -16,7 +16,7 @@ Tudo o que um agente gera para o usuário (PDF ou HTML de artefato, evidência d
 | --- | --- | --- |
 | `~/Downloads/artifacts/` | PDF ou HTML self-contained de um artefato do Claude, inclusive o arquivo do html-share | `artifacts/plano-api-avisos.pdf` |
 | `~/Downloads/tests/` | Evidências e scripts de testes (E2E, regressão), uma sub-pasta por card ou rodada | `tests/e2e-PRD-180109/` |
-| `~/Downloads/skills/` | Retorno de uma skill, uma sub-pasta por skill (e, com vários arquivos, por execução) | `skills/analisar-csat-transbordo/2026-11-30/` |
+| `~/Downloads/skills/` | Retorno de uma skill, uma sub-pasta por skill (e, com vários arquivos, por execução) | `skills/analyze-csat-overflow/2026-11-30/` |
 | `~/Downloads/analyses/` | Análises e investigações pontuais fora de skill | `analyses/prc-155098/` |
 | `~/Downloads/reports/` | Relatórios e planilhas avulsos (CSV, XLSX) fora de skill | `reports/tickets-ativacao-2026-11.csv` |
 

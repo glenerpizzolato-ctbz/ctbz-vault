@@ -11,7 +11,7 @@ repositorio: atendimento-zendesk
 
 # Dependências do atendimento-zendesk
 
-O que o `atendimento-zendesk` consome e quem o consome (padrão em [[dependencias-entre-repositorios]]). As seções **Consome** e **Consumido por** são as confirmadas no código, uma linha por contrato; o **Levantamento automático**, no fim, traz os candidatos achados pela skill `mapear-dependencias`, a conferir.
+O que o `atendimento-zendesk` consome e quem o consome (padrão em [[dependencias-entre-repositorios]]). As seções **Consome** e **Consumido por** são as confirmadas no código, uma linha por contrato; o **Levantamento automático**, no fim, traz os candidatos achados pela skill `sync-repo-dependencies`, a conferir.
 
 ## Consome
 
@@ -42,11 +42,11 @@ Quem consome os contratos deste repositório; a revisão de MRs confere se o dif
 
 - `zendeskapp-warnings-and-messages`: API de avisos e mensagens (domínio novo, PRD-179389, em desenvolvimento), via proxy do ZAF com JWT — `src/lib/http/api-client.ts` do app
 
-<!-- deps:auto:inicio (gerado por mapear-dependencias; não editar à mão) -->
+<!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 
 ## Levantamento automático
 
-Gerado em 2026-11-19 sobre `master` @ `fc5b2fe3f` pela skill `mapear-dependencias`. São **candidatos**: o nome aparece no código, mas citar não prova o uso nem o sentido. Ao confirmar um no código, levar para Consome / Consumido por (acima), com o contrato e o arquivo.
+Gerado em 2026-11-19 sobre `master` @ `fc5b2fe3f` pela skill `sync-repo-dependencies`. São **candidatos**: o nome aparece no código, mas citar não prova o uso nem o sentido. Ao confirmar um no código, levar para Consome / Consumido por (acima), com o contrato e o arquivo.
 
 ### Repositórios que este cita
 

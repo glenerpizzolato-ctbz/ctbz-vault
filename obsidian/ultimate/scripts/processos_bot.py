@@ -1,6 +1,6 @@
 """Consulta as rotas de processos do bot (contagem e dados) em prd. Uso: processos_bot.py <+55telefone> [idProcesso...]"""
 import json, sys, pathlib
-sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/buscar-empresas-por-telefone/scripts"))
+sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/find-companies-by-phone/scripts"))
 import bots_api as b
 base = '/atendimento/zendesk/bots/whatsapp/fluxo/interacao/api/v1/bots/whatsapp/identificacao/processos'
 url, tok = b.credentials('prd')

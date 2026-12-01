@@ -1,11 +1,11 @@
 ---
 name: 2026-10-09-skill-catalogo-gcp
-description: "Catálogo GCP automatizado com IA (skill atualizar-catalogo-gcp)"
+description: "Catálogo GCP automatizado com IA (skill sync-gcp-catalog)"
 metadata:
   type: project
 tags:
   - performance
-titulo: "Catálogo GCP automatizado com IA (skill atualizar-catalogo-gcp)"
+titulo: "Catálogo GCP automatizado com IA (skill sync-gcp-catalog)"
 data: 2026-10-09
 periodo: 2026QD3
 categorias:
@@ -18,7 +18,7 @@ fontes:
   - "[[por-repositorio]]"
 ---
 
-# Catálogo GCP automatizado com IA (skill atualizar-catalogo-gcp)
+# Catálogo GCP automatizado com IA (skill sync-gcp-catalog)
 
 - **Período:** 2026QD3 · **Categorias:** ia, processo, outros-times · **Impacto:** alto
 

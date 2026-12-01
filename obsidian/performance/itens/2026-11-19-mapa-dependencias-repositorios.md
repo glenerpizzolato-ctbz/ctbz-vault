@@ -22,7 +22,7 @@ O vault guardava dependências entre repositórios em três lugares soltos: o ca
 ## O que fiz
 
 - Defini o padrão: cada repositório tem a nota `dependencias-<repo>.md`, com **Consome** (repositórios internos, libs internas, infra GCP, bancos e dados, terceiros) e **Consumido por**, uma linha por contrato confirmado no código, sempre espelhada nas duas pontas.
-- Criei a skill `mapear-dependencias`, com um script que gera o levantamento automático de candidatos: cruza por nome os 129 repositórios clonados (com cache por HEAD), lê os manifestos (libs internas, drivers de banco, SDKs de terceiros), os hosts de terceiros no código, as tabelas do BigQuery citadas, o catálogo `infra/` e o grafo manual. O script só reescreve o bloco automático e não toca no que foi confirmado.
+- Criei a skill `sync-repo-dependencies`, com um script que gera o levantamento automático de candidatos: cruza por nome os 129 repositórios clonados (com cache por HEAD), lê os manifestos (libs internas, drivers de banco, SDKs de terceiros), os hosts de terceiros no código, as tabelas do BigQuery citadas, o catálogo `infra/` e o grafo manual. O script só reescreve o bloco automático e não toca no que foi confirmado.
 - Gerei a nota nos 123 repositórios do vault (mais `meta-webhooks`, que entrou no vault), confirmei no código as dependências do `contato-service` (6 dependências e 5 consumidores com o contrato) e espelhei nos consumidores.
 - Coloquei a regra nas instruções dos agentes (criar a nota ao começar num repositório, registrar e espelhar cada dependência confirmada, ler o Consumido por antes de mudar um contrato) e fiz a revisão de MRs do BahCode ler primeiro o Consumido por.
 
@@ -34,5 +34,5 @@ O vault guardava dependências entre repositórios em três lugares soltos: o ca
 ## Evidências
 
 - [[dependencias-entre-repositorios]] (padrão) e [[dependencias-contato-service]] (exemplo confirmado)
-- Skill `mapear-dependencias` (`~/ctbz-vault/skills/repositorios/`), commits `a07c839`, `fb4ad43`, `1f214b3` e `7c72bfe` do ctbz-vault
+- Skill `sync-repo-dependencies` (`~/ctbz-vault/skills/repositorios/`), commits `a07c839`, `fb4ad43`, `1f214b3` e `7c72bfe` do ctbz-vault
 - Commit `3cdc4e6` do ide-bahcode (prompts da quebra de fluxo dependente)

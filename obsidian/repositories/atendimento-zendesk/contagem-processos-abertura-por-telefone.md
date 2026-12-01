@@ -39,4 +39,4 @@ Situação em 2026-11-09: telefone `62995455303`, SOCI-564025 `Finalizado` desde
 ## Como conferir
 
 - Rota da abertura: experts-bruno `contabilizei-abertura/integracao/tw/processo/{telefone}.bru` (token SSO de prd em `.env`, `sso_token_prod`), ou `curl "https://contabilizei-abertura.appspot.com/rest/integracao/twilio/processo/telefone/%2B55<ddd><num>?auth_token=$sso_token_prod"` e olhar o `statusJira` de cada item.
-- Empresas do telefone: skill `buscar-empresas-por-telefone`.
+- Empresas do telefone: skill `find-companies-by-phone`.

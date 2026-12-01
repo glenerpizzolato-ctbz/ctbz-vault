@@ -58,19 +58,19 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 ### IA
 
 - [[2026-11-30-gasto-ia-por-funcionalidade|Gasto com IA por funcionalidade (MRs, features, abas)]] — 2026QD3, impacto medio
-- [[2026-11-27-skill-investigar-notificacoes-guias|Diagnóstico por CNPJ das notificações de guias não recebidas (skill investigar-notificacoes-guias-empresa)]] — 2026QD3, impacto medio
-- [[2026-11-24-skill-validar-drop-ativacao|Diagnóstico automatizado do drop de tickets de Ativação (skill validar-drop-ativacao)]] — 2026QD3, impacto medio
-- [[2026-09-29-csat-transbordo-contencao|CSAT Transbordo: regras de contenção e tickets travados]] — 2026QD3, impacto alto (inclui a skill `analisar-csat-transbordo`, que achou a causa do PRC-155098)
+- [[2026-11-27-skill-investigar-notificacoes-guias|Diagnóstico por CNPJ das notificações de guias não recebidas (skill analyze-company-tax-notifications)]] — 2026QD3, impacto medio
+- [[2026-11-24-skill-analyze-activation-drop|Diagnóstico automatizado do drop de tickets de Ativação (skill analyze-activation-drop)]] — 2026QD3, impacto medio
+- [[2026-09-29-csat-transbordo-contencao|CSAT Transbordo: regras de contenção e tickets travados]] — 2026QD3, impacto alto (inclui a skill `analyze-csat-overflow`, que achou a causa do PRC-155098)
 - [[2026-11-16-testes-e2e-roteamento-n1-ativacao|Testes E2E do roteamento N1 Ativação por SOCI conduzidos com IA]] — 2026QD3, impacto medio
 - [[2026-11-16-relatorio-notificacoes-dia-15|Relatório automatizado das notificações do agrupamento (dia 15)]] — 2026QD3, impacto medio
 - [[2026-11-06-nexts-fila-priorizada|Fila do que fazer a seguir priorizada por IA (Nexts)]] — 2026QD3, impacto medio
 - [[2026-11-05-opportunities-scan|Varredura diária com IA de oportunidades de melhoria (Opportunities)]] — 2026QD3, impacto medio
 - [[2026-11-04-auto-approve-mrs|Auto-approve de MRs do time com revisão por IA e regras restritivas]] — 2026QD3, impacto medio
 - [[2026-11-04-skills-fluxo-desenvolvimento|Automação do fluxo de MR com IA (skills mr, comentario, pipe)]] — 2026QD3, impacto medio
-- [[2026-11-03-skill-mapear-erros-ultimate|Levantamento de clientes afetados por incidente (skill mapear-erros-ultimate)]] — 2026QD3, impacto alto
+- [[2026-11-03-skill-analyze-ultimate-errors|Levantamento de clientes afetados por incidente (skill analyze-ultimate-errors)]] — 2026QD3, impacto alto
 - [[2026-10-27-skills-diagnostico-teste-bots|Skills de diagnóstico e teste dos bots de WhatsApp]] — 2026QD3, impacto medio
-- [[2026-10-09-skill-catalogo-gcp|Catálogo GCP automatizado com IA (skill atualizar-catalogo-gcp)]] — 2026QD3, impacto alto
-- [[2026-10-09-skill-prds-vault|Sincronização das demandas do vault com o Jira (skill atualizar-prds-vault)]] — 2026QD3, impacto medio
+- [[2026-10-09-skill-catalogo-gcp|Catálogo GCP automatizado com IA (skill sync-gcp-catalog)]] — 2026QD3, impacto alto
+- [[2026-10-09-skill-prds-vault|Sincronização das demandas do vault com o Jira (skill sync-prds-vault)]] — 2026QD3, impacto medio
 - [[2026-03-12-copilot-acoes-emissao-nf|Módulo de ações do Copilot: emissão de NF sugerida por IA]] — 2026QD1, impacto alto
 - [[2026-03-06-copilot-semelhanca-carteira-modelo|Copilot: análise de semelhança, expansão para a carteira e troca de modelo]] — 2026QD1, impacto medio
 - [[2025-12-22-copilot-envio-automatico-validador|Envio automático de respostas do Copilot com validador de IA]] — 2025QD3, impacto alto

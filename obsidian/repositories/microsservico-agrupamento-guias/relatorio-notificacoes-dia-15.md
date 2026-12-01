@@ -1,6 +1,6 @@
 ---
 name: relatorio-notificacoes-dia-15
-description: "Relatório das notificações do agrupamento de guias em prod (rodada do dia 15): de onde vêm os números (grupo_guia, controle_notificacao, mensagem_ativa), regras de elegibilidade das crons, como ler cada status, quando rodar, armadilhas descobertas, migração para o agrupamento-guias-service e histórico de execuções da skill relatorio-notificacoes-agrupamento"
+description: "Relatório das notificações do agrupamento de guias em prod (rodada do dia 15): de onde vêm os números (grupo_guia, controle_notificacao, mensagem_ativa), regras de elegibilidade das crons, como ler cada status, quando rodar, armadilhas descobertas, migração para o agrupamento-guias-service e histórico de execuções da skill report-grouping-notifications"
 metadata:
   type: reference
 tags:
@@ -11,13 +11,13 @@ tags:
 sistemas:
   - microsservico-agrupamento-guias
   - atendimento-zendesk
-skill: relatorio-notificacoes-agrupamento
+skill: report-grouping-notifications
 atualizado_em: 2026-11-16
 ---
 
 # Relatório das notificações do dia 15
 
-Executado pela skill `relatorio-notificacoes-agrupamento` (`~/ctbz-vault/skills/impostos/relatorio-notificacoes-agrupamento/`, script `relatorio.py`). Só leitura em prod. Responde, por segmento × canal: quantos deveriam receber, quantos receberam, o que está em trânsito, o que falta e quando a próxima cron roda.
+Executado pela skill `report-grouping-notifications` (`~/ctbz-vault/skills/impostos/reports/report-grouping-notifications/`, script `relatorio.py`). Só leitura em prod. Responde, por segmento × canal: quantos deveriam receber, quantos receberam, o que está em trânsito, o que falta e quando a próxima cron roda.
 
 ## De onde vêm os números
 

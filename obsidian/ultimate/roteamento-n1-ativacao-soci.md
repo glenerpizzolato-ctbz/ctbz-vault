@@ -15,7 +15,7 @@ Os drops ficam no dashboard da Ultimate (fluxo de encaminhamento N1 Ativação),
 
 ## Versão atual em prd (Entrega 02, conferida em 2026-11-16)
 
-Tabela informada pelo Glener; nomes dos grupos conferidos no Zendesk de prd pela skill `buscar-grupo-zendesk`. Pronta para colar no Google Chat (bloco de código):
+Tabela informada pelo Glener; nomes dos grupos conferidos no Zendesk de prd pela skill `find-zendesk-group`. Pronta para colar no Google Chat (bloco de código):
 
 ```
 +-------+-------------------------------+----------------------------------------------+
@@ -103,4 +103,4 @@ O bot usa duas rotas do `atendimento-zendesk` (controller `whatsapp-identifcacao
 
 - **BP também passa pelos drops:** o BP em abertura vai primeiro para a AIDA [Ativação] [BP]; quando ela transfere para humano, o ticket cai no drop do status (ex: ticket 30426186, `Aguardando Cliente (Prefeitura)`, fora do mapa → Atendimento [Ativação]). O mesmo vale para Experts no rollout da IA.
 - **A transferência da IA nem sempre segue o status:** ticket 30426058 (BP, SOCI-576142 em `Em Stand-by` desde 10/11, `[SOCI] Etapa do Processo = Cadastro`) caiu em Cadastro em vez do ELSE. Provável transferência pela etapa; conferir no log da Ultimate.
-- Para validar um ticket: skill `validar-drop-ativacao` ([[trilha-chamadas-bot-load-balancer]]).
+- Para validar um ticket: skill `analyze-activation-drop` ([[trilha-chamadas-bot-load-balancer]]).

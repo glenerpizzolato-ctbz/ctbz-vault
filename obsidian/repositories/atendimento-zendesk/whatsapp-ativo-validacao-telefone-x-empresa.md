@@ -21,4 +21,4 @@ Conferido no `origin/master` (95587b09f) em 2026-11-13. **Não há validação d
 - **Link ativo** (`EnviarLinkAtivoService`): é o único que liga os dois, mas porque não recebe telefone: usa `dados.listaTelefones[0].numero` da empresa.
 - No app do Zendesk (`zendeskapp-whatsapp-ativo`, individual), a `listaTelefones` vem do back (`zendeskapps/whatsapp-ativo/individual`) para o agente escolher, mas o back não confere no envio se o número escolhido está nela (o front não foi conferido).
 - O que o bot faz com o retorno do ativo (e por que o plano não é checado nele): [[retorno-ativo-plano-sem-whatsapp]].
-- Para checar manualmente o vínculo, a rota `buscar-por-telefone-e-cnpj` da plataforma-crm-web (skill `autenticar-empresa-whatsapp`) é a que o bot usa.
+- Para checar manualmente o vínculo, a rota `buscar-por-telefone-e-cnpj` da plataforma-crm-web (skill `find-company-whatsapp-auth`) é a que o bot usa.

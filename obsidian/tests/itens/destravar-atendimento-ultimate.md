@@ -20,7 +20,7 @@ atualizado_em: 2026-10-27
 
 Sintoma: testando um bot no WhatsApp, a conversa fica presa numa sessão da Ultimate (no dashboard aparece como `Sem assistência`) e todo "oi" novo cai nessa mesma sessão, rodando a versão antiga/problemática do fluxo em vez da versão publicada com as correções.
 
-O que **não** resolve: fechar o ticket de teste no Zendesk (skill [[fechar-tickets-teste-zendesk]]). Um "oi" depois disso abre outro ticket, mas com a mesma sessão presa na Ultimate.
+O que **não** resolve: fechar o ticket de teste no Zendesk (skill [[clean-zendesk-test-tickets]]). Um "oi" depois disso abre outro ticket, mas com a mesma sessão presa na Ultimate.
 
 ## Passo a passo
 

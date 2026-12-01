@@ -49,7 +49,7 @@ Não usar `12996446000105`: aparece em [PRD-153874](https://contabilizeicontabil
 2. **Achar outra empresa inativa, se precisar:** filtrar no admin por status/motivo. Para impersonar uma empresa de prd, há o endpoint de impersonate do `bots-api` (tutorial em [PRD-153623](https://contabilizeicontabilidade.atlassian.net/browse/PRD-153623)).
 3. **Feature-flag:** até 2026-09-17 o CNPJ precisava estar na flag `sys_rollout_cliente_inativo` do `bots-api`. A flag foi removida em [[PRD-167692]], e hoje toda empresa inativa entra no fluxo novo.
 4. **Horário de atendimento:** desde [PRD-166516](https://contabilizeicontabilidade.atlassian.net/browse/PRD-166516), o fluxo de inativos só atende de segunda a sexta, das 9h às 18h (schedule_flow próprio no `bots-api`/`experts-admin`). Fora desse horário, o bot bloqueia e avisa o horário.
-5. **Depois dos testes:** fechar os tickets abertos com a skill `fechar-tickets-teste-zendesk` ([[fechar-tickets-teste-zendesk]]).
+5. **Depois dos testes:** fechar os tickets abertos com a skill `clean-zendesk-test-tickets` ([[clean-zendesk-test-tickets]]).
 
 ## O que conferir (cenários dos cards)
 

@@ -12,15 +12,15 @@ tags:
 
 # Endpoints de autenticação/identificação do bot
 
-Conferido em 2026-11-16 (código e dashboard). Todos passam pelo API gateway (Kong) do atendimento; as credenciais (url e `x-api-key`) vêm da cloud function `zendeskbot-config` e ficam em cache na skill `buscar-empresas-por-telefone` (`scripts/bots_api.py`: `credentials('prd')`, `gateway_headers`).
+Conferido em 2026-11-16 (código e dashboard). Todos passam pelo API gateway (Kong) do atendimento; as credenciais (url e `x-api-key`) vêm da cloud function `zendeskbot-config` e ficam em cache na skill `find-companies-by-phone` (`scripts/bots_api.py`: `credentials('prd')`, `gateway_headers`).
 
 ## Empresa (cliente já com CNPJ)
 
 | Integração na Ultimate | Rota | O que devolve |
 | --- | --- | --- |
-| `[pltf-crm] POST \| count CNPJs (only count) - Shared` | `…/plataforma/atendimento/v2/bots/whatsapp/dados-cliente/buscar-por-telefone` (`plataforma-crm-web`) | empresas do telefone (ativas/rascunho, inativas, qualquer status; BP x Experts). Skill `buscar-empresas-por-telefone` |
+| `[pltf-crm] POST \| count CNPJs (only count) - Shared` | `…/plataforma/atendimento/v2/bots/whatsapp/dados-cliente/buscar-por-telefone` (`plataforma-crm-web`) | empresas do telefone (ativas/rascunho, inativas, qualquer status; BP x Experts). Skill `find-companies-by-phone` |
 | `[pltf-crm] GET \| consulta CNPJ - Shared` (`673b8c73da41e7fc95e7a4bf`, no reply `Wpp Shared \| Id Empresa Auth v02`) | `POST …/dados-cliente/buscar-por-telefone-e-cnpj` (`BuscarDadosGeralWhatsAppBotFacade`) | `empresaLogada`: `categoriaPlano`, `jiraStatus` → `statusJira`, `jiraFinalizado`, `abertura` → `aberturaEmpresa`, `assessor` → **`emailAssessorOngoing`** ([[validar-email-tomador-nfs]]), regime, município etc. |
-| autenticação básico/padrão | `…/fluxo/interacao/api/v1/bots/whatsapp/autenticacao/basico-padrao` (`atendimento-zendesk`) | statusBot, fluxos por área. Skill `autenticar-empresa-whatsapp`; sem CNPJ responde 500 |
+| autenticação básico/padrão | `…/fluxo/interacao/api/v1/bots/whatsapp/autenticacao/basico-padrao` (`atendimento-zendesk`) | statusBot, fluxos por área. Skill `find-company-whatsapp-auth`; sem CNPJ responde 500 |
 
 - `jiraStatus` só vem quando a empresa tem `idProcesso` e `identificarEmpresaAbertura()` é verdadeiro; vem da Abertura com cache de 3 h por `idProcesso` (`AberturaFacade.consultarProcessoPorId`).
 

@@ -20,4 +20,4 @@ Abrange qualquer caminho em produção: `*.zendesk.com/api/*`, `*.zendesk.com/sc
 Para investigar ticket de prd sem a API: Firestore (`copilot_actions`, sessões), Cloud Logging, BigQuery e bancos em modo leitura; o que só o Zendesk tiver, pedir para alguém colar.
 
 > [!WARNING]
-> Conflita com skills e notas atuais que chamam a API de prd: `fechar-tickets-teste-zendesk`, `buscar-grupo-zendesk`, `mapear-erros-ultimate` (Sunshine) e [[sunshine-identificar-cliente]]. Confirmar com o time dono da integração se a regra vale para o nosso uso antes de seguir com essas skills.
+> Conflita com skills e notas atuais que chamam a API de prd: `clean-zendesk-test-tickets`, `find-zendesk-group`, `analyze-ultimate-errors` (Sunshine) e [[sunshine-identificar-cliente]]. Confirmar com o time dono da integração se a regra vale para o nosso uso antes de seguir com essas skills.

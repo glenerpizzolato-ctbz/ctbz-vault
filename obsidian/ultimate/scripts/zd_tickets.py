@@ -1,6 +1,6 @@
 """Últimos tickets do requester de teste (21878313229212) no Zendesk prd, com grupo e tags. Uso: zd_tickets.py [n] [--since-id ID]"""
 import sys, json, pathlib
-sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/fechar-tickets-teste-zendesk/scripts"))
+sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/clean-zendesk-test-tickets/scripts"))
 import fechar_tickets as f
 auth = f.load_auth()
 n = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 3

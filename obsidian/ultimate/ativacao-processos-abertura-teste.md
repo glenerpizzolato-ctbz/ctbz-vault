@@ -59,7 +59,7 @@ Situação em 2026-11-16, antes de qualquer alteração (em 2026-11-17 o seu tel
 
 ## Consultar como o bot
 
-Rotas do `atendimento-zendesk` pelo gateway, com as credenciais da skill `buscar-empresas-por-telefone` (`scripts/bots_api.py`, `credentials('prd')` + `gateway_headers`), via **GET**:
+Rotas do `atendimento-zendesk` pelo gateway, com as credenciais da skill `find-companies-by-phone` (`scripts/bots_api.py`, `credentials('prd')` + `gateway_headers`), via **GET**:
 
 - `/atendimento/zendesk/bots/whatsapp/fluxo/interacao/api/v1/bots/whatsapp/identificacao/processos/contagem/{+55telefone}`
 - `/atendimento/zendesk/bots/whatsapp/fluxo/interacao/api/v1/bots/whatsapp/identificacao/processos/dados/{idProcesso}/telefone/{+55telefone}`

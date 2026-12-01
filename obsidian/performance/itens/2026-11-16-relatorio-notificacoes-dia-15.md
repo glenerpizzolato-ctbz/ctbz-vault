@@ -21,7 +21,7 @@ Todo dia 15 o agrupamento de guias notifica ~25 mil clientes por e-mail e WhatsA
 
 ## O que fiz
 
-Criei a skill `relatorio-notificacoes-agrupamento`, que lê só em modo leitura o banco do agrupamento e o `mensagem_ativa` do atendimento-zendesk, aplica as mesmas regras de elegibilidade das crons e gera um resumo para o chat, um artefato para o time e um PDF, com veredito por segmento × canal, próxima cron, falhas e alertas.
+Criei a skill `report-grouping-notifications`, que lê só em modo leitura o banco do agrupamento e o `mensagem_ativa` do atendimento-zendesk, aplica as mesmas regras de elegibilidade das crons e gera um resumo para o chat, um artefato para o time e um PDF, com veredito por segmento × canal, próxima cron, falhas e alertas.
 
 ## Resultado
 
@@ -30,4 +30,4 @@ Relatório em ~40 s. Na primeira foto (competência 10/2026, dia 15 num domingo)
 ## Evidências
 
 - [[relatorio-notificacoes-dia-15]] (nota do relatório e histórico de execuções)
-- Skill em `~/ctbz-vault/skills/impostos/relatorio-notificacoes-agrupamento/`
+- Skill em `~/ctbz-vault/skills/impostos/reports/report-grouping-notifications/`

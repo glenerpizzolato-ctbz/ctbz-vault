@@ -26,7 +26,7 @@ Montada nos testes de 2026-11-16 ([[testes-roteamento-n1-ativacao]]). Scripts em
 
 ## Ciclo por cenário
 
-1. **Preparar o dado** (ex: status do SOCI pelo MCP do Jira) e conferir o que o bot vai ler: `python3 scripts/processos_bot.py +555596981032 <idProcesso>` (contagem e dados de processo pelo gateway, com as credenciais da skill `buscar-empresas-por-telefone`).
+1. **Preparar o dado** (ex: status do SOCI pelo MCP do Jira) e conferir o que o bot vai ler: `python3 scripts/processos_bot.py +555596981032 <idProcesso>` (contagem e dados de processo pelo gateway, com as credenciais da skill `find-companies-by-phone`).
 2. **Baseline de tickets:** `python3 scripts/zd_tickets.py 1` (último ticket do requester, com grupo e tags).
 3. **Pedir a conversa ao Glener:** dizer o texto a enviar (ex: "Oi") para o bot `41 4101-0021` e perguntar antes se há **CSAT pendente** na conversa. Se houver, ele encerra: **o Claude não responde CSAT**, porque polui a métrica real. Depois do pedido, aguardar a confirmação dele; não seguir sem ela.
 4. **Fugir do rollout da IA** de Ativação Experts ([[rollout-ia-ativacao]]): pedir que o Glener envie a mensagem com o relógio no segundo **:30** (o segundo é o mesmo em UTC e no horário local). Se o bot responder "Seu atendimento anterior já foi finalizado…", pedir para mandar de novo no próximo :30. Para saber o que o bot respondeu, perguntar ao Glener ou ler os comentários do ticket pela API do Zendesk.

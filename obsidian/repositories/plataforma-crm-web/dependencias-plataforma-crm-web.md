@@ -11,7 +11,7 @@ repositorio: plataforma-crm-web
 
 # Dependências do plataforma-crm-web
 
-O que o `plataforma-crm-web` consome e quem o consome (padrão em [[dependencias-entre-repositorios]]). As seções **Consome** e **Consumido por** são as confirmadas no código, uma linha por contrato; o **Levantamento automático**, no fim, traz os candidatos achados pela skill `mapear-dependencias`, a conferir.
+O que o `plataforma-crm-web` consome e quem o consome (padrão em [[dependencias-entre-repositorios]]). As seções **Consome** e **Consumido por** são as confirmadas no código, uma linha por contrato; o **Levantamento automático**, no fim, traz os candidatos achados pela skill `sync-repo-dependencies`, a conferir.
 
 ## Consome
 
@@ -41,11 +41,11 @@ Quem consome os contratos deste repositório; a revisão de MRs confere se o dif
 
 - `atendimento-zendesk`: `GET /auth/atendimento/v2/bots/whatsapp/dados-cliente/basico-padrao` e `/experts`, `GET /auth/atendimento/processo/telefone`, `GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor`, `GET /auth/atendimento/v2/apps/gerenciamento-faqs/municipios`, `GET /auth/atendimento/{cnpj}/dados-cliente` (consulta de avisos por ticket e validação de CNPJ do Avisos e Mensagens, PRD-179459) — `src/infra/clients/plataforma-crm-web/` do atendimento-zendesk; também vão alimentar o motor de regras de avisos e mensagens (PRD-179459)
 
-<!-- deps:auto:inicio (gerado por mapear-dependencias; não editar à mão) -->
+<!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 
 ## Levantamento automático
 
-Gerado em 2026-11-19 sobre `develop` @ `913fde46` pela skill `mapear-dependencias`. São **candidatos**: o nome aparece no código, mas citar não prova o uso nem o sentido. Ao confirmar um no código, levar para Consome / Consumido por (acima), com o contrato e o arquivo.
+Gerado em 2026-11-19 sobre `develop` @ `913fde46` pela skill `sync-repo-dependencies`. São **candidatos**: o nome aparece no código, mas citar não prova o uso nem o sentido. Ao confirmar um no código, levar para Consome / Consumido por (acima), com o contrato e o arquivo.
 
 ### Repositórios que este cita
 

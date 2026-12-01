@@ -15,7 +15,7 @@ jira: https://contabilizeicontabilidade.atlassian.net/browse/PRD-177631
 Sessão de 2026-11-16. O ajuste da Entrega 03 ([[PRD-176172]]) foi publicado em prd pelo Glener no dialogue builder da Ultimate (bot `[prd] ctbz zendesk 41 41010021 main`). A sub-task de testes é o PRD-177631. Mapa, diff e origem do `statusJira`: [[roteamento-n1-ativacao-soci]].
 
 > [!TIP]
-> Desde 2026-11-24 o teste é a skill `testar-roteamento-n1-ativacao` (`~/ctbz-vault/skills/ativacao/`), com a tabela dos 9 cenários, a preparação, o ciclo e os scripts.
+> Desde 2026-11-24 o teste é a skill `test-activation-n1-routing` (`~/ctbz-vault/skills/ativacao/`), com a tabela dos 9 cenários, a preparação, o ciclo e os scripts.
 
 ## Escopo combinado
 
@@ -45,7 +45,7 @@ Próximo passo em aberto (2026-11-16): conseguir o processo de teste em prd com 
 ## Regras e armadilhas da sessão
 
 - Prd somente leitura para o Claude, mesmo a pedido; escrita em prd sempre executada pelo usuário.
-- Zendesk de prd: a nota [[zendesk-sunco-prod-politica]] pede que IA não acesse API nem navegador do Zendesk de prd. Nesta sessão a skill `buscar-grupo-zendesk` chamou a API de prd duas vezes, a pedido do usuário. Confirmar a regra antes de validar tickets pelo navegador.
+- Zendesk de prd: a nota [[zendesk-sunco-prod-politica]] pede que IA não acesse API nem navegador do Zendesk de prd. Nesta sessão a skill `find-zendesk-group` chamou a API de prd duas vezes, a pedido do usuário. Confirmar a regra antes de validar tickets pelo navegador.
 - Os tickets de teste caem em filas reais da operação: avisar antes e fechar depois.
 - Os screenshots do claude-in-chrome não ficam salvos em disco; a evidência no Jira vai em texto (ticket, grupo esperado e obtido) e o usuário anexa os prints.
 
@@ -55,7 +55,7 @@ Próximo passo em aberto (2026-11-16): conseguir o processo de teste em prd com 
 - Conversa: "Oi" no WhatsApp Web para `[prd] ctbz zendesk 41 41010021 main`. O menu do bot não apareceu; abriu o ticket **30339109** já no grupo **AIDA [Ativação] [WhatsApp] [BP]** (`29248769628572`), atribuído a "Contador Inteligente ~ admin" (agente de IA), que respondeu no WhatsApp.
 - **Conclusão:** processo de abertura de plano BP (AVANCADO) vai para a AIDA Ativação BP e não passa pelos drops do fluxo Experts. Para testar o roteamento da PRD-176172, o processo de teste precisa estar com **plano Experts** (trocar no admin da Abertura).
 - O usuário de teste no Zendesk está na organização `5405377070236`, e o ticket ganhou tags de outra empresa (`cnpj:37657502000108`, `expert_essencial`, `jira_finalizado`, `debora.cardoso`). A plataforma não tem empresa nesse telefone (buscar-por-telefone vazio), então são dados antigos da org/usuário do Zendesk. Conferir antes dos próximos testes.
-- Evidência: GIF `~/Downloads/piloto-roteamento-n1-em-analise-30339109.gif`; ticket 30339109 fechado pela skill `fechar-tickets-teste-zendesk`.
+- Evidência: GIF `~/Downloads/piloto-roteamento-n1-em-analise-30339109.gif`; ticket 30339109 fechado pela skill `clean-zendesk-test-tickets`.
 - Ferramentas usadas: `scratchpad/processos_bot.py` (contagem/dados), `scratchpad/zd_tickets.py` (últimos tickets do requester com grupo; usa a auth da skill de fechar tickets), audits do ticket por `GET /api/v2/tickets/{id}/audits.json`.
 
 ## Piloto 2 (2026-11-16, 16:18) — EM_ANALISE, processo com plano EXPERT_ESSENCIAL

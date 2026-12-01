@@ -11,7 +11,7 @@ repositorio: email-service
 
 # Dependências do email-service
 
-O que o `email-service` consome e quem o consome (padrão em [[dependencias-entre-repositorios]]). As seções **Consome** e **Consumido por** são as confirmadas no código, uma linha por contrato; o **Levantamento automático**, no fim, traz os candidatos achados pela skill `mapear-dependencias`, a conferir.
+O que o `email-service` consome e quem o consome (padrão em [[dependencias-entre-repositorios]]). As seções **Consome** e **Consumido por** são as confirmadas no código, uma linha por contrato; o **Levantamento automático**, no fim, traz os candidatos achados pela skill `sync-repo-dependencies`, a conferir.
 
 ## Consome
 
@@ -42,11 +42,11 @@ Quem consome os contratos deste repositório; a revisão de MRs confere se o dif
 - atendimento-canais-admin lê `email_replications` e `email_templates` pela cópia CDC no BigQuery (trusted), não pela API: dashboard de e-mail, `src/server/domains/email-dashboard/email-dashboard.source.ts`. Mudança de coluna nessas tabelas quebra o dashboard (ver [[dados-no-bigquery]])
 - experts-functions (`function-email-holerites`) publica em `email-service.p2p.file-upload` e `email-service.p2p.send-email` (`application: function-email-holerites`, `optout_purpose: TRANSACTIONAL`), `functions/email-holerites/src/services/email-service.publisher.ts` (PRD-178571, MR experts-functions!10, em draft em 24/11/2026)
 
-<!-- deps:auto:inicio (gerado por mapear-dependencias; não editar à mão) -->
+<!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 
 ## Levantamento automático
 
-Gerado em 2026-11-19 sobre `master` @ `3642d61` pela skill `mapear-dependencias`. São **candidatos**: o nome aparece no código, mas citar não prova o uso nem o sentido. Ao confirmar um no código, levar para Consome / Consumido por (acima), com o contrato e o arquivo.
+Gerado em 2026-11-19 sobre `master` @ `3642d61` pela skill `sync-repo-dependencies`. São **candidatos**: o nome aparece no código, mas citar não prova o uso nem o sentido. Ao confirmar um no código, levar para Consome / Consumido por (acima), com o contrato e o arquivo.
 
 ### Repositórios que este cita
 

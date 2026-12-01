@@ -11,7 +11,7 @@ tags:
 
 # Trilha de chamadas do bot pelo load balancer
 
-Descoberto em 2026-11-24, ao criar a skill `validar-drop-ativacao`.
+Descoberto em 2026-11-24, ao criar a skill `analyze-activation-drop`.
 
 ## Logs do load balancer
 
@@ -31,4 +31,4 @@ gcloud logging read 'logName="projects/contabilizei-prod-01/logs/requests" AND t
 
 `prd_crm_atendimento_zendesk.tickets` (proxy `sql_crm_prd`, 5444) é sincronizada quase em tempo real e tem `group_id`/`group_name`, `tags` (com `conversationid:`, `businessphone:`, `processo_id:`, `sys_template_ativo:`, `id_mensagem_ativa:`, `sys_grupo_*`, `escalated_to_ai`), `requester_phone`, `sunshine_conversation_id`, `organization_cnpj`/`organization_plano` e `comments_formatted` (transcrição com as mensagens do bot e do cliente). Buscar sempre por `id` ou `requester_phone` (índices): filtros por `group_name`/`created_at` dão timeout.
 
-Uso: skill `validar-drop-ativacao`.
+Uso: skill `analyze-activation-drop`.

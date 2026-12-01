@@ -1,11 +1,11 @@
 ---
 name: 2026-10-09-skill-prds-vault
-description: "Sincronização das demandas do vault com o Jira (skill atualizar-prds-vault)"
+description: "Sincronização das demandas do vault com o Jira (skill sync-prds-vault)"
 metadata:
   type: project
 tags:
   - performance
-titulo: "Sincronização das demandas do vault com o Jira (skill atualizar-prds-vault)"
+titulo: "Sincronização das demandas do vault com o Jira (skill sync-prds-vault)"
 data: 2026-10-09
 periodo: 2026QD3
 categorias:
@@ -16,7 +16,7 @@ fontes:
   - "[[_prds-indice]]"
 ---
 
-# Sincronização das demandas do vault com o Jira (skill atualizar-prds-vault)
+# Sincronização das demandas do vault com o Jira (skill sync-prds-vault)
 
 - **Período:** 2026QD3 · **Categorias:** ia, processo · **Impacto:** medio
 

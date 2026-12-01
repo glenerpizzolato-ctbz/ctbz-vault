@@ -53,7 +53,7 @@ Os erros (`terminated streaming with exception` e `failed to send operations`, c
 > [!WARNING] Toda mudança no hcl desse roleset recria a SA e derruba o pod antigo por alguns minutos
 > O mesmo vale para os outros rolesets de kubernetes. Em mudanças futuras, avisar antes e, de preferência, aplicar fora dos dias 15 a 19 (crons de notificação) e fora do horário de pico do processamento de guias.
 
-## 3. Dev: regressão completa (skill `regressao-notificacoes-agrupamento`)
+## 3. Dev: regressão completa (skill `test-grouping-notifications`)
 
 Execução às 16:16 UTC, pod `76f89764cf-*` já com a SA nova, 22 grupos de massa sintética, todas as rotas (e-mail, WhatsApp e diagnóstico BP) e só o contato de teste (`checar` ok). Resultado do `verificar`: **45 OK e 1 FALHA**. A FALHA é o SN-11 no WhatsApp (`DADOS_INCOMPLETO`), armadilha conhecida desde 15/10 e sem relação com IAM (o WhatsApp exige e-mail, ver o playbook).
 

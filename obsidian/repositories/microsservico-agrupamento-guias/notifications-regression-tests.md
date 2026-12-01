@@ -12,13 +12,13 @@ sistemas:
   - microsservico-agrupamento-guias
   - email-service
   - atendimento-zendesk
-skill: regressao-notificacoes-agrupamento
+skill: test-grouping-notifications
 atualizado_em: 2026-11-30
 ---
 
 # Testes de regressão das notificações do agrupamento
 
-Serve para **aprender** como as notificações do agrupamento funcionam e para **validar se algo parou de funcionar**: cada cenário tem a massa, a rota que o dispara e o resultado esperado. A execução é automatizada pela skill `regressao-notificacoes-agrupamento` (`~/ctbz-vault/skills/impostos/regressao-notificacoes-agrupamento/`), cujo script `regressao.py` gera a massa, checa os destinos, dispara as rotas, compara o resultado com o esperado e limpa. Primeira execução completa: PRD-176360 (2026-11-10), durante o PRD-176358.
+Serve para **aprender** como as notificações do agrupamento funcionam e para **validar se algo parou de funcionar**: cada cenário tem a massa, a rota que o dispara e o resultado esperado. A execução é automatizada pela skill `test-grouping-notifications` (`~/ctbz-vault/skills/impostos/tests/test-grouping-notifications/`), cujo script `regressao.py` gera a massa, checa os destinos, dispara as rotas, compara o resultado com o esperado e limpa. Primeira execução completa: PRD-176360 (2026-11-10), durante o PRD-176358.
 
 > [!IMPORTANT]
 > **Regra do contato de teste:** toda notificação de teste vai **só** para `glener.pizzolato@contabilizei.com.br` e o telefone `55996981032`, que ficam no `grupo_guia.contato` (e no `diagnostico_aumento_imposto.contato`) da massa. Nunca, em hipótese alguma, disparar para outro e-mail ou telefone. As rotas de lote alcançam **todos** os elegíveis da competência, então antes de qualquer disparo rodar `regressao.py checar`: ele lista cada destino de cada rota e falha se houver contato diferente; o `disparar` roda a mesma checagem e se recusa a seguir. Se aparecer um registro alheio, isolar (ex: mudar o status dele) em vez de relaxar a checagem.
@@ -133,7 +133,7 @@ Como os diagnósticos nascem (fora do teste, para entender): no processamento da
 Deploy em dev: no pipeline do MR é manual (`service-account-dev` e depois `helm-deploy-gke-dev`, que fica `skipped` até o play) e troca a versão do pod de dev compartilhado, então combinar antes; no merge para o master, o pipeline do master faz `service-account-dev`, `terraform-resources-dev`, `helm-deploy-gke-dev` **e `helm-deploy-gke-prd`** (visto em 2026-11-11 no merge do !101: dev e prd na mesma rodada). Para conferir que o pod trocou, olhar no Cloud Logging o ReplicaSet novo (`microsservico-agrupamento-guias-<hash>-*`) e o `Started MicrosservicoAgrupamentoGuiasApplicationKt` depois do horário do deploy. Pré-requisitos: proxy de dev do atendimento (`sql_atendimento_dev`, serviço `dev_atendimento_canais_ms_agrupamento_guias`), `gcloud` autenticado (logs em `contabilizei-dev-01`) e o token do api-gateway de dev numa variável de ambiente (`DECK_BRUNO_EXPERTS_TO_MICROSSERVICO_AGRUPAMENTO_GUIAS_DEV`, do `docs/bruno/.env` do repo; ver `apis/`). O pod de dev precisa estar com a branch a testar.
 
 ```bash
-R=~/ctbz-vault/skills/impostos/regressao-notificacoes-agrupamento/scripts/regressao.py
+R=~/ctbz-vault/skills/impostos/tests/test-grouping-notifications/scripts/regressao.py
 python3 -I $R limpar --aplicar                 # zera massa anterior
 python3 -I $R massa --aplicar                  # cria os grupos (competência atual)
 python3 -I $R checar                           # quem cada rota alcançaria; falha se houver contato fora do de teste

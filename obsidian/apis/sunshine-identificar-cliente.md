@@ -13,7 +13,7 @@ tags:
 
 A Ultimate expõe dois IDs: o `conversationId` dela (UUID, o do link `contabilizei.zendesk.com/ai-agents/dashboard/bot/<botId>/conversations/<uuid>`) e o `platformConversationId`, que é o `conversationId` do Sunshine (24 hex). Para identificar o cliente, usar o do Sunshine.
 
-Credenciais: `config.app.services.sunshine.appId` e `.token` da cloud function `zendeskbot-config` (prd, projeto `contabilizei-crm`), que podem ser obtidas com a função `gcloud_function` do script `~/.claude/skills/buscar-empresas-por-telefone/scripts/bots_api.py`. O token vem sem prefixo: no header `Authorization`, usar `Basic <token>` quando ele for um base64 de `key:secret` (sem o prefixo, a API devolve 401). Nunca exibir os valores.
+Credenciais: `config.app.services.sunshine.appId` e `.token` da cloud function `zendeskbot-config` (prd, projeto `contabilizei-crm`), que podem ser obtidas com a função `gcloud_function` do script `~/.claude/skills/find-companies-by-phone/scripts/bots_api.py`. O token vem sem prefixo: no header `Authorization`, usar `Basic <token>` quando ele for um base64 de `key:secret` (sem o prefixo, a API devolve 401). Nunca exibir os valores.
 
 - `GET https://api.smooch.io/v2/apps/{appId}/conversations/{id}`: o `metadata` traz quase tudo:
     - `userId`: o sunshineUserId.

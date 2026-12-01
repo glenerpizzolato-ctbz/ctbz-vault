@@ -21,7 +21,7 @@ Um roteiro aparece em todos os repositórios que ele envolve.
 
 ## ctbz-vault
 
-- [[fechar-tickets-teste-zendesk]] — skill `~/ctbz-vault/skills/zendesk/fechar-tickets-teste-zendesk`
+- [[clean-zendesk-test-tickets]] — skill `~/ctbz-vault/skills/zendesk/ops/clean-zendesk-test-tickets`
 
 ## dotfiles
 
@@ -41,5 +41,5 @@ Um roteiro aparece em todos os repositórios que ele envolve.
 
 ## experts-bruno
 
-- [[fechar-tickets-teste-zendesk]] — coleção `zendesk-api` (credenciais e rotas de tickets)
+- [[clean-zendesk-test-tickets]] — coleção `zendesk-api` (credenciais e rotas de tickets)
 - [[destravar-atendimento-ultimate]] — coleção `sunhine-api-full` (Switchboard Actions e Delete Conversation)

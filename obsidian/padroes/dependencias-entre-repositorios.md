@@ -20,15 +20,15 @@ Origem: um MR do `contato-service` mudou o contrato de `POST /api/v1/optouts`, e
 Duas partes:
 
 1. **Confirmado** (à mão, pelos agentes): `## Consome`, com as subseções Repositórios internos, Libs internas, Infra GCP, Bancos e dados e Terceiros, e `## Consumido por`. Uma linha por contrato, no formato `` - `<outro repo ou serviço>`: <contrato> — por `<arquivo do consumidor>` (<nota do fluxo>) ``. Contrato é o que quebra se mudar: método e path da rota, tópico e quem publica, fila, tabela/coluna, webhook, evento, a função da lib.
-2. **Levantamento automático** (entre os marcadores `deps:auto`, gerado pela skill `mapear-dependencias`): os candidatos achados pelo nome no código, nos manifestos, no catálogo `infra/` e no [[grafo-chamadas-canais|grafo manual]]. Nunca editar à mão; o script reescreve só esse bloco.
+2. **Levantamento automático** (entre os marcadores `deps:auto`, gerado pela skill `sync-repo-dependencies`): os candidatos achados pelo nome no código, nos manifestos, no catálogo `infra/` e no [[grafo-chamadas-canais|grafo manual]]. Nunca editar à mão; o script reescreve só esse bloco.
 
 ## Quando registrar
 
-- **Ao trabalhar num repositório** (ler, investigar, mudar), se ele ainda não tem a nota, gerá-la com a skill `mapear-dependencias`.
+- **Ao trabalhar num repositório** (ler, investigar, mudar), se ele ainda não tem a nota, gerá-la com a skill `sync-repo-dependencies`.
 - **Ao confirmar no código uma dependência** (o client HTTP que chama outro serviço, o tópico que publica ou consome, a tabela que lê de outro sistema, a API externa), escrever a linha em **Consome** e espelhar no **Consumido por** do provedor, na mesma hora. As duas pontas sempre juntas.
 - **Ao mudar um contrato**, conferir o **Consumido por** antes, e ao descobrir um consumidor que não estava lá, acrescentá-lo.
 
 ## Onde mais há dependências
 
-- [[_infra-indice|Catálogo infra/]] (skill `atualizar-catalogo-gcp`): tópicos, subscriptions, filas, schedulers e serviços com os repositórios que os citam, e a visão reversa [[por-repositorio]]. É a fonte da seção Infra GCP do levantamento.
+- [[_infra-indice|Catálogo infra/]] (skill `sync-gcp-catalog`): tópicos, subscriptions, filas, schedulers e serviços com os repositórios que os citam, e a visão reversa [[por-repositorio]]. É a fonte da seção Infra GCP do levantamento.
 - [[grafo-chamadas-canais]]: grafo manual de quem chama quem entre Canais, Experts e AIDA, fotografia de 2026-11-11 a conferir no código.

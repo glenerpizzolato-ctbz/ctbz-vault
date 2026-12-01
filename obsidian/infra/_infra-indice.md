@@ -11,7 +11,7 @@ tags:
 
 Catálogo de onde cada serviço e recurso roda na GCP, para localizar rapidamente um serviço que está fora, um tópico sem consumidor ou um agendamento que não disparou. O mapa de projetos por domínio fica no `CLAUDE.md` global; aqui ficam as listas.
 
-As notas são geradas pelo script da skill `atualizar-catalogo-gcp` (`~/.claude/skills/atualizar-catalogo-gcp/`); não editar à mão, rodar a skill de novo. Última geração: 2026-10-09.
+As notas são geradas pelo script da skill `sync-gcp-catalog` (`~/.claude/skills/sync-gcp-catalog/`); não editar à mão, rodar a skill de novo. Última geração: 2026-10-09.
 
 Campos: **repos** = repositórios em `~/repositories` cujo código cita o nome exato do recurso (produtor, consumidor ou quem cria); **config** = repos de configuração que citam quase tudo; **consumidor provável** = prefixo do nome da subscription (convenção `<consumidor>.sub.<evento>`); push → serviço que recebe o push.
 

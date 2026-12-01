@@ -32,7 +32,7 @@ Cliente (Expert) diz que não recebe mais as notificações de "empacotamento" d
 
 ## Como investigar
 
-Atalho: a skill `investigar-notificacoes-guias-empresa` (`~/ctbz-vault/skills/impostos/investigar-notificacoes-guias-empresa/`) roda todas as consultas abaixo, mais o WhatsApp ativo, as avulsas do experts-service e o plano mês a mês no BigQuery, e classifica cada competência. As consultas ficam aqui como referência.
+Atalho: a skill `analyze-company-tax-notifications` (`~/ctbz-vault/skills/impostos/analyses/analyze-company-tax-notifications/`) roda todas as consultas abaixo, mais o WhatsApp ativo, as avulsas do experts-service e o plano mês a mês no BigQuery, e classifica cada competência. As consultas ficam aqui como referência.
 
 Banco `prd_atendimento_canais_ms_agrupamento_guias` (proxy `sql_atendimento_prd`, porta 5443; ver [[_db-indice|db]]). Achar a empresa pelo nome do responsável ou pelo CNPJ:
 
@@ -94,7 +94,7 @@ ACR própria: [[PRD-179702]] (Problem/Incident com o PRC), finalizada em 2026-11
 
 PRC fechado em 2026-11-27: de `Paused`, `Restarted` (141, → Em Andamento) e `Solved` (121, → Concluído) com Classificação N3 Expert - Projetos (`31450`), Devido (`22182`), Funcionalidade Imposto (`19022`), Grau do Impacto Altíssimo - Impactou Cliente (`20698`), Ofensor `notificacao_agrupamento_guias`, Resolução "Envio de orientações (devido)" (`18253`), Tipo Suporte a operação (`18048`). Usar esses valores nos próximos PRCs deste playbook em que não houver correção de dados.
 
-Cliente reclamou de não ter recebido o empacotamento de 04, 05, 06 e 10/2026. Rodado com a skill `investigar-notificacoes-guias-empresa`:
+Cliente reclamou de não ter recebido o empacotamento de 04, 05, 06 e 10/2026. Rodado com a skill `analyze-company-tax-notifications`:
 
 - **202603, 202604, 202605 (envios de abril, maio e junho): fora do agrupamento por plano.** Não existe `grupo_guia` nem histórico de processamento nesses meses, embora `SIMPLES` e `DARF_UNIFICADO` estivessem `REGISTRADO` antes do dia 15. No BigQuery a empresa aparece como **AVANCADO** (BP) de 202603 a 202606 e volta a `EXPERT_ESSENCIAL` em 202607 (snapshot de fim de mês: a troca aconteceu depois de 15/03 e antes de 15/07). Na época, o `AgrupamentoGuiasFacade.isClienteExpert` só aceitava `EXPERT_ESSENCIAL`, e BP no Simples não tem notificação nem hoje. A avulsa também não saiu: o experts-service só notifica plano Experts (única avulsa do ano: 16/01).
 - **202609 (envio de outubro): guia duplicada travando**, como na seção acima. 8 eventos de reprocessamento (21 e 23/10), status final `GUIAS_AGUARDANDO_GERACAO`. Sem avulsa: SIMPLES/DARF agrupáveis da competência atual ficam seguradas pelo experts-service até o grupo ter WhatsApp com `SUCESSO`, que nunca veio. O status da guia `6551924603879424` no sistema de impostos não pôde ser lido (Datastore de `contabilizei-impostos` dá `PERMISSION_DENIED`): pedir ao Fiscal.

@@ -48,5 +48,5 @@ Assim que houver acesso, conferir com `bq show --schema contabilizei-data:clouds
 ## Como conferir
 
 - Legado: `SELECT table_id, TIMESTAMP_MILLIS(last_modified_time) FROM \`contabilizei-dataflow.dw_ms_agrupamento_guias.__TABLES__\``.
-- Dado real sem BigQuery: banco `prd_atendimento_canais_ms_agrupamento_guias` (proxy `sql_atendimento_prd`, 5443) ou a skill `relatorio-notificacoes-agrupamento` ([[relatorio-notificacoes-dia-15]]). Em 15/11/2026 foram 24.706 e-mails e 24.371 WhatsApps.
+- Dado real sem BigQuery: banco `prd_atendimento_canais_ms_agrupamento_guias` (proxy `sql_atendimento_prd`, 5443) ou a skill `report-grouping-notifications` ([[relatorio-notificacoes-dia-15]]). Em 15/11/2026 foram 24.706 e-mails e 24.371 WhatsApps.
 - A config antiga do sql2bq tinha a senha do usuário `ingestor` em texto no JSON, e ela continua no histórico do git.

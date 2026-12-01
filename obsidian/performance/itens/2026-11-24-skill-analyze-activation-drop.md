@@ -1,11 +1,11 @@
 ---
-name: 2026-11-24-skill-validar-drop-ativacao
-description: "Skill validar-drop-ativacao: explica com evidências por que um ticket de WhatsApp de Ativação caiu num grupo do Zendesk (drop por status do SOCI, rollout da IA, retorno de ativo, empresa ativa), sem chamar a API de prd do Zendesk"
+name: 2026-11-24-skill-analyze-activation-drop
+description: "Skill analyze-activation-drop: explica com evidências por que um ticket de WhatsApp de Ativação caiu num grupo do Zendesk (drop por status do SOCI, rollout da IA, retorno de ativo, empresa ativa), sem chamar a API de prd do Zendesk"
 metadata:
   type: project
 tags:
   - performance
-titulo: "Diagnóstico automatizado do drop de tickets de Ativação (skill validar-drop-ativacao)"
+titulo: "Diagnóstico automatizado do drop de tickets de Ativação (skill analyze-activation-drop)"
 data: 2026-11-24
 periodo: 2026QD3
 categorias: [ia, qualidade]
@@ -13,7 +13,7 @@ impacto: medio
 fontes: ["[[roteamento-n1-ativacao-soci]]", "[[trilha-chamadas-bot-load-balancer]]", "[[2026-11-16-testes-e2e-roteamento-n1-ativacao]]"]
 ---
 
-# Diagnóstico automatizado do drop de tickets de Ativação (skill validar-drop-ativacao)
+# Diagnóstico automatizado do drop de tickets de Ativação (skill analyze-activation-drop)
 
 ## Contexto
 
@@ -21,7 +21,7 @@ Entender por que um cliente em ativação caiu num grupo do Zendesk (e não em o
 
 ## O que fiz
 
-- Criei a skill `validar-drop-ativacao` (`~/ctbz-vault/skills/ativacao/`), que recebe o id/link do ticket e uma pergunta opcional e gera o relatório com veredito, checklist e links (ticket, log da Ultimate, SOCI, processo no admin da Abertura, trilha no Cloud Logging).
+- Criei a skill `analyze-activation-drop` (`~/ctbz-vault/skills/ativacao/`), que recebe o id/link do ticket e uma pergunta opcional e gera o relatório com veredito, checklist e links (ticket, log da Ultimate, SOCI, processo no admin da Abertura, trilha no Cloud Logging).
 - Achei duas fontes que dispensam a API do Zendesk: a tabela `tickets` do `prd_crm_atendimento_zendesk` (tags, telefone, conversa do Sunshine, transcrição) e os logs do load balancer de `api.contabilizei.com.br`, que mostram cada GET que o bot fez na conversa (ativo, contagem, dados do processo).
 - Codifiquei a árvore do bot (ativo → empresa ativa onboarding/ongoing → contagem → rollout da IA → drops da Entrega 03) num mapa editável (`roteamento.json`).
 
@@ -34,5 +34,5 @@ Entender por que um cliente em ativação caiu num grupo do Zendesk (e não em o
 
 ## Evidências
 
-- Skill: `~/ctbz-vault/skills/ativacao/validar-drop-ativacao/SKILL.md`
+- Skill: `~/ctbz-vault/skills/ativacao/analyses/analyze-activation-drop/SKILL.md`
 - Notas: [[trilha-chamadas-bot-load-balancer]], [[roteamento-n1-ativacao-soci]]

@@ -20,6 +20,6 @@ Tem grupo próprio: `permissionGpAtivacaoMigracao` (`PERMISSION_GP_ATIVACAO_MIGR
 - **Seleção de atendimento** (`components/whatsapp-ativo/atendimento-select/atendimento.service.ts`): sem o grupo, `ATIVACAO_MIGRACAO` é removido da lista.
 - **WhatsApp individual** (`WhatsappIndividual.tsx`, `filter-mode.ts`): sem o grupo, o filtro específico de ativação/migração nunca é aplicado.
 
-Se o agente "não vê" a opção, conferir se ele está no grupo cujo id está em `permissionGpAtivacaoMigracao` (skill `buscar-grupo-zendesk` traduz id ↔ nome e lista membros). Lembrar que o Zendesk pode precisar de reload do app após mudar grupo do agente.
+Se o agente "não vê" a opção, conferir se ele está no grupo cujo id está em `permissionGpAtivacaoMigracao` (skill `find-zendesk-group` traduz id ↔ nome e lista membros). Lembrar que o Zendesk pode precisar de reload do app após mudar grupo do agente.
 
 `permissionGpTemplateCreation` é outra coisa: libera recursos extras do editor de template (header, botões etc.), não o projeto.

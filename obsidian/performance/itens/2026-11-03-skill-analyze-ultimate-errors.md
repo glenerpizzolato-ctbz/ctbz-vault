@@ -1,11 +1,11 @@
 ---
-name: 2026-11-03-skill-mapear-erros-ultimate
-description: "Levantamento de clientes afetados por incidente (skill mapear-erros-ultimate)"
+name: 2026-11-03-skill-analyze-ultimate-errors
+description: "Levantamento de clientes afetados por incidente (skill analyze-ultimate-errors)"
 metadata:
   type: project
 tags:
   - performance
-titulo: "Levantamento de clientes afetados por incidente (skill mapear-erros-ultimate)"
+titulo: "Levantamento de clientes afetados por incidente (skill analyze-ultimate-errors)"
 data: 2026-11-03
 periodo: 2026QD3
 categorias:
@@ -17,7 +17,7 @@ fontes:
   - "[[eventos-de-erro-ultimate]]"
 ---
 
-# Levantamento de clientes afetados por incidente (skill mapear-erros-ultimate)
+# Levantamento de clientes afetados por incidente (skill analyze-ultimate-errors)
 
 - **Período:** 2026QD3 · **Categorias:** ia, incidente · **Impacto:** alto
 

@@ -28,7 +28,7 @@ Diagnosticar por que o bot não reconhecia um cliente exigia chamar o gateway co
 
 ## O que fiz
 
-Criei skills que autenticam e consultam empresas como o próprio bot (`buscar-empresas-por-telefone`, `autenticar-empresa-whatsapp`, sem expor segredos), buscam massa de teste por plano no BigQuery (`buscar-empresas-por-plano`) e fecham só os tickets do meu usuário de teste (`fechar-tickets-teste-zendesk`). Também destravei o token do monolito em dev e documentei o passo a passo.
+Criei skills que autenticam e consultam empresas como o próprio bot (`find-companies-by-phone`, `find-company-whatsapp-auth`, sem expor segredos), buscam massa de teste por plano no BigQuery (`find-companies-by-plan`) e fecham só os tickets do meu usuário de teste (`clean-zendesk-test-tickets`). Também destravei o token do monolito em dev e documentei o passo a passo.
 
 ## Resultado
 

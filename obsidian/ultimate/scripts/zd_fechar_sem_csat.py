@@ -1,6 +1,6 @@
 """Fecha um ticket do requester de teste sem CSAT: adiciona a tag sys_nao_oferecer_csat e põe status closed. Uso: zd_fechar_sem_csat.py <ticketId>"""
 import sys, pathlib, json
-sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/fechar-tickets-teste-zendesk/scripts"))
+sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/clean-zendesk-test-tickets/scripts"))
 import fechar_tickets as f
 a = f.load_auth(); tid = int(sys.argv[1])
 t = f.request(a, "GET", f"{f.BASE_URL}/api/v2/tickets/{tid}.json")["ticket"]

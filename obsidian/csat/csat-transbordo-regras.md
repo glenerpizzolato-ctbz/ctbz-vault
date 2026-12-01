@@ -14,7 +14,7 @@ tags:
 
 Quando o pedido do cliente num atendimento humano de WhatsApp vira um ticket off de acompanhamento (com Jira, em Experts, ou conversa paralela, em BPMP), a pesquisa CSAT do atendimento é **segurada**, e o cliente recebe a pesquisa (FUP) só quando o ticket off ou o Jira é resolvido. Épico [[PRD-147775]]; ajustes em [[PRD-158026]], [[PRD-167347]] e [[PRD-168550]].
 
-Para analisar por que um ticket segurou ou não, usar a skill `analisar-csat-transbordo` (aceita N tickets e gera planilha com a causa).
+Para analisar por que um ticket segurou ou não, usar a skill `analyze-csat-overflow` (aceita N tickets e gera planilha com a causa).
 
 ## Motores (quem decide)
 
