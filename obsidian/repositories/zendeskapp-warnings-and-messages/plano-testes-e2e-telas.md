@@ -74,3 +74,11 @@ Resultado no comentário da PRD-180244. Em dev, depois do deploy dos !9 a !12: D
 **DT5 (novo, front):** o `POST /alcance` devolve `criteriosForaDaBase` e `aproximado` para Processo, Planilha de processo, Ramo, Cidade e Certificadora (sem dado na base do alcance); o total é só um piso e a RN14 fica com o front, mas a tela ignora esses campos e **bloqueia o Salvar** com "Ninguém recebe esta mensagem". Sub-task PRD-180293, task `1796076179311` no `w42`.
 
 Acompanhar o rollout em prd sem VPN: o cluster privado só responde com a VPN e os eventos do Kubernetes não vão para o Cloud Logging, mas os logs dos contêineres vão. Listar os pods que logam (`resource.type="k8s_container"`, `namespace_name="crm-prd"`, `pod_name:"atendimento-zendesk-prd"`) numa janela de 2 a 3 minutos: o rollout acabou quando só o ReplicaSet novo aparece.
+
+## E2E PRD-180326 (01/12/2026): ordenar por Destinatários e listas
+
+Resultado na descrição e nos comentários da [PRD-180326](https://contabilizeicontabilidade.atlassian.net/browse/PRD-180326), com o anexo `e2e-PRD-180326.zip` (cópia local em `~/Downloads/tests/e2e-PRD-180326/`). Os 5 critérios de aceite do PRD-180303 passaram; ficou aberto o **DT1** (D3 do PRD-180109): a natureza jurídica nunca casa na base do alcance, então a tela bloqueia o Salvar de qualquer regra com Natureza jurídica, inclusive ao reeditar as antigas.
+
+- **Abrir o app sem achar o ícone:** `https://contabilizei1637606740.zendesk.com/agent/apps/avisos-e-mensagens` (instalação `32135121817500`; conferir com `GET /api/v2/apps/installations.json` pela sessão da página).
+- **Seletores com busca:** o popup fecha ao clicar fora dele; um clique "no campo de busca" depois que ele fechou cai no editor de conteúdo. Abrir o seletor e digitar direto (o foco já vai para a busca).
+- **Filtro de UF da Cidade:** é um `<select>` nativo dentro do popup; clicar, digitar a sigla e Enter.
