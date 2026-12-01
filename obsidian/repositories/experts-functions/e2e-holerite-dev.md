@@ -38,6 +38,10 @@ Os casos usam a contagem de requisições da function na janela do teste, então
 > [!WARNING] `function-html-to-pdf` de dev estoura a memória com 4 ou mais PDFs
 > Em dev, o `function-html-to-pdf` roda com `max_instances=1`, `container_concurrency=100` e 512 Mi. Em prd é `container_concurrency=1` com até 100 instâncias. Com 4 ou mais colaboradores, os PDFs gerados em paralelo dão "Out-of-memory event detected in container", e a function responde 503. Depois de três rodadas assim, em 24/11/2026, a instância travou: toda chamada passou a levar 504 em 120 s, mesmo com 2 PDFs. O `deploy-dev` sem diff não recria a revisão, e o usuário não tem `artifactregistry.repositories.downloadArtifacts` no `contabilizei-tools-production` para forçar uma com `gcloud run services update`. Em dev, teste a folha com no máximo 2 ou 3 colaboradores.
 
+## Regressão completa (skill)
+
+A skill `test-payslip-email` (`~/ctbz-vault/skills/impostos/tests/test-payslip-email/`) junta este E2E com a conferência da config implantada (dev e prd), a rajada de PDFs, a DLQ e a saúde de prd desde o deploy (só leitura). O plano de regressão, com os casos C1, D1–D4, P1 e U, fica no `SKILL.md` dela.
+
 ## Pré-requisitos
 
 - `gcloud` autenticado, com permissão para:
@@ -74,3 +78,11 @@ Relacionado: [[templates-mandrill-holerite-e-guias]], [[migrar-template-do-mandr
   - Requisições de 47,6 s, 19,8 s e 23,2 s sem nenhuma reentrega simultânea.
   - Ficou pendente o envio com sucesso acima de 10 s, por causa do OOM do `html-to-pdf` de dev.
   - Evidências no comentário da PRD-178827.
+- **2026-12-01, regressão do timeout e da rajada (PRD-180349, versão 0.1.28)**, pela skill `test-payslip-email`:
+  - C1 (config) 6/6 em dev e 6/6 em prd: prazo 480 s < timeout 540 s < ack 600 s, concorrência de 3 a 10, 60 s por PDF.
+  - D1/D2 (feliz e folha vazia) OK em dev: emailId `23552544649860151`, 2 PDFs, requisição de 11,4 s.
+  - D3 (rajada de 12) em dev: o pico ao html-to-pdf foi de 3 chamadas, mas 3 Chromiums juntos estouram a memória da instância única de dev → 429. As 10 tentativas falharam rápido (10 a 71 s), cada uma com ERROR e `tentativa N`, e a mensagem foi para a DLQ às 15:15 UTC, sem envio.
+  - **Armadilha**: depois do OOM, o html-to-pdf de dev ficou respondendo 504 em 120 s a qualquer chamada, mesmo 1 PDF (15:27). A rajada em dev agora exige `--permitir-oom-dev`.
+  - P1 (prd desde 14:55): sem tráfego de holerite ainda, 0 504, 0 ERROR.
+  - Evidências no comentário da PRD-180352.
+
