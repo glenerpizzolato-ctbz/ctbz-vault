@@ -21,8 +21,11 @@ ocorrencias:
   - PRC-153076
   - PRC-153105
   - PRC-154406
-qtd_ocorrencias: 6
-ultima_ocorrencia: 2026-11-05
+  - PRC-155848
+  - PRC-156271
+  - PRC-156338
+qtd_ocorrencias: 9
+ultima_ocorrencia: 2026-12-01
 ---
 
 # Cliente não consegue enviar email — cai no spam do atendimento.experts
@@ -64,9 +67,9 @@ ultima_ocorrencia: 2026-11-05
 
 O resgate é **autoatendimento**: quem abriu a PRC usa o formulário de resgate (Apps Script) para tirar o e-mail do spam. Nós só fechamos a PRC atrelada à ACR padrão e respondemos com a mensagem padrão abaixo, marcando quem abriu.
 
-- **Link principal (usar este):** https://sites.google.com/contabilizei.com.br/resgate-spam-experts
-- **Fallback (se o principal estiver fora do ar):**
-  - Site antigo com o formulário: https://sites.google.com/contabilizei.com.br/resgate-emails-spam
+- **Link para o comentário (usar só este, desde dez/2026):** https://sites.google.com/contabilizei.com.br/resgate-emails-spam
+- **Outros acessos (não colocar no comentário):**
+  - Site novo: https://sites.google.com/contabilizei.com.br/resgate-spam-experts
   - Formulário direto (script): https://script.google.com/a/macros/contabilizei.com.br/s/AKfycbzaeSzfRGUefwIYNCu1tGlt9c2QzVk1amhSl6wA9B0s9Y-dLh-ejoj-8fckfRF0nLdx/exec
 - **Como funciona (tela "Resgate de e-mails do spam"):** informa-se o **e-mail do cliente** (remetente) e clica-se em **Resgatar e-mail**. O script procura no spam de `atendimento.experts@` a mensagem **mais recente** desse remetente; se achar, tira a conversa do spam e devolve à caixa de entrada (vira ticket no Zendesk) e encaminha uma cópia para o e-mail corporativo de quem executou. Se não houver e-mail do cliente no spam, nada muda. Com mais de uma mensagem do mesmo cliente no spam, rodar de novo para cada uma. A cópia encaminhada pode cair no spam de quem executou. Todas as consultas ficam registradas. Acesso só com conta `@contabilizei.com.br`.
 - **Log das execuções:** cada uso do formulário vira uma linha na planilha [Log - resgate de spam](https://docs.google.com/spreadsheets/d/17FYIwzGmvW9kdelaknkLlT9uSYRoRCMZYz1i5nEYMEw/edit?gid=0#gid=0) (aba `Página1`), com as colunas `Data`, `Remetente` (e-mail do cliente informado), `Destino` (caixa onde se procurou), `Assunto` (da mensagem resgatada) e `Resultado` (`OK` quando resgatou, `nenhum e-mail no spam` quando não achou). Serve para conferir se quem abriu a PRC já rodou o resgate e qual foi o resultado antes de responder ou fechar (dá para ler pelo MCP do Google Sheets, `get_values` com o id da planilha). O `Destino` nem sempre é `atendimento.experts@`: já aparece caixa de pessoa (ex: teste em 18/11/2026), então o script aceita outras caixas.
@@ -77,27 +80,42 @@ O resgate é **autoatendimento**: quem abriu a PRC usa o formulário de resgate 
 2. Atribuir a PRC ao Glener (regra de `_prcs-indice`).
 3. Comentar a **mensagem padrão** abaixo, com **mention do reporter da PRC** (quem abriu o chamado) e o e-mail remetente do cliente preenchido.
 4. Vincular à ACR padrão [PRD-167733](https://contabilizeicontabilidade.atlassian.net/browse/PRD-167733): link `Problem/Incident` no `createJiraIssueLink`, `inwardIssue` = PRD-167733, `outwardIssue` = PRC (a PRC **is caused by** a ACR).
-5. Fechar: de `To-do`, `Started` (61, → Em Andamento) e depois `Solved` (121, → Concluído), com os 7 campos obrigatórios (Classificação N3, Devido ou Indevido?, Funcionalidade, Grau do Impacto, Ofensor do Chamado, Resolução do chamado, Tipo de chamado). Os IDs de referência estão em [[PRD-168944 - Cliente não quer receber pesquisa (CSAT e-ou NPS)]]; para este caso, usar Ofensor `email_spam_atendimento` e Resolução "Resolvido diretamente pela plataforma" (`17922`), e registrar aqui os valores de Classificação e Funcionalidade de e-mail na primeira PRC fechada por esse fluxo.
+5. Fechar: de `To-do`, `Started` (61, → Em Andamento); de `Backlog`, `Em Andamento` (231). Depois `Solved` (121, → Concluído), com os 7 campos obrigatórios. Valores usados de fato nos PRCs fechados por este fluxo (PRC-152490, 152605, 153076, 153105, 155848):
+   - Classificação do chamado (N3) `customfield_18430` = Experts - CRM (`39474`) → Validação recebimento e-mail cliente (`41160`)
+   - Devido ou Indevido? `customfield_19805` = Devido (`22182`)
+   - Funcionalidade `customfield_18681` = Atendimento - E-mail (`28569`)
+   - Grau do Impacto `customfield_19493` = Alto - Impactou Operação (`20700`)
+   - Ofensor do Chamado `customfield_21097` = `["zendesk_validação_de_e_mail"]`
+   - Resolução do chamado `customfield_18429` = Envio de orientações (devido) (`18253`)
+   - Tipo de chamado `customfield_18460` = Suporte a operação (`18048`)
+
+> [!warning] Macrotema e Microtema obrigatório (desde nov/2026)
+> A transição para Em Andamento falha com "O campo Macrotema e Microtema é obrigatório" se o campo estiver vazio, e ele **não está na tela da transição** (passar em `fields` da transição dá "cannot be set"). Preencher antes com `editJiraIssue`: `customfield_43868` = `{"id": "69249", "child": {"id": "69250"}}` (Outros → Macrotema e Microtema não mapeados, o mesmo do PRC-153105). Visto no PRC-155848.
+
+> [!note] Atribuição
+> No `editJiraIssue`, passar o responsável como `{"accountId": "..."}`: a string pura com o accountId voltou sem erro e não atribuiu (PRC-155848).
 
 ### Mensagem padrão
 
 > @<reporter da PRC>, o e-mail do cliente (`<email do remetente>`) chegou até nós, mas caiu no **spam** da caixa `atendimento.experts@contabilizei.com.br`, por isso não virou ticket. Você mesmo(a) consegue resgatá-lo pelo formulário de resgate de e-mails do spam:
 >
-> https://sites.google.com/contabilizei.com.br/resgate-spam-experts
->
-> (se esse link não abrir, use https://sites.google.com/contabilizei.com.br/resgate-emails-spam)
+> https://sites.google.com/contabilizei.com.br/resgate-emails-spam
 >
 > Como usar:
 > 1. Acesse o link com a sua conta `@contabilizei.com.br`.
 > 2. Em **E-mail do cliente**, informe o e-mail remetente (`<email do remetente>`) e clique em **Resgatar e-mail**.
 > 3. O formulário tira do spam a mensagem mais recente desse remetente e a devolve para a caixa de entrada do `atendimento.experts@` (o ticket é criado no Zendesk), e encaminha uma cópia para o seu e-mail. Se o cliente enviou mais de uma mensagem, execute de novo para cada uma.
-> 4. Se a cópia não chegar em alguns minutos, olhe a sua própria pasta de spam. Se o formulário não encontrar nada, a mensagem pode ter passado dos 30 dias que o Google guarda o spam: peça para o cliente reenviar.
+> 4. Se a cópia não chegar em alguns minutos, olhe a sua própria pasta de spam.
+> 5. Se o formulário retornar **"Nenhum e-mail no spam"**, abra um novo chamado informando isso (e, se o cliente tiver recebido alguma mensagem de erro ao enviar, anexe-a), pois nesse caso o problema pode estar no provedor Microsoft (Outlook) do cliente, e não na nossa caixa.
 >
 > Nos próximos casos de cliente que não consegue enviar e-mail para o atendimento, o formulário pode ser usado direto, sem abrir PRC. Estamos encerrando este chamado vinculado à ACR PRD-167733.
 
+> [!note] Variação: remetente Outlook sem bounce (PRC-156271, nov/2026)
+> Remetente `@outlook.com`, sem NDR relatado e sem resgate rodado na planilha de log. Tratado como este caso (spam da nossa caixa), mas o provedor é o típico do [[PRD-168171 - Cliente não consegue enviar email - bloqueio de spam no provedor do cliente|PRD-168171]]. Por isso o item 5 da mensagem padrão: se o formulário retornar "Nenhum e-mail no spam", quem abriu abre um novo chamado, que provavelmente cai no PRD-168171.
+
 ### Exceções
 
-- **Formulário não encontrou a mensagem:** passou da janela de 30 dias do spam do Google ou a mensagem ficou nos *Suspended Tickets* do Zendesk (ver variação do PRC-154406 acima). Olhar os suspended tickets; se não estiver lá, orientar o reenvio.
+- **Formulário não encontrou a mensagem ("Nenhum e-mail no spam"):** a orientação da mensagem padrão é abrir um novo chamado (pode ser bloqueio no provedor Microsoft do cliente, PRD-168171). Do nosso lado, as outras causas possíveis: passou da janela de 30 dias do spam do Google ou a mensagem ficou nos *Suspended Tickets* do Zendesk (ver variação do PRC-154406 acima). Olhar os suspended tickets; se não estiver lá, orientar o reenvio.
 - **Fluxo anterior (antes do formulário):** a PRC era atribuída à Murieli Schrickte, que tem acesso à caixa `atendimento.experts@` e tirava a mensagem do spam manualmente. Fica só como contingência se o formulário estiver fora do ar.
 - **Recorrência do mesmo remetente/domínio:** adicionar o remetente ou domínio na **regra anti-spam** do e-mail (whitelist) e, se preciso, no Zendesk.
 
