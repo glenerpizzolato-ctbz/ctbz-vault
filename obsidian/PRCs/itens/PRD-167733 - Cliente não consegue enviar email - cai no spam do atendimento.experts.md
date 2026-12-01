@@ -25,7 +25,8 @@ ocorrencias:
   - PRC-156271
   - PRC-156338
   - PRC-156498
-qtd_ocorrencias: 10
+  - PRC-156514
+qtd_ocorrencias: 11
 ultima_ocorrencia: 2026-12-01
 ---
 
@@ -116,6 +117,9 @@ O resgate é **autoatendimento**: quem abriu a PRC usa o formulário de resgate 
 
 > [!note] Variação: dois remetentes no mesmo PRC, relatado pelo WhatsApp (PRC-156498, dez/2026)
 > Dois clientes (hotmail + gmail) no mesmo chamado, sem print do envio (a descrição dizia "sem print", embora houvesse 3 anexos), aberto pela Bolt. Os tickets citados eram de WhatsApp: o cliente avisava lá que tinha enviado e-mail e ninguém respondeu, e não havia ticket de e-mail dos remetentes. Tratado como este caso, com a mensagem padrão listando os dois remetentes (o formulário roda uma vez por remetente). A mention do reporter só funciona em HTML (`<span data-type="mention" data-user-id="...">`); a sintaxe `[~accountid:...]` em markdown sai como texto.
+
+> [!note] Variação: PRC reaberto pedindo a causa (PRC-156514, dez/2026)
+> Minutos depois de fecharmos o PRC-156498 com a mensagem padrão, a mesma relatora abriu outro PRC com os mesmos tickets e clientes pedindo "a causa do bloqueio", porque o cliente reclama todo mês. O log do formulário mostrou que ela já tinha resgatado com sucesso um dos remetentes (com um endereço diferente do citado no chamado, `afvspindola_consultores@` em vez de `afvspindola@`). Tratar como duplicado: a causa é a da ACR PRD-167733, e a ação para remetente recorrente é a whitelist (admin do Google Workspace). Fechado pelo padrão de duplicado do `_prcs-indice` (título com `[DUPLICADO]`, link `Duplicate` com a original, `Problem/Incident` com a ACR, comentário e `Archived` 201 direto do Backlog, sem os campos do Solved), e os remetentes recorrentes foram comentados na PRD-167733 para a whitelist. Conferir sempre o log antes de responder, pelo e-mail do executor na coluna `Destino` (que é a caixa de quem rodou, não a do atendimento).
 
 ### Exceções
 
