@@ -1,6 +1,6 @@
 # Skills de IA — CTBZ
 
-Roteador das skills do ambiente corporativo CTBZ (Contabilizei), versionadas no `~/ctbz-vault` junto com o vault corporativo (`~/ctbz-vault/obsidian/`). As skills pessoais e as regras gerais (formato, `argument-hint`, symlinks) ficam no dotfiles, em `~/dotfiles/docs/ai/skills/SKILLS.md`.
+Roteador das skills do ambiente corporativo CTBZ (Contabilizei), versionadas no `~/ctbz-vault` junto com o vault corporativo (`~/ctbz-vault/obsidian/`). As skills pessoais e as regras gerais (nomes, sub-pastas, formato, `argument-hint`, symlinks) ficam no dotfiles, em `~/dotfiles/docs/ai/skills/SKILLS.md`.
 
 Mesmo sistema de índices do vault: uma pasta por domínio, cada uma com seu índice `_<dominio>-indice.md` listando as skills dela. Aqui fica só uma linha por domínio, nunca skills individuais.
 
@@ -10,7 +10,7 @@ Relatórios e planilhas gerados por uma skill vão sempre para `~/Downloads` (re
 
 Ao criar uma skill nova:
 
-1. Colocar em `<dominio>/<skill>/SKILL.md`, criando a pasta do domínio se nenhuma existente for um bom encaixe.
+1. Colocar em `<dominio>/<skill>/SKILL.md`, ou `<dominio>/<contexto>/<skill>/SKILL.md` quando o domínio tem skills de mais de um contexto (ex: `impostos/tests/`, `zendesk/analyses/`), criando a pasta do domínio se nenhuma existente for um bom encaixe. O nome é todo em inglês e começa pelo verbo do contexto (`test-`, `analyze-`, `report-`, `find-`, `clean-`, `sync-`…), conforme "Nomes e sub-pastas" no `~/dotfiles/docs/ai/skills/SKILLS.md`.
 2. Adicionar uma linha no índice do domínio. Se ele for novo, criar o índice e adicionar uma linha aqui.
 3. Rodar `~/dotfiles/installers/setup.sh --symlinks` (ou criar o symlink à mão) para a skill aparecer nos harnesses.
 
