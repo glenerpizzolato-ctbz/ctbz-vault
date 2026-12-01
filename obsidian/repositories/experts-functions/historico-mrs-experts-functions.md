@@ -14,3 +14,4 @@ tags:
 - 2026-11-24: MR !10 `feat/PRD-178571` — Draft: PRD-178571 Holerite pelo email-service em vez do Mandrill
 - 2026-11-24: MR !11 `feat/PRD-178821` — Draft: PRD-178821 subscription push própria com DLQ na function-email-holerites
 - 2026-11-25: MR !14 `fix/PRD-178822` — PRD-178822 remove o trigger do Eventarc da function-email-holerites em prd
+- 2026-12-01: MR !17 `fix/holerite-html-to-pdf-timeout` — Draft: Holerite (3/3): timeout de 540 s na email-holerites e limites do html-to-pdf (aberto)
