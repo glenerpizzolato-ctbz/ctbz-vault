@@ -47,3 +47,9 @@ Este é o lado da tela do épico PRD-164638, o app Zendesk em que a operação c
 - [[PRD-179460]], [[plano-testes-e2e-telas]], [[telas-e-design-system]]
 - Card de teste: https://contabilizeicontabilidade.atlassian.net/browse/PRD-180244
 - MRs: https://gitlab.com/ctbz/atendimento/geral/zendeskapp-warnings-and-messages/-/merge_requests/5 a /8
+
+## Continuação (01/12/2026): ordenar por Destinatários e listas oficiais (PRD-180303)
+
+- Entrega das divergências B12, D8 e D9 do E2E: API !274 e !275 (listas de CNAE, natureza jurídica e cidade com código e nome, a partir das tabelas oficiais do IBGE e da Receita, e ordenação pelo alcance com cache e limite de espera) e app !14.
+- E2E PRD-180326: os 5 critérios de aceite passaram (API com a ordem conferida mensagem a mensagem contra o alcance, e a tela no Zendesk de dev). O teste achou a causa de um defeito que estava aberto desde o PRD-180109: a natureza jurídica nunca casava na base do alcance, que guarda o enum da plataforma, e isso bloqueava salvar qualquer mensagem com esse critério. Corrigido no !277 (PRD-180353) e confirmado em dev e prd com o mapa do enum oficial da plataforma.
+- Card de teste: https://contabilizeicontabilidade.atlassian.net/browse/PRD-180326
