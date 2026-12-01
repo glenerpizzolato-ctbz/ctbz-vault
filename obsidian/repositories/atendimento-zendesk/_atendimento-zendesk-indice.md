@@ -21,6 +21,7 @@ Repositório em `~/repositories/atendimento-zendesk`. Notas sobre ele (como roda
 - [[contagem-processos-abertura-por-telefone]] — contagem de processos de abertura por telefone do bot (rota da abertura pelo telefone do sócio) e por que dá zero (SOCI Finalizado ou telefone do sócio gravado errado no cadastro)
 - [[api-gateway-bots-whatsapp]] (em `apis/`) — como chamar a `autenticacao/basico-padrao` pelo gateway (`/atendimento/zendesk/bots/whatsapp/fluxo/interacao`) com a `x-api-key` da `zendeskbot-config`
 - [[deploy-dev-e-prd]] — como subir em dev (merge na `develop`, pipeline manual com `DEPLOY=true`, jobs service-account → migrations → helm) e em prd; a doc oficial é o README do repo
+- [[armadilhas-pipeline-e-tabelas-oficiais]] — teste com mês fixo que quebrou a pipeline e códigos legados de natureza jurídica
 - [[testes-em-worktree]] — como rodar jest/eslint/prettier numa worktree sem `node_modules` (symlink para o checkout principal) e as suítes que já falham no master; cobertura de 100% em branches exigida no job test do MR
 - [[uso-de-llm-openai]] — onde o repo usa LLM (OpenAI gpt-4o-mini via LangChain): classificação de tema/subtema, encerramento automático e resumo de atendimento
 - [[monitor-mensagens-sistema-indisponivel]] — monitor que loga quando o cliente recebe mensagem de erro do bot: só textos fixos e case-sensitive (pegou só 1 das 5 variantes de 2026-11-03); linhas NotificarAgente* como fonte completa
@@ -36,4 +37,4 @@ Repositório em `~/repositories/atendimento-zendesk`. Notas sobre ele (como roda
 - [[whatsapp-ativo-finalidade-optout]] — como o ativo decide a finalidade do opt-out (optoutPurpose > squad SURVEY/categoria NPS-WORKER_CSAT > categoria Meta) e consulta o contato-service
 - [[dependencias-atendimento-zendesk|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[plano-api-avisos|Plano da API de Avisos e Mensagens]] — artefato do PRD-179459: regras de destinatários em OU de E, persistência em JSONB, contrato REST e motor único de regras
-- [[fontes-dados-cliente]] — de onde vem cada dado do cliente (crm-web, plataforma, Zendesk para 1 cliente; BigQuery `saude_empresa`/`dw_contabilizeiapp.Empresa` para a base), clients prontos e lacunas (natureza, tipo de contrato, certificadora)
+- [[fontes-dados-cliente]] — de onde vem cada dado do cliente (crm-web, plataforma, Zendesk para 1 cliente; BigQuery `saude_empresa`/`dw_contabilizeiapp.Empresa` para a base), clients prontos e lacunas (natureza, tipo de contrato, certificadora); fontes das tabelas oficiais de CNAE, natureza jurídica (Base dos Dados no BigQuery) e municípios

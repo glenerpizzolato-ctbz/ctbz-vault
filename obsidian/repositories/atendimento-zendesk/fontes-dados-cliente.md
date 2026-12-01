@@ -67,3 +67,11 @@ O crm-web e a plataforma (`getByCnpj`, `cnae-empresa`) leem o cadastro no Datast
 ## Base do alcance já existe no painel-assessor (27/11/2026)
 
 O alcance do Avisos e Mensagens (PRD-179459) não precisou de manifest novo: o banco do painel-assessor já recebe do painel-sync, no grupo diário e para **todos os clientes ativos** (`status_atual = 'ATIVO'` na `tb_matriz_clientes_painel_assessor`), as tabelas `cliente_resumo` (plano, tipo_cadastro, regime_tributario, natureza_juridica, uf, cidade por nome) e `dim_cnae_cliente` (codigo_cnae). Lacunas: sem código IBGE da cidade, sem ramo de atividade, sem clientes inativos ou em ativação. O formato dos valores (ex.: plano "Premium" x "PREMIUM") não foi conferido em prd: o usuário não tem acesso ao dataset `contabilizei-contabilake.expert_dm_painel_assessor` no BigQuery, e o banco do painel-assessor não está no `~/.pg_service.conf`.
+
+## Tabelas oficiais de CNAE, natureza jurídica e cidade (PRD-180303, 01/12/2026)
+
+As listas dos critérios do Avisos e Mensagens ficam embutidas em `src/domain/zendeskapps/warnings-and-messages/tabelas/` (TSV dentro de template string, para o Prettier não reformatar), com o código como valor gravado:
+
+- CNAE 2.3 (1.332 subclasses, descrição em caixa alta na fonte): `https://servicodados.ibge.gov.br/api/v2/cnae/subclasses`.
+- Municípios (5.571, com UF): `https://servicodados.ibge.gov.br/api/v1/localidades/municipios`.
+- Natureza jurídica (103 códigos, inclui antigos e duplicados como 2076/3131/4081): o site da CONCLA devolve 403 para acesso automatizado e os dados abertos do CNPJ da Receita saíram de `arquivos.receitafederal.gov.br/dados/cnpj/dados_abertos_cnpj/` (404, virou um compartilhamento SERPRO+). O que funciona é o diretório público da Base dos Dados no BigQuery: `bq --project_id=contabilizei-data query --nouse_legacy_sql 'SELECT id_natureza_juridica, descricao FROM basedosdados.br_bd_diretorios_brasil.natureza_juridica'`.
