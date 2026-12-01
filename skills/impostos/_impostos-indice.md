@@ -5,6 +5,7 @@ Skills sobre os serviços de impostos da CTBZ (agrupamento de guias e suas notif
 ## Testes (`tests/`)
 
 - [test-grouping-notifications](tests/test-grouping-notifications/SKILL.md) — testes de regressão das notificações do microsservico-agrupamento-guias em DEV (e-mail, WhatsApp, diagnósticos Experts e BP, buscas das crons), com massa, checagem do contato de teste, disparo, verificação e limpeza
+- [test-payslip-email](tests/test-payslip-email/SKILL.md) — regressão do e-mail de holerite da folha (function-email-holerites → html-to-pdf → email-service): config implantada em dev e prd, E2E em dev (caminho feliz, folha vazia, rajada de PDFs, DLQ) e saúde de prd desde o deploy, só leitura
 
 ## Análises (`analyses/`)
 
