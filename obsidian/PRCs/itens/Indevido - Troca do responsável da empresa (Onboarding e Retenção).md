@@ -19,8 +19,9 @@ acr:
   - PRD-77741
 ocorrencias:
   - PRC-155281
-qtd_ocorrencias: 1
-ultima_ocorrencia: 2026-11-16
+  - PRC-156174
+qtd_ocorrencias: 2
+ultima_ocorrencia: 2026-11-26
 ---
 
 # Troca do responsável da empresa - indevido (Onboarding e Retenção)
@@ -64,3 +65,8 @@ Por que a Zendesk vem por último: o `plataforma-back-worker` regrava o nome e o
 ## Ocorrências
 
 - PRC-155281 (KLASS PLATAFORMA DE APOIO A EDUCACAO LTDA, aberto em 2026-11-16, fechado em 2026-11-24): sócio pedia para direcionar os contatos ao outro sócio. Investigamos e ajustamos a Zendesk antes de perceber que era troca de responsável (ver [[sincronizacao-usuario-zendesk]]); o comentário da investigação foi trocado pelo texto padrão e o PRC fechou como indevido na PRD-77741.
+
+## Variações e armadilhas
+
+- **PRC-156174**: o segundo usuário queria virar o responsável e a troca foi barrada com "e-mail já cadastrado" (o SSO aceita um e-mail por CPF). Mesmo fechamento como indevido, com o acréscimo no comentário: ajustar antes os usuários no SSO e só depois trocar o responsável no admin.
+- Na transição Em Andamento (231) o Jira exigiu o campo **Macrotema e Microtema** (`customfield_43868`): preencher antes com `{"id":"69249","child":{"id":"69250"}}` (Outros → Macrotema e Microtema não mapeados), via `editJiraIssue`.
