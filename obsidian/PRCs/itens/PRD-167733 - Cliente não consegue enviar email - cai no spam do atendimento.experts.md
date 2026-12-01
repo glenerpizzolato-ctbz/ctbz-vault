@@ -24,7 +24,8 @@ ocorrencias:
   - PRC-155848
   - PRC-156271
   - PRC-156338
-qtd_ocorrencias: 9
+  - PRC-156498
+qtd_ocorrencias: 10
 ultima_ocorrencia: 2026-12-01
 ---
 
@@ -112,6 +113,9 @@ O resgate é **autoatendimento**: quem abriu a PRC usa o formulário de resgate 
 
 > [!note] Variação: remetente Outlook sem bounce (PRC-156271, nov/2026)
 > Remetente `@outlook.com`, sem NDR relatado e sem resgate rodado na planilha de log. Tratado como este caso (spam da nossa caixa), mas o provedor é o típico do [[PRD-168171 - Cliente não consegue enviar email - bloqueio de spam no provedor do cliente|PRD-168171]]. Por isso o item 5 da mensagem padrão: se o formulário retornar "Nenhum e-mail no spam", quem abriu abre um novo chamado, que provavelmente cai no PRD-168171.
+
+> [!note] Variação: dois remetentes no mesmo PRC, relatado pelo WhatsApp (PRC-156498, dez/2026)
+> Dois clientes (hotmail + gmail) no mesmo chamado, sem print do envio (a descrição dizia "sem print", embora houvesse 3 anexos), aberto pela Bolt. Os tickets citados eram de WhatsApp: o cliente avisava lá que tinha enviado e-mail e ninguém respondeu, e não havia ticket de e-mail dos remetentes. Tratado como este caso, com a mensagem padrão listando os dois remetentes (o formulário roda uma vez por remetente). A mention do reporter só funciona em HTML (`<span data-type="mention" data-user-id="...">`); a sintaxe `[~accountid:...]` em markdown sai como texto.
 
 ### Exceções
 
