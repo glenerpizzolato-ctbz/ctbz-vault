@@ -23,3 +23,4 @@ tags:
 - 2026-11-27: MR !264 `feat/PRD-179459-6-alcance` — PRD-179459 (6/7) alcance por regra (aberto)
 - 2026-11-30: MR !267 `feat/PRD-179459-8-certificadora` — Draft: PRD-179459 (8/8) critério certificadora (só Certisign) (aberto)
 - 2026-12-01: MR !275 `feat/PRD-180303` — Draft: PRD-180303 (2/2) ordenar a lista por Destinatários e buscar pelo nome
+- 2026-12-01: MR !277 `fix/PRD-180353` — PRD-180353 natureza jurídica da base do alcance pelo enum da plataforma
