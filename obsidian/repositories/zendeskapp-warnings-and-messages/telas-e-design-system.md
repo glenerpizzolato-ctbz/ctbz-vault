@@ -84,3 +84,15 @@ Armadilha: no cva, o `size` vem depois do `variant` e o tailwind-merge mantém a
 ## Listas grandes nos seletores (PRD-180303, 01/12/2026)
 
 CNAE (1.332) e Cidade (5.571) vêm inteiros da API. O `SeletorMultiplo` desenha só `MAXIMO_OPCOES_VISIVEIS` (200) por vez, com aviso para usar a busca, e aceita `filtroGrupo` (o "Todas as UFs" da Cidade, sobre o `grupo` de cada opção) e `resumo` na opção (campo fechado com "São Paulo/SP"). As opções de cada critério ficam no cache por sessão `valoresEmCache` (`hooks.ts`), dividido entre a lista (nomes nas regras) e o cadastro.
+
+## Ajustes visuais do relator (PRD-180391, 01/12/2026)
+
+Os 13 pontos do card foram conferidos contra o DS: 12 são viáveis só com tokens e componentes que já existem (textos, larguras, altura de 40 px, cor das bolinhas pelos tons `tone-*`, juntar os cartões com `divider`). A exceção é deixar o placeholder do seletor com a cor de valor preenchido: no DS o placeholder é slate-500, a mesma cor do texto desativado (`.control::placeholder` e `.control:disabled` do whatsapp-ativo), e é isso que diferencia campo vazio de campo preenchido. Só a troca de texto do placeholder é viável. O campo de valores com etiquetas (CNPJ, processo) sai com 42 px porque `min-h-10` com `py-1` e input de `h-8` não contam a borda.
+
+## Ajustes do PRD-180391 e evidências locais (2026-12-01)
+
+Os 13 ajustes visuais/de texto do [[PRD-180391]] (sub-task PRD-180402) saíram em 11 MRs independentes do `master` (!15 a !25), um por item (8+10 e 9+11 juntos). O que ficou no código: largura única `max-w-page` (token `--container-page` no tema), bolinha de criticidade com cor própria, cartão único com divisória, regra nova com `CRITERIO_INICIAL` (Plano do cliente / Grupo de atendimento) e `proximoCriterio` no "Adicionar critério (E)", `placeholder` do catálogo levado ao seletor (o `ph` do protótipo), relação "está na / não está na" nas planilhas e "Escolher arquivo" → nome + "Remover" após o upload.
+
+Evidência local sem Zendesk: `VITE_MOCK_API=true pnpm exec vite --port <porta> --open false` e um script do Playwright em Python (`python3` já tem o pacote e os navegadores em `~/.cache/ms-playwright`) que abre `/iframe.html`, monta a tela e mede o que o item pede (altura, largura, cor computada, texto). Armadilhas: o rodapé fixo do cadastro cobre elementos no fim da tela (esconder com `visibility: hidden` antes do print de elemento) e o popover do seletor leva ~1 s para sumir depois do Aplicar. Os prints foram para os comentários do PRD-180403 pelo fluxo de [[jira-anexar-imagens-comentario]].
+
+A transição da sub-task de Pull Request para "Pronto para teste" (id 191) foi recusada pelo Jira com os MRs ainda abertos.

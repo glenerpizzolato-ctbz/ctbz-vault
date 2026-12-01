@@ -21,3 +21,6 @@ tags:
 - 2026-11-30: MR !12 `feat/PRD-179460-criterio-certificadora` — PRD-179460 Critério Certificadora para Cliente
 - 2026-11-30: MR !13 `fix/PRD-179460-criterios-fora-da-base` — fix(cadastro): não bloquear regra com critério fora da base do alcance (PRD-179460)
 - 2026-12-01: MR !14 `feat/PRD-180303` — Draft: PRD-180303 ordenar por Destinatários e listas de CNAE, natureza jurídica e cidade
+- 2026-12-01: MR !17 `fix/PRD-180391-4-cartao-unico` — Draft: PRD-180391 (4) Mensagem e Destinatários num cartão só (aberto)
+- 2026-12-01: MR !25 `fix/PRD-180391-1-subtitulo-lista` — Draft: PRD-180391 (1) Subtítulo da lista sem quebra, com o texto do protótipo
+- 2026-12-01: MR !21 `fix/PRD-180391-8-altura-etiquetas` — Draft: PRD-180391 (8 e 10) Campo de etiquetas com 40 px (aberto)
