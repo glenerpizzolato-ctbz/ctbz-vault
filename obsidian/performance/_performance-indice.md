@@ -81,6 +81,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Outros times
 
+- [[2026-12-01-email-atendimento-cadastro-duplicado-zendesk|Cliente sem e-mail do atendimento: cadastro duplicado no Zendesk (~540 tickets/mês)]] — 2026QD3, impacto alto
 - [[2026-10-30-pipeline-central-gen2|Correções na pipeline central de devops (DEPLOY_FROM_MR, Go, gen2)]] — 2026QD3, impacto medio
 - [[2026-10-30-ouvidoria-desidratacao|Desidratação da Ouvidoria e menu da Super Ouvidoria]] — 2026QD3, impacto medio
 - [[2026-05-04-telefone-ativacao|Padronização do telefone na Ativação (outro time)]] — 2026QD2, impacto medio
