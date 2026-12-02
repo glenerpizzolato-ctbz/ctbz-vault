@@ -32,3 +32,29 @@ Para conferir depois onde o deploy foi parar e a saúde do serviço, ver [[deplo
 ## Armadilha: rebase da feature pela develop
 
 Para testar em dev, a feature é mergeada **na** `develop`, nunca rebaseada **sobre** ela. Rebasear a feature pela `develop` traz para o MR os mais de 130 commits da `develop` (aconteceu no !176, PRD-174256, em 2026-11-04). Para desfazer numa worktree, onde a `master` está em uso no checkout principal e o `git switch master` falha, não é preciso trocar de branch: `git rebase --onto origin/master <último commit da develop> <branch>` replanta só os commits da feature. Depois, `git push --force-with-lease=<branch>:<sha antigo>`.
+
+## Armadilha: `painel-assessor-migrations-<env>` verde sem aplicar nada (02/12/2026)
+
+O job do `painel_assessor` (definido no componente `ctbz/devops/recursos/pipeline`, `custom/ctbz/atendimento/geral/atendimento-zendesk.yml`, variável `PAINEL_ASSESSOR_MIGRATION_SCRIPT`) começa com `if [ -z "$DATABASE_URL_PAINEL_ASSESSOR" ]; then echo '... migrations puladas'; exit 0; fi`. Em 02/12/2026 essa variável **não existia** nas variáveis de CI do projeto (nem dev nem prd), então o job termina `success` e não roda o `node-pg-migrate`. Conferir sempre o log: a linha `painel_assessor: DATABASE_URL_PAINEL_ASSESSOR ausente, migrations puladas` quer dizer que nada foi aplicado. Visto ao subir a `dim_empresa_plataforma` (PRD-180584): a tabela não foi criada em dev pelo job. Saídas: cadastrar `DATABASE_URL_PAINEL_ASSESSOR` (masked, por ambiente) no CI do projeto, ou rodar `pnpm painel-assessor:migrate` com a URL do ambiente (proxy `sql_crm_dev`, porta 5434, credencial do painel).
+
+### Aplicar a migration do painel à mão (feito em dev, 02/12/2026)
+
+- Conexão `dev_crm_painel_assessor` (DBeaver → `dbeaver-to-pgservice DEV`): usuário `atendimento-zendesk`, membro de `cloudsqlsuperuser`, host `localhost:5434` (proxy `sql_crm_dev`). As tabelas são do role `painel_assessor_app`: a migration tem que rodar como ele, senão a tabela nasce com outro dono e o swap da carga (`RENAME`) quebra.
+- Passos: `GRANT painel_assessor_app TO "atendimento-zendesk" WITH SET TRUE`; `DATABASE_URL_PAINEL_ASSESSOR='postgresql://atendimento-zendesk@localhost:5434/painel_assessor?sslmode=disable&options=-c%20role%3Dpainel_assessor_app' node painel-assessor/migrar.mjs` (a senha vem do `~/.pgpass`; com `127.0.0.1` no host o `.pgpass` não casa e dá `auth_failed`); `REVOKE painel_assessor_app FROM "atendimento-zendesk"`. Depois, o auto-grant ([[auto-grant-atendimento-canais]]) com `v_grantee := current_user` dá leitura e escrita em tudo.
+- Prd: a conexão `prd_crm_painel_assessor` (porta 5444, proxy `sql_crm_prd`) usa o usuário IAM do Glener, sem role nenhum e sem SELECT nas tabelas em 02/12/2026; a `dim_empresa_plataforma` já existia lá. O auto-grant de prd (só SELECT) fica para o usuário rodar.
+
+### O que liga a carga da `dim_empresa_plataforma` (validado em dev, 02/12/2026)
+
+- **Só a flag** `APP_MODULES_PAINEL_SYNC_DIM_EMPRESA_PLATAFORMA: "true"` no configmap do `atz-worker-painel-sync-<env>`. O schema de env é `.partial()`: sem a variável o app sobe e a flag vale `false`, e o manifesto sai do grupo diário (o `VerificarLeituraOrigensService` não lista `sql:dim_empresa_plataforma`).
+- **A URL do banco já existe** no worker (`DATABASE_URL_PAINEL_ASSESSOR: gcp:secretmanager:...` nos configmaps `atz-worker-painel-sync-dev/prd`, com permissão no `vault-roleset`). A variável de CI de mesmo nome só serve ao job de migration.
+- **A SA do worker lê a `Empresa`**: o pod loga `Leitura OK: contabilizei-dataflow.dw_contabilizeiapp.Empresa` ao subir.
+- **Reiniciar o pod** depois do merge do configmap (sem reloader, a env só vale num pod novo). O job do k8s-configmap só faz `kubectl apply`. Sem VPN: rodar uma **pipeline nova** da `develop` com `DEPLOY=true`; a tag da imagem leva o número da pipeline (ex: `0.580.109-33f65035-dev`), então o `helm upgrade` muda o Deployment e os pods sobem lendo o ConfigMap novo. Dar retry só no `helm-deploy-gke-dev` da mesma pipeline não reinicia (mesma tag). Com VPN: `kubectl -n crm-dev rollout restart deployment/atz-worker-painel-sync-dev`.
+- **Variável na pipeline não chega ao pod**: o `gke-deployer` passa ao Helm só imagem, recursos, probes, proxy do Cloud SQL e `deployment.volumes.configmap.enabled=true`; o env dos pods vem só do ConfigMap do k8s-configmap.
+- **Primeira carga**: sem linha no `sync_control`, carrega na primeira rodada do diário (cron a cada 30 min) com a `Empresa` parada há 60 min; a `Empresa` é recriada várias vezes ao dia (`bq show ... lastModifiedTime`).
+
+## Custo da carga da `dim_empresa_plataforma` (medido em dev, 02/12/2026)
+
+- A carga de 178.054 linhas levou 4,7 s no worker: 1,9 s esperando o BigQuery, 1,3 s de COPY e 1,5 s de índices, ANALYZE e COMMIT. Para comparar, a `cliente_resumo` leva ~30 s.
+- No BigQuery, a query lê ~20 MB da `contabilizei-dataflow.dw_contabilizeiapp.Empresa` (dry run).
+- Ela entra no grupo `diario` (cron a cada 30 min), mas só recarrega quando a `Empresa` muda e fica 60 min sem mudar. Ciclos sem mudança custam ~1 s. Em dev, o grupo inteiro leva de 20 s a 5 min e às vezes 10 min, por causa das outras tabelas.
+- Os logs ficam em `jsonPayload.message`, não em `textPayload`. Filtro: `resource.labels.namespace_name="crm-dev" jsonPayload.message:"duracaoSegundos"`.
