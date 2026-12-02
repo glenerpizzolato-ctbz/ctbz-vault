@@ -17,8 +17,10 @@ acr:
   - "[[PRD-180493]]"
 ocorrencias:
   - PRC-155922
-qtd_ocorrencias: 1
-ultima_ocorrencia: 2026-11-24
+  - PRC-156117
+  - PRC-156002
+qtd_ocorrencias: 3
+ultima_ocorrencia: 2026-12-02
 ---
 
 # Cliente não recebe e-mail do atendimento — cadastro duplicado no Zendesk (WhatsApp sem e-mail)
@@ -80,3 +82,5 @@ GROUP BY 1,2,3,4,5,6 ORDER BY created_at DESC LIMIT 50
 ## Ocorrências
 
 - PRC-155922 (2026-11-24, WEBINVEST, tickets 30341873 → 30342513, perfis `22216795109020` x `381250498120`) — deu origem ao padrão; envio automático posterior: guia avulsa de 25/11/2026 11:50.
+- PRC-156117 (2026-11-26, WESLEY EMIDIO, tickets 30455665 e 29426508) — pedido direto de cadastrar o e-mail no Zendesk (sem reclamação de envio). O cliente tinha **3 usuários**; o dev mesclou todos no `28104871665308`. Sem envio automático posterior à abertura (último em 15/11), então o comentário não pediu validação com o cliente; anexados os prints dos usuários antes da mesclagem.
+- PRC-156002 (2026-11-25, CARLA CAMILO SOCIEDADE INDIVIDUAL DE ADVOCACIA, tickets 30376078 e 30442157, perfis `29117947926044` (WhatsApp, solicitante de todos os 21 tickets) x `28820349279260` (e-mail, só 2 formulários de jul/2026)) — veio como falha **bidirecional**: além de não receber, o e-mail de teste dela para suporte@ não virou ticket. O cadastro duplicado explica só a ida; a volta precisa ser vista nos suspensos do Zendesk / spam do Workspace. Nenhum envio do email-service nem do agrupamento para ela (plano BP), então não há envio automático para validar com a cliente. Após a mescla, o e-mail ficou **não verificado** no Zendesk: isso não impede as notificações (a verificação só vale para o login na central de ajuda); conferir só que ele é o e-mail principal. Fechado em 02/12/2026 como indevido, com o inbound (suspensos) deixado para o CS.
