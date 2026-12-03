@@ -15,6 +15,7 @@ caminho: ~/repositories/atendimento-zendesk
 Repositório em `~/repositories/atendimento-zendesk`. Notas sobre ele (como rodar localmente, como testar, como funciona cada fluxo, particularidades), uma linha por nota.
 
 - [[testes-e2e-avisos-mensagens]] — testar em dev a API de Avisos e Mensagens: chamada pelo Kong, massa (tickets por plano, processo de 16 dígitos nas tags, base do alcance no painel_assessor) e pré-requisitos
+- [[avisos-mensagens-alcance-x-exibicao]] — exibição no ticket (crm-web, tem cidade) x contagem de alcance (base do painel-assessor, sem cidade/processo/ramo/certificadora); armadilha do "não é" com dado ausente
 - [[install-local]] — install numa worktree (pnpm 9.15.9 do Dockerfile + token do registry privado), testes com cobertura de um módulo só e o e2e que sobe o WebModule
 - [[corujao-fila-noturna-experts]] — crons `transf-hub-corujao`/`transf-corujao-default`/`exp-expediente-extend` (módulo transferencia-atendimento): critérios, tags e horários
 - [[categoria-plano-autenticacao-whatsapp]] — valores do enum `categoriaPlano` no endpoint de autenticação basico-padrao do WhatsApp, como o plano do CRM é normalizado como o statusBot e o quantidadeEmpresas são calculados e o histórico da área OUVIDORIA (removida em 2026-11)
