@@ -23,3 +23,7 @@ Falhas que já existem no master (em 2026-10-30, sem relação com mudanças): `
 ## Cobertura de 100% no job test do MR
 
 O job `test` da pipeline exige cobertura global de **100% em branches** (além de statements, funções e linhas). Um único branch descoberto, como um `?? {}` ou `?.` sem teste do caso vazio, derruba o job mesmo com todos os testes passando: o log mostra `Jest: "global" coverage threshold for branches (100%) not met: 99.98%`. Para achar o culpado, procurar no log a tabela de cobertura com algum valor abaixo de 100 (a última coluna traz a linha). Para conferir localmente só os arquivos alterados: `node_modules/.bin/jest --coverage --coverageReporters=text --coverageThreshold='{}' --collectCoverageFrom='**/<arquivo>.ts' <specs>`. O glob do `collectCoverageFrom` é relativo ao `rootDir` (`src`), então `src/...` não casa e a tabela sai vazia; usar `**/`.
+
+## Worktree com `node_modules` próprio e incompleto (02/12/2026)
+
+Worktrees criadas pelo BahCode já vêm com `node_modules` copiado, mas ele pode estar desatualizado (ex: sem o `pg`, e os testes do painel-assessor falham com "Cannot find module 'pg'"). O `pnpm` global (11.x) recusa instalar sem TTY (`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`) e não lê o lockfile 9.0; usar a versão do Dockerfile: `CI=true npx -y pnpm@9.15.9 install --frozen-lockfile` (~15 s).
