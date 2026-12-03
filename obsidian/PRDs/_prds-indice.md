@@ -38,8 +38,8 @@ Todo PRD novo vai para um épico, nesta ordem: o citado na demanda; senão um é
 
 ## Números
 
-- 411 demandas, 48 épicos
-- pronto: 350, backlog: 26, arquivado: 13, resolvido-outro-dev: 13, esquecido: 9
+- 412 demandas, 48 épicos
+- pronto: 350, backlog: 27, arquivado: 13, resolvido-outro-dev: 13, esquecido: 9
 
 ## Campos do Jira na criação
 
