@@ -83,6 +83,7 @@ Fora do mapeamento por decisão do usuário: `back-payments-service`, `back-emai
 - [[_front-rotating-pairs-indice|front-rotating-pairs]]
 - [[_front-tenteador-indice|front-tenteador]]
 - [[_glener10-indice|glener10]]
+- [[_html-share-indice|html-share]]
 - [[_html-to-pdf-indice|html-to-pdf]]
 - [[_impostos-scheduler-indice|impostos-scheduler]]
 - [[_invite-nps-whatsapp-indice|invite-nps-whatsapp]]
