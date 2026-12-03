@@ -7,7 +7,7 @@ tags:
   - plataforma-monolito
   - empresa
   - api
-atualizado_em: 2026-10-27
+atualizado_em: 2026-12-02
 ---
 
 # Rotas de busca de empresa (plataforma-monolito)
@@ -17,6 +17,7 @@ Rotas REST do monolito (App Engine, `contabilizeiapp`) que devolvem a empresa co
 | Rota | Código | O que faz |
 |---|---|---|
 | `GET /rest/empresa/auth/getByCnpj?cnpj=<cnpj>&auth_token=<token>` | `EmpresaJersey.java` | Empresa completa por CNPJ |
+| `GET /rest/empresa/auth/cnpj?cnpj=<cnpj>&auth_token=<token>` | `EmpresaJersey.java:128` (`EmpresaFacade.recuperarEmpresa`) | Empresa por CNPJ **com a `configuracao` carregada** (`dataValidadeCertificado`, `metaDados.certificadora`, o nome da AC do certificado do cliente). Usada pelo `canais-certificado-digital`. Se o CNPJ não existir, não dá 404: devolve uma empresa montada vazia (`buildEmpresa`) |
 | `GET /rest/empresa/auth/filtrarempresas?status=ATIVO&limite=<n>&cursor=<offset>&auth_token=<token>` | `EmpresaJersey.java:318` | Lista paginada filtrando só por `status`, `ramoAtividade` e `franquia`; **não filtra por plano** (filtrar do lado do cliente) |
 | `GET /rest/empresa/filtrar` | `EmpresaJersey.java:291` | Mesma listagem com mais filtros (regime, UF, cidade etc.), mas `@AcessoRestrito` (sessão do admin) |
 
@@ -60,3 +61,7 @@ Referência anterior: gerar o token no SSO de **teste** (`POST https://contabili
 Em dev, `auth/filtrarempresas` devolve **400** com texto `Error loading Empresa(<id>): No enum constant br.com.contabilizei.enumeration.MotivoStatusEmpresa.Alteração manual para rascunho` quando a página contém uma empresa com `motivoStatus` fora do enum. A página inteira falha. Contorno: paginar com `limite` maior e, na página que der 400, buscar item a item (`limite=1`, `cursor=offset+i`) pulando os que falham. Em 2026-10-27, ~7% dos registros varridos no dev-03 falhavam assim (78 de 1.150), com 21.236 empresas ativas no total. A ordem da listagem parece ser alfabética por razão social, e empresas Expert são raras em dev (3 a cada ~1.150 ativas).
 
 **Limite de paginação:** o `cursor` (offset) só aceita valores de 0 a 1000 (400 `The offset <n> must be between 0 and 1000`, limite do Datastore). Com a ordem alfabética, a listagem só alcança as ~1.050 primeiras empresas de cada filtro, então **não dá para varrer a base inteira** por essa rota. Para cobrir mais, particionar pelos filtros que a rota aceita (`status`, `ramoAtividade`, `franquia`), ainda limitado a ~1.050 por partição. Em 2026-10-27, a varredura do dev-03 achou só 3 empresas Expert nessa janela.
+
+## `getByCnpj` x `cnpj`: certificadora (conferido no código em 2026-12-02)
+
+`Empresa.configuracao` é transiente (`@Ignore`). O `auth/getByCnpj` só faz `Empresa.getDAO().getByCnpj`, então volta **sem** `configuracao`; o `auth/cnpj` (`recuperarEmpresa`) carrega `Configuracao.getDAO().getByEmpresa` e devolve `configuracao.metaDados.certificadora` (`MetaDadosCertificado`, no `contabilizei-back-core`). Para ler a certificadora real do cliente, usar o `auth/cnpj`. O crm-web não expõe esse campo em nenhuma rota (os `CertificadoDigitalDTO` só trazem validade e arquivo).
