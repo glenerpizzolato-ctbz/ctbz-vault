@@ -7,12 +7,16 @@ tags:
   - atendimento-zendesk
   - hubspot
   - testes
-atualizado_em: 2026-11-11
+atualizado_em: 2026-12-02
 ---
 
 # Testar o evento `whatsapp_ativo` do HubSpot
 
 O contrato e os comandos de criar e conferir a definição do evento ficam no `docs/hubspot/README.md` do repo. Esta nota junta o caminho do evento e onde conferir cada etapa (levantado no PRD-176511/PRD-176513).
+
+## Quais ativos viram evento
+
+Qualquer ativo, de qualquer origem (app do Zendesk, agrupamento, experts-service etc.), sem flag nem campo específico. O `EventoHubspotAtivoService.publicar` só exige duas coisas: status `ENTREGUE` ou `ERRO`, e `docTipo = cnpj` com `docValor` de 14 caracteres depois do `sanitizeCnpj`. Sem CNPJ, só loga `sem CNPJ utilizavel` e soma `whatsapp_ativo_hubspot_sem_cnpj_total`. No app do Zendesk (`enfileirar-whatsapp-ativo.service.ts`, `mapearDocumento`), o `cnpj` do POST vira `docTipo: cnpj`. Um ativo disparado por telefone ou outro identificador não tem CNPJ, e um de processo de abertura vai com `processo_abertura_id`: nenhum dos dois gera evento. As properties base (`cnpj`, `id_mensagem_ativa`, `status`, `destino`, `tipo`, `integracao`, `template`, `squad`, `categoria`, `autor`, `erro`, `id_erro`) vão sempre; dos `metadados`, só as chaves da `METADADOS_NA_WHITELIST` (as de guia e parcela).
 
 ## Caminho
 
