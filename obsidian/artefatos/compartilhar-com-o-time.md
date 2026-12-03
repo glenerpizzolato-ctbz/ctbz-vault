@@ -8,7 +8,7 @@ tags:
   - comunicacao
   - html-share
 fonte: https://html-share.ctbz.com.br/h/guia-html-share
-atualizado_em: 2026-11-19
+atualizado_em: 2026-12-02
 ---
 
 # Compartilhar com o time (HTML Share)
@@ -153,9 +153,12 @@ Para propostas e aprovações: as pessoas escolhidas assinam com o próprio logi
 1. **Gerar o arquivo completo**: o HTML publicado como artefato do Claude não tem `<!doctype>`, `<html>`, `<head>` nem `<body>` (a plataforma injeta na publicação). Partir de `artefatos/arquivos/<slug>.html` e envolver em `<!doctype html><html lang="pt-BR"><head>…</head><body>…</body></html>`: no `<head>`, `meta charset="utf-8"`, `meta viewport` (`width=device-width, initial-scale=1, viewport-fit=cover`), o reset do artefato (`:root{color-scheme:light;padding-top/bottom: env(safe-area-inset-*)}`, `body{margin:0}`, `img{max-width:100%}`, `[hidden]{display:none!important}`) e tudo o que vem antes do conteúdo (`<title>`, `<meta>`, `<link>` de fontes, `<style>`); no `<body>`, o resto. Salvar em `~/Downloads/artifacts/<slug>.html` (convenção em [[organizacao-downloads]]) e conferir que parseia. Conferir também que não há dado pessoal ou sensível de cliente.
 2. **Publicar**:
    - Com a skill `publish-html-share` instalada (`~/.claude/skills/publish-html-share`) e a role concedida: confirmar com o usuário o slug e a visibilidade e publicar com `publish_gcs.py` (`--update --note` para nova versão do mesmo link).
-   - Sem a skill (situação em 19/11/2026: não instalada, repositório não clonado): entregar o caminho do arquivo para o usuário subir pela tela e, para atualizar, usar `⋯` → Atualizar.
+   - **Situação em 02/12/2026**: repositório clonado em `~/repositories/html-share` e skill instalada por symlink (`~/.claude/skills/publish-html-share` e `~/.agents/skills/publish-html-share` → `.claude/skills/publish-html-share` do clone; atualizar com `git -C ~/repositories/html-share pull`). Conta `glener.pizzolato@contabilizei.com.br` com `storage.objects.create` no bucket `ctbz-vibe-coding-sqlite` (conferido por `testPermissions` da API do GCS, que não grava nada).
+   - **Visibilidade**: o `publish_gcs.py` não tem opção de visibilidade e não grava `acesso` no `.json`, então o link nasce **Empresa** (todo mundo vê e aparece na lista). Para "Só com link" ou "Privado", trocar logo depois em `⋯` → Quem vê, ou publicar pela tela. Por isso, antes de publicar pela skill, confirmar com o usuário que Empresa serve.
+   - Sem a skill: entregar o caminho do arquivo para o usuário subir pela tela e, para atualizar, usar `⋯` → Atualizar.
 3. **Registrar** o link em `html_share` no front-matter da nota do artefato e na lista abaixo.
 
 ## Compartilhados
 
 - [[mapa-whatsapp-ativo|Mapa do WhatsApp Ativo]] — gerado em `~/Downloads/mapa-whatsapp-ativo.html` em 19/11/2026; link do HTML Share pendente
+- [[plano-api-avisos|Aplicativo Zendesk - Mensagens e Avisos]] — https://html-share.ctbz.com.br/h/zendeskapp-warnings-and-messages (publicado pela skill em 02/12/2026, visibilidade Empresa; na cópia publicada, o CNPJ do exemplo de resposta foi trocado por um fictício). O primeiro link (`/h/plano-api-avisos`) foi substituído por este: trocar o slug exige publicar de novo, e o antigo só sai pela tela (`⋯` → Excluir)
