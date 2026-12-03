@@ -32,6 +32,8 @@ Como resolver:
 - Dar `cloudsqlsuperuser` ao usuário IAM: `gcloud sql users assign-roles <email> --instance=atendimento-canais --project=atendimento-canais-dev --type=CLOUD_IAM_USER --database-roles=cloudsqlsuperuser` (exige permissão de admin no Cloud SQL do projeto; quem não tem pede ao TL). Validado em 2026-11-09: depois disso a elevação `GRANT contato_service TO <eu> WITH SET TRUE` funciona e o script roda.
 - Ou conectar como o dono (`contato_service`, senha no secret da aplicação) e rodar os `GRANT`s direto.
 
+- Mesmo caso no `painel_assessor` de **prd** (instância `contabilizei-crm`, conexão `prd_crm_painel_assessor`, 02/12/2026): rodando como o usuário IAM, `sem permissão para assumir o role "painel_assessor_app"`, `USAGE schema public falhou (dono pg_database_owner)` e `elevação devolvida: {}`; nada aplicado. Em dev o mesmo script funciona porque a conexão do painel usa o usuário `atendimento-zendesk`, que já é `cloudsqlsuperuser`.
+
 ## Execução em dev (2026-11-09)
 
 - O DBeaver quebra o bloco `DO $$ ... $$` nos `;` internos (`syntax error at or near "ELSE"`), mesmo trocando as opções. Rodar pelo `psql` com o usuário IAM: `psql -h 127.0.0.1 -p 5433 -U <email> -d <banco> -f auto-grant.sql`. Se uma tentativa falhar no DBeaver, a transação fica abortada (`25P02`) até um `ROLLBACK`.
