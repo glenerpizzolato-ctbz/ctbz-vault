@@ -24,3 +24,6 @@ tags:
 - 2026-12-01: MR !17 `fix/PRD-180391-4-cartao-unico` — Draft: PRD-180391 (4) Mensagem e Destinatários num cartão só (aberto)
 - 2026-12-01: MR !25 `fix/PRD-180391-1-subtitulo-lista` — Draft: PRD-180391 (1) Subtítulo da lista sem quebra, com o texto do protótipo
 - 2026-12-01: MR !21 `fix/PRD-180391-8-altura-etiquetas` — Draft: PRD-180391 (8 e 10) Campo de etiquetas com 40 px (aberto)
+- 2026-12-02: MR !26 `fix/PRD-180585-historico-regras` — PRD-180585 Mostra a alteração de regra no histórico
+- 2026-12-02: MR !27 `fix/alcance-cidade-ramo-na-base` — Draft: Alcance: cidade e ramo deixam de ficar fora da base
+- 2026-12-02: MR !28 `feat/certificadora-real` — Draft: Certificadora: certificadoras reais do cliente e Sem certificado (aberto)

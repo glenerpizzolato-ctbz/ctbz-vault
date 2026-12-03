@@ -24,3 +24,6 @@ tags:
 - 2026-11-30: MR !267 `feat/PRD-179459-8-certificadora` — Draft: PRD-179459 (8/8) critério certificadora (só Certisign) (aberto)
 - 2026-12-01: MR !275 `feat/PRD-180303` — Draft: PRD-180303 (2/2) ordenar a lista por Destinatários e buscar pelo nome
 - 2026-12-01: MR !277 `fix/PRD-180353` — PRD-180353 natureza jurídica da base do alcance pelo enum da plataforma
+- 2026-12-02: MR !281 `fix/PRD-180584` — PRD-180583 Aplica o status enviado ao editar a mensagem
+- 2026-12-02: MR !284 `feat/alcance-cidade-ramo-natureza-abertura` — Draft: (2/2) avisos e mensagens: cidade, ramo, natureza e abertura no alcance
+- 2026-12-02: MR !286 `feat/certificadora-real-2-alcance` — Draft: (2/2) avisos e mensagens: certificadora no alcance (aberto)
