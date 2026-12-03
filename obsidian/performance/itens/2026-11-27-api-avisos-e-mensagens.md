@@ -30,6 +30,7 @@ O épico PRD-164638 substitui os avisos da Bidu e do Painel do Assessor por um a
 
 - 7 MRs em draft, 227 testes no módulo com 100% de cobertura, app subindo no e2e.
 - Pendências claras: fonte da certificadora, status "Migrada", comportamento com cliente em ativação.
+- 02/12/2026: a pendência da certificadora foi resolvida ao achar a fonte real (certificado digital no cadastro da plataforma, já usada pelo canais-certificado-digital) e validar no BigQuery que o critério ignorava ~59 mil clientes ativos de outras certificadoras (Safeweb 53.817, Soluti 5.240, Valid e outras) e marcava "sem certificado" como Soluti. Corrigido na consulta por ticket e no alcance (atendimento-zendesk !285/!286, zendeskapp-warnings-and-messages !28).
 
 ## Evidências
 
