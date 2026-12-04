@@ -31,3 +31,9 @@ ORDER BY created_at
 Canal do ticket: o `via` do evento `Create` dentro do `child_event` separa os canais. Chat web = `Native Messaging`; WhatsApp = `WhatsApp`; API = `Web service`; follow-up = `Closed Ticket`. Para extrair, `UNNEST(JSON_QUERY_ARRAY(child_event))` e `JSON_VALUE(ce,'$.via')` / `JSON_VALUE_ARRAY(ce,'$.added_tags')`. O `via_reference_id` de um `Change` com `via: Rule` é o id do gatilho que o fez.
 
 Caso de uso: [[PRD-176094 - Ticket de chat web cai na Ouvidoria sem o cliente pedir]].
+
+## Tags `abertura_empresa` e `migração_empresa` (tipo de entrada da empresa)
+
+Conferido em 2026-12-04 (avisos e mensagens, status "Em migração"/"Migrada"): o gatilho de prd `15820649118748` coloca em quase todo ticket de cliente a tag `abertura_empresa` (584 mil tickets em 90 dias) ou `migração_empresa` (135 mil). Não existe `cadastro_empresa`. Numa amostra de 300 tickets (20/11 a 03/12), cruzando `tickets.organization_cnpj` com `dw_contabilizeiapp.Empresa`, a tag bateu 100% com o campo `abertura` da empresa (`migração_empresa` = `abertura=false`), e 140 de 150 tickets com `migração_empresa` eram de empresa ATIVO. Ou seja, a tag diz **como a empresa entrou** (o mesmo que o critério Tipo de contrato), não se a migração está em andamento ou terminou. Para isso seria preciso o status do card do SOCI; o `jiraStatus` do `plataforma-crm-web` (`BuscarDadosGeralWhatsAppBotFacade.identificarJiraStatus`) só é preenchido para empresa de abertura e volta `null` para migração.
+
+Armadilha: no banco `prd_crm_atendimento_zendesk`, a `tickets` não tem índice em `created_at` nem em `tags`, e o `statement_timeout` é 30 s: varrer tags por período estoura. Contar tags pelo BigQuery e ir ao banco só por `id in (...)`.
