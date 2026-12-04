@@ -21,6 +21,7 @@ A doc oficial fica no `README.md` do repositório, seção "Fluxo de branches e 
   1. Mergear a sua branch na `develop`: `git switch develop && git pull && git merge <sua-branch> && git push`.
   2. Push na `develop` não dispara pipeline. Em **Build → Pipelines → Run pipeline**, escolher a `develop` com a variável `DEPLOY` = `true`.
   3. Rodar os jobs manuais nesta ordem: `service-account-dev`, `migrations-run-dev` e `helm-deploy-gke-dev`.
+     - O `migrations-run-dev` logo depois do `service-account-dev` pode falhar com `invalid_grant: Invalid JWT Signature` (chave recém-criada ainda não propagou); dar retry, de preferência depois de ~1 minuto. Visto em 04/12/2026: o retry 26 s depois já passou.
 - Para subir só alguns serviços, clicar no **nome** do job `helm-deploy-gke-dev` (o ▶ do desenho roda sem variável e sobe os 15) e preencher `GKE_SERVICES_ONLY` com nomes do ambiente, ex: `atendimento-zendesk-dev` (o web, que serve as rotas de bots). Nome com sufixo `-prd` no job de dev falha antes de mexer em qualquer serviço.
 
 ## Prd
@@ -36,6 +37,8 @@ Para testar em dev, a feature é mergeada **na** `develop`, nunca rebaseada **so
 ## Armadilha: `painel-assessor-migrations-<env>` verde sem aplicar nada (02/12/2026)
 
 O job do `painel_assessor` (definido no componente `ctbz/devops/recursos/pipeline`, `custom/ctbz/atendimento/geral/atendimento-zendesk.yml`, variável `PAINEL_ASSESSOR_MIGRATION_SCRIPT`) começa com `if [ -z "$DATABASE_URL_PAINEL_ASSESSOR" ]; then echo '... migrations puladas'; exit 0; fi`. Em 02/12/2026 essa variável **não existia** nas variáveis de CI do projeto (nem dev nem prd), então o job termina `success` e não roda o `node-pg-migrate`. Conferir sempre o log: a linha `painel_assessor: DATABASE_URL_PAINEL_ASSESSOR ausente, migrations puladas` quer dizer que nada foi aplicado. Visto ao subir a `dim_empresa_plataforma` (PRD-180584): a tabela não foi criada em dev pelo job. Saídas: cadastrar `DATABASE_URL_PAINEL_ASSESSOR` (masked, por ambiente) no CI do projeto, ou rodar `pnpm painel-assessor:migrate` com a URL do ambiente (proxy `sql_crm_dev`, porta 5434, credencial do painel).
+
+**Atualização (03/12/2026):** em prd o job já aplica de verdade. Na pipeline da master das 17:33 UTC, o `painel-assessor-migrations-prd` aplicou a `1796243282926_certificado-dim-empresa-plataforma` (log com `Aguardando o lock de migrations` e `MIGRATION ... (UP)`). Em dev, conferir o log de novo antes de confiar.
 
 ### Aplicar a migration do painel à mão (feito em dev, 02/12/2026)
 
