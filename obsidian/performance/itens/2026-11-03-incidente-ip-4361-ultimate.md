@@ -17,6 +17,8 @@ fontes:
   - "[[eventos-de-erro-ultimate]]"
   - "[[monitor-mensagens-sistema-indisponivel]]"
   - "[[abertura-automatica-ip-grafana]]"
+  - "[[proposta-ajuste-alerta-ultimate-ip]]"
+  - "[[causa-raiz-zendesk-ai-agents-2026-11-03]]"
 ---
 
 # Incidente IP-4361 nos bots de WhatsApp: diagnóstico e post-mortem
@@ -33,15 +35,20 @@ Separei as duas causas pelos eventos do `ultimateai-webhook` (`Technical Error` 
 
 ## Resultado
 
-Incidente documentado e fechado, textos de contingência revertidos (PRD-175013) e dois gaps de monitoramento identificados com causa.
+Incidente documentado e fechado, textos de contingência revertidos (PRD-175013) e dois gaps de monitoramento identificados com causa. Desde 16/11/2026 os dois gaps estão fechados: a integração de Canais no JSM Ops e o webhook do chat web funcionam, e um incidente geral da Ultimate abre IP sozinho (regras em P1, sem falso positivo na validação de uma semana). Na simulação com os dados do IP-4361, o IP abriria às ~08:22, contra 08:59 da abertura manual.
+
+Apresentado na call de incidentes como exemplo de diagnóstico de incidente de fornecedor com causa separada do nosso lado e os gaps de monitoramento corrigidos.
 
 ## Evidências
 
+- Post-mortem: [IP-4361 no Outline](https://outline.ctbz.com.br/doc/ip-4361-r3NlcCxCiH) (seções "Alertas de abertura automática", linha do tempo de 09/11 e 16/11, itens de ação)
+- Jira: [IP-4361](https://contabilizeicontabilidade.atlassian.net/browse/IP-4361), [PRD-175013](https://contabilizeicontabilidade.atlassian.net/browse/PRD-175013), plano de ação [IP-4381](https://contabilizeicontabilidade.atlassian.net/browse/IP-4381) e sub-task [IP-4383](https://contabilizeicontabilidade.atlassian.net/browse/IP-4383), chamado [EC-1704](https://contabilizeicontabilidade.atlassian.net/browse/EC-1704) (contact point, DevOps)
 - [[processo-incidentes-ip]]
 - [[eventos-de-erro-ultimate]]
 - [[monitor-mensagens-sistema-indisponivel]]
 - [[abertura-automatica-ip-grafana]]
-- Jira: [PRD-175013](https://contabilizeicontabilidade.atlassian.net/browse/PRD-175013)
+- [[proposta-ajuste-alerta-ultimate-ip]] (simulação dos limiares com 40 dias de dados)
+- [[causa-raiz-zendesk-ai-agents-2026-11-03]] (causa informada pela Zendesk)
 
 ## Desdobramento: abertura automática de IP (04/11/2026)
 
