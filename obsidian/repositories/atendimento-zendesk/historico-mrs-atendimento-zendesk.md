@@ -26,4 +26,9 @@ tags:
 - 2026-12-01: MR !277 `fix/PRD-180353` — PRD-180353 natureza jurídica da base do alcance pelo enum da plataforma
 - 2026-12-02: MR !281 `fix/PRD-180584` — PRD-180583 Aplica o status enviado ao editar a mensagem
 - 2026-12-02: MR !284 `feat/alcance-cidade-ramo-natureza-abertura` — Draft: (2/2) avisos e mensagens: cidade, ramo, natureza e abertura no alcance
-- 2026-12-02: MR !286 `feat/certificadora-real-2-alcance` — Draft: (2/2) avisos e mensagens: certificadora no alcance (aberto)
+- 2026-12-02: MR !286 `feat/certificadora-real-2-alcance` — Draft: (2/2) avisos e mensagens: certificadora no alcance
+- 2026-12-03: MR !289 `feat/alcance-empresas-inativas` — Draft: Avisos e Mensagens: empresas inativas no alcance (dim_empresa_inativa)
+- 2026-12-04: MR !291 `feat/PRD-180943` — Draft: PRD-180943 consulta de avisos por ticket liberada para qualquer agente
+- 2026-12-04: MR !292 `feat/PRD-180941` — Draft: PRD-180941 telemetria avisos_consultados na consulta de avisos por ticket
+- 2026-12-04: MR !294 `docs/avisos-e-mensagens-adr` — Draft: [zendeskapp-warnings-and-messages] back-adr
+- 2026-12-04: MR !296 `feat/avisos-status-migracao` — Draft: feat(warnings-and-messages): status Em migração e Migrada pelo processo de migração

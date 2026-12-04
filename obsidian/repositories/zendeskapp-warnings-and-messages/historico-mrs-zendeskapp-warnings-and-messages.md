@@ -26,4 +26,8 @@ tags:
 - 2026-12-01: MR !21 `fix/PRD-180391-8-altura-etiquetas` — Draft: PRD-180391 (8 e 10) Campo de etiquetas com 40 px (aberto)
 - 2026-12-02: MR !26 `fix/PRD-180585-historico-regras` — PRD-180585 Mostra a alteração de regra no histórico
 - 2026-12-02: MR !27 `fix/alcance-cidade-ramo-na-base` — Draft: Alcance: cidade e ramo deixam de ficar fora da base
-- 2026-12-02: MR !28 `feat/certificadora-real` — Draft: Certificadora: certificadoras reais do cliente e Sem certificado (aberto)
+- 2026-12-02: MR !28 `feat/certificadora-real` — Draft: Certificadora: certificadoras reais do cliente e Sem certificado
+- 2026-12-03: MR !29 `feat/alcance-empresas-inativas` — Draft: Avisos e Mensagens: Inativa sem contagem parcial no alcance
+- 2026-12-04: MR !30 `feat/disable-alcance-front` — Draft: Desativa o alcance no front (parâmetro alcanceHabilitado)
+- 2026-12-04: MR !31 `docs/avisos-e-mensagens-adr` — Draft: [zendeskapp-warnings-and-messages] front-adr
+- 2026-12-04: MR !32 `style/filled-nav-bar-icon` — Draft: Troca o ícone da nav bar pelo megafone preenchido
