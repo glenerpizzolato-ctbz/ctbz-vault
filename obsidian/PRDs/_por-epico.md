@@ -11,8 +11,10 @@ tags:
 
 Épicos ordenados pela demanda mais recente. Cada épico também tem sua própria nota em `epicos/`.
 
-## [[PRD-164638]] — Apoio ATD-104 (6)
+## [[PRD-164638]] — Apoio ATD-104 (8)
 
+- [[PRD-180943]] — Avisos e Mensagens: consulta por ticket liberada para qualquer agente · backlog · 2026QD3
+- [[PRD-180941]] — Avisos e Mensagens: telemetria avisos_consultados · backlog · 2026QD3
 - [[PRD-180583]] — Avisos e Mensagens: alcance com a base completa de clientes, histórico de regras e status inativo ao editar · backlog · 2026QD3
 - [[PRD-180391]] — Avisos e Mensagens: ajustes visuais nas telas do cadastro · backlog · 2026QD3
 - [[PRD-180303]] — Avisos e Mensagens: ordenar por Destinatários, CNAE com descrição e listas de Natureza jurídica e Cidade · backlog · 2026QD3
