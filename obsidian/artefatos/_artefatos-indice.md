@@ -15,6 +15,10 @@ Para atualizar: editar `arquivos/<slug>.html` e publicar com a ferramenta Artifa
 
 Para **compartilhar com o time** (HTML Share: como publicar, versões, marcações, assinaturas e permissões), ver [[compartilhar-com-o-time]].
 
+## Documentação de repositório
+
+- [[diagramas-archify-html-share|Diagramas Archify no HTML Share]] — padrão do meta-webhooks !8 (ADR-005): diagramas JSON versionados no repo com citações conferidas, publicados no mesmo slug com --update após o merge
+
 ## WhatsApp ativo
 
 - [[mapa-whatsapp-ativo|Mapa do WhatsApp Ativo]] — Projeto do template (squad) x Atendimento do envio (integracao): quais templates aparecem, como cada campo do envio é preenchido, número de saída, resposta e opt-out, com simulador
@@ -22,6 +26,9 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 ## Avisos e Mensagens
 
 - [[plano-api-avisos|Plano da API de Avisos e Mensagens]] — Regras de destinatários em OU de E (protótipo), persistência em JSONB, contrato REST, motor único e MRs do PRD-179459
+
+- [[atendimento-zendesk-avisos-architecture|Aplicativo Zendesk - Mensagens e Avisos - Back ADR]] — módulo do atendimento-zendesk: rotas, guard, motor, dados e serviços; fonte em docs/ do repo (!294)
+- [[zendeskapp-warnings-and-messages-architecture|Aplicativo Zendesk - Mensagens e Avisos - Front ADR]] — app Zendesk: telas, chamada pelo proxy ZAF, parâmetros e deploy; fonte em docs/ do repo (!31)
 
 ## Holerite / Experts
 

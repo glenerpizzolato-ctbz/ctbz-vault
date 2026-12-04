@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aplicativo Zendesk - Mensagens e Avisos - Front ADR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface-2:#eef2fa;--fg:#14203a;--muted:#56627c;--line:#d8dfec;--accent:#1f5bd8;--accent-soft:#e3ebfd;--warn:#a86300;--warn-soft:#fdf0d9;--font-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--font-body:"Inter",ui-sans-serif,system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1222;--surface:#131b30;--surface-2:#1a2440;--fg:#e4eaf8;--muted:#97a3bf;--line:#2a3553;--accent:#6f9bff;--accent-soft:#1c2a52;--warn:#f2b45a;--warn-soft:#3a2a12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--font-body);padding:32px max(16px,env(safe-area-inset-left)) 64px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1,h2{font-family:var(--font-display);margin:0;line-height:1.2}
+h1{font-size:clamp(24px,4vw,32px)}h2{font-size:19px}
+p{margin:0;max-width:72ch}
+a{color:var(--accent)}
+code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px}
+.links a{background:var(--accent-soft);padding:4px 10px;border-radius:999px;text-decoration:none}
+section{display:flex;flex-direction:column;gap:12px}
+.flow{display:grid;grid-template-columns:1fr auto 1.4fr auto 1fr;gap:10px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:8px}
+.col>.t{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.box b{display:block;font-family:var(--font-display);font-size:14px}
+.box.main{border:2px solid var(--accent)}
+.box.off{border-style:dashed;opacity:.75}
+.arrow{align-self:center;color:var(--muted);font-size:20px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--warn-soft);color:var(--warn);margin-left:4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface-2);font-weight:600}
+tr:last-child td{border-bottom:0}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="eyebrow">zendeskapp-warnings-and-messages · arquitetura</span>
+<h1>App Avisos e Mensagens (Zendesk)</h1>
+<p class="muted">Tela de cadastro das mensagens, na barra lateral do Zendesk Support. As regras e as decisões ficam no plano.</p>
+<div class="links"><a href="https://html-share.ctbz.com.br/h/zendeskapp-warnings-and-messages">Aplicativo Zendesk - Mensagens e Avisos</a><a href="https://html-share.ctbz.com.br/h/atendimento-zendesk-avisos-architecture">Back ADR</a></div>
+</header>
+
+<section>
+<h2>Visão geral</h2>
+<div class="flow">
+ <div class="col"><span class="t">Zendesk</span>
+  <div class="box"><b>Agente</b>Grupo Publicador ou Leitor. Sem nenhum dos dois, não vê o app.</div>
+  <div class="box"><b>Barra lateral (nav_bar)</b><code>assets/iframe.html</code></div>
+ </div>
+ <span class="arrow">→</span>
+ <div class="col"><span class="t">App (iframe)</span>
+  <div class="box main"><b>React 19 · Vite · TS</b>Design system Sentinela</div>
+  <div class="box"><b>Lista</b>Filtros, período e histórico</div>
+  <div class="box"><b>Cadastro</b>Conteúdo, criticidade, para quem, período, destinatários (regras) e planilha</div>
+  <div class="box off"><b>Alcance <span class="tag">desligado</span></b>Só com <code>alcanceHabilitado</code></div>
+ </div>
+ <span class="arrow">→</span>
+ <div class="col"><span class="t">Chamada</span>
+  <div class="box"><b>ZAF <code>client.request</code></b>O proxy do Zendesk assina o JWT com <code>jwtSecretKey</code>, e o segredo não chega ao navegador</div>
+  <div class="box"><b>Azion → Kong</b><code>api[-dev].contabilizei.com.br/zendesk/...</code></div>
+  <div class="box"><b>atendimento-zendesk</b>Confere o papel de novo em toda escrita</div>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>Parâmetros da instalação</h2>
+<table>
+<tr><th>Parâmetro</th><th>Para quê</th></tr>
+<tr><td><code>baseUrl</code>, <code>env</code></td><td>Host da API e ambiente</td></tr>
+<tr><td><code>jwtSecretKey</code> (secure), <code>jwtIss</code></td><td>Assinatura do JWT pelo proxy do Zendesk</td></tr>
+<tr><td><code>permissionGpPublicador</code></td><td>IDs dos grupos que criam, editam, ativam e inativam</td></tr>
+<tr><td><code>permissionGpLeitor</code></td><td>IDs dos grupos que só veem a lista e o histórico</td></tr>
+<tr><td><code>alcanceHabilitado</code></td><td>Desligado por padrão. Religar não exige deploy.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Ambientes e deploy</h2>
+<table>
+<tr><th>Ambiente</th><th>app_id</th><th>Como sobe</th></tr>
+<tr><td>dev</td><td>1321165</td><td rowspan="2">Componente de CI do grupo: build, lint, test e <code>zcli apps:update</code> (ver <code>DEPLOY.md</code>)</td></tr>
+<tr><td>prd</td><td>1321150</td></tr>
+<tr><td>local</td><td>–</td><td><code>pnpm dev</code> com client ZAF falso e API falsa (<code>src/dev/fake-api.ts</code>)</td></tr>
+</table>
+</section>
+
+<footer>v1 · retrato do master <code>0970f94</code> (04/12/2026) · fonte: <code>src/manifest.json</code>, <code>src/lib/http/routes.ts</code> e <code>src/lib/auth/roles.ts</code></footer>
+</div>
+</body>
+</html>

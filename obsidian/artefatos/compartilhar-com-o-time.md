@@ -162,3 +162,5 @@ Para propostas e aprovações: as pessoas escolhidas assinam com o próprio logi
 
 - [[mapa-whatsapp-ativo|Mapa do WhatsApp Ativo]] — gerado em `~/Downloads/mapa-whatsapp-ativo.html` em 19/11/2026; link do HTML Share pendente
 - [[plano-api-avisos|Aplicativo Zendesk - Mensagens e Avisos]] — https://html-share.ctbz.com.br/h/zendeskapp-warnings-and-messages (publicado pela skill em 02/12/2026, visibilidade Empresa; na cópia publicada, o CNPJ do exemplo de resposta foi trocado por um fictício). O primeiro link (`/h/plano-api-avisos`) foi substituído por este: trocar o slug exige publicar de novo, e o antigo só sai pela tela (`⋯` → Excluir)
+- [[atendimento-zendesk-avisos-architecture|Aplicativo Zendesk - Mensagens e Avisos - Back ADR]] — https://html-share.ctbz.com.br/h/atendimento-zendesk-avisos-architecture (v1 pela skill em 04/12/2026, da branch do atendimento-zendesk!294, Empresa)
+- [[zendeskapp-warnings-and-messages-architecture|Aplicativo Zendesk - Mensagens e Avisos - Front ADR]] — https://html-share.ctbz.com.br/h/zendeskapp-warnings-and-messages-architecture (v1 pela skill em 04/12/2026, da branch do zendeskapp-warnings-and-messages!31, Empresa)
