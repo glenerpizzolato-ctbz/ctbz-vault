@@ -116,6 +116,17 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
 .kind.zd{background:var(--accent-soft);color:var(--accent)}
 .kind.fx{background:var(--surface-2);color:var(--muted)}
 .srcleg{font-size:12.5px}
+
+.alc{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.alc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px}
+.alc>summary::-webkit-details-marker{display:none}
+.alc>summary::before{content:"▸";color:var(--muted);font-size:14px;transition:transform .15s}
+.alc[open]>summary::before{transform:rotate(90deg)}
+.alc>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+.alc .sum-t{display:flex;flex-direction:column;gap:4px}
+.alc .sum-t small{color:var(--muted);font-size:13.5px}
+.alc-body{display:flex;flex-direction:column;gap:14px;padding:0 18px 18px;border-top:1px solid var(--line);padding-top:16px}
+.alc-body>h3.sub{font-size:17px;margin-top:10px}
 </style>
 
 <div class="wrap">
@@ -156,7 +167,7 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
       <li>Ticket sem cliente: lista do cliente vazia com aviso.</li>
       <li>Ticket inexistente: 404.</li>
       <li>crm-web (ou outra fonte) fora do ar ou com erro: 502 tratado, avisando que houve erro ao contatar um serviço consumido.</li>
-      <li>Prévia com <code>?cnpj=</code> / <code>?guardiao=</code>: só Publicador e Leitor.</li>
+      <li>Consumida por outro app do Zendesk (dados-cliente): qualquer agente logado consulta. Os grupos Publicador e Leitor valem só para o CRUD (04/12); hoje a rota ainda devolve 403 para quem não é o assignee e não tem papel (ver Observação).</li>
       <li>Não devolve regras, autor nem histórico.</li>
     </ul>
   </div>
@@ -203,33 +214,13 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
   <div class="legend srcleg"><span><span class="kind db">tickets</span> Postgres próprio · tabela tickets</span><span><span class="kind rest">crm-web</span> REST · crm-web (App Engine contabilizeiapp)</span><span><span class="kind rest">notas-worker</span> REST · notas-worker (App Engine contabilizeiapp)</span><span><span class="kind rest">abertura</span> REST · contabilizei-abertura (App Engine)</span><span><span class="kind zd">Zendesk</span> REST · API do Zendesk</span><span><span class="kind bq">painel</span> Postgres painel_assessor ← BigQuery</span><span><span class="kind fx">fixo</span> Lista fixa (catálogo da API / front)</span></div>
   <p class="note">A API roda no GKE <code>contabilizei-prod-01</code>, namespace <code>crm-prd</code>; os dois Postgres ficam na Cloud SQL <code>contabilizei-crm</code>. A API não consulta o BigQuery diretamente: ele só carrega o <code>painel_assessor</code> uma vez por dia, pelo <code>painel-sync</code>.</p>
   <h3>Regras de cliente</h3>
-  <div class="crits"><div class="crit"><h3>Plano</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> <span class="kind bq">painel</span> Básico, Avançado, Premium, Expert Essencial, Expert Pro e Multibenefícios, fixos no catálogo. A quantidade de cada um vem de <code>GET /criterios/plano/valores</code>, contada na base do painel.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> <span class="kind rest">crm-web</span> O CNPJ sai de <code>tickets.organization_cnpj</code>. Com ele, <code>GET /auth/atendimento/{cnpj}/dados-cliente</code> devolve o campo <code>plano</code> (ex.: "Expert Pro"), normalizado para <code>EXPERT_PRO</code>.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.plano</code></div></div></div><div class="crit"><h3>CNPJ</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind rest">crm-web</span> Digitado. <code>GET /criterios/cnpj/valores/{cnpj}</code> valida no crm-web (<code>dados-cliente</code>) e devolve a razão social, ou 404.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> <code>tickets.organization_cnpj</code>, a organização do ticket gravada pelo webhook do Zendesk.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.cnpj</code></div></div></div><div class="crit"><h3>Planilha de CNPJ</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind bq">painel</span> Upload em <code>POST /planilhas</code> (.xlsx/.xls). Cada CNPJ é conferido na base do painel; fora dela, volta como <code>nao_encontrado</code>. O arquivo não é guardado: a regra grava só o nome e os CNPJs aceitos.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> Igual ao CNPJ: compara <code>tickets.organization_cnpj</code> com a lista aceita.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.cnpj</code></div></div></div><div class="crit"><h3>Processo de abertura</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind rest">abertura</span> Digitado. <code>GET /criterios/processo/valores/{id}</code> chama <code>/auth/integracao/twilio/{id}/processo</code> na abertura e devolve o nome da empresa, ou 404.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> Tags do ticket em <code>tickets.tags</code>: <code>processo:N</code> ou <code>processo_id:N</code>, com id de até 19 dígitos. Ticket sem CNPJ e com processo é cliente em ativação.</div></div><div class="q"><span class="ql">Alcance</span><div> Fora da base: entra em <code>criteriosForaDaBase</code> e o total vem com <code>aproximado: true</code></div></div></div><div class="crit"><h3>Planilha de processo</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind rest">abertura</span> Upload em <code>POST /planilhas</code>; cada id é conferido na abertura, com limite de linhas.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> Igual ao processo: tags do ticket.</div></div><div class="q"><span class="ql">Alcance</span><div> Fora da base</div></div></div><div class="crit"><h3>Status da empresa</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Em ativação, Ativa, Em migração, Migrada e Inativa, fixos.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> <span class="kind db">tickets</span> Campo <code>status</code> do <code>dados-cliente</code> (Ativo → <code>ATIVA</code>, Inativo → <code>INATIVA</code>). <code>EM_ATIVACAO</code> quando o ticket só tem processo. "Em migração" e "Migrada" ainda não têm fonte e nunca casam.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> A base só tem ATIVA; qualquer outro status fica fora da base</div></div></div><div class="crit"><h3>Tipo de contrato</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> <span class="kind bq">painel</span> Abertura e Migração, fixos, com a quantidade contada na base.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo booleano <code>abertura</code> do <code>dados-cliente</code>: true → <code>ABERTURA</code>, false → <code>MIGRACAO</code>. O cliente em ativação conta como <code>ABERTURA</code>.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.abertura</code>, com <code>cliente_resumo.tipo_cadastro</code> de reserva (seção 3.1)</div></div></div><div class="crit"><h3>Ramo de atividade</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Comércio e Serviço, fixos.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo <code>ramoAtividade</code> do <code>dados-cliente</code>, uma lista: a empresa pode ter os dois.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.ramos_atividade</code>; fora da base enquanto a tabela estiver vazia (seção 3.1)</div></div></div><div class="crit"><h3>CNAE</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind bq">painel</span> <code>GET /criterios/cnae/valores</code>: os códigos de <code>dim_cnae_cliente</code>, com a quantidade de clientes de cada um.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> <span class="kind rest">notas-worker</span> O <code>dados-cliente</code> traz o <code>idEmpresa</code>; com ele, <code>GET /cnae-empresa/listar/{idEmpresa}</code> traz todos os CNAEs da empresa, com 7 dígitos.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_cnae_cliente.codigo_cnae</code></div></div></div><div class="crit"><h3>Natureza jurídica</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Lista fixa no front: código de 4 dígitos (ex.: 2062).</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo <code>naturezaJuridica</code> do <code>dados-cliente</code> ("206-2 Sociedade Empresária Limitada" → <code>2062</code>).</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.natureza_juridica</code> (enum da plataforma, ex.: <code>EMPRESA_LTDA</code> → <code>2062</code>), com <code>cliente_resumo.natureza_juridica</code> de reserva (seção 3.1)</div></div></div><div class="crit"><h3>Certificadora</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Só Certisign, a única habilitada hoje (validado com o Luiz Nascimento, que fechou com o Cigoline).</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> <code>GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor?cnpj=</code>, que repassa a resposta do serviço <code>contabilizei-certificados</code>. A chamada só acontece quando há mensagem para cliente no ar com esse critério, e roda em paralelo aos outros dados. <code>CERTISIGN</code> vale Certisign; qualquer outra resposta, inclusive o padrão "SOLUTI" de quem não tem certificado, vale "sem certificadora". Cache de 60 s.</div></div><div class="q"><span class="ql">Alcance</span><div> Fora da base</div></div></div><div class="crit"><h3>Regime tributário</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> <span class="kind bq">painel</span> Simples Nacional e Lucro Presumido, fixos, com a quantidade contada na base.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo <code>regimeTributario</code> do <code>dados-cliente</code>. <code>SIMPLES</code> vira <code>SIMPLES_NACIONAL</code>; MEI fica fora porque a Contabilizei não atende.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.regime_tributario</code>, com o mesmo mapeamento</div></div></div><div class="crit"><h3>Estado (UF)</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> <span class="kind bq">painel</span> As 27 UFs fixas no catálogo; a quantidade de cada uma vem de <code>GET /criterios/uf/valores</code>, contada na base.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo <code>codMuncipioIbge</code> do <code>dados-cliente</code> (município da empresa, 7 dígitos). A UF são os 2 primeiros dígitos, pela tabela IBGE (ex.: 41 → PR).</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.uf</code>; sem ela, os 2 primeiros dígitos do IBGE da <code>dim_empresa_plataforma</code></div></div></div><div class="crit"><h3>Cidade</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Lista de municípios no front; o valor é o código IBGE de 7 dígitos, e a API só valida o formato.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> O mesmo <code>codMuncipioIbge</code> do <code>dados-cliente</code>.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.cod_ibge_cidade</code>; fora da base enquanto a tabela estiver vazia (seção 3.1)</div></div></div></div>
+  <div class="crits"><div class="crit"><h3>Plano</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> <span class="kind bq">painel</span> Básico, Avançado, Premium, Expert Essencial, Expert Pro e Multibenefícios, fixos no catálogo. A quantidade de cada um vem de <code>GET /criterios/plano/valores</code>, contada na base do painel.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> <span class="kind rest">crm-web</span> O CNPJ sai de <code>tickets.organization_cnpj</code>. Com ele, <code>GET /auth/atendimento/{cnpj}/dados-cliente</code> devolve o campo <code>plano</code> (ex.: "Expert Pro"), normalizado para <code>EXPERT_PRO</code>.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.plano</code></div></div></div><div class="crit"><h3>CNPJ</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind rest">crm-web</span> Digitado. <code>GET /criterios/cnpj/valores/{cnpj}</code> valida no crm-web (<code>dados-cliente</code>) e devolve a razão social, ou 404.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> <code>tickets.organization_cnpj</code>, a organização do ticket gravada pelo webhook do Zendesk.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.cnpj</code></div></div></div><div class="crit"><h3>Planilha de CNPJ</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind bq">painel</span> Upload em <code>POST /planilhas</code> (.xlsx/.xls). Cada CNPJ é conferido na base do painel; fora dela, volta como <code>nao_encontrado</code>. O arquivo não é guardado: a regra grava só o nome e os CNPJs aceitos.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> Igual ao CNPJ: compara <code>tickets.organization_cnpj</code> com a lista aceita.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.cnpj</code></div></div></div><div class="crit"><h3>Processo de abertura</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind rest">abertura</span> Digitado. <code>GET /criterios/processo/valores/{id}</code> chama <code>/auth/integracao/twilio/{id}/processo</code> na abertura e devolve o nome da empresa, ou 404.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> Tags do ticket em <code>tickets.tags</code>: <code>processo:N</code> ou <code>processo_id:N</code>, com id de até 19 dígitos. Ticket sem CNPJ e com processo é cliente em ativação.</div></div><div class="q"><span class="ql">Alcance</span><div> Fora da base: entra em <code>criteriosForaDaBase</code> e o total vem com <code>aproximado: true</code></div></div></div><div class="crit"><h3>Planilha de processo</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind rest">abertura</span> Upload em <code>POST /planilhas</code>; cada id é conferido na abertura, com limite de linhas.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> Igual ao processo: tags do ticket.</div></div><div class="q"><span class="ql">Alcance</span><div> Fora da base</div></div></div><div class="crit"><h3>Status da empresa</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Em ativação, Ativa, Em migração, Migrada e Inativa, fixos.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> <span class="kind db">tickets</span> Campo <code>status</code> do <code>dados-cliente</code> (Ativo → <code>ATIVA</code>, Inativo → <code>INATIVA</code>). <code>EM_ATIVACAO</code> quando o ticket só tem processo. "Em migração" e "Migrada" ainda não têm fonte e nunca casam.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>ATIVA</code> para a <code>cliente_resumo</code> e <code>INATIVA</code> para a <code>dim_empresa_inativa</code> (ver Alcance, no fim). Em ativação, Em migração e Migrada ficam fora da base</div></div></div><div class="crit"><h3>Tipo de contrato</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> <span class="kind bq">painel</span> Abertura e Migração, fixos, com a quantidade contada na base.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo booleano <code>abertura</code> do <code>dados-cliente</code>: true → <code>ABERTURA</code>, false → <code>MIGRACAO</code>. O cliente em ativação conta como <code>ABERTURA</code>.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.abertura</code>, com <code>cliente_resumo.tipo_cadastro</code> de reserva (ver Alcance, no fim)</div></div></div><div class="crit"><h3>Ramo de atividade</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Comércio e Serviço, fixos.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo <code>ramoAtividade</code> do <code>dados-cliente</code>, uma lista: a empresa pode ter os dois.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.ramos_atividade</code>; fora da base enquanto a tabela estiver vazia (ver Alcance, no fim)</div></div></div><div class="crit"><h3>CNAE</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind bq">painel</span> <code>GET /criterios/cnae/valores</code>: os códigos de <code>dim_cnae_cliente</code>, com a quantidade de clientes de cada um.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> <span class="kind rest">notas-worker</span> O <code>dados-cliente</code> traz o <code>idEmpresa</code>; com ele, <code>GET /cnae-empresa/listar/{idEmpresa}</code> traz todos os CNAEs da empresa, com 7 dígitos.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_cnae_cliente.codigo_cnae</code></div></div></div><div class="crit"><h3>Natureza jurídica</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Lista fixa no front: código de 4 dígitos (ex.: 2062).</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo <code>naturezaJuridica</code> do <code>dados-cliente</code> ("206-2 Sociedade Empresária Limitada" → <code>2062</code>).</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.natureza_juridica</code> (enum da plataforma, ex.: <code>EMPRESA_LTDA</code> → <code>2062</code>), com <code>cliente_resumo.natureza_juridica</code> de reserva (ver Alcance, no fim)</div></div></div><div class="crit"><h3>Certificadora</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Certisign, Safeweb, Soluti, Valid, Outra e Sem certificado, fixos, com a quantidade contada na base.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">plataforma</span> Certificado digital do cadastro da plataforma (a <code>Configuracao</code> da empresa), pelo <code>BuscarCertificadoEmpresaService</code>: nome da AC e validade. Vigente casa pelo nome da AC (Certisign, Safeweb, Soluti, Valid; as demais são Outra); vencido ou sem certificado é Sem certificado. A chamada só acontece quando há mensagem para cliente no ar com esse critério, com cache de 60 s.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.certificadora</code> e <code>validade_certificado</code> (ver Alcance, no fim)</div></div></div><div class="crit"><h3>Regime tributário</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> <span class="kind bq">painel</span> Simples Nacional e Lucro Presumido, fixos, com a quantidade contada na base.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo <code>regimeTributario</code> do <code>dados-cliente</code>. <code>SIMPLES</code> vira <code>SIMPLES_NACIONAL</code>; MEI fica fora porque a Contabilizei não atende.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.regime_tributario</code>, com o mesmo mapeamento</div></div></div><div class="crit"><h3>Estado (UF)</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> <span class="kind bq">painel</span> As 27 UFs fixas no catálogo; a quantidade de cada uma vem de <code>GET /criterios/uf/valores</code>, contada na base.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> Campo <code>codMuncipioIbge</code> do <code>dados-cliente</code> (município da empresa, 7 dígitos). A UF são os 2 primeiros dígitos, pela tabela IBGE (ex.: 41 → PR).</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>cliente_resumo.uf</code>; sem ela, os 2 primeiros dígitos do IBGE da <code>dim_empresa_plataforma</code></div></div></div><div class="crit"><h3>Cidade</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind fx">fixo</span> Lista de municípios no front; o valor é o código IBGE de 7 dígitos, e a API só valida o formato.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind rest">crm-web</span> O mesmo <code>codMuncipioIbge</code> do <code>dados-cliente</code>.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.cod_ibge_cidade</code>; fora da base enquanto a tabela estiver vazia (ver Alcance, no fim)</div></div></div></div>
   <h3>Regras de atendente</h3>
   <div class="crits"><div class="crit"><h3>Grupo de atendimento</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind zd">Zendesk</span> <code>GET /criterios/grupo_atendimento/valores</code>: grupos ativos (<code>api/v2/groups</code>), com o número de guardiões de cada um (<code>api/v2/group_memberships</code>). Cache de 10 min.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> <span class="kind zd">Zendesk</span> O guardião é <code>tickets.assignee_id</code>; os grupos dele vêm de <code>api/v2/users/{id}/group_memberships</code>, com cache de 60 s.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind zd">Zendesk</span> Agentes ativos e os grupos de cada um, paginados por cursor</div></div></div><div class="crit"><h3>Guardião (individual)</h3><div class="q"><span class="ql">Opções na tela</span><div><span class="kind zd">Zendesk</span> <code>GET /criterios/guardiao/valores?busca=</code>: agentes ativos (<code>api/v2/users</code>, paginados por cursor), com busca sem acento.</div></div><div class="q"><span class="ql">Consulta do ticket</span><div><span class="kind db">tickets</span> <span class="kind zd">Zendesk</span> <code>tickets.assignee_id</code>. Se quem consulta não é esse assignee e não tem papel, a API confere o assignee atual em <code>api/v2/tickets/{id}.json</code> antes de responder 403, porque o webhook pode estar atrasado.</div></div><div class="q"><span class="ql">Alcance</span><div><span class="kind zd">Zendesk</span> Agentes ativos</div></div></div></div>
   <p class="note">Falha em um serviço afeta só a lista que depende dele, que volta vazia com <code>aviso</code> e <code>servico</code>. A API responde 502 só quando todas as listas pedidas falham. "Fora da base" quer dizer que o alcance não consegue contar esse critério: ele entra em <code>criteriosForaDaBase</code> e o total vem com <code>aproximado: true</code>. O papel (Publicador ou Leitor) também vem dos grupos do Zendesk: Editor = Publicador.</p>
 </section>
 
-<section>
-  <div class="sec-head"><div class="eyebrow">3.1 · Alcance (como ficou implementado, 02/12)</div><h2>De onde o alcance conta cada regra</h2></div>
-  <p>O <code>POST /alcance</code> usa o mesmo motor da consulta, mas não chama o crm-web cliente a cliente: são cerca de 178 mil clientes ativos por cálculo, com debounce de 300 ms. Ele conta sobre uma <b>cópia diária da base no Postgres do painel-assessor</b>, que o <code>painel-sync</code> traz do BigQuery. Os cartões abaixo dizem, para cada critério, a <b>tabela</b> lida, a <b>origem</b> dela no BigQuery e <b>como conta</b>.</p>
-  <div class="flow">
-    <div class="box"><h3>1. BigQuery</h3><span>Matriz do painel, <code>cnae_empresas</code> e <code>dw_contabilizeiapp.Empresa</code>.</span></div>
-    <div class="arrow" aria-hidden="true">→</div>
-    <div class="box"><h3>2. painel-sync</h3><span>Grupo <code>diario</code>, chamado a cada 30 min pelo cronjob; recarrega a tabela quando a origem mudou e ficou parada 1h. Só clientes ativos da matriz.</span></div>
-    <div class="arrow" aria-hidden="true">→</div>
-    <div class="box"><h3>3. painel_assessor</h3><span><code>cliente_resumo</code> + <code>dim_cnae_cliente</code> + <code>dim_empresa_plataforma</code>, juntas pelo CNPJ.</span></div>
-    <div class="arrow" aria-hidden="true">→</div>
-    <div class="box core"><h3>4. Base em memória</h3><span><code>BasesService</code>, cache de 10 min por instância; o motor conta por regra e no total.</span></div>
-  </div>
-  <div class="callout">
-    <p><strong>Cidade e ramo dependem de uma flag.</strong> A carga da <code>dim_empresa_plataforma</code> (MRs !283 e !284, no master desde 02/12) só roda com <code>APP_MODULES_PAINEL_SYNC_DIM_EMPRESA_PLATAFORMA="true"</code> no configmap do <code>atz-worker-painel-sync</code>, desligada em todos os ambientes. Enquanto a tabela não existir ou estiver vazia, a API faz a base sem ela e mantém cidade e ramo em <code>criteriosForaDaBase</code>. Para ligar: rodar o <code>painel-assessor-migrations-&lt;env&gt;</code>, ligar a flag e reiniciar o worker; em até 10 min depois da primeira carga, os dois passam a contar, sem deploy.</p>
-  </div>
-  <h3>Regras de cliente</h3>
-  <div class="crits"><div class="crit"><h3>Plano</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>cliente_resumo.plano</code></div></div><div class="q"><span class="ql">Origem</span><div><code>tb_matriz_clientes_painel_assessor</code> (matriz do painel, time de dados)</div></div><div class="q"><span class="ql">Como conta</span><div>Normalizado como na consulta ("Premium" → <code>PREMIUM</code>).</div></div></div><div class="crit"><h3>CNPJ e planilha de CNPJ</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>cliente_resumo.cnpj</code></div></div><div class="q"><span class="ql">Origem</span><div><code>tb_matriz_clientes_painel_assessor</code> (matriz do painel, time de dados)</div></div><div class="q"><span class="ql">Como conta</span><div>Só dígitos. Os aceitos da planilha também são conferidos nesta base.</div></div></div><div class="crit"><h3>Processo e planilha de processo</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind fx">fora da base</span> —</div></div><div class="q"><span class="ql">Origem</span><div>Não há base em lote: na consulta, vem das tags do ticket e da abertura.</div></div><div class="q"><span class="ql">Como conta</span><div>Entra em <code>criteriosForaDaBase</code>.</div></div></div><div class="crit"><h3>Status da empresa</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> escopo da base</div></div><div class="q"><span class="ql">Origem</span><div><code>tb_matriz_clientes_painel_assessor</code> (matriz do painel, time de dados), só <code>status_atual = 'ATIVO'</code></div></div><div class="q"><span class="ql">Como conta</span><div>Todo cliente da base é <code>ATIVA</code>. Selecionar outro status deixa o critério fora da base.</div></div></div><div class="crit"><h3>Tipo de contrato</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.abertura</code>; reserva <code>cliente_resumo.tipo_cadastro</code></div></div><div class="q"><span class="ql">Origem</span><div><code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma), campo <code>abertura</code></div></div><div class="q"><span class="ql">Como conta</span><div>true → <code>ABERTURA</code>, false → <code>MIGRACAO</code>, o mesmo campo do crm-web.</div></div></div><div class="crit"><h3>Ramo de atividade</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.ramos_atividade</code></div></div><div class="q"><span class="ql">Origem</span><div><code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma), campo <code>ramosAtividade</code></div></div><div class="q"><span class="ql">Como conta</span><div>Texto <code>COMERCIO,SERVICO</code> virando lista. <b>Tabela vazia ou sem migration: fora da base.</b></div></div></div><div class="crit"><h3>CNAE</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_cnae_cliente.codigo_cnae</code></div></div><div class="q"><span class="ql">Origem</span><div><code>operacao_cliente.cnae_empresas</code> (origem direta em prd), só CNAE ativo</div></div><div class="q"><span class="ql">Como conta</span><div>Todos os CNAEs do cliente, 7 dígitos.</div></div></div><div class="crit"><h3>Natureza jurídica</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.natureza_juridica</code>; reserva <code>cliente_resumo.natureza_juridica</code></div></div><div class="q"><span class="ql">Origem</span><div><code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma), campo <code>naturezaJuridica</code></div></div><div class="q"><span class="ql">Como conta</span><div>Enum da plataforma para o código (<code>EMPRESA_LTDA</code> → <code>2062</code>).</div></div></div><div class="crit"><h3>Certificadora</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind fx">fora da base</span> —</div></div><div class="q"><span class="ql">Origem</span><div>Hoje não lida em lote. Em estudo: <code>dw_contabilizeiapp.Configuracao.metaDados_certificadora</code>.</div></div><div class="q"><span class="ql">Como conta</span><div>Entra em <code>criteriosForaDaBase</code>.</div></div></div><div class="crit"><h3>Regime tributário</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>cliente_resumo.regime_tributario</code></div></div><div class="q"><span class="ql">Origem</span><div><code>tb_matriz_clientes_painel_assessor</code> (matriz do painel, time de dados)</div></div><div class="q"><span class="ql">Como conta</span><div><code>SIMPLES</code> → <code>SIMPLES_NACIONAL</code>, como na consulta.</div></div></div><div class="crit"><h3>Estado (UF)</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>cliente_resumo.uf</code>; reserva IBGE da <code>dim_empresa_plataforma</code></div></div><div class="q"><span class="ql">Origem</span><div><code>tb_matriz_clientes_painel_assessor</code> (matriz do painel, time de dados) e <code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma)</div></div><div class="q"><span class="ql">Como conta</span><div>UF inválida ou vazia sai dos 2 primeiros dígitos do IBGE.</div></div></div><div class="crit"><h3>Cidade</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.cod_ibge_cidade</code></div></div><div class="q"><span class="ql">Origem</span><div><code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma), campo <code>enderecoEmpresa_codIbge</code></div></div><div class="q"><span class="ql">Como conta</span><div>Código IBGE de 7 dígitos, o mesmo da consulta. <b>Tabela vazia ou sem migration: fora da base.</b></div></div></div></div>
-  <h3>Regras de atendente</h3>
-  <div class="crits"><div class="crit"><h3>Grupo de atendimento</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind zd">Zendesk</span> sem tabela</div></div><div class="q"><span class="ql">Origem</span><div><code>api/v2/users</code> (ativos) e <code>api/v2/group_memberships</code>, paginados por cursor</div></div><div class="q"><span class="ql">Como conta</span><div>Guardiões ativos e os grupos de cada um. Cache de 10 min.</div></div></div><div class="crit"><h3>Guardião (individual)</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind zd">Zendesk</span> sem tabela</div></div><div class="q"><span class="ql">Origem</span><div><code>api/v2/users</code>, só ativos e não suspensos</div></div><div class="q"><span class="ql">Como conta</span><div>Conta e devolve os nomes de quem recebe.</div></div></div></div>
-  <p class="note">Critério fora da base entra em <code>criteriosForaDaBase</code>: o front mostra "X não entra na contagem" e não aplica a RN14, porque o total vira um piso. Com <b>"não é"</b> vale o contrário: o dado ausente casa com todos, e o número é um teto. Falha ao ler o painel-assessor devolve 502 (<code>falha_servico_consumido</code>, serviço <code>painel-assessor</code>).</p>
-</section>
+
 
 <section>
   <div class="sec-head"><div class="eyebrow">4 · Persistência</div><h2>Regras em JSONB, na própria mensagem</h2></div>
@@ -276,25 +267,15 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
       <tr><td class="mono">GET /criterios/:id/valores</td><td>Opções dos seletores que vêm de dados (grupos, guardiões, CNAE, cidades, clientes por plano)</td><td><span class="tag q">Leitor+</span></td></tr>
       <tr><td class="mono">GET /criterios/:id/valores/:valor</td><td>Validar CNPJ ou processo digitado e trazer o nome</td><td><span class="tag q">Leitor+</span></td></tr>
       <tr><td class="mono">POST /planilhas</td><td>Ler a planilha e devolver aceitos e recusados</td><td><span class="tag a">Publicador</span></td></tr>
-      <tr><td class="mono">POST /alcance</td><td>Contar quem recebe, por regra e no total</td><td><span class="tag q">Leitor+</span></td></tr>
+      <tr><td class="mono">POST /alcance</td><td>Contar quem recebe, por regra e no total <span class="tag n">Desativado</span></td><td><span class="tag q">Leitor+</span></td></tr>
     </tbody>
   </table></div>
   <p class="note">Prefixo <code>/zendeskapps/warnings-and-messages</code>. Os comportamentos vêm da especificação; os caminhos são proposta e serão combinados com o PRD-179460 (front). A lista dos 16 critérios fica fixa no front.</p>
 </section>
 
 <section>
-  <div class="sec-head"><div class="eyebrow">6 · Alcance e planilha</div><h2>Como funcionam na tela de cadastro</h2></div>
-  <div class="two">
-    <div class="box">
-      <h3>Alcance</h3>
-      <ul class="plain">
-        <li>A cada mudança nas regras, o front chama <code>POST /alcance</code> (debounce de ~300 ms).</li>
-        <li>A tela mostra "alcança 31 clientes" por regra, o total sem repetir e, para Atendente, os nomes dos guardiões.</li>
-        <li>Total 0: quadro "Ninguém recebe esta mensagem" e o Salvar barra (RN14).</li>
-        <li>O servidor conta sobre um retrato da base de clientes (atualizado por rotina), com o mesmo motor da consulta. Nada é gravado.</li>
-      </ul>
-    </div>
-    <div class="box">
+  <div class="sec-head"><div class="eyebrow">6 · Planilha</div><h2>Como funciona na tela de cadastro</h2></div>
+  <div class="box">
       <h3>Planilha</h3>
       <ul class="plain">
         <li>O XLS/XLSX vai para <code>POST /planilhas</code>, é lido e descartado. <b>Não fica em bucket.</b></li>
@@ -303,44 +284,363 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
         <li>No Salvar, só o nome do arquivo e os aceitos entram na regra.</li>
       </ul>
     </div>
-  </div>
 </section>
 
-<section>
-  <div class="sec-head"><div class="eyebrow">7 · Entrega</div><h2>Sequência de MRs</h2></div>
+
+
+<section id="observacao">
+  <div class="sec-head"><div class="eyebrow">Observação (atualizada em 04/12)</div><h2>Pontos de atenção e o que ainda falta entregar</h2></div>
+  <div class="callout"><p><strong>O alcance está desativado (04/12).</strong> As pendências dele ficam no último tópico, Alcance. Este quadro traz só o que é da consulta por ticket e da API em geral.</p></div>
+  <h3>O que difere do épico (PRD-164638) ou ainda falta</h3>
+  <table>
+    <thead><tr><th>Tema</th><th>O que acontece hoje</th><th>Exemplo</th><th>O que falta decidir</th></tr></thead>
+    <tbody>
+      <tr><td>Status "Em migração" e "Migrada"</td><td>A tela oferece essas duas opções no critério Status da empresa, mas o sistema não tem de onde tirar essa informação do cliente. Na consulta do ticket elas nunca casam.</td><td>Uma mensagem com "Status é Migrada" nunca aparece para ninguém.</td><td>Onde fica o card de migração no SOCI e qual status dele quer dizer "finalizado" (pergunta feita ao relator), ou tirar as duas opções da tela até a fonte existir.</td></tr>
+    </tbody>
+  </table>
+  <h3>Status "Em migração" e "Migrada": o que já foi validado (04/12)</h3>
+  <p>O relator explicou que o tipo de entrada da empresa está numa tag do ticket e que, quando a migração (ou o cadastro) termina, o card do SOCI no Jira é finalizado. Conferimos as duas partes em prd, só leitura:</p>
+  <table>
+    <thead><tr><th>Fonte</th><th>O que diz</th><th>Serve para separar Em migração de Migrada?</th></tr></thead>
+    <tbody>
+      <tr><td>Tags do ticket <code>migração_empresa</code> e <code>abertura_empresa</code></td><td>Colocadas por um único gatilho do Zendesk em quase todo ticket de cliente (135 mil e 584 mil tickets em 90 dias). Não existe a tag <code>cadastro_empresa</code>: o par de <code>migração_empresa</code> é <code>abertura_empresa</code>. Numa amostra de 300 tickets, a tag bateu 100% com o campo <code>abertura</code> da empresa, e 140 dos 150 tickets com <code>migração_empresa</code> eram de empresa já ativa.</td><td><strong>Não.</strong> A tag diz <em>como a empresa entrou</em> e não muda quando a migração termina. É a mesma informação do critério Tipo de contrato (Abertura ou Migração), que já existe.</td></tr>
+      <tr><td>Status do card do SOCI (<code>jiraStatus</code> do crm-web)</td><td>O crm-web já devolve o status do card, mas só para empresa de <strong>abertura</strong>: para migração ele volta vazio (<code>identificarJiraStatus</code>, no <code>BuscarDadosGeralWhatsAppBotFacade</code>).</td><td><strong>Sim, seria a fonte certa</strong>, mas hoje não chega para empresa de migração.</td></tr>
+      <tr><td>Campo <code>processoMigracaoPendente</code> da plataforma</td><td>Candidato levantado antes, ainda não validado.</td><td>Talvez para Em migração; não diz nada sobre Migrada.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><p><strong>Caminhos possíveis.</strong> <b>A (recomendado):</b> tirar Em migração e Migrada do critério Status até existir a fonte; custo baixo (catálogo da API e front) e acaba com regras que nunca casam. <b>B:</b> ler o status do card de migração do SOCI (pelo crm-web ou outra fonte) e montar os dois status a partir dele: Em migração = tipo de entrada migração com card aberto; Migrada = card finalizado. Custo médio a alto (estimativa), depende de o relator dizer onde fica o card e qual status é "finalizado", e acrescenta uma chamada na consulta do ticket.</p></div>
+  <p class="note">Também confirmado pelo relator em 04/12: cliente em ativação (sem CNPJ) com regra "não é" entra na mensagem, porque a busca usa só os dados que a empresa tem; com "é" ela fica de fora. É o comportamento esperado e saiu deste quadro.</p>
+  <p class="note">Já entregue: os 7 MRs do plano (modelo, motor, consulta por ticket, cadastro, listagem, valores e planilha, base e alcance), entre 27 e 30/11; a base do alcance com cidade, ramo, natureza e abertura (02/12); a certificadora com a certificadora real do cliente, na consulta e no alcance (03/12); e as inativas no alcance (03/12, em dev). O alcance foi desativado no front em 04/12 (zendeskapp-warnings-and-messages!30, parâmetro <code>alcanceHabilitado</code>). Este quadro cobre as regras de negócio e a API; as telas foram validadas nos E2E do front (PRD-180244).</p>
+</section>
+
+<section id="alcance">
+  <div class="sec-head"><div class="eyebrow">7 · Alcance · desativado em 04/12</div><h2>Quantos clientes ou guardiões recebem a mensagem <span class="tag n">Desativado</span></h2></div>
+  <details class="alc">
+    <summary><span class="sum-t"><b>O alcance está desativado desde 04/12.</b><small>O front não chama mais o <code>POST /alcance</code> (parâmetro <code>alcanceHabilitado</code> desligado; zendeskapp-warnings-and-messages!30). Clique para ver as pendências, como aparecia na tela, de onde conta cada regra e como a contagem funciona.</small></span></summary>
+    <div class="alc-body">
+      <h3 class="sub">Situação e pendências</h3>
+<div class="callout warn">
+    <p><strong>Desativado em 04/12.</strong> O app não calcula nem mostra mais o alcance (<a href="https://gitlab.com/ctbz/atendimento/geral/zendeskapp-warnings-and-messages/-/merge_requests/30">!30</a>, em dev desde 04/12). Para religar, basta marcar "Mostrar o alcance" na instalação do app (Admin Center &gt; Apps), sem deploy. O código da API continua lá. Antes de religar, resolver o que está abaixo.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Situação</th><th>O quê</th><th>Exemplo</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag n">Erro a corrigir</span></td><td>"Status não é Ativa" mostra um número como se fosse exato, mas deixa de fora Em ativação, Em migração e Migrada, que não têm dado. Devia avisar que é parcial.</td><td>Mostra "131 mil" sem dizer que faltam os outros status.</td></tr>
+      <tr><td><span class="tag n">Erro a corrigir</span></td><td>Com "não é", quem não tem o dado entra na conta. O número pode ficar maior que o real, mas a tela diz que é "pelo menos".</td><td>"Plano não é Premium" conta todas as inativas, que não têm plano.</td></tr>
+      <tr><td><span class="tag q">Falta subir em prd</span></td><td>As inativas ainda não estão em prd: falta a migration do painel e o deploy do atendimento-zendesk!289.</td><td>—</td></tr>
+      <tr><td><span class="tag q">Falta decidir</span></td><td>Com as inativas, regra que não fala de status passa a contar empresas inativas também. Muda o número das mensagens já cadastradas.</td><td>"UF é SP" passa a somar as empresas inativas de SP.</td></tr>
+      <tr><td><span class="tag q">Falta decidir</span></td><td>RN14 (a mensagem precisa ter pelo menos 1 destinatário). Desligada junto com o alcance; ao religar, decidir se volta a travar o salvar.</td><td>Hoje dá para salvar uma mensagem para um grupo sem ninguém.</td></tr>
+      <tr><td><span class="tag c">Limite conhecido</span></td><td>Dados que a base do alcance não tem: processo e planilha de processo; status Em ativação, Em migração e Migrada; plano, CNAE e certificadora das inativas. A tela avisa que a conta é parcial.</td><td>Regra com "Processo é 123" mostra "contagem parcial".</td></tr>
+    </tbody>
+  </table></div>
+      <h3 class="sub">Como aparecia na tela de cadastro</h3>
+      <ul class="plain">
+        <li>A cada mudança nas regras, o front chama <code>POST /alcance</code> (debounce de ~300 ms).</li>
+        <li>A tela mostra "alcança 31 clientes" por regra, o total sem repetir e, para Atendente, os nomes dos guardiões.</li>
+        <li>Total 0: quadro "Ninguém recebe esta mensagem" e o Salvar barra (RN14).</li>
+        <li>O servidor conta sobre um retrato da base de clientes (atualizado por rotina), com o mesmo motor da consulta. Nada é gravado.</li>
+      </ul>
+      <h3 class="sub">De onde o alcance conta cada regra (como ficou implementado, 03/12)</h3>
+
+  <p>O <code>POST /alcance</code> usa o mesmo motor da consulta, mas não chama o crm-web cliente a cliente: são cerca de 178 mil clientes ativos por cálculo, com debounce de 300 ms. Ele conta sobre uma <b>cópia diária da base no Postgres do painel-assessor</b>, que o <code>painel-sync</code> traz do BigQuery. Os cartões abaixo dizem, para cada critério, a <b>tabela</b> lida, a <b>origem</b> dela no BigQuery e <b>como conta</b>.</p>
+  <div class="flow">
+    <div class="box"><h3>1. BigQuery</h3><span>Matriz do painel, <code>cnae_empresas</code> e <code>dw_contabilizeiapp.Empresa</code>.</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box"><h3>2. painel-sync</h3><span>Grupo <code>diario</code>, chamado a cada 30 min pelo cronjob; recarrega a tabela quando a origem mudou e ficou parada 1h. As ativas vêm da matriz; as inativas, da <code>Empresa</code>, numa carga à parte.</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box"><h3>3. painel_assessor</h3><span>Ativas: <code>cliente_resumo</code> + <code>dim_cnae_cliente</code> + <code>dim_empresa_plataforma</code>, juntas pelo CNPJ. Inativas: <code>dim_empresa_inativa</code>, somada por <code>UNION ALL</code> sem os CNPJs que já estão na <code>cliente_resumo</code>.</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box core"><h3>4. Base em memória</h3><span><code>BasesService</code>, cache de 10 min por instância; o motor conta por regra e no total.</span></div>
+  </div>
+  <div class="callout">
+    <p><strong>Cada tabela da base tem a sua flag.</strong> As três ficam no master; sem a tabela, ou com ela vazia, a API monta a base sem ela e mantém os critérios dela em <code>criteriosForaDaBase</code>.</p><ul><li><b>Cidade, ramo, natureza e abertura:</b> <code>dim_empresa_plataforma</code>, carga ligada por <code>APP_MODULES_PAINEL_SYNC_DIM_EMPRESA_PLATAFORMA</code> no <code>atz-worker-painel-sync</code>, ligada em dev e prd.</li><li><b>Certificadora:</b> colunas <code>certificadora</code> e <code>validade_certificado</code> da mesma tabela, lidas da <code>Configuracao</code>; migradas e carregadas em dev em 03/12.</li><li><b>Inativas:</b> duas flags. A carga da <code>dim_empresa_inativa</code> é <code>APP_MODULES_PAINEL_SYNC_DIM_EMPRESA_INATIVA</code> (worker, k8s-configmap!471) e a leitura no alcance é <code>APP_MODULES_WARNINGS_AND_MESSAGES_ALCANCE_INATIVAS</code> (atendimento-zendesk, k8s-configmap!472, lida na subida do pod). As inativas só contam com a leitura ligada e a tabela carregada; o rollback da contagem é desligar a leitura e reiniciar o pod. Ligadas em dev e prd nos configmaps em 03/12; em prd falta a migration e o deploy do atendimento-zendesk!289.</li></ul>
+  </div>
+  <h3>Regras de cliente</h3>
+  <div class="crits"><div class="crit"><h3>Plano</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>cliente_resumo.plano</code></div></div><div class="q"><span class="ql">Origem</span><div><code>tb_matriz_clientes_painel_assessor</code> (matriz do painel, time de dados)</div></div><div class="q"><span class="ql">Como conta</span><div>Normalizado como na consulta ("Premium" → <code>PREMIUM</code>).</div></div></div><div class="crit"><h3>CNPJ e planilha de CNPJ</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>cliente_resumo.cnpj</code></div></div><div class="q"><span class="ql">Origem</span><div><code>tb_matriz_clientes_painel_assessor</code> (matriz do painel, time de dados)</div></div><div class="q"><span class="ql">Como conta</span><div>Só dígitos. Os aceitos da planilha também são conferidos nesta base.</div></div></div><div class="crit"><h3>Processo e planilha de processo</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind fx">fora da base</span> —</div></div><div class="q"><span class="ql">Origem</span><div>Não há base em lote: na consulta, vem das tags do ticket e da abertura.</div></div><div class="q"><span class="ql">Como conta</span><div>Entra em <code>criteriosForaDaBase</code>.</div></div></div><div class="crit"><h3>Status da empresa</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> tabela de onde vem a linha: <code>cliente_resumo</code> ou <code>dim_empresa_inativa</code></div></div><div class="q"><span class="ql">Origem</span><div>Matriz do painel (só <code>status_atual = 'ATIVO'</code>) e <code>dw_contabilizeiapp.Empresa</code> com <code>status = 'INATIVO'</code> (mesma escolha de linha da <code>dim_empresa_plataforma</code>: o CNPJ que ainda tem empresa ATIVO não entra)</div></div><div class="q"><span class="ql">Como conta</span><div><code>ATIVA</code> ou <code>INATIVA</code> por linha (131.147 inativas em dev, 03/12). Em ativação, Em migração e Migrada ficam fora da base; sem as inativas, Inativa também.</div></div></div><div class="crit"><h3>Tipo de contrato</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.abertura</code>; reserva <code>cliente_resumo.tipo_cadastro</code></div></div><div class="q"><span class="ql">Origem</span><div><code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma), campo <code>abertura</code></div></div><div class="q"><span class="ql">Como conta</span><div>true → <code>ABERTURA</code>, false → <code>MIGRACAO</code>, o mesmo campo do crm-web.</div></div></div><div class="crit"><h3>Ramo de atividade</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.ramos_atividade</code></div></div><div class="q"><span class="ql">Origem</span><div><code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma), campo <code>ramosAtividade</code></div></div><div class="q"><span class="ql">Como conta</span><div>Texto <code>COMERCIO,SERVICO</code> virando lista. <b>Tabela vazia ou sem migration: fora da base.</b></div></div></div><div class="crit"><h3>CNAE</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_cnae_cliente.codigo_cnae</code></div></div><div class="q"><span class="ql">Origem</span><div><code>operacao_cliente.cnae_empresas</code> (origem direta em prd), só CNAE ativo</div></div><div class="q"><span class="ql">Como conta</span><div>Todos os CNAEs do cliente, 7 dígitos.</div></div></div><div class="crit"><h3>Natureza jurídica</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.natureza_juridica</code>; reserva <code>cliente_resumo.natureza_juridica</code></div></div><div class="q"><span class="ql">Origem</span><div><code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma), campo <code>naturezaJuridica</code></div></div><div class="q"><span class="ql">Como conta</span><div>Enum da plataforma para o código (<code>EMPRESA_LTDA</code> → <code>2062</code>).</div></div></div><div class="crit"><h3>Certificadora</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.certificadora</code> e <code>validade_certificado</code></div></div><div class="q"><span class="ql">Origem</span><div><code>dw_contabilizeiapp.Configuracao</code> (a de menor id por empresa, a mesma que a plataforma lê)</div></div><div class="q"><span class="ql">Como conta</span><div>Mesma regra da consulta (AC vigente pelo nome, vencido = Sem certificado). Sem as colunas carregadas, fora da base.</div></div></div><div class="crit"><h3>Regime tributário</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>cliente_resumo.regime_tributario</code></div></div><div class="q"><span class="ql">Origem</span><div><code>tb_matriz_clientes_painel_assessor</code> (matriz do painel, time de dados)</div></div><div class="q"><span class="ql">Como conta</span><div><code>SIMPLES</code> → <code>SIMPLES_NACIONAL</code>, como na consulta.</div></div></div><div class="crit"><h3>Estado (UF)</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>cliente_resumo.uf</code>; reserva IBGE da <code>dim_empresa_plataforma</code></div></div><div class="q"><span class="ql">Origem</span><div><code>tb_matriz_clientes_painel_assessor</code> (matriz do painel, time de dados) e <code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma)</div></div><div class="q"><span class="ql">Como conta</span><div>UF inválida ou vazia sai dos 2 primeiros dígitos do IBGE.</div></div></div><div class="crit"><h3>Cidade</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind bq">painel</span> <code>dim_empresa_plataforma.cod_ibge_cidade</code></div></div><div class="q"><span class="ql">Origem</span><div><code>dw_contabilizeiapp.Empresa</code> (cópia do cadastro da plataforma), campo <code>enderecoEmpresa_codIbge</code></div></div><div class="q"><span class="ql">Como conta</span><div>Código IBGE de 7 dígitos, o mesmo da consulta. <b>Tabela vazia ou sem migration: fora da base.</b></div></div></div></div>
+  <h3>Regras de atendente</h3>
+  <div class="crits"><div class="crit"><h3>Grupo de atendimento</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind zd">Zendesk</span> sem tabela</div></div><div class="q"><span class="ql">Origem</span><div><code>api/v2/users</code> (ativos) e <code>api/v2/group_memberships</code>, paginados por cursor</div></div><div class="q"><span class="ql">Como conta</span><div>Guardiões ativos e os grupos de cada um. Cache de 10 min.</div></div></div><div class="crit"><h3>Guardião (individual)</h3><div class="q"><span class="ql">Tabela</span><div><span class="kind zd">Zendesk</span> sem tabela</div></div><div class="q"><span class="ql">Origem</span><div><code>api/v2/users</code>, só ativos e não suspensos</div></div><div class="q"><span class="ql">Como conta</span><div>Conta e devolve os nomes de quem recebe.</div></div></div></div>
+  <p class="note">Critério fora da base entra em <code>criteriosForaDaBase</code>: o front mostra "X não entra na contagem" e não aplica a RN14, porque o total vira um piso. Com <b>"não é"</b> vale o contrário: o dado ausente casa com todos, e o número é um teto. Falha ao ler o painel-assessor devolve 502 (<code>falha_servico_consumido</code>, serviço <code>painel-assessor</code>).</p>
+  <p class="note"><b>Inativas não têm plano, CNAE nem certificado.</b> Com elas na base, <code>plano</code>, <code>cnae</code> e <code>certificadora</code> entram em <code>criteriosForaDaBase</code> sempre que a regra deixa as inativas passar: regra sem critério de Status da empresa ou que admite Inativa por ele. Uma regra só com "Plano é Premium" passa a mostrar contagem parcial, embora o número continue o das ativas.</p>
+      <h3 class="sub">Como o alcance conta, com as inativas (03/12)</h3>
+<style>
+  .bp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;display:flex;flex-direction:column;gap:10px}
+  .bp svg{width:100%;height:auto;display:block;color:var(--fg)}
+  .bp figcaption{font-size:13px;color:var(--muted)}
+  .tl{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+  .tl-col{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;min-width:160px}
+  .tl-col.res{border-color:var(--accent);background:var(--accent-soft)}
+  .tl-h{display:flex;flex-direction:column;gap:2px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+  .tl-h small{font-size:11.5px;color:var(--muted);font-weight:600}
+  .tl-h b{font-family:var(--font-display);font-size:14px}
+  .tl-h .n{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--accent)}
+  .emp{font-size:12.5px;border-radius:6px;padding:4px 8px;background:var(--surface-2);display:flex;justify-content:space-between;gap:6px}
+  .emp.in{background:var(--ok-soft);color:var(--ok);font-weight:600}
+  .emp.out{background:transparent;border:1px dashed var(--bad);color:var(--bad);text-decoration:line-through}
+  .emp.inat{box-shadow:inset 3px 0 0 var(--warn)}
+  .emp.dup{background:var(--warn-soft);color:var(--warn);font-weight:600}
+  .emp i{font-style:normal;font-size:11px;opacity:.85;text-decoration:none}
+  </style>
+  <p>O <code>POST /alcance</code> não busca empresas por regra nem apaga nada: a base inteira, com empresas ativas e inativas, já está na memória do pod (cópia do painel-assessor, cache de 10 min), e a rota só <b>filtra e conta</b>. O fluxo já inclui a demanda das inativas (<code>dim_empresa_inativa</code>, PRD-180857), no master desde 03/12 e ligada pelas flags descritas em "De onde o alcance conta cada regra". Cada regra é testada contra todas as empresas; dentro da regra, os critérios são testados na ordem da tela e a empresa cai no primeiro que falha (E). No total, a empresa conta uma vez só, na primeira regra que casar (OU).</p>
   <ol class="steps">
-    <li><div><b>Modelo e repositório</b> <span>· tabelas, transação, versão, histórico</span></div></li>
-    <li><div><b>Motor de regras</b> <span>· schema das regras, 16 critérios, testes</span></div></li>
-    <li class="hl"><div><b>Consulta por ticket</b> <span>· a rota principal com os clients prontos (crm-web, Zendesk), testável com seed em dev</span></div></li>
-    <li><div><b>Cadastro, status e histórico</b> <span>· papéis, Markdown restrito, telemetria</span></div></li>
-    <li><div><b>Listagem com filtros</b></div></li>
-    <li><div><b>Valores dos critérios e planilha</b></div></li>
-    <li><div><b>Base de clientes e alcance</b> <span>· manifest no painel-sync (BigQuery → tabela do domínio), rota /alcance</span></div></li>
+    <li><div><b>Carrega a base</b> <span>· <code>BasesService.base()</code>: uma query no <code>painel_assessor</code> que junta as ativas (<code>cliente_resumo</code> + JOINs) e as inativas (<code>dim_empresa_inativa</code>), ~307 mil linhas com o status em cada uma, só na primeira chamada ou quando o cache de 10 min do pod vence. Cada linha vira um <code>ContextoCliente</code>.</span></div></li>
+    <li><div><b>Valida cada regra sozinha</b> <span>· <code>validarRegras</code>: regra incompleta volta <code>null</code> em <code>porRegra</code> e não impede a contagem das outras.</span></div></li>
+    <li class="hl"><div><b>Conta por regra</b> <span>· <code>clientes.filter(c =&gt; regraAtende(regra, c))</code>, uma passada pela base por regra. <code>regraAtende</code> usa <code>every</code>: parou no primeiro critério falso, os seguintes nem são testados.</span></div></li>
+    <li class="hl"><div><b>Conta o total</b> <span>· mais uma passada: <code>regras.some(...)</code> para cada empresa. Parou na primeira regra que casou, então quem casa com duas regras conta uma vez.</span></div></li>
+    <li><div><b>Marca o que não dá para contar</b> <span>· critério sem dado na base (processo e planilha de processo; Em ativação, Em migração e Migrada; plano, CNAE e certificadora quando a regra deixa as inativas passar) vai para <code>criteriosForaDaBase</code>, e o front avisa que o número é parcial.</span></div></li>
   </ol>
+
+  <h3>Fluxo completo do <code>POST /alcance</code>, com ativas e inativas</h3>
+  <figure class="bp">
+    <svg id="bp-alcance" viewBox="0 0 1100 900" role="img" aria-label="BPMN do alcance com ativas e inativas. painel-sync faz duas cargas: a matriz do BigQuery grava só as ativas, e uma segunda carga lê todas as empresas da dw_contabilizeiapp.Empresa, descarta as que não são INATIVO e grava as inativas na dim_empresa_inativa. A API carrega ativas e inativas juntas, com o status por linha (cerca de 307 mil). O motor é o mesmo: o status passa a casar pela linha, e inativa sem plano ou CNAE conta como dado ausente. Status Inativa deixa de ser contagem parcial.">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-opacity=".3">
+        <rect x="1" y="1" width="1098" height="898" rx="6"/>
+        <line x1="1" y1="290" x2="1099" y2="290"/>
+        <line x1="1" y1="540" x2="1099" y2="540"/>
+        <line x1="36" y1="1" x2="36" y2="899"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="currentColor" fill-opacity=".65" text-anchor="middle">
+        <text transform="translate(23 145) rotate(-90)">painel-sync · cargas</text>
+        <text transform="translate(23 415) rotate(-90)">API · POST /alcance</text>
+        <text transform="translate(23 720) rotate(-90)">Motor de regras</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <line x1="102" y1="80" x2="128" y2="80" marker-end="url(#ah2)"/>
+        <line x1="300" y1="80" x2="326" y2="80" marker-end="url(#ah2)"/>
+        <line x1="372" y1="80" x2="418" y2="80" marker-end="url(#ah2)"/>
+        <polyline points="350,102 350,140 422,140" marker-end="url(#ah2)"/>
+        <line x1="670" y1="80" x2="858" y2="80" marker-end="url(#ah2)"/>
+      </g>
+      <g stroke="currentColor" style="fill:var(--surface)">
+        <circle cx="90" cy="80" r="12" stroke-width="1.6"/>
+        <circle cx="436" cy="140" r="12" stroke-width="3.5"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.6" style="fill:var(--warn-soft)">
+        <path d="M350 58 L372 80 L350 102 L328 80z"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.4" style="fill:var(--surface-2)">
+        <rect x="130" y="56" width="170" height="48" rx="8"/>
+        <rect x="420" y="50" width="250" height="60" rx="8"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.4" style="fill:var(--info-soft)">
+        <path d="M860 54 v52 a50 9 0 0 0 100 0 v-52"/>
+        <ellipse cx="910" cy="54" rx="50" ry="9"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="12.5" fill="currentColor" text-anchor="middle">
+        <text x="90" y="112">a cada 30 min</text>
+        <text x="215" y="77" font-weight="600">Lê a matriz do BigQuery</text><text x="215" y="93">todas as empresas</text>
+        <text x="350" y="44" font-weight="600">status ATIVO?</text>
+        <text x="545" y="73" font-weight="600">Grava só as ativas</text><text x="545" y="89">cliente_resumo · dim_cnae_cliente</text><text x="545" y="104">dim_empresa_plataforma</text>
+        <text x="910" y="88">painel_assessor</text>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="11.5" fill="currentColor" fill-opacity=".8">
+        <text x="456" y="136">descarta inativas,</text><text x="456" y="150">rascunho e trial</text>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="11.5" font-weight="600">
+        <text x="378" y="72" style="fill:var(--ok)">sim</text>
+        <text x="356" y="126" style="fill:var(--bad)">não</text>
+      </g>
+      <g fill="none" stroke-width="1.6" style="stroke:var(--accent)">
+        <line x1="102" y1="210" x2="128" y2="210" marker-end="url(#ah2)"/>
+        <line x1="300" y1="210" x2="326" y2="210" marker-end="url(#ah2)"/>
+        <line x1="372" y1="210" x2="418" y2="210" marker-end="url(#ah2)"/>
+        <polyline points="350,232 350,262 422,262" marker-end="url(#ah2)"/>
+        <polyline points="670,210 910,210 910,120" marker-end="url(#ah2)"/>
+      </g>
+      <g stroke-width="2" style="stroke:var(--accent);fill:var(--accent-soft)">
+        <circle cx="90" cy="210" r="12" style="fill:var(--surface)"/>
+        <circle cx="436" cy="262" r="12" stroke-width="3.5" style="fill:var(--surface)"/>
+        <path d="M350 188 L372 210 L350 232 L328 210z"/>
+        <rect x="130" y="186" width="170" height="48" rx="8"/>
+        <rect x="420" y="180" width="250" height="60" rx="8"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="12.5" fill="currentColor" text-anchor="middle">
+        <text x="90" y="250">flag própria</text>
+        <text x="215" y="207" font-weight="600">Lê dw_contabilizeiapp</text><text x="215" y="223">.Empresa (todas)</text>
+        <text x="350" y="176" font-weight="600">status INATIVO?</text>
+        <text x="545" y="202" font-weight="600">Grava só as inativas (~129 mil)</text><text x="545" y="218">dim_empresa_inativa</text><text x="545" y="233">status, UF, regime, cidade, ramo…</text>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="11.5" fill="currentColor" fill-opacity=".8">
+        <text x="456" y="258">descarta ativas (vêm da</text><text x="456" y="272">matriz), rascunho e trial</text>
+        <text x="916" y="160">grava</text>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="11.5" font-weight="600">
+        <text x="378" y="202" style="fill:var(--ok)">sim</text>
+        <text x="356" y="252" style="fill:var(--bad)">não</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3">
+        <line x1="880" y1="116" x2="880" y2="448" marker-end="url(#ah2)"/>
+      </g>
+      <g transform="translate(0 120)">
+        <g fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="5 4">
+          <rect x="50" y="450" width="660" height="290" rx="12"/>
+          <rect x="140" y="480" width="560" height="225" rx="10"/>
+          <rect x="160" y="510" width="410" height="185" rx="8"/>
+          <rect x="760" y="450" width="320" height="170" rx="12"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="currentColor" fill-opacity=".7">
+          <text x="62" y="468">Para cada regra ↻</text>
+          <text x="152" y="498">Para cada empresa da base ↻</text>
+          <text x="172" y="528">Para cada condição, na ordem da tela ↻</text>
+          <text x="772" y="468">Total · para cada empresa ↻</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="82" y1="250" x2="126" y2="250" marker-end="url(#ah2)"/>
+          <line x1="150" y1="272" x2="150" y2="316" marker-end="url(#ah2)"/>
+          <line x1="172" y1="250" x2="193" y2="250" marker-end="url(#ah2)"/>
+          <line x1="315" y1="250" x2="346" y2="250" marker-end="url(#ah2)"/>
+          <line x1="370" y1="272" x2="370" y2="316" marker-end="url(#ah2)"/>
+          <line x1="392" y1="250" x2="413" y2="250" marker-end="url(#ah2)"/>
+          <line x1="585" y1="250" x2="626" y2="250" marker-end="url(#ah2)"/>
+          <line x1="672" y1="250" x2="736" y2="250" marker-end="url(#ah2)"/>
+          <line x1="650" y1="272" x2="650" y2="328" marker-end="url(#ah2)"/>
+          <polyline points="760,272 760,360 798,360" marker-end="url(#ah2)"/>
+          <polyline points="782,250 1075,250 1075,410 400,410 400,448" marker-end="url(#ah2)"/>
+          <line x1="1000" y1="360" x2="1075" y2="360"/>
+          <line x1="650" y1="390" x2="650" y2="410"/>
+          <line x1="122" y1="590" x2="181" y2="590" marker-end="url(#ah2)"/>
+          <polyline points="100,612 100,708" marker-end="url(#ah2)"/>
+          <line x1="227" y1="590" x2="241" y2="590" marker-end="url(#ah2)"/>
+          <line x1="377" y1="590" x2="406" y2="590" marker-end="url(#ah2)"/>
+          <line x1="452" y1="590" x2="583" y2="590" marker-end="url(#ah2)"/>
+          <polyline points="205,612 205,655 316,655" marker-end="url(#ah2)"/>
+          <polyline points="430,612 430,655 344,655" marker-end="url(#ah2)"/>
+          <line x1="710" y1="540" x2="806" y2="540" marker-end="url(#ah2)"/>
+          <line x1="852" y1="540" x2="878" y2="540" marker-end="url(#ah2)"/>
+          <line x1="830" y1="562" x2="830" y2="588" marker-end="url(#ah2)"/>
+          <line x1="920" y1="620" x2="920" y2="648" marker-end="url(#ah2)"/>
+          <line x1="1000" y1="680" x2="1036" y2="680" marker-end="url(#ah2)"/>
+        </g>
+        <g stroke="currentColor" style="fill:var(--surface)">
+          <circle cx="70" cy="250" r="12" stroke-width="1.6"/>
+          <circle cx="150" cy="330" r="12" stroke-width="3.5"/>
+          <circle cx="370" cy="330" r="12" stroke-width="3.5"/>
+          <circle cx="100" cy="720" r="10" stroke-width="3.5"/>
+          <circle cx="330" cy="655" r="12" stroke-width="3.5"/>
+          <circle cx="830" cy="600" r="10" stroke-width="3.5"/>
+          <circle cx="1050" cy="680" r="12" stroke-width="3.5"/>
+        </g>
+        <g stroke="currentColor" stroke-width="1.6" style="fill:var(--warn-soft)">
+          <path d="M150 228 L172 250 L150 272 L128 250z"/>
+          <path d="M370 228 L392 250 L370 272 L348 250z"/>
+          <path d="M650 228 L672 250 L650 272 L628 250z"/>
+          <path d="M760 228 L782 250 L760 272 L738 250z"/>
+          <path d="M100 568 L122 590 L100 612 L78 590z"/>
+          <path d="M205 568 L227 590 L205 612 L183 590z"/>
+          <path d="M430 568 L452 590 L430 612 L408 590z" style="stroke:var(--accent)" stroke-width="2.4"/>
+          <path d="M830 518 L852 540 L830 562 L808 540z"/>
+        </g>
+        <g stroke="currentColor" stroke-width="1.4" style="fill:var(--surface-2)">
+          <rect x="195" y="226" width="120" height="48" rx="8"/>
+          <rect x="415" y="226" width="170" height="48" rx="8"/>
+          <rect x="560" y="330" width="180" height="60" rx="8"/>
+          <rect x="800" y="330" width="200" height="60" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="2"/>
+          <rect x="243" y="566" width="134" height="48" rx="8"/>
+          <rect x="760" y="650" width="240" height="60" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="2"/>
+        </g>
+        <g stroke="currentColor" stroke-width="1.4" style="fill:var(--ok-soft)">
+          <rect x="585" y="566" width="100" height="48" rx="8"/>
+          <rect x="880" y="516" width="120" height="48" rx="8"/>
+        </g>
+        <circle cx="990" cy="330" r="8" stroke="currentColor" stroke-width="1.4" style="fill:var(--bad-soft)"/>
+        <g font-family="Inter,sans-serif" font-size="12.5" fill="currentColor" text-anchor="middle">
+          <text x="70" y="282">requisição</text>
+          <text x="150" y="214" font-weight="600">papel Leitor+?</text>
+          <text x="255" y="246" font-weight="600">Lê o corpo</text><text x="255" y="262">paraQuem + regras</text>
+          <text x="370" y="214" font-weight="600">corpo válido?</text>
+          <text x="500" y="246" font-weight="600">Valida cada regra</text><text x="500" y="262">incompleta → null</text>
+          <text x="650" y="214" font-weight="600">paraQuem?</text>
+          <text x="760" y="214" font-weight="600">base em cache?</text>
+          <text x="650" y="352" font-weight="600">Carrega a equipe</text><text x="650" y="368">agentes ativos + grupos</text><text x="650" y="383">Zendesk · cache 10 min</text>
+          <text x="900" y="352" font-weight="600">Carrega ativas + inativas</text><text x="900" y="368">cliente_resumo ∪ inativas</text><text x="900" y="383">~307 mil · status por linha</text>
+          <text x="100" y="548" font-weight="600">regra</text><text x="100" y="561" font-weight="600">completa?</text>
+          <text x="205" y="553" font-weight="600">critério no</text><text x="205" y="566" font-weight="600" dy="-1">catálogo?</text>
+          <text x="310" y="586" font-weight="600">Normaliza os</text><text x="310" y="602">valores da empresa</text>
+          <text x="430" y="553" font-weight="600">casa com</text><text x="430" y="566" font-weight="600" dy="-1">é / não é?</text>
+          <text x="635" y="594" font-weight="600">+1 na regra</text>
+          <text x="330" y="687">descarta a empresa desta regra</text>
+          <text x="830" y="498" font-weight="600">alguma regra</text><text x="830" y="511" font-weight="600">casa?</text>
+          <text x="940" y="544" font-weight="600">+1 no total</text>
+          <text x="880" y="671" font-weight="600">Monta criteriosForaDaBase</text><text x="880" y="686">status Inativa deixa de ser parcial</text><text x="880" y="701">e responde 200</text>
+          <text x="1050" y="712">porRegra</text><text x="1050" y="726">e total</text>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="11.5" fill="currentColor" fill-opacity=".8">
+          <text x="168" y="334">401 / 403</text>
+          <text x="388" y="334">400</text>
+          <text x="1004" y="322">502</text>
+          <text x="886" y="190">query</text>
+          <text x="116" y="724">porRegra = null</text>
+          <text x="846" y="604">descarta</text>
+          <text x="410" y="438">base escolhida: empresas (CLIENTE) ou guardiões (ATENDENTE)</text>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="11.5" font-weight="600">
+          <text x="156" y="298" style="fill:var(--bad)">não</text>
+          <text x="376" y="298" style="fill:var(--bad)">não</text>
+          <text x="680" y="242" style="fill:var(--accent)">CLIENTE</text>
+          <text x="656" y="305" style="fill:var(--accent)">ATENDENTE</text>
+          <text x="790" y="242" style="fill:var(--ok)">sim</text>
+          <text x="766" y="305" style="fill:var(--bad)">não</text>
+          <text x="126" y="582" style="fill:var(--ok)">sim</text>
+          <text x="106" y="640" style="fill:var(--bad)">não</text>
+          <text x="211" y="640" style="fill:var(--bad)">não</text>
+          <text x="456" y="582" style="fill:var(--ok)">sim</text>
+          <text x="436" y="640" style="fill:var(--bad)">não</text>
+          <text x="856" y="532" style="fill:var(--ok)">sim</text>
+          <text x="836" y="578" style="fill:var(--bad)">não</text>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="10" font-weight="600" style="fill:var(--accent)">
+          <text x="446" y="664">status pela linha;</text><text x="446" y="676">inativa sem plano/CNAE</text><text x="446" y="688">= dado ausente</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Losango = gateway exclusivo (seta sem rótulo = sim); círculo fino = início, grosso = fim (403, 400, descarte, 200); ↻ = repete para cada item; cilindro = banco; em azul, o que entra com as inativas. O primeiro descarte acontece nas cargas: a matriz do BigQuery grava só as ativas (<code>cliente_resumo</code>, <code>dim_cnae_cliente</code>, <code>dim_empresa_plataforma</code>), e a segunda carga, com manifesto e flag próprios, lê a <code>dw_contabilizeiapp.Empresa</code> inteira e grava só as inativas na <code>dim_empresa_inativa</code>. Na API, a base vem do cache do pod (10 min) ou de uma query só, que junta ativas e inativas (~307 mil linhas, com o status em cada uma); nenhuma regra busca empresas. No motor, cada regra percorre a base inteira, e a empresa é descartada da regra no primeiro critério que não casa (os seguintes nem são testados); se todos casam, soma na regra (<code>porRegra</code>). "Status é Inativa" casa pela linha; inativa sem plano, CNAE ou guardião conta como dado ausente ("é" descarta, "não é" passa), por isso esses critérios seguem parciais para inativas. O total percorre a base mais uma vez e para na primeira regra que casa, então a empresa conta uma vez só. Para ATENDENTE é o mesmo motor sobre a equipe do Zendesk, e a resposta traz os guardiões, com <code>aproximado: false</code>.</figcaption>
+  </figure>
+
+  <h3>Exemplo: 8 empresas fictícias caindo regra a regra</h3>
+  <p>Regras da mensagem: <b>Regra A</b> = Plano é Básico <b>E</b> UF é SP; <b>Regra B</b> = CNAE é 6201500. As empresas são inventadas, só para o exemplo. A Loja Delta é <b>Inativa</b>: vem da <code>dim_empresa_inativa</code> e passa pelas mesmas regras que as ativas.</p>
+  <div class="tl" id="tl"></div>
+  <pre id="tl-json"></pre>
+  <p class="note">A Loja Delta entra na Regra A mesmo sem a regra citar status: regra sem critério de status conta inativas também, como já acontece na exibição do ticket. Isso muda o número das mensagens já cadastradas e precisa ser confirmado com quem pediu a demanda.</p>
+  <script>
+  {
+    const EMP = [
+      {n:'Padaria Aurora', st:'ATIVA', pl:'Básico', uf:'SP', cnae:'1091102'},
+      {n:'Studio Pixel', st:'ATIVA', pl:'Básico', uf:'SP', cnae:'6201500'},
+      {n:'Clínica Vida', st:'ATIVA', pl:'Premium', uf:'SP', cnae:'8630503'},
+      {n:'Tech Norte', st:'ATIVA', pl:'Básico', uf:'PR', cnae:'6201500'},
+      {n:'Café Bela', st:'ATIVA', pl:'Avançado', uf:'MG', cnae:'5611203'},
+      {n:'Loja Delta', st:'INATIVA', pl:'Básico', uf:'SP', cnae:'4781400'},
+      {n:'Contábil Sul', st:'ATIVA', pl:'Básico', uf:'RS', cnae:'6920601'},
+      {n:'Agência Rio', st:'ATIVA', pl:'Premium', uf:'RJ', cnae:'7311400'}
+    ];
+    const regraA = [['Plano é Básico', e => e.pl === 'Básico', e => e.pl], ['UF é SP', e => e.uf === 'SP', e => e.uf]];
+    const regraB = [['CNAE é 6201500', e => e.cnae === '6201500', e => e.cnae]];
+    const chip = (e, cls, extra) => `<div class="emp ${cls}${e.st === 'INATIVA' ? ' inat' : ''}"><span>${e.n}</span>${extra ? `<i>${extra}</i>` : ''}</div>`;
+    const col = (sub, titulo, n, corpo, res) => `<div class="tl-col${res ? ' res' : ''}"><div class="tl-h"><small>${sub}</small><b>${titulo}</b><span class="n">${n}</span></div>${corpo}</div>`;
+    function render() {
+      const base = EMP;
+      const cols = [col('Passo 1 · carga', 'Base em memória', base.length, base.map(e => chip(e, '', e.st === 'INATIVA' ? 'inativa' : '')).join(''))];
+      let vivos = base;
+      regraA.forEach(([rot, ok, val], i) => {
+        const passam = vivos.filter(ok), caem = vivos.filter(e => !ok(e));
+        cols.push(col(`Regra A · critério ${i + 1}`, rot, passam.length, passam.map(e => chip(e, 'in', val(e))).join('') + caem.map(e => chip(e, 'out', val(e))).join('')));
+        vivos = passam;
+      });
+      const okA = vivos;
+      const [rotB, okBf, valB] = regraB[0];
+      const okB = base.filter(okBf), caemB = base.filter(e => !okBf(e));
+      cols.push(col('Regra B · critério 1 (sobre a base toda)', rotB, okB.length, okB.map(e => chip(e, 'in', valB(e))).join('') + caemB.map(e => chip(e, 'out', valB(e))).join('')));
+      const total = base.filter(e => okA.includes(e) || okB.includes(e));
+      cols.push(col('Passo final · OU', 'Total sem repetir', total.length, total.map(e => okA.includes(e) && okB.includes(e) ? chip(e, 'dup', 'A e B, conta 1') : chip(e, 'in', okA.includes(e) ? 'Regra A' : 'Regra B')).join(''), true));
+      document.getElementById('tl').innerHTML = cols.join('');
+      document.getElementById('tl-json').textContent = JSON.stringify({ paraQuem: 'CLIENTE', porRegra: [okA.length, okB.length], total: total.length, aproximado: true, criteriosForaDaBase: [] }, null, 2);
+    }
+    render();
+  }
+  </script>
+    </div>
+  </details>
 </section>
 
-<section>
-  <div class="sec-head"><div class="eyebrow">8 · Em aberto</div><h2>O que precisa de resposta antes de codar</h2></div>
-  <ul class="plain">
-    <li><b>Certificadora — fora da 1ª entrega</b>, na sub-task PRD-179805. A API recusa o critério (400) e o front o esconde até a fonte ser definida. Falta: ler o <code>contabilizei-certificados</code> sem o padrão "SOLUTI" e mapear GVS, Outra e Sem certificado (talvez com <code>utilizaCertificadoDigital</code>). Para o alcance não há fonte no BigQuery.</li>
-    <li>Status da empresa: como as 5 opções da especificação saem dos campos (Em ativação = processo; Em migração = <code>processoMigracaoPendente</code>; Migrada = ?).</li>
-    <li>Cliente em ativação (só processo): critérios sem dado contam como ausentes, e "UF não é SP" passaria a valer para todos eles. Definir se isso é esperado.</li>
-    <li>Cadência do <code>dw_contabilizeiapp.Empresa</code>: réplica do Dataflow recriada várias vezes ao dia (13/11: 06:00 e 10:00); o painel-sync recarrega depois de 1h parada, então o alcance fica no máximo algumas horas atrás. Ligar a flag <code>APP_MODULES_PAINEL_SYNC_DIM_EMPRESA_PLATAFORMA</code> por ambiente (seção 3.1).</li>
-
-  </ul>
-</section>
-
-<section>
-  <div class="sec-head"><div class="eyebrow">9 · Atenção</div><h2>Status diferente de Ativa não conta no alcance</h2></div>
-  <div class="callout warn">
-    <p><strong>Divergência entre o card e a entrega.</strong> O critério de aceite da PRD-180583 (e o cenário 2 do E2E, PRD-180586) pede que uma regra com <b>Status da empresa diferente de Ativa</b> seja contada no alcance, sem o aviso de contagem parcial. A entrega não cobre isso: a base do alcance só tem empresas ativas.</p>
-    <ul>
-      <li><b>Por quê:</b> a base é o <code>cliente_resumo</code> do painel-assessor, com escopo <code>status_atual = 'ATIVO'</code> na matriz; a <code>dim_empresa_plataforma</code> segue o mesmo escopo (<code>todos_ativos</code>). Inativas não estão em nenhuma tabela que o alcance lê.</li>
-      <li><b>Como fica hoje:</b> "Status é Ativa" conta a base inteira (178.058 em dev, 02/12). "Status é Inativa" (ou "não é Ativa") dá 0 e entra em <code>criteriosForaDaBase</code>, então a tela avisa que o status não entra na contagem.</li>
-      <li><b>Para contar inativas:</b> ampliar o escopo da carga para empresas inativas (volume de ~308 mil empresas na <code>Empresa</code>, contra ~178 mil ativas) e separar o status por cliente na base, com impacto na memória do cache de 10 min e no tempo da carga fria. Também falta definir de onde saem "Em ativação", "Em migração" e "Migrada" (seção 8).</li>
-      <li><b>Decisão pendente:</b> aceitar a contagem parcial para status diferente de Ativa (ajustando o critério de aceite) ou abrir uma demanda para ampliar a base.</li>
-    </ul>
-  </div>
-</section>
 
 </div>
