@@ -59,6 +59,10 @@ Quando o cliente troca o e-mail do responsável na plataforma e continua receben
 - E-mail de marketing (convite de live etc.) não passa pela Zendesk (HubSpot): não aparece nos tickets.
 - Caso PRC-154451 (2026-11-24): usuários 1275653644 (antigo) e 362718497699 (novo) na mesma org; nenhum ticket off criado depois de 05/11, então ainda sem evidência de envio pelo novo. O merge pelo admin voltou 422 porque o duplicado tinha `external_id` (ID externa do SSO); limpando o `external_id` pela API, o merge passou (antigo mesclado no novo, hotmail virou e-mail secundário, 40 tickets migrados). Ver [[sustentacao-zendesk-merge-usuarios]].
 
+## Nome de ex-sócio ou e-mail de outra empresa
+
+Quando o contato aparece com o nome de um ex-sócio ou com dados de outra empresa do mesmo cliente, usar [[PRD-151519 - Contato na Zendesk com nome de ex-sócio ou dados de outra empresa do cliente]] (descoberta pelos CNPJs, nomes e telefones e plano de antes e depois).
+
 ## ACR para vincular
 
 PRCs que caem nesse problema devem ser vinculadas à ACR:
