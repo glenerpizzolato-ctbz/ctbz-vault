@@ -82,3 +82,7 @@ Resultado na descrição e nos comentários da [PRD-180326](https://contabilizei
 - **Abrir o app sem achar o ícone:** `https://contabilizei1637606740.zendesk.com/agent/apps/avisos-e-mensagens` (instalação `32135121817500`; conferir com `GET /api/v2/apps/installations.json` pela sessão da página).
 - **Seletores com busca:** o popup fecha ao clicar fora dele; um clique "no campo de busca" depois que ele fechou cai no editor de conteúdo. Abrir o seletor e digitar direto (o foco já vai para a busca).
 - **Filtro de UF da Cidade:** é um `<select>` nativo dentro do popup; clicar, digitar a sigla e Enter.
+
+## Alcance desligado (PRD-180966, 04/12/2026)
+
+E2E em dev do MR !30 (parâmetro `alcanceHabilitado`), registrado no comentário da [PRD-180966](https://contabilizeicontabilidade.atlassian.net/browse/PRD-180966), com prints (cópia em `~/Downloads/tests/e2e-PRD-180966/`). Com o alcance desligado: lista e cadastro sem nenhuma chamada a `/alcance`, Destinatários sem número e sem ordenação, cadastro sem selo/resumo/guardiões/"Ninguém recebe", e salvar com um grupo de 0 guardiões grava (RN14 desligada). O cenário ligado não rodou em dev: mudar o parâmetro da instalação pela API do Zendesk (PUT `/api/v2/apps/installations/32135121817500.json` com o CSRF da sessão) foi barrado pelo classificador de permissão do Claude Code; quem testar marca "Mostrar o alcance" à mão em Admin Center > Apps. O deploy-dev grava `alcanceHabilitado: false` na instalação (o template de `environments/` não tem o parâmetro e vale o default).

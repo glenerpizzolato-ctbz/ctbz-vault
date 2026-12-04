@@ -30,6 +30,8 @@ Como o `jwtSecretKey` e o `ZENDESK_OAUTH_TOKEN` chegam na instalação e no Kong
 
 Parâmetros `permissionGpPublicador` e `permissionGpLeitor` (ids de grupos, vários por vírgula). Publicador vence se o usuário tiver os dois. Sem papel, `client.invoke('hide')` tira o ícone (o iframe do nav_bar carrega junto com o Zendesk). Os ids dos grupos de prd e dev estão em [[instalacao-e-grupos]].
 
+Parâmetro `alcanceHabilitado` (checkbox "Mostrar o alcance", desligado por padrão, desde o MR !30 de 04/12/2026): liga o alcance no cadastro e na lista (chamadas a `POST /alcance`, contagem por regra, resumo, guardiões, quadro "Ninguém recebe"/RN14 e número e ordenação da coluna Destinatários). Fica fora dos templates de `environments/`: liga e desliga na instalação (Admin Center > Apps), sem deploy. O ZAF manda booleano e o zcli pode mandar texto; o helper `src/lib/zaf/settings.ts` aceita os dois. No `pnpm dev`, `VITE_ALCANCE_HABILITADO=true`. Nos testes, `renderComApp(..., { alcance })` (padrão desligado); as specs de cadastro e lista usam ligado por padrão e têm um bloco próprio para o desligado.
+
 ## Armadilhas
 
 - `pnpm install` dá 401 no `@contabilizei-private/sentinela-foundations` sem token: usar o npmrc temporário com `gcloud auth print-access-token` (ver [[contato-service/install-local|install-local do contato-service]]).
