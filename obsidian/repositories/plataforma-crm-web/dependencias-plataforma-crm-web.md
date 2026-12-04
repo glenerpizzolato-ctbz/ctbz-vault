@@ -39,7 +39,7 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-- `atendimento-zendesk`: `GET /auth/atendimento/v2/bots/whatsapp/dados-cliente/basico-padrao` e `/experts`, `GET /auth/atendimento/processo/telefone`, `GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor`, `GET /auth/atendimento/v2/apps/gerenciamento-faqs/municipios`, `GET /auth/atendimento/{cnpj}/dados-cliente` (consulta de avisos por ticket e validação de CNPJ do Avisos e Mensagens, PRD-179459) — `src/infra/clients/plataforma-crm-web/` do atendimento-zendesk; também vão alimentar o motor de regras de avisos e mensagens (PRD-179459)
+- `atendimento-zendesk`: `GET /auth/atendimento/v2/bots/whatsapp/dados-cliente/basico-padrao` e `/experts`, `GET /auth/atendimento/processo/telefone`, `GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor`, `GET /auth/atendimento/v2/apps/gerenciamento-faqs/municipios`, `GET /auth/atendimento/{cnpj}/dados-cliente` (consulta de avisos por ticket e validação de CNPJ do Avisos e Mensagens, PRD-179459; desde o atendimento-zendesk!296 lê também o `statusProcessoMigracao` e o `tipoProcessoMigracao` para os status Em migração/Migrada, campo do crm-web!33) — `src/infra/clients/plataforma-crm-web/` do atendimento-zendesk; também vão alimentar o motor de regras de avisos e mensagens (PRD-179459)
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

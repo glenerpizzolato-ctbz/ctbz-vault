@@ -17,7 +17,7 @@ O que o `atendimento-zendesk` consome e quem o consome (padrão em [[dependencia
 
 ### Repositórios internos
 
-- `plataforma-crm-web`: `GET /auth/atendimento/v2/bots/whatsapp/dados-cliente/basico-padrao` e `/experts` (dados da empresa), `GET /auth/atendimento/processo/telefone` (processo de abertura), `GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor`, `GET /auth/atendimento/v2/apps/gerenciamento-faqs/municipios`, `GET /auth/atendimento/{cnpj}/dados-cliente` (cadastro completo da empresa, usado pelo Avisos e Mensagens; o client só repassa os campos usados, em `dados-cliente-atendimento/`) — `src/infra/clients/plataforma-crm-web/` (ver [[fontes-dados-cliente]])
+- `plataforma-crm-web`: `GET /auth/atendimento/v2/bots/whatsapp/dados-cliente/basico-padrao` e `/experts` (dados da empresa), `GET /auth/atendimento/processo/telefone` (processo de abertura), `GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor`, `GET /auth/atendimento/v2/apps/gerenciamento-faqs/municipios`, `GET /auth/atendimento/{cnpj}/dados-cliente` (cadastro completo da empresa, usado pelo Avisos e Mensagens; o client só repassa os campos usados, em `dados-cliente-atendimento/`, inclusive o `statusProcessoMigracao` e o `tipoProcessoMigracao` do crm-web!33, lido desde o !296) — `src/infra/clients/plataforma-crm-web/` (ver [[fontes-dados-cliente]])
 - `plataforma-web` (contabilizeiapp): `GET /empresa/auth/getByCnpj` e `GET /nfse/rest/cnae-empresa/listar/{id}` — `src/infra/clients/plataforma-notas-worker/empresas`, `.../cnaes`
 
 ### Libs internas
