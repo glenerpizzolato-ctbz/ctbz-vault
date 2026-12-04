@@ -58,3 +58,12 @@ Card "⚠️ E-mail recusado na validação", motivo `Template não existe` (tex
 - Com o UUID de prd, o super-app envia normalmente: 10 `SENT` entre 16/11 e 26/11 10:38 BRT. O envio recusado veio de algo no super-app (ou de quem testou por ele) apontando para prd com a config de dev.
 - Não é bug do email-service: a recusa está certa e não tem retry. Quem resolve é o dono do super-app, que deve conferir a variável do template OTP no ambiente de prd e se houve deploy ou teste por volta das 15:59.
 - Como diagnosticar outro caso igual: procurar o UUID em `email_templates` de prd e de dev (`prd_`/`dev_atendimento_canais_email_service`, proxies `sql_atendimento_prd`/`sql_atendimento_dev`). Se ele só existir em dev, a origem está usando a config errada. Os logs do `contabilizei-prod-01` deram timeout nessa consulta, e o banco bastou.
+
+## Caso: "Destinatário com e-mail mal formatado" com acento no endereço (03/12/2026)
+
+Card "⚠️ E-mail recusado na validação", motivo `Destinatário com e-mail mal formatado` (o `send-alert-card.helper.ts` usa esse texto para qualquer erro em `to.N`), template `exp-email-guia-imposto-avulsa-v1` (`d8d1c1cb-…`), application `experts-service`, messageId `23580984556615444`, 03/12/2026 11:20 BRT.
+
+- Origem: tarefa `550995` da `task_scheduler` do experts-service (CNPJ `69535770000135`, guia `5956190152163328`, publicada 14:20:23 UTC), com `to: ["screpresentações02@gmail.com"]`. O "çõ" no endereço não passa na validação de e-mail do schema; o Gmail nem aceita caracteres fora de ASCII no usuário, então o endereço não existe (o certo deve ser `screpresentacoes02@gmail.com`).
+- A recusa está certa (falha permanente, sem linha em `email_replications`). A tarefa de WhatsApp da mesma guia (`550994`) saiu normalmente. Problema de cadastro do cliente, não de código.
+- Recorrência: 1 de 22.876 tarefas `email-service.p2p.send-email` da `task_scheduler` tem destinatário não ASCII (só essa).
+- Como diagnosticar outro igual: na `task_scheduler` (proxy `sql_exp_prd`), filtrar `topic = 'email-service.p2p.send-email'` com `sent_date` na janela do card e olhar `data->'to'`; para achar caracteres estranhos, `(data->>'to') ~ '[^\x01-\x7F]'`. A `invalid-payload.sub` de inspeção pode vir vazia (um pull anterior deixa as mensagens em lease até o ack deadline).
