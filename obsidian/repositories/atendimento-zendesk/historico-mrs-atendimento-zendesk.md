@@ -32,3 +32,4 @@ tags:
 - 2026-12-04: MR !292 `feat/PRD-180941` — Draft: PRD-180941 telemetria avisos_consultados na consulta de avisos por ticket
 - 2026-12-04: MR !294 `docs/avisos-e-mensagens-adr` — Draft: [zendeskapp-warnings-and-messages] back-adr
 - 2026-12-04: MR !296 `feat/avisos-status-migracao` — Draft: feat(warnings-and-messages): status Em migração e Migrada pelo processo de migração
+- 2026-12-07: MR !297 `fix/avisos-grupos-guardioes-tabelas-locais` — Draft: fix(warnings-and-messages): grupos e guardiões pelas tabelas locais
