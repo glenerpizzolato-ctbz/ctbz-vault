@@ -11,8 +11,9 @@ tags:
 
 Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendimento`, `copilot`, `csat`, `impostos`, `monitoria-ia`, `notas-fiscais`, `notificacoes`, `plataforma`, `ultimate`.
 
-## atendimento — Zendesk, tickets, encerramento automático, filas, canais de atendimento, e-mail inbound (92)
+## atendimento — Zendesk, tickets, encerramento automático, filas, canais de atendimento, e-mail inbound (93)
 
+- [[PRD-181079]] — Avisos e Mensagens: status Em migração e Migrada pelo processo de migração · backlog · 2026QD3
 - [[PRD-180943]] — Avisos e Mensagens: consulta por ticket liberada para qualquer agente · backlog · 2026QD3
 - [[PRD-180941]] — Avisos e Mensagens: telemetria avisos_consultados · backlog · 2026QD3
 - [[PRD-180583]] — Avisos e Mensagens: alcance com a base completa de clientes, histórico de regras e status inativo ao editar · backlog · 2026QD3
