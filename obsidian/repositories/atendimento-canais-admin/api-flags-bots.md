@@ -1,0 +1,23 @@
+---
+name: atendimento-canais-admin-api-flags-bots
+description: Rotas /api/bots/flags do atendimento-canais-admin (listar, ligar/desligar por CNPJ, lote e export), autenticação por JWT do Keycloak e onde está a collection pronta
+metadata:
+  type: reference
+tags: [atendimento-canais-admin, bots-api, flags, bruno]
+---
+
+# API de flags dos bots (admin)
+
+Rotas em `src/routes/api/bots/flags.*.tsx`, que repassam para a bots-api (`src/server/clients/bots-api/bots-api.api.ts`):
+
+| Método | Rota | O que faz |
+| --- | --- | --- |
+| GET | `/api/bots/flags/:cnpj[?phone=]` | flags da empresa (array de strings), filtradas pelo escopo de tags de quem chama |
+| POST / DELETE | `/api/bots/flags/:cnpj/:flag[?phone=]` | liga / desliga a flag para a empresa |
+| POST / DELETE | `/api/bots/flags/bulk/:flag` | lote, body `{ "cnpjs": [...] }` (não vazio) |
+| GET | `/api/bots/flags/export/:flag` | `{ flag, total, cnpjs, truncado }` |
+
+- **Auth por fora da tela**: `Authorization: Bearer <JWT do Keycloak, realm ctbz>`, copiado do header de qualquer chamada `/api/...` em https://admin.ctbz.com.br (DevTools > Network). Sem token ou inválido, a rota responde **302** para o admin (não 401). O token expira em poucos minutos.
+- **Permissão**: chave `bots.flags`; escrita e export checam também se a tag está no escopo (403). Erros da bots-api e body inválido no lote voltam **502**.
+- Escritas e export gravam na [[auditoria]] com o e-mail do JWT.
+- O repo não tem `docs/bruno` (front). Uma collection Bruno + Postman avulsa foi gerada em 2026-12-07 em `~/Downloads/admin-bots-flags-collection.zip` (ambientes `prd` e `local`, variável secreta `jwt_token`).

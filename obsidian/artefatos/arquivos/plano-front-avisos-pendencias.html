@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano front Avisos e Pendências</title>
+<meta name="claude:search" content="Mapa interativo da área Avisos e Pendências do app Zendesk Dados do Cliente. A tela do protótipo é clicável e cada bloco traz a marca da rota que o alimenta; ao clicar, o fluxograma ao lado acende o caminho do dado até a origem (tabelas, serviços internos, Zendesk, BigQuery). Também traz o estado do back-end entregue, os contratos das rotas, os erros por bloco, o plano do front e os riscos. Documento técnico em formato de boletim, com mock de painel lateral, diagrama de fluxo e alternância entre tema claro e escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical map for the dev and the reviewer, conclusion first
+   IDEA a central bank bulletin with a working specimen: the app panel as the exhibit, the flow as the wiring chart
+   PICTURE the clickable Zendesk panel beside a 4-column flow (tela → rota → atendimento-zendesk → origem) that lights the path of the selected block
+   COLOUR white ground, ink #14161a; one hue per route: teal pendências, indigo mensagens, plum especificidades; grey for what the !14 already brings
+   TYPE Libre Caslon Text for titles, Inter for text, tables and the mock
+   LAYOUT title and figures on top; panel (360px) left, flow and detail right; ruled sections below; stacks under 1000px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5a6168,#9aa7a9);--rule:light-dark(#d9dcdf,#25333a);--soft:light-dark(#f2f5f5,#13232a);--P:light-dark(#0b6b62,#4fc2b6);--M:light-dark(#4338ca,#9aa2ff);--E:light-dark(#9b2c6b,#f08cc2);--X:light-dark(#6b7280,#9aa3ad);--ok:light-dark(#0b6b62,#4fc2b6);--warn:light-dark(#b3401d,#ff8a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,44px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font-size:16px;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+a{color:var(--P)}
+.lede{font-size:18px;margin-top:14px;max-width:86ch}
+.meta{color:var(--mute);font-size:14px;margin-top:8px}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;background:var(--soft);padding:1px 4px;border-radius:3px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));margin-top:20px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kpis div{padding:12px 14px 12px 0;border-right:1px solid var(--rule)}
+.kpis div:last-child{border-right:0}
+.kpis b{display:block;font:700 clamp(24px,2.8vw,32px)/1.1 "Libre Caslon Text",serif}
+.kpis span{font-size:14px;color:var(--mute)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.hdr{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hin{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px);display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.marca{font:700 14px/1 Inter,sans-serif;color:var(--ink);text-decoration:none;flex:none}
+.hdr .nav{flex:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tt{--pri:light-dark(#0e53c0,#4d9aff);display:inline-flex;align-items:center;gap:4px;margin:0 0 0 auto;padding:4px;border:1px solid color-mix(in srgb,var(--rule) 80%,transparent);border-radius:12px;background:color-mix(in srgb,var(--soft) 60%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.05);flex:none}
+.tt button{display:inline-flex;align-items:center;gap:6px;min-width:80px;height:30px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:none;color:var(--mute);font:500 13px/1 Inter,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.tt button:hover{border-color:color-mix(in srgb,var(--rule) 60%,transparent);background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.tt button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.tt button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:color-mix(in srgb,var(--pri) 35%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px color-mix(in srgb,var(--pri) 20%,transparent)}
+.tt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tt button[aria-pressed=true] svg{color:var(--pri)}
+.tt .ativo{display:none;padding:3px 6px;border-radius:999px;background:var(--pri);color:light-dark(#fff,#0d1416);font-size:10px;font-weight:600;line-height:1}
+.tt button[aria-pressed=true] .ativo{display:inline-block}
+@media(max-width:600px){.hdr .nav{order:3;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.tt button{transition:none}}
+.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 0 14px;border-bottom:1px solid var(--rule);margin-bottom:16px;font-size:14px}
+.bar label{color:var(--mute)}
+.bar select{font:inherit;font-size:16px;height:36px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 8px}
+.segs{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.segs button{font:inherit;font-size:13px;height:34px;padding:0 10px;border:0;border-right:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.segs button:last-child{border-right:0}
+.segs button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.grp{display:inline-flex;align-items:center;gap:8px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+/* main grid */
+.main{display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}.zdw{justify-self:center;width:100%;max-width:400px}}
+.flow{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;padding:8px}
+.flow svg{display:block;width:100%;min-width:700px;height:auto;color:var(--ink)}
+.flow .nd{cursor:pointer}
+.flow .nd rect{transition:opacity .15s}
+.flow .off{opacity:.18}
+.flow text{font-family:Inter,sans-serif;fill:currentColor}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.det{margin-top:16px;border-top:2px solid var(--ink);padding-top:10px}
+.det h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px}
+.det dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:14.5px}
+.det dt{color:var(--mute)}
+.det dd{margin:0}
+.det ol{margin:0;padding-left:18px}
+.det li{margin-bottom:3px}
+@media(max-width:600px){.det dl{grid-template-columns:minmax(0,1fr)}.det dt{margin-top:6px}}
+/* source chips */
+.src{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 5px;border-radius:9px;font:700 11px/1 Inter,sans-serif;color:var(--bg);flex:none;letter-spacing:0}
+.s-P{background:var(--P)}.s-M{background:var(--M)}.s-E{background:var(--E)}.s-X{background:var(--X)}
+.zd.nochip .src{display:none}
+/* Zendesk mock (always light, like the product) */
+.zd{color-scheme:light;--g1:#f8f9f9;--g2:#e9ebed;--g3:#d8dcde;--g5:#87929d;--g6:#68737d;--g7:#49545c;--g8:#2f3941;--b1:#edf7ff;--b2:#cee2f2;--b6:#1f73b7;--r6:#cc3340;--y:#e9a800;--gr:#038153;width:100%;max-width:400px;background:#fff;color:var(--g8);border:1px solid var(--g3);border-radius:6px;overflow:hidden;font:14px/20px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 1px 0 var(--g3)}
+.zd button{font:inherit;color:inherit;cursor:pointer}
+.zd :focus-visible{outline:none;box-shadow:inset 0 0 0 3px rgba(31,115,183,.45)}
+.zch{height:46px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--g3)}
+.zch b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zch small{font-size:12px;color:var(--g6)}
+.zk{display:flex;justify-content:center;gap:18px;padding:8px;border-bottom:1px solid var(--g3);font-size:13px;color:var(--g7)}
+.zk b{color:var(--g8)}.kd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}
+.k-ok{background:var(--gr)}.k-mid{background:var(--y)}.k-bad{background:var(--r6)}
+.blk{position:relative;cursor:pointer}
+.blk.sel{box-shadow:inset 3px 0 0 var(--hc,#1f73b7);background:#f4f9fe}
+.blk.sel .sh{background:#e3f0fb}
+.sh{display:flex;align-items:center;gap:6px;width:100%;padding:8px 12px;background:var(--g1);border:0;border-top:1px solid var(--g2);border-bottom:1px solid var(--g2);font-size:13px;font-weight:600;color:var(--g7);text-align:left}
+button.sh:hover{background:var(--b1)}
+.sh .sp{flex:1}
+.row{display:grid;grid-template-columns:40% minmax(0,1fr) auto;gap:8px;padding:7px 12px;border-bottom:1px solid var(--g2);font-size:13px;align-items:center}
+.row .k{color:var(--g7)}.row .v{font-weight:600;overflow-wrap:anywhere}.row .v.e{font-weight:400;color:var(--g5)}
+.row.one{grid-template-columns:minmax(0,1fr) auto}
+.otag{display:inline-flex;align-items:center;justify-content:center;width:76px;height:20px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap;flex:none}
+.o-cri{background:#cc3340;color:#fff}.o-ate{background:#f5a133;color:#4a2405}.o-inf{background:#1f73b7;color:#fff}
+.av{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--g2);font-size:13px;font-weight:600;width:100%;border-left:0;border-right:0;border-top:0;background:#fff;text-align:left}
+.av .og{font-size:11px;font-weight:500;color:var(--g6);white-space:nowrap}
+.zd.nochip .av .og{display:none}
+.more{display:block;width:100%;padding:8px 12px;border:0;border-bottom:1px solid var(--g2);background:#fff;text-align:left;color:var(--b6);font-weight:600;font-size:13px}
+.note{padding:6px 12px;font-size:12px;color:#8a4b00;background:#fff8ec;border-bottom:1px solid var(--g2)}
+.err{margin:8px 12px;padding:9px 10px;border:1px solid #f5b5ba;background:#fff0f1;border-radius:4px;font-size:13px;color:#8c232c;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{height:28px;padding:0 10px;border-radius:4px;border:1px solid var(--b6);background:#fff;color:var(--b6);font-weight:600;font-size:12px;white-space:nowrap}
+.sk{height:12px;margin:12px;border-radius:6px;background:linear-gradient(90deg,var(--g2),var(--g1),var(--g2));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+.mtrow{display:flex;gap:4px;background:var(--g1);border-bottom:1px solid var(--g3);padding:8px 10px 0}
+.mt{flex:1 1 0;height:34px;margin-bottom:-1px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;background:none;color:var(--g6);font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.mt[aria-selected=true]{background:#fff;border-color:var(--g3);color:var(--g8);font-weight:600;box-shadow:inset 0 3px 0 var(--b6)}
+.tn{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--g2);color:var(--g7);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.mt[aria-selected=true] .tn{background:var(--b6);color:#fff}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 12px;border-bottom:1px solid var(--g2);font-size:13px}
+.mr p{margin:0}
+.mrr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.dt{font-size:11px;color:var(--g5)}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.clamp5{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.lnk{border:0;background:none;padding:0;color:var(--b6);font-weight:600;font-size:12px}
+.nt{padding:7px 12px;border-bottom:1px solid var(--g2);font-size:13px}
+.nt p{margin:0}
+.nt .tm{font-size:11.5px;color:var(--g6);font-weight:600}
+.emp{padding:7px 12px;border-bottom:1px solid var(--g2);font-size:13px;color:var(--g7)}
+/* doc sections */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:600}
+.st{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.st.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.st.to{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.st.q{border:1px solid var(--rule);color:var(--mute)}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:86ch}
+li{margin-bottom:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+.three h3{display:flex;align-items:center;gap:8px;margin-top:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:500}.stack td:empty{display:none}.kpis div{border-right:0;border-bottom:1px solid var(--rule)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hdr"><div class="hin"><a class="marca" href="#">PRD-180706</a><nav class="nav scroll" aria-label="Seções"><a href="#mapa">Tela e fluxo</a><a href="#estado">Estado</a><a href="#rotas">Contratos</a><a href="#erros">Erros por bloco</a><a href="#arquivos">Front: pontos de alteração</a><a href="#riscos">Riscos</a><a href="#decidir">Para decidir</a></nav><fieldset class="tt"><legend class="sr">Tema da página</legend><button type="button" data-th="light" aria-label="Usar tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Claro</span><b class="ativo">Ativo</b></button><button type="button" data-th="dark" aria-label="Usar tema escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Escuro</span><b class="ativo">Ativo</b></button></fieldset></div></header>
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+<h1>Avisos e Pendências: de onde vem cada dado da tela</h1>
+<p class="lede">O back está pronto e no ar: as três rotas que a área consome (pendências, mensagens com data e especificidades) foram mergeadas na <code>master</code> e subiram em prd em 07/12, com os 21 cenários E2E passando em dev. Falta o front no <code>zendeskapp-dados-basicos-cliente</code>, encadeado no MR !14. Clique em qualquer bloco da tela abaixo para ver o caminho do dado até a origem.</p>
+<p class="meta">PRD-180706 · retrato de 07/12/2026: atendimento-zendesk <code>master</code> 906f6a1ac (deploy prd 18:19 UTC) e <code>develop</code> f2b87782e; k8s-configmap !477; protótipo V3 anexo ao card. Dados da tela são fictícios, do protótipo.</p>
+<div class="kpis">
+<div><b style="color:var(--ok)">3 de 3</b><span>rotas no ar em prd</span></div>
+<div><b>4</b><span>MRs do back desta demanda mergeados (!303, !304, !305, !477)</span></div>
+<div><b style="color:var(--ok)">21/21</b><span>cenários E2E em dev (PRD-181299)</span></div>
+<div><b style="color:var(--warn)">5</b><span>MRs do front a fazer (F1 a F5)</span></div>
+</div>
+
+</div></header>
+
+<section class="band" id="mapa" style="padding-top:8px"><div class="wrap">
+<div class="bar">
+<span class="grp"><label for="scn">Cliente</label><select id="scn"><option value="carlos">Carlos Eduardo (4 pendências)</option><option value="andressa">Andressa Magal (9 pendências)</option><option value="marcos">Marcos Eduardo (sem nada)</option></select></span>
+<span class="grp"><span id="lp">Pendências</span><span class="segs" data-r="P" role="group" aria-labelledby="lp"></span></span>
+<span class="grp"><span id="lm">Mensagens</span><span class="segs" data-r="M" role="group" aria-labelledby="lm"></span></span>
+<span class="grp"><span id="le">Especificidades</span><span class="segs" data-r="E" role="group" aria-labelledby="le"></span></span>
+<span class="grp"><label><input type="checkbox" id="chips" checked> marcas de origem</label></span>
+</div>
+<div class="lg" style="margin-bottom:12px"><span><i class="src s-P">P</i> rota de pendências</span><span><i class="src s-M">M</i> rota de mensagens</span><span><i class="src s-E">E</i> rota de especificidades</span><span><i class="src s-X">!14</i> já vem do MR !14, fora desta demanda</span></div>
+<div class="main">
+<div class="zdw"><div class="zd" id="zd" aria-label="Protótipo do app Dados do Cliente"></div></div>
+<div>
+<figure class="flow">
+<svg id="fl" viewBox="0 0 880 600" role="img" aria-label="Fluxo do dado: cada bloco da tela chama uma rota do atendimento-zendesk pelo Kong, que lê o CNPJ do ticket e busca nas origens: Postgres do atendimento-zendesk, BigQuery do painel, Central de Rotinas, Zendesk, crm-web, notas-worker e relacionamento-service"></svg>
+</figure>
+<figcaption>Da esquerda para a direita: o bloco da tela, a rota que ele chama (pelo Kong novo, com o JWT do app), o que o atendimento-zendesk faz e de onde o dado sai. Clique num nó para isolar o caminho.</figcaption>
+<div class="det" id="det" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="estado" style="padding-top:0"><div class="wrap">
+<h2>O back fechou em 07/12; o front é o que falta</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>Repo</th><th>Entrega</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>B0</td><td>atendimento-zendesk</td><td>Rota de pendências <code>tickets/:ticketId/pendencias</code> e catálogo (PRD-180705)</td><td><span class="st ok">em prd</span></td></tr>
+<tr><td>B1 · <a href="https://gitlab.com/ctbz/atendimento/geral/atendimento-zendesk/-/merge_requests/303">!303</a></td><td>atendimento-zendesk</td><td><code>inicioEm</code> e <code>criadoEm</code> em cada mensagem de <code>tickets/:ticketId/avisos</code> (PRD-181296)</td><td><span class="st ok">em prd</span></td></tr>
+<tr><td>B2 · <a href="https://gitlab.com/ctbz/atendimento/geral/atendimento-zendesk/-/merge_requests/304">!304</a></td><td>atendimento-zendesk</td><td>Client do relacionamento-service, timeout fixo de 60 s no código (PRD-181297, 1/2)</td><td><span class="st ok">em prd</span></td></tr>
+<tr><td>B3 · <a href="https://gitlab.com/ctbz/atendimento/geral/atendimento-zendesk/-/merge_requests/305">!305</a></td><td>atendimento-zendesk</td><td>Rota <code>tickets/:ticketId/especificidades</code> no hub-eficiencia (PRD-181297, 2/2)</td><td><span class="st ok">em prd</span></td></tr>
+<tr><td>B4 · <a href="https://gitlab.com/ctbz/devops/recursos/k8s-configmap/-/merge_requests/477">!477</a></td><td>k8s-configmap</td><td><code>APP_SERVICES_RELACIONAMENTO_SERVICE_URL</code> = <code>http://relacionamento-service.crm-&lt;env&gt;.svc.cluster.local</code> (PRD-181298)</td><td><span class="st ok">mergeado</span></td></tr>
+<tr><td>E2E</td><td>—</td><td>21 cenários do back em dev, um comentário só na <a href="https://contabilizeicontabilidade.atlassian.net/browse/PRD-181299?focusedCommentId=30542387">PRD-181299</a> (imagem e zip)</td><td><span class="st ok">21/21</span></td></tr>
+<tr><td>F1</td><td>dados-basicos-cliente</td><td>Tipos das 3 respostas, métodos da API, mock dos cenários, hooks, <code>@zendeskgarden/react-tabs</code></td><td><span class="st to">a fazer</span></td></tr>
+<tr><td>F2</td><td>dados-basicos-cliente</td><td>Resumo da Tela 1, navegação para a Tela 2, lista de pendências, Esc e foco</td><td><span class="st to">a fazer</span></td></tr>
+<tr><td>F3</td><td>dados-basicos-cliente</td><td>Mensagens com abas, parser de Markdown, data dd/mm de <code>inicioEm</code></td><td><span class="st to">a fazer</span></td></tr>
+<tr><td>F4</td><td>dados-basicos-cliente</td><td>Minucioso e Complexidade pela rota de especificidades</td><td><span class="st to">a fazer</span></td></tr>
+<tr><td>F5</td><td>dados-basicos-cliente</td><td>Busca integrada (cenários 3 e 4 do card)</td><td><span class="st to">a fazer</span></td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Os MRs do front saem encadeados no <a href="https://gitlab.com/ctbz/atendimento/geral/zendeskapp-dados-basicos-cliente/-/merge_requests/14">!14</a> e a sub-task de testes do front cobre os cenários 1 a 14 do card (exceto 7, 11 e 12), primeiro com <code>apiMock</code> e depois no sandbox do Zendesk em dev.</p>
+</div></section>
+
+<section class="band" id="rotas" style="padding-top:0"><div class="wrap">
+<h2>Três rotas, uma base URL, falha isolada por bloco</h2>
+<p>Base: <code>{baseUrl}/zendesk/atendimento/zendesk/apps/&lt;app&gt;/api/v1/zendeskapps/…</code>, com <code>{baseUrl}</code> = <code>https://api-dev.contabilizei.com.br</code> (dev) ou <code>https://api.contabilizei.com.br</code> (prd) e JWT HS256 pelo proxy do ZAF (o <code>AuthRestClient</code> do app). O papel vem do JWT; <code>end-user</code> recebe 403. As três resolvem o cliente pelo CNPJ gravado no ticket (tabela <code>tickets</code>), sem chamar o Zendesk para isso.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Rota</th><th>Resposta</th><th>Erros</th><th>Limites e cache</th></tr></thead>
+<tbody>
+<tr><td><i class="src s-P">P</i> <code>GET …/hub-eficiencia/tickets/{ticketId}/pendencias</code></td><td><code>{ completo, totais, fontes, pendencias[{ codigo, titulo, nivel, ordem, quantidade, origem }] }</code>, já ordenada (nível, ordem do catálogo) e com singular/plural feito</td><td>400 <code>TICKET_INVALIDO</code>, 403 <code>ACESSO_NEGADO</code>, 404 <code>TICKET_NAO_ENCONTRADO</code>, 422 <code>TICKET_SEM_CLIENTE</code>, 429 <code>LIMITE_REQUISICOES</code>, 503 <code>FONTES_INDISPONIVEIS</code>/<code>CATALOGO_INDISPONIVEL</code></td><td>30/min por usuário; Central com timeout de 2,5 s e nova tentativa nos erros transitórios; Painel defasado acima de 26 h; catálogo sem cache</td></tr>
+<tr><td><i class="src s-M">M</i> <code>GET …/warnings-and-messages/tickets/{ticketId}/avisos?paraQuem=CLIENTE|ATENDENTE</code> + <code>X-Origem: dados-cliente</code></td><td><code>{ quantidade, mensagens[{ id, criticidade, conteudo, inicioEm, criadoEm }] }</code> por lista, ou <code>aviso</code> (sem cliente) ou <code>servico</code> (fonte falhou)</td><td>502 quando as listas pedidas falham; 403 papel</td><td>Contexto do cliente e grupos com cache de 60 s, assignee 10 s; chamadas a crm-web, notas-worker e Zendesk com 3 s</td></tr>
+<tr><td><i class="src s-E">E</i> <code>GET …/hub-eficiencia/tickets/{ticketId}/especificidades</code></td><td><code>{ completo, complexas[{ descricao }] | null, minuciosos[{ area, macrotema, microtema, especificidade }] | null }</code>; <code>null</code> = aquela chamada falhou</td><td>400, 403, 404, 422 <code>TICKET_SEM_CLIENTE</code>/<code>EMPRESA_NAO_ENCONTRADA</code>, 429, 503 <code>ESPECIFICIDADES_INDISPONIVEIS</code> (as duas falharam)</td><td>30/min por usuário (chave separada da de pendências); <code>Cache-Control: no-store</code>; timeout de 60 s no client (p99 de 30 a 70 ms em prd)</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Todas registram auditoria (<code>app=pendencias</code> / <code>especificidades</code>) e telemetria sem CNPJ no log. A rota de especificidades chama o relacionamento-service por dentro do cluster (<code>crm-&lt;env&gt;</code>, porta 80), sem passar pelo Kong legado que o app antigo usava.</p>
+</div></section>
+
+<section class="band" id="erros" style="padding-top:0"><div class="wrap">
+<h2>Cada área mostra o próprio erro; as outras seguem normais</h2>
+<div class="three">
+<div><h3><i class="src s-P">P</i> Pendências</h3><ul>
+<li>503, 429: "Não foi possível carregar os avisos." + "Tentar de novo".</li>
+<li>404: mesmo texto, sem "Tentar de novo" (critério 20 do PRD-180705).</li>
+<li>422, 403: o app já cai em "Cliente não identificado" antes; erro sem retry.</li>
+<li><code>completo:false</code>: lista do que veio + "Parte dos avisos não pôde ser carregada."</li>
+</ul></div>
+<div><h3><i class="src s-M">M</i> Mensagens</h3><ul>
+<li>502 ou lista com <code>servico</code>: "Não foi possível carregar as mensagens." + "Tentar de novo", só na aba.</li>
+<li>Lista com <code>aviso</code>: aba com 0 e o texto vazio do card.</li>
+<li>Uma aba falhar não derruba a outra (chamadas separadas).</li>
+</ul></div>
+<div><h3><i class="src s-E">E</i> Especificidades</h3><ul>
+<li>Sub-bloco com <code>null</code>: erro só nele (ex: Minucioso falhou, Complexidade aparece).</li>
+<li>503 <code>ESPECIFICIDADES_INDISPONIVEIS</code>: erro nos dois sub-blocos + "Tentar de novo".</li>
+<li>422 <code>EMPRESA_NAO_ENCONTRADA</code>: "Nada registrado." nos sub-blocos.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="arquivos" style="padding-top:0"><div class="wrap">
+<h2>Pontos de alteração no app, sobre a estrutura do !14</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Arquivo</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td><code>src/types/avisosPendencias.ts</code> (novo)</td><td>Tipos das três respostas: <code>PendenciasCliente</code>, <code>AvisosDoTicket</code>/<code>ListaDeAvisos</code> (com <code>inicioEm</code> e <code>criadoEm</code>) e <code>EspecificidadesCliente</code>, espelhando os <code>*.types.ts</code> do back.</td></tr>
+<tr><td><code>src/app/services/dadosClienteApi.ts</code></td><td><code>pendencias(ticketId)</code>, <code>mensagens(ticketId, paraQuem)</code> e <code>especificidades(ticketId)</code>; constante <code>WARNINGS_API_PATH</code> ao lado do <code>HUB_EFICIENCIA_API_PATH</code> (pendências e especificidades usam o mesmo); header <code>X-Origem</code>. Nenhuma base URL nova nem chamada ao crm-web para achar o <code>idEmpresa</code>.</td></tr>
+<tr><td><code>src/app/services/mocks/dadosClienteApiMock.ts</code></td><td>Cenários do protótipo (Carlos, Andressa com 9, Marcos vazio, erro, parcial, carregando) para <code>apiMock=true</code> e testes.</td></tr>
+<tr><td><code>src/app/hooks/usePendencias.ts</code>, <code>useMensagens.ts</code>, <code>useEspecificidades.ts</code></td><td>Sobre o <code>useCarga</code>: estado e "Tentar de novo" por área; mensagens com dois <code>useCarga</code>; especificidades lazy ao abrir a Tela 2.</td></tr>
+<tr><td><code>src/app/modules/AvisosPendencias/</code> (nova)</td><td><code>ResumoAvisos</code> (Tela 1), <code>TelaAvisos</code> (Tela 2), <code>ListaPendencias</code>, <code>AbasMensagens</code> (Garden <code>Tabs</code>), <code>ListaMensagens</code> (dd/mm de <code>inicioEm</code>), <code>Minucioso</code> (Área / Macro tema / Micro tema, "Sem microtema"), <code>Complexidade</code> (300 caracteres + "Ver mais"), <code>TagNivel</code>.</td></tr>
+<tr><td><code>src/lib/textoMensagem.ts</code> (novo)</td><td>Parser de <code>**negrito**</code>, <code>_itálico_</code> e <code>~~tachado~~</code> escapando o resto, com as regex do <code>conteudo.ts</code> do warnings-and-messages.</td></tr>
+<tr><td><code>DadosCliente/TelaCliente.tsx</code>, <code>DadosClientePage.tsx</code></td><td>Vista <code>'avisos'</code> (Tela 2); <code>ResumoAvisos</code> entre a saúde e o <code>blocoJira</code>; Esc volta e o foco retorna ao resumo.</td></tr>
+<tr><td><code>buscaBlocos.ts</code>, <code>src/lib/busca.ts</code></td><td>Grupo "Avisos e mensagens" com pendências, mensagens das duas abas, Minucioso e Complexidade já carregados; clique abre a Tela 2; sem chamada de API na busca.</td></tr>
+<tr><td><code>spec/app/modules/AvisosPendencias/*.test.tsx</code></td><td>Ordem, "Ver mais N", abas por ticket, clamp de 160 e 300, erro isolado por área e por sub-bloco (<code>null</code>), Esc e foco, parser escapando HTML.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="riscos" style="padding-top:0"><div class="wrap">
+<h2>Riscos e pontos de atenção</h2>
+<ul>
+<li><strong>Base do front é um MR de outro time.</strong> O !14 (Bruno Pontes) traz o layout que o card pressupõe e não vai para a <code>master</code> até os apps serem liberados para prd. Os MRs do front saem encadeados nele, com rebase a cada ajuste.</li>
+<li><strong>Clone local errado.</strong> <code>~/repositories/zendeskapp-dados-basicos-cliente</code> aponta para o Bitbucket (versão antiga). A worktree precisa sair do GitLab <code>ctbz/atendimento/geral/zendeskapp-dados-basicos-cliente</code>.</li>
+<li><strong>Dependências instáveis em dev.</strong> A Central de Rotinas passa dos 2,5 s com frequência (a tela vê <code>completo:false</code>) e o crm-web estoura 3 s de vez em quando (mensagens voltam 502; no E2E foi preciso repetir o bloco A). O mock cobre os cenários visuais.</li>
+<li><strong>Timeout de 60 s nas especificidades.</strong> Decisão de 07/12: igual ao do HttpModule, até observar prd. Num episódio como o de 01 a 02/12 (respostas de até 100 s), o bloco fica carregando até 60 s; como é lazy e isolado, não trava as outras áreas.</li>
+<li><strong>"Para o atendente" é do assignee, não do logado.</strong> Num ticket de outra pessoa, a aba mostra as mensagens dela; sem cache entre tickets enquanto isso não for decidido.</li>
+<li><strong>O app de prd ainda é o antigo</strong> (app_id 1024505, aba Relacionamento pelo Kong legado). A rota nova está pronta para quando o app novo subir.</li>
+<li><strong>Altura do iframe.</strong> O !14 acompanha a altura (<code>ResizeObserver</code>); a Tela 2 com 22 pendências e mensagens longas precisa caber sem rolagem interna.</li>
+</ul>
+</div></section>
+
+<section class="band" id="decidir" style="padding-top:0"><div class="wrap">
+<h2>Para decidir antes do front</h2>
+<ol>
+<li><strong>Aba Para o atendente:</strong> manter o assignee (como o back faz) ou filtrar pelo usuário logado (muda o back e permite cache entre tickets)?</li>
+<li><strong>N do cabeçalho:</strong> o protótipo conta só as pendências; confirmar com a relatora se as mensagens entram.</li>
+<li><strong>Trabalhar encadeado no !14</strong> ou esperar ele entrar na <code>master</code>?</li>
+</ol>
+<p style="color:var(--mute);font-size:14px">Decididos em 07/12: especificidades por um proxy no hub-eficiencia (opção c do plano anterior), timeout de 60 s fixo no client, URL in-cluster no configmap.</p>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FAM={PR:'P',PL:'P',MC:'M',MA:'M',EC:'E',EM:'E',X:'X'};
+const ALL=['PR','PL','MC','MA','EC','EM'];
+const PEND={prechurn:['Pré Churn','cri','PAINEL'],detr2:['Detrator nos últimos 2 ciclos','cri','PAINEL'],imp:[n=>n+(n==1?' imposto vencido':' impostos vencidos'),'cri','CENTRAL'],mens:[n=>n+(n==1?' mensalidade atrasada':' mensalidades atrasadas'),'cri','CENTRAL'],certv:['Certificado Digital vencido','cri','CENTRAL'],ecac:['Procuração no ECAC pendente','ate','CENTRAL'],ext:['Extratos pendentes','ate','CENTRAL'],sem60:['Sem contato há mais de 60 dias','ate','PAINEL'],prol:['Sem Pró-labore definido','inf','PAINEL'],of:['Sem Open Finance','inf','PAINEL'],conta:['Conta bancária pendente','inf','CENTRAL']};
+const NIV={cri:'Crítico',ate:'Atenção',inf:'Informativo'};
+const GM=[['cri','Instabilidade na emissão de notas em São Paulo. Orientar o cliente a tentar mais tarde.','2026-11-25'],['ate','Treinamento obrigatório sobre a reforma tributária na sexta às 15h.','2026-11-24'],['inf','A partir de 01/12, os tickets de IRPF vão para a fila **Experts**. A fila ~~IRPF Geral~~ deixa de existir.','2026-11-20']];
+const SC={
+carlos:{nome:'Carlos Eduardo',k:[90,'ok',90,'ok','Médio','mid'],jira:3,cnpj:'45.111.115/0001-55',reg:'Simples Nacional',uf:'SP',
+ p:[['imp',2],['ext'],['prol'],['of']],
+ mc:[['cri','Não cobrar extratos da aplicação financeira **Santander** a partir de 07/2025, pois o cliente resgatou e zerou a aplicação.','2026-10-23'],['ate','Antes de questionar os recebimentos bancários, verificar se o extrato já mostra o _valor líquido das notas_.','2026-10-20'],['inf','Cliente prefere contato pelo WhatsApp, à tarde (~~não ligar~~ ligação só se ele pedir).','2026-10-02']],
+ min:[['Contábil','Extratos','Aplicação financeira','Não cobrar extratos da aplicação Santander a partir de 07/2025: o cliente resgatou e zerou a aplicação.'],['Contábil','Extratos','','Conta corrente XP sem movimento, mas com investimentos: precisa enviar o extrato mesmo assim, pois a conta está aberta.']],
+ cpx:['Folha de pagamento','NFS-e com retenção de ISS']},
+andressa:{nome:'Andressa Magal',k:[30,'bad',60,'mid','Alto','bad'],jira:5,cnpj:'56.789.123/0001-77',reg:'Lucro Presumido',uf:'RJ',
+ p:[['prechurn'],['detr2'],['imp',3],['mens',2],['certv'],['ecac'],['ext'],['of'],['conta']],
+ mc:[['cri','Cliente em revisão de enquadramento. Antes de responder qualquer dúvida sobre impostos, conferir se as notas de outubro já foram importadas e **não prometer prazo** de devolução do valor pago a maior. Se o cliente citar o parcelamento antigo, informar que ele foi consolidado no novo pedido de 11/2026.','2026-11-25'],['cri','Não oferecer upgrade de plano enquanto a revisão estiver aberta.','2026-11-18'],['ate','Pedir as notas de entrada do mês junto com os extratos.','2026-11-10']],
+ min:[['Fiscal','Equiparação hospitalar','Lucro Presumido','Aplicar a equiparação hospitalar só às notas de procedimentos; consultas ficam fora.']],
+ cpx:['Equiparação hospitalar com apuração separada por tipo de serviço, duas filiais com inscrições municipais diferentes, folha com plantonistas por RPA e contratos com convênios que retêm IR, CSLL, PIS e COFINS na fonte. Conferir a retenção de cada convênio antes de fechar a apuração do trimestre, porque os valores mudam a cada aditivo.']},
+marcos:{nome:'Marcos Eduardo',k:[70,'mid',85,'ok','Baixo','ok'],jira:0,cnpj:'23.456.789/0001-40',reg:'Simples Nacional',uf:'PR',p:[],mc:[],min:[],cpx:[]}
+};
+const SIM={P:[['ok','OK'],['parcial','Parcial'],['load','Carregando'],['erro','Erro']],M:[['ok','OK'],['erroA','Erro no atendente'],['load','Carregando'],['erro','Erro']],E:[['ok','OK'],['parcial','Minucioso falhou'],['load','Carregando'],['erro','Erro']]};
+const S={sc:'carlos',view:1,sim:{P:'ok',M:'ok',E:'ok'},sel:['PR'],det:'PR',tab:'C',all:false,more:{}};
+
+const D={
+PR:{h:'Resumo "Avisos e Pendências (N)" na Tela 1',r:'GET …/hub-eficiencia/tickets/{ticketId}/pendencias',c:'N = pendencias.length; destaque = pendencias[0] (titulo e nivel). A mesma resposta alimenta a lista da Tela 2, sem nova chamada.',f:['CNPJ do ticket na tabela tickets (Postgres do atendimento-zendesk)','Catálogo zendeskapp_dados_cliente_catalogo: título, singular/plural, nível e ordem de cada código','Painel do assessor: cliente_resumo + sync_control (banco painel_assessor, carga diária do BigQuery pelo painel-sync) acende 8 alertas','Central de Rotinas (plataforma) acende 14 pendências, timeout 2,5 s'],q:'Ao abrir o app e ao trocar de ticket.',e:'503/429: "Não foi possível carregar os avisos." + Tentar de novo. completo:false: mostra o que veio e avisa que é parcial.'},
+PL:{h:'Lista de pendências na Tela 2',r:'A resposta de …/pendencias já carregada na Tela 1',c:'pendencias[] na ordem que vem (nível → ordem do catálogo); titulo pronto; nivel vira a tag; origem diz se veio do Painel ou da Central. Até 5 e "Ver mais N".',f:['Painel do assessor: Pré Churn, Detrator 2 ciclos, Nota acima de 90 dias, Detrator última pesquisa, Sem contato 60 dias, Saldo de adiantamento, Sem Pró-labore, Sem Open Finance','Central de Rotinas: impostos, mensalidades, certificado, integração, credencial da prefeitura, extratos, procuração ECAC, contrato, carta, conta bancária, exigibilidade, termo de débitos','Catálogo: texto e nível de cada código, lido a cada consulta'],q:'Sem chamada nova.',e:'Herda o estado da rota de pendências.'},
+MC:{h:'Mensagens para o cliente',r:'GET …/warnings-and-messages/tickets/{ticketId}/avisos?paraQuem=CLIENTE',c:'cliente.quantidade na aba; mensagens[] com criticidade, conteudo (Markdown) e a data dd/mm de inicioEm (nova, do !303).',f:['Ticket na tabela tickets: CNPJ, ou o processo pelas tags quando não há CNPJ','Mensagens no ar em avisos_mensagens (Postgres)','Contexto do cliente para as regras de alcance: crm-web (dados-cliente-atendimento), CNAEs e certificado no notas-worker, 3 s e cache de 60 s'],q:'Ao abrir o app, em paralelo com as pendências.',e:'502 ou servico na lista: erro só nesta aba. aviso (sem cliente): aba com 0.'},
+MA:{h:'Mensagens para o atendente',r:'GET …/warnings-and-messages/tickets/{ticketId}/avisos?paraQuem=ATENDENTE',c:'atendente.quantidade e mensagens[] com as mesmas datas.',f:['Assignee do ticket (tabela tickets ou Zendesk API, cache de 10 s)','Grupos do agente na Zendesk API (cache de 60 s)','Mensagens no ar para atendentes em avisos_mensagens'],q:'Junto com a do cliente, em chamada separada.',e:'Falha só nesta aba. É do assignee do ticket, não do usuário logado.'},
+EC:{h:'Complexidade',r:'GET …/hub-eficiencia/tickets/{ticketId}/especificidades',c:'complexas[].descricao, uma por linha; acima de 300 caracteres, 5 linhas e "Ver mais".',f:['CNPJ do ticket na tabela tickets','empresaId pelo getByCnpj do plataforma-notas-worker','relacionamento-service /api/especificidades/{empresaId}, in-cluster, timeout 60 s'],q:'Ao abrir a Tela 2 pela primeira vez (lazy).',e:'complexas null: erro só neste sub-bloco. 503: erro nos dois.'},
+EM:{h:'Minucioso',r:'GET …/hub-eficiencia/tickets/{ticketId}/especificidades',c:'minuciosos[] com area, macrotema, microtema e especificidade; título "Área / Macro tema / Micro tema" ("Sem microtema" se vazio) e texto inteiro.',f:['CNPJ do ticket na tabela tickets','empresaId pelo getByCnpj do plataforma-notas-worker','relacionamento-service /api/minuciosos/{empresaId}, in-cluster, timeout 60 s (p99 70 ms em prd)'],q:'Na mesma chamada da Complexidade.',e:'minuciosos null: erro só neste sub-bloco; Complexidade segue normal.'},
+X:{h:'Blocos que já vêm do !14',r:'Rotas que o app já chama (/resumo, Jira, certificado)',c:'Cabeçalho, busca, NPS/CSAT/Churn, Jira em andamento, Dados Básicos, Responsável e Certificado.',f:['Fora desta demanda; não mudam'],q:'—',e:'—'}
+};
+const N=[
+{id:'PR',c:0,y:96,t:'Resumo (Tela 1)',s:'N + destaque',k:['PR']},
+{id:'PL',c:0,y:152,t:'Lista de pendências',s:'Tela 2',k:['PL']},
+{id:'MC',c:0,y:292,t:'Para o cliente',s:'aba de mensagens',k:['MC']},
+{id:'MA',c:0,y:348,t:'Para o atendente',s:'aba de mensagens',k:['MA']},
+{id:'EC',c:0,y:488,t:'Complexidade',s:'Tela 2',k:['EC']},
+{id:'EM',c:0,y:544,t:'Minucioso',s:'Tela 2',k:['EM']},
+{id:'rP',c:1,y:124,t:'…/pendencias',s:'hub-eficiencia · 30/min',k:['PR','PL'],d:'Rota de pendências (PRD-180705). Lê o catálogo, o Painel e a Central em paralelo e devolve tudo pronto para a tela.'},
+{id:'rM',c:1,y:320,t:'…/avisos?paraQuem=',s:'warnings-and-messages',k:['MC','MA'],d:'Rota de mensagens do Avisos e Mensagens. Uma chamada por aba; com o !303 cada mensagem traz inicioEm e criadoEm.'},
+{id:'rE',c:1,y:488,t:'…/especificidades',s:'hub-eficiencia · 30/min',k:['EC','EM'],d:'Rota nova do !305. Resolve o empresaId no back e chama as duas rotas do relacionamento-service em paralelo; uma falha vira null só naquele campo.'},
+{id:'sT',c:2,y:40,t:'tickets → CNPJ',s:'Postgres · 404/422 se faltar',k:ALL,d:'As três rotas começam aqui: o CNPJ gravado no ticket identifica o cliente.'},
+{id:'sCat',c:2,y:96,t:'catálogo de pendências',s:'título, nível, ordem · sem cache',k:['PR','PL'],d:'Tabela zendeskapp_dados_cliente_catalogo; mudar uma linha vale na resposta seguinte.'},
+{id:'sPai',c:2,y:152,t:'Painel do assessor',s:'cliente_resumo + sync_control',k:['PR','PL'],d:'Banco painel_assessor: 8 alertas por cliente; defasado se a carga tiver mais de 26 h.'},
+{id:'sCen',c:2,y:208,t:'Central de Rotinas',s:'14 pendências · timeout 2,5 s',k:['PR','PL'],d:'Pendências operacionais do cliente; erro transitório tenta de novo, 500 de CNPJ sem empresa não.'},
+{id:'sMsg',c:2,y:264,t:'avisos_mensagens no ar',s:'regras de alcance + ordem',k:['MC','MA'],d:'Mensagens cadastradas no Avisos e Mensagens; o motor de regras decide quais valem para o cliente ou o atendente.'},
+{id:'sZd',c:2,y:320,t:'assignee e grupos',s:'Zendesk API · 3 s · cache 10/60 s',k:['MA'],d:'Quem é o guardião do ticket e em quais grupos ele está.'},
+{id:'sCtx',c:2,y:376,t:'contexto do cliente',s:'crm-web + CNAEs + certificado · 3 s',k:['MC'],d:'Dados que as regras de alcance usam (plano, regime, UF, CNAEs, certificadora); cache de 60 s.'},
+{id:'sEmp',c:2,y:432,t:'empresaId por CNPJ',s:'notas-worker getByCnpj',k:['EC','EM'],d:'O relacionamento-service é por empresaId; sem empresa, 422 EMPRESA_NAO_ENCONTRADA.'},
+{id:'sRel1',c:2,y:488,t:'relacionamento · especificidades',s:'/api/especificidades/{id} · 60 s',k:['EC'],d:'GET /api/especificidades/{empresaId}, por dentro do cluster.'},
+{id:'sRel2',c:2,y:544,t:'relacionamento · minuciosos',s:'/api/minuciosos/{id} · 60 s',k:['EM'],d:'GET /api/minuciosos/{empresaId}, por dentro do cluster.'},
+{id:'oPg',c:3,y:96,t:'Postgres atendimento-zendesk',s:'tickets, catálogo, mensagens',k:ALL,d:'Banco do próprio atendimento-zendesk.'},
+{id:'oBq',c:3,y:152,t:'BigQuery do painel',s:'painel-sync, carga diária',k:['PR','PL'],d:'expert_dm_painel_assessor no BigQuery, copiado para o painel_assessor pelo worker painel-sync.'},
+{id:'oCen',c:3,y:208,t:'Central de Rotinas',s:'plataforma, fora do cluster',k:['PR','PL'],d:'Serviço da plataforma que calcula as rotinas pendentes.'},
+{id:'oZd',c:3,y:320,t:'Zendesk',s:'ticket e grupos do agente',k:['MA'],d:'API do Zendesk.'},
+{id:'oCrm',c:3,y:404,t:'crm-web + notas-worker',s:'cadastro da empresa',k:['MC','EC','EM'],d:'Plataforma: cadastro e dados de atendimento da empresa.'},
+{id:'oRel',c:3,y:516,t:'relacionamento-service',s:'crm-<env>, in-cluster, porta 80',k:['EC','EM'],d:'Guarda as especificidades e os minuciosos que o time de relacionamento cadastra.'}
+];
+const CX=[0,180,400,680],CW=[150,186,250,196],NH=42;
+const E=[['PR','rP'],['PL','rP'],['MC','rM'],['MA','rM'],['EC','rE'],['EM','rE'],['rP','sT'],['rP','sCat'],['rP','sPai'],['rP','sCen'],['rM','sT'],['rM','sMsg'],['rM','sZd'],['rM','sCtx'],['rE','sT'],['rE','sEmp'],['rE','sRel1'],['rE','sRel2'],['sT','oPg'],['sCat','oPg'],['sMsg','oPg'],['sPai','oBq'],['sCen','oCen'],['sZd','oZd'],['sCtx','oCrm'],['sEmp','oCrm'],['sRel1','oRel'],['sRel2','oRel']];
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const famOf=k=>{const f=[...new Set(k.map(x=>FAM[x]))];return f.length==1?f[0]:null};
+const col=f=>f?'var(--'+f+')':'currentColor';
+const hit=k=>!S.sel.length||k.some(x=>S.sel.includes(x));
+
+const fl=document.getElementById('fl');
+function drawFlow(){
+ const selF=famOf(S.sel);
+ let h='<defs>'+['P','M','E','0'].map(f=>'<marker id="ar'+f+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+(f=='0'?'currentColor':'var(--'+f+')')+'"/></marker>').join('')+'</defs>';
+ ['Tela','Rota (Kong)','atendimento-zendesk','Origem do dado'].forEach((t,i)=>{h+='<text x="'+CX[i]+'" y="22" font-size="12.5" font-weight="700">'+t+'</text>'});
+ E.forEach(([a,b])=>{const A=byId[a],B=byId[b],k=A.k.filter(x=>B.k.includes(x)),on=hit(k);const x1=CX[A.c]+CW[A.c],y1=A.y+NH/2,x2=CX[B.c]-2,y2=B.y+NH/2,m=(x1+x2)/2;
+  h+='<path d="M'+x1+' '+y1+' C'+m+' '+y1+' '+m+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="'+(on?col(selF||famOf(k)):'currentColor')+'" stroke-width="'+(on?2.2:1)+'" opacity="'+(on?1:.22)+'" marker-end="url(#ar'+(on?(selF||famOf(k)||'0'):'0')+')"/>'});
+ N.forEach(n=>{const f=famOf(n.k),on=hit(n.k),x=CX[n.c],w=CW[n.c],c=col(f);
+  h+='<g class="nd'+(on?'':' off')+'" data-n="'+n.id+'" tabindex="0" role="button" aria-label="'+esc(n.t+', '+n.s)+'">'+
+  '<rect x="'+x+'" y="'+n.y+'" width="'+w+'" height="'+NH+'" rx="6" fill="'+c+'" fill-opacity="'+(on?.13:.05)+'" stroke="'+c+'" stroke-width="'+(on?1.6:1)+'"/>'+
+  (n.c==0?'<rect x="'+x+'" y="'+n.y+'" width="4" height="'+NH+'" fill="'+c+'"/>':'')+
+  '<text x="'+(x+10)+'" y="'+(n.y+17)+'" font-size="12" font-weight="600">'+esc(n.t)+'</text>'+
+  '<text x="'+(x+10)+'" y="'+(n.y+33)+'" font-size="11" opacity=".75">'+esc(n.s)+'</text></g>'});
+ fl.innerHTML=h;
+}
+function nodeSel(id){const n=byId[id];S.sel=n.k.slice();S.det=n.c==0?id:'n:'+id;syncView(n.k);render()}
+fl.addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(g)nodeSel(g.dataset.n)});
+fl.addEventListener('keydown',e=>{const g=e.target.closest('[data-n]');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();nodeSel(g.dataset.n)}});
+function syncView(k){if(k.length==1){const x=k[0];if(x=='PL'||x=='MC'||x=='MA'||x=='EC'||x=='EM')S.view=2;if(x=='PR')S.view=1;if(x=='MA')S.tab='A';if(x=='MC')S.tab='C'}}
+
+const det=document.getElementById('det');
+function drawDet(){
+ let o;
+ if(S.det.startsWith('n:')){const n=byId[S.det.slice(2)];const f=famOf(n.k);
+  o='<h3>'+(f?'<i class="src s-'+f+'">'+f+'</i>':'')+esc(n.t)+'</h3><p style="margin:0;color:var(--mute);font-size:14px">'+esc(n.s)+'</p><dl><dt>O que é</dt><dd>'+esc(n.d||'')+'</dd><dt>Alimenta</dt><dd>'+n.k.map(k=>esc(D[k].h)).join('; ')+'</dd></dl>';
+ }else{const d=D[S.det],f=FAM[S.det];
+  o='<h3><i class="src s-'+f+'">'+(f=='X'?'!14':f)+'</i>'+esc(d.h)+'</h3><dl><dt>Rota</dt><dd><code>'+esc(d.r)+'</code></dd><dt>O front usa</dt><dd>'+esc(d.c)+'</dd><dt>Caminho do dado</dt><dd><ol>'+d.f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></dd><dt>Quando chama</dt><dd>'+esc(d.q)+'</dd><dt>Se falhar</dt><dd>'+esc(d.e)+'</dd></dl>';}
+ det.innerHTML=o;
+}
+
+const zd=document.getElementById('zd');
+const fmt=h=>h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^\w])_(.+?)_(?!\w)/g,'$1<em>$2</em>').replace(/~~(.+?)~~/g,'<s>$1</s>');
+const dm=s=>s.slice(8,10)+'/'+s.slice(5,7);
+const chip=k=>'<i class="src s-'+FAM[k]+'" title="'+esc(D[k].h)+'">'+(FAM[k]=='X'?'!14':FAM[k])+'</i>';
+const tag=n=>'<span class="otag o-'+n+'">'+NIV[n]+'</span>';
+const blk=(k,inner,extra)=>'<div class="blk'+(S.sel.length==1&&S.sel[0]==k?' sel':'')+'" data-k="'+k+'" style="--hc:'+col(FAM[k])+'"'+(extra||'')+'>'+inner+'</div>';
+const errBox=(t,r)=>'<div class="err"><span>'+t+'</span><button class="btn" data-retry="'+r+'">Tentar de novo</button></div>';
+const sk=()=>'<div class="sk"></div><div class="sk" style="width:60%"></div>';
+function pend(C){return C.p.map(([c,q])=>{const p=PEND[c];return {t:typeof p[0]=='function'?p[0](q):p[0],n:p[1],o:p[2]}})}
+function row(k,v,c){return '<div class="row"><span class="k">'+esc(k)+'</span><span class="v'+(v?'':' e')+'">'+(v?esc(v):'—')+'</span>'+(c||'<span></span>')+'</div>'}
+function drawZd(){
+ const C=SC[S.sc],A=pend(C),sp=S.sim.P,sm=S.sim.M,se=S.sim.E;
+ const showA=sp=='parcial'?A.filter(a=>a.o=='PAINEL'):A;
+ let h='<div class="zch">'+(S.view==2?'<button class="lnk" id="bk" style="font-size:14px">‹ Voltar</button>':'')+'<b>'+esc(C.nome)+'</b><small>ticket #17384</small>'+chip('X')+'</div>';
+ h+='<div class="zk">NPS <b>'+C.k[0]+'</b><i class="kd k-'+C.k[1]+'"></i> CSAT <b>'+C.k[2]+'</b><i class="kd k-'+C.k[3]+'"></i> Churn <b>'+C.k[4]+'</b><i class="kd k-'+C.k[5]+'"></i></div>';
+ if(S.view==1){
+  let r='<button class="sh" id="go">Avisos e Pendências'+(sp=='ok'||sp=='parcial'?' ('+showA.length+')':'')+'<span class="sp"></span>'+chip('PR')+' ›</button>';
+  if(sp=='load')r+=sk();else if(sp=='erro')r+=errBox('Não foi possível carregar os avisos.','P');
+  else{if(showA.length)r+='<div class="row one"><span style="display:flex;gap:10px;align-items:center;font-weight:600">'+tag(showA[0].n)+esc(showA[0].t)+'</span><span></span></div>';else r+='<div class="emp">Nenhum aviso ou pendência</div>';if(sp=='parcial')r+='<div class="note">Parte dos avisos não pôde ser carregada.</div>'}
+  h+=blk('PR',r);
+  h+=blk('X','<div class="row"><span class="k">Jira em andamento</span><span class="v'+(C.jira?'':' e')+'">'+(C.jira||'—')+'</span>'+chip('X')+'</div><div class="sh">Dados Básicos</div>'+row('CNPJ',C.cnpj)+row('Regime Tributário',C.reg)+row('UF',C.uf));
+  h+=blk('X','<div class="sh">Responsável e Certificado</div>'+row('Nome',C.nome+' (completo)')+row('Validade','10/02/2027'));
+ }else{
+  const lim=S.all?showA.length:5;
+  let r='<div class="sh">Avisos e Pendências'+(sp=='ok'||sp=='parcial'?' ('+showA.length+')':'')+'<span class="sp"></span>'+chip('PL')+'</div>';
+  if(sp=='load')r+=sk();else if(sp=='erro')r+=errBox('Não foi possível carregar os avisos.','P');
+  else{if(!showA.length)r+='<div class="emp">Nenhum aviso ou pendência</div>';
+   r+=showA.slice(0,lim).map(a=>'<div class="av">'+tag(a.n)+'<span>'+esc(a.t)+'</span><span class="og">'+(a.o=='PAINEL'?'Painel':'Central')+'</span></div>').join('');
+   if(showA.length>5)r+='<button class="more" id="all">'+(S.all?'Mostrar menos':'Ver mais '+(showA.length-5))+'</button>';
+   if(sp=='parcial')r+='<div class="note">Parte dos avisos não pôde ser carregada.</div>'}
+  h+=blk('PL',r);
+  const L=S.tab=='C'?C.mc:GM,kk=S.tab=='C'?'MC':'MA',nC=sm=='ok'||sm=='erroA'?C.mc.length:'',nA=sm=='ok'?GM.length:'';
+  let m='<div class="sh" style="border-bottom:0">Mensagens</div><div class="mtrow" role="tablist" aria-label="Mensagens"><button class="mt" role="tab" data-t="C" aria-selected="'+(S.tab=='C')+'">Para o cliente <span class="tn">'+nC+'</span>'+chip('MC')+'</button><button class="mt" role="tab" data-t="A" aria-selected="'+(S.tab=='A')+'">Para o atendente <span class="tn">'+nA+'</span>'+chip('MA')+'</button></div>';
+  if(sm=='load')m+=sk();else if(sm=='erro'||(sm=='erroA'&&S.tab=='A'))m+=errBox('Não foi possível carregar as mensagens.','M');
+  else if(!L.length)m+='<div class="emp">'+(S.tab=='C'?'Nenhuma mensagem para este cliente.':'Nenhuma mensagem para você.')+'</div>';
+  else m+=L.map((x,i)=>{const id=kk+i,lg=x[1].length>160,o=S.more[id];return '<div class="mr"><div><p class="'+(lg&&!o?'clamp':'')+'">'+fmt(esc(x[1]))+'</p>'+(lg?'<button class="lnk" data-m="'+id+'">'+(o?'Ver menos':'Ver mais')+'</button>':'')+'</div><div class="mrr"><span class="dt" title="inicioEm">'+dm(x[2])+'</span>'+tag(x[0])+'</div></div>'}).join('');
+  h+=blk(kk,m);
+  let mi='<div class="sh">Minucioso<span class="sp"></span>'+chip('EM')+'</div>';
+  if(se=='load')mi+=sk();else if(se=='erro'||se=='parcial')mi+=errBox('Não foi possível carregar o minucioso.','E');
+  else if(!C.min.length)mi+='<div class="emp">Nada registrado.</div>';
+  else mi+=C.min.map(x=>'<div class="nt"><div class="tm">'+esc(x[0]+' / '+x[1]+' / '+(x[2]||'Sem microtema'))+'</div><p>'+esc(x[3])+'</p></div>').join('');
+  h+=blk('EM',mi);
+  let cx='<div class="sh">Complexidade<span class="sp"></span>'+chip('EC')+'</div>';
+  if(se=='load')cx+=sk();else if(se=='erro')cx+=errBox('Não foi possível carregar a complexidade.','E');
+  else if(!C.cpx.length)cx+='<div class="emp">Nada registrado.</div>';
+  else cx+=C.cpx.map((t,i)=>{const id='cx'+i,lg=t.length>300,o=S.more[id];return '<div class="nt"><p class="'+(lg&&!o?'clamp5':'')+'">'+esc(t)+'</p>'+(lg?'<button class="lnk" data-m="'+id+'">'+(o?'Ver menos':'Ver mais')+'</button>':'')+'</div>'}).join('');
+  h+=blk('EC',cx);
+ }
+ zd.innerHTML=h;
+}
+zd.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.closest('#go')){S.view=2;S.sel=['PL'];S.det='PL';return render()}
+ if(t.closest('#bk')){S.view=1;S.sel=['PR'];S.det='PR';return render()}
+ if(t.closest('#all')){S.all=!S.all;return render()}
+ const tb=t.closest('[data-t]');if(tb){S.tab=tb.dataset.t;const k=S.tab=='C'?'MC':'MA';S.sel=[k];S.det=k;return render()}
+ const mm=t.closest('[data-m]');if(mm){S.more[mm.dataset.m]=!S.more[mm.dataset.m];return render()}
+ const rt=t.closest('[data-retry]');if(rt){S.sim[rt.dataset.retry]='ok';return render()}
+ const b=t.closest('[data-k]');if(b){const k=b.dataset.k;S.sel=k=='X'?[]:[k];S.det=k;render()}
+});
+document.querySelectorAll('.segs[data-r]').forEach(g=>{const r=g.dataset.r;g.innerHTML=SIM[r].map(([v,l])=>'<button type="button" data-v="'+v+'">'+l+'</button>').join('');g.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.sim[r]=b.dataset.v;if(r!='P'){S.view=2}render()})});
+document.getElementById('scn').addEventListener('change',e=>{S.sc=e.target.value;S.all=false;S.more={};render()});
+document.getElementById('chips').addEventListener('change',e=>{zd.classList.toggle('nochip',!e.target.checked)});
+function render(){
+ document.querySelectorAll('.segs[data-r]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.sim[g.dataset.r]==b.dataset.v)));
+ drawZd();drawFlow();drawDet();
+}
+render();
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),thb=document.querySelectorAll('[data-th]');
+let thSalvo=null;try{thSalvo=localStorage.getItem('plano-avisos-tema')}catch(e){}
+if(thSalvo=='light'||thSalvo=='dark')root.dataset.theme=thSalvo;
+const thAtual=()=>root.dataset.theme=='dark'||root.dataset.theme=='light'?root.dataset.theme:(mq.matches?'dark':'light');
+const thMarca=()=>thb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.th==thAtual()));
+thb.forEach(b=>b.addEventListener('click',()=>{root.dataset.theme=b.dataset.th;try{localStorage.setItem('plano-avisos-tema',b.dataset.th)}catch(e){}thMarca()}));
+const thObs=new MutationObserver(thMarca);thObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
+mq.addEventListener('change',thMarca);thMarca();
+}
+</script>
+</body>
+</html>
