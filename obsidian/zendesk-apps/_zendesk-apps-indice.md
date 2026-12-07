@@ -17,3 +17,4 @@ Notas que valem para todos os apps Zendesk (`zendeskapp-*`, ZAF 2.0, deploy com 
 - [[erros-da-api-no-client-request]] — o erro da API vem no envelope `errors[0].details` e, no `client.request`, pode chegar só em `responseText`: ler os dois, senão toda mensagem específica vira a genérica
 - [[proxy-zaf-limite-30s]] — o proxy do `client.request` seguro corta em ~30s, mesmo com timeout maior no app: rota lenta dá erro só na primeira vez (o back termina e aquece o cache)
 - [[autenticacao-kong-jwt]] — os apps chegam ao atendimento-zendesk por dois Kongs (antigo `atendimento-crm`, novo `api.contabilizei.com.br`/kong-config, padrão para app novo), com JWT do consumer de apps; o que é a "Chave do JWT", como testar e como plugar um app novo com consumer próprio
+- [[dark-mode-em-apps]] — dark mode em apps ZAF: seguir o colorScheme do Zendesk, Garden v9 com colors.base, sem cor fixa no CSS

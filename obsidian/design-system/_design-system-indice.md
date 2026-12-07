@@ -19,3 +19,4 @@ Há três coisas diferentes chamadas de "design system": o pacote de tokens (Sen
 - [[padrao-visual-telas-produto|Padrão visual das telas de produto]] — botão em cápsula, paleta `--c-*`, cartão e cabeçalhos; referências no zendeskapp-whatsapp-ativo e no atendimento-canais-admin
 
 Aplicação: [[telas-e-design-system]] (zendeskapp-warnings-and-messages, React, DS aplicado à mão).
+- [[toggle-de-tema]] — padrão do toggle claro/escuro (ThemeToggle do atendimento-canais-admin): Sol/Lua, selo "Ativo", header fixo à direita; vale para artefatos

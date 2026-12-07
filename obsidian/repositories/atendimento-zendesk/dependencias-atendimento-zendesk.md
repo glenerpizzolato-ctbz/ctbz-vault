@@ -18,6 +18,7 @@ O que o `atendimento-zendesk` consome e quem o consome (padrão em [[dependencia
 ### Repositórios internos
 
 - `plataforma-crm-web`: `GET /auth/atendimento/v2/bots/whatsapp/dados-cliente/basico-padrao` e `/experts` (dados da empresa), `GET /auth/atendimento/processo/telefone` (processo de abertura), `GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor`, `GET /auth/atendimento/v2/apps/gerenciamento-faqs/municipios`, `GET /auth/atendimento/{cnpj}/dados-cliente` (cadastro completo da empresa, usado pelo Avisos e Mensagens; o client só repassa os campos usados, em `dados-cliente-atendimento/`, inclusive o `statusProcessoMigracao` e o `tipoProcessoMigracao` do crm-web!33, lido desde o !296) — `src/infra/clients/plataforma-crm-web/` (ver [[fontes-dados-cliente]])
+- `relacionamento-service`: `GET /api/especificidades/{empresaId}` e `GET /api/minuciosos/{empresaId}`, dentro do cluster (`APP_SERVICES_RELACIONAMENTO_SERVICE_URL`), para a rota de especificidades por ticket do Dados do Cliente — `src/infra/clients/relacionamento-service/` (PRD-181297, !304/!305, em draft)
 - `plataforma-web` (contabilizeiapp): `GET /empresa/auth/getByCnpj` e `GET /nfse/rest/cnae-empresa/listar/{id}` — `src/infra/clients/plataforma-notas-worker/empresas`, `.../cnaes`
 
 ### Libs internas
@@ -41,6 +42,7 @@ _Nada confirmado ainda._
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
 - `zendeskapp-warnings-and-messages`: API de avisos e mensagens (domínio novo, PRD-179389, em desenvolvimento), via proxy do ZAF com JWT — `src/lib/http/api-client.ts` do app
+- `zendeskapp-dados-basicos-cliente` (GitLab, app novo): `GET /api/v1/zendeskapps/hub-eficiencia/clientes/{cnpj}/resumo|credenciais|memoria|contas-bancarias?ticketId=`, `POST …/hub-eficiencia/eventos`, `GET …/hub-eficiencia/escopo` (MR !14); planejado no PRD-180706: `GET …/hub-eficiencia/tickets/{ticketId}/pendencias`, `GET …/hub-eficiencia/tickets/{ticketId}/especificidades` e `GET …/warnings-and-messages/tickets/{ticketId}/avisos` (com `inicioEm`/`criadoEm` por mensagem) — `src/app/services/dadosClienteApi.ts` do app
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

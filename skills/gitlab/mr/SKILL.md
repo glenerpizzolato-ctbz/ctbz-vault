@@ -20,16 +20,26 @@ Mais MRs pequenos são preferíveis a poucos grandes, mas só quando o MR é gra
 
 Acima desse tamanho, ver se os commits formam mais de uma parte que se sustenta sozinha (ex: refactor preparatório, migração ou contrato, a regra de negócio, a doc de outra frente). Se formarem, **dividir sem perguntar**, em branch chaining, um MR atrás do outro na ordem da dependência:
 
-- A divisão segue a ordem dos commits: cada corte é um commit da branch. MR 1 = `origin/<base>..<corte 1>`, alvo a base; MR 2 = `<corte 1>..<corte 2>`, alvo a branch do MR 1; e assim por diante. A branch atual fica como o **último** MR da corrente (alvo a branch do penúltimo).
-- Criar as branches intermediárias nos cortes sem trocar a branch da worktree nem reescrever commits: `git branch <tipo>/<key>-<n>-<parte> <sha do corte>` e `git push -u origin <branch>`.
+- A divisão segue a ordem dos commits: cada corte é um commit da branch. MR 1 = `origin/<base>..<corte 1>`, alvo a base; MR 2 = `<corte 1>..<corte 2>`, alvo a branch do MR 1; e assim por diante. A branch atual (que tem todos os commits) fica com o **último** MR da corrente (alvo a branch do penúltimo).
+- **Ordem crescente sempre (ver *Ordem da corrente* abaixo):** parte 1 = MR com o menor número = task 1; parte N = MR com o maior número = task N.
+- Criar as branches das partes anteriores nos cortes sem reescrever commits: `git branch <tipo>/<key>-<n>-<parte> <sha do corte>` e `git push -u origin <branch>` (dar push também na branch atual).
 - Se os commits misturam assuntos de um jeito que só daria para separar reescrevendo-os, não reescrever: separar só o que já está separado por commits (ou seguir com um MR só).
 - Cada MR leva o título com a key e a parte (ex: `PRD-123 (1/3) migração da tabela`), e na descrição a seção **Dependência** cita o MR anterior e o próximo da corrente.
 - Abrir na ordem, do primeiro ao último (o alvo de cada um precisa existir no remoto), todos com as mesmas flags (`--draft` etc.).
 - Não dividir quando a mudança é pequena (acima), quando a branch já tem MR aberto (só atualizar, como no passo 4) ou quando os argumentos pedirem um MR só.
-- **No BahCode**, cada MR da corrente é uma **task** do sub-terminal (sub-task + MR + branch, no mesmo workspace e na mesma worktree: cada task tem a sua branch, que o card mostra com o botão de copiar). O MR da branch atual é a task 1, que o BahCode já acha sozinho; cada um dos outros vira uma task a mais. O pedido traz os comandos:
-  - `'<binário>' extra-mr <feature> <sub-terminal> <link do MR> --base <link do MR anterior da corrente> --subtask <KEY> --branch <branch do MR>`: rodar uma vez para cada MR que não é o da branch atual, na ordem da corrente. O `<sub-terminal>` vem pronto no pedido: o ID do BahCode (`s…`) ou uma pasta, que o BahCode resolve pelo `HERDR_WORKSPACE_ID` de quem roda (rodar de dentro do sub-terminal); as tasks são do sub-terminal, não da pasta. Omitir o `--base` no primeiro (ele sai da base da feature) e o `--subtask` quando não houver uma sub-task só daquela parte (a sub-task da task 1 não se repete).
-  - `'<binário>' mr-base <feature> <link do penúltimo MR>`: depois, para gravar de qual MR sai o da branch atual (o último da corrente).
-  - Ex. com 2 MRs: `extra-mr … <MR 1>` (sem `--base`), e `mr-base … <MR 1>`. Com 3: `extra-mr … <MR 1>`, `extra-mr … <MR 2> --base <MR 1>`, e `mr-base … <MR 2>`.
+- **No BahCode**, cada MR da corrente é uma **task** do sub-terminal (sub-task + MR + branch, no mesmo workspace e na mesma worktree: cada task tem a sua branch, que o card mostra com o botão de copiar). A task 1 é a da branch que está **em uso na worktree** (o BahCode lê o HEAD dela), então, depois de abrir todos os MRs:
+  - `git switch <branch do MR 1>` na worktree (sem nada pendente no `git status`; se houver, avisar e não trocar): assim a task 1 fica com o MR 1. Para continuar uma parte depois, trocar para a branch dela.
+  - `'<binário>' extra-mr <feature> <sub-terminal> <link do MR n> --base <link do MR n-1> --subtask <KEY> --branch <branch do MR n>`: uma vez para cada MR do 2º ao último, na ordem, inclusive o da branch que tinha todos os commits. O `<sub-terminal>` vem pronto no pedido: o ID do BahCode (`s…`) ou uma pasta, que o BahCode resolve pelo `HERDR_WORKSPACE_ID` de quem roda; as tasks são do sub-terminal, não da pasta. Omitir o `--subtask` quando não houver uma sub-task só daquela parte (a sub-task da task 1 não se repete).
+  - **Não** rodar o `mr-base`: a task 1 (MR 1) sai da base da feature. Se o pedido do BahCode mandar deixar a branch da worktree como o último MR e rodar o `mr-base`, seguir esta ordem mesmo assim (a regra do usuário vale sobre o texto do pedido) e dizer na resposta.
+  - Ex. com 3 MRs (!10, !11, !12): `git switch <branch do !10>`, `extra-mr … !11 --base !10 --branch …`, `extra-mr … !12 --base !11 --branch <branch atual>`. Fica task 1 = !10, task 2 = !11, task 3 = !12.
+
+### Ordem da corrente
+
+Task, parte, número do MR e ordem de merge andam juntos e em ordem crescente: task 1 = parte 1/N = o menor número de MR = o primeiro a mergear; task 2 = parte 2/N = o próximo número; e assim por diante. Para isso:
+
+- Abrir os MRs um de cada vez, do primeiro ao último, sem nada entre eles (o GitLab numera na ordem de criação).
+- Nunca deixar a task 1 com o último MR (ex. errado: task 2 = !298, task 3 = !299, task 4 = !300, task 1 = !301). Se acontecer, corrigir: `git switch` da worktree para a branch do MR 1, `python3 -I ~/dotfiles/docs/ai/skills/ide-bahcode/scripts/bahcode.py task-rm <feature> <id>` das tasks a mais, `… bahcode.py task <feature> <ws> --mr <link> --base <anterior> --branch <branch>` do 2º ao último, e tirar o need `base` da task 1 (`needs[<ws>]`) no inventário `~/.local/share/bahcode/features/<id>.json`.
+- A resposta lista os MRs nessa ordem, com a task de cada um.
 
 ## 3. Branch e commits
 
@@ -58,7 +68,7 @@ Senão, `glab mr create` com:
 ## 5. Depois de abrir
 
 - Mover no Jira (`transitionJiraIssue` pelo MCP do Atlassian) a sub-task do conjunto (a da task 1) e a de Desenvolvimento `[repo]` para *Pull Request*, só pelos status do fluxo (ignorar outros, como *Code Review*). Na corrente do BahCode, cada task a mais com `--subtask` tem a sua sub-task movida pelo próprio BahCode quando o MR dela abre (e concluída no merge); não mover a sub-task de uma task pelo MR de outra.
-- Responder com o link de cada MR (na ordem da corrente), a branch alvo de cada um e o que foi movido no Jira.
+- Responder com o link de cada MR na ordem da corrente (task 1 = MR 1 = menor número), a task e a branch alvo de cada um e o que foi movido no Jira.
 
 ## Revisores
 

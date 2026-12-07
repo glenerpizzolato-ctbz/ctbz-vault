@@ -1,6 +1,6 @@
 ---
 name: testes-e2e-avisos-mensagens
-description: "Como testar em dev a API de Avisos e Mensagens (PRD-179459): chamada pelo Kong com JWT, massa de teste (tickets por plano, processo nas tags, base do alcance no painel_assessor), pré-requisitos e o defeito do processo com 16 dígitos"
+description: "Como testar em dev a API de Avisos e Mensagens (PRD-179459) e a de pendências do cliente (PRD-181199): chamada pelo Kong com JWT, massa de teste (tickets por plano, processo nas tags, base do alcance no painel_assessor), pré-requisitos e o defeito do processo com 16 dígitos"
 metadata:
   type: reference
 tags:
@@ -97,3 +97,21 @@ O plano completo (mapa A a G com viabilidade) está na descrição da [PRD-18010
 - Rodada 3 (04/12/2026, "Migrada" e "Arquivado"): trocando o `status` do `ProcessoMigracao` 5765319146471424 no Datastore do dev-03 pela REST API (`lookup` para backup, `commit` com `update` da entidade inteira mudando só o `status`, e restauração do backup com `diff` idêntico). CONCLUIDO 7/7 (`cenarios_migrada.py`), ARQUIVADO 5/5 (`cenarios_arquivado.py`), restaurado e reconfirmado 7/7. O crm-web leu o Datastore na hora (sem cache do processo). **Armadilha:** o contexto do cliente fica 60 s em cache no atendimento-zendesk (`TTL_CONTEXTO_SEGUNDOS` em `consulta/contextos.service.ts`); depois de mudar o dado, esperar 60 s antes de consultar, senão volta o valor anterior.
 - Resultado consolidado (19/19) e o zip do harness na sub-task de teste [PRD-181082](https://contabilizeicontabilidade.atlassian.net/browse/PRD-181082), do card [[PRD-181079]].
 - **Jira, caminho do PRD (Melhoria do produto) até Pull Request:** To-do → `Started` (61, exige Story Points no card) → `Pronto para testes` (281, Ready for Test) → `Testing started` (81, Teste) → `Built` (71, Pull Request). A sub-task `Qualidade e Testes` vai de Aguardando Priorização com `Iniciar Teste` (111, Teste) e `Finalizar` (101, Concluído).
+
+## E2E PRD-181199 (07/12/2026): pendências do cliente por ticket (PRD-180705)
+
+- Rota `GET /zendeskapps/hub-eficiencia/tickets/:ticketId/pendencias` pelo Kong novo (`.../apps/hub-eficiencia/api/v1/zendeskapps/hub-eficiencia`), mesmo JWT do Avisos e Mensagens. Resultado (30/30) em comentário na [PRD-181199](https://contabilizeicontabilidade.atlassian.net/browse/PRD-181199); harness em `~/Downloads/tests/e2e-PRD-181199/` (fases P, A a E e `repescagem.py`).
+- **Papel vem do JWT**, não do header: para testar o 403 de `end-user`, assinar o token com `role: end-user`.
+- **429 de 30/min é janela fixa:** chamadas em sequência levam ~2 s cada (Central), passam de 60 s e a janela zera; disparar as 32 em paralelo.
+- **Gabarito do Painel:** `dev_crm_painel_assessor` (agora no `.pg_service.conf`) tem a `cliente_resumo` com dados de prd; cruzar com os CNPJs de `tickets` do `dev_crm_atendimento_zendesk`. Não anexar a massa ao Jira (CNPJs reais).
+- **Central de Rotinas de dev:** só responde de dentro do cluster (403 do App Engine para fora; o token no ConfigMap é referência a secret). Muito instável: timeouts acima de 2,5 s, 500 para CNPJ que o dev-03 não conhece e 205 de vez em quando. Toda empresa que ela conhece tem procuração e termo de débitos pendentes, então "cliente sem pendência" só sai inativando itens no catálogo.
+- **Simular falhas sem mexer em código:** Central 500 = trocar `tickets.organization_cnpj` por CNPJ válido inexistente (11222333000181); Painel fora = renomear a linha `cliente_resumo` da `sync_control` (PK `tabela`) por segundos; Painel defasado = `concluido_em - 30 h`. Desfazer no `finally`.
+- **Armadilha:** a rota antiga `/clientes/:cnpj/avisos/resumo` confere o vínculo pela organização do ticket no Zendesk (ao vivo); a de pendências usa a tabela `tickets`. Em dev as duas divergem em alguns tickets (403 `ticket_nao_pertence_ao_cnpj`).
+
+## E2E PRD-181299 (07/12/2026): especificidades por ticket e datas dos avisos (PRD-180706)
+
+- Backend inteiro em dev (`develop` f2b87782e): rota `GET .../hub-eficiencia/tickets/:ticketId/especificidades`, `inicioEm`/`criadoEm` nos avisos e URL in-cluster do relacionamento-service no configmap. Resultado (21/21) num comentário só na [PRD-181299](https://contabilizeicontabilidade.atlassian.net/browse/PRD-181299), com imagem inline e zip; harness em `~/Downloads/tests/e2e-PRD-181299/` (`cenarios.py A` roda só o bloco A).
+- **Gabarito sem banco:** o `.pgpass` não cobre o banco do relacionamento; a resposta bruta vem do gateway antigo `https://atendimento-dev.ctbz.com.br/relacionamento/zendesk/apps/api/<especificidades|minuciosos>/<empresaId>` (empresaId pelo Datastore).
+- **EMPRESA_NAO_ENCONTRADA:** UPDATE temporário de `tickets.organization_cnpj` para CNPJ válido inexistente e restaurar no `finally`.
+- **Provar o configmap:** logs do axios do pod com host `relacionamento-service.crm-dev.svc.cluster.local` (L3).
+- **Armadilha:** o crm-web de dev estoura o timeout de 3 s de vez em quando e os avisos voltam 502 (`falha_servico_consumido`); repetir com retry antes de concluir falha.

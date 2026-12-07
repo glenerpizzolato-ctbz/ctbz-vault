@@ -15,3 +15,4 @@ caminho: ~/repositories/relacionamento-service
 Repositório em `~/repositories/relacionamento-service`. Notas sobre ele (como rodar localmente, como testar, como funciona cada fluxo, particularidades), uma linha por nota.
 
 - [[dependencias-relacionamento-service|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[latencia-e-acesso-interno|Latência e acesso interno]] — URL interna sem porta, como medir a latência pelos logs (sem VPN) e os percentis de 30/11 a 07/12/2026

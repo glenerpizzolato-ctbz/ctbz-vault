@@ -39,7 +39,8 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- `atendimento-zendesk`: `GET /api/especificidades/{empresaId}` e `GET /api/minuciosos/{empresaId}` pelo DNS interno (`relacionamento-service.crm-<env>.svc.cluster.local`), na rota de especificidades por ticket do app Dados do Cliente — `src/infra/clients/relacionamento-service/` (PRD-181297)
+- `zendeskapp-dados-basicos-cliente` (app antigo, ainda em prd): as mesmas rotas pelo gateway legado `relacionamento/zendesk/apps/api/...`, que sai quando o app novo usar a rota do atendimento-zendesk
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

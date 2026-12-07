@@ -33,6 +33,7 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 ## Pendências do cliente
 
 - [[plano-pendencias-cliente|Plano da API de pendências do cliente]] — PRD-180705: fluxograma de onde sai cada uma das 22 pendências (Painel no Postgres x Central de Rotinas), empresas inativas e diferenças do plano em relação ao pedido
+- [[plano-front-avisos-pendencias|Plano do front de Avisos e Pendências]] — PRD-180706: tela do protótipo interativa com a origem de cada bloco e fluxograma do dado até a fonte; back em prd, contratos, erros e plano do front
 
 ## Holerite / Experts
 

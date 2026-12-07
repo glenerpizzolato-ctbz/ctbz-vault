@@ -23,3 +23,4 @@ Convenções que valem para qualquer serviço, uma nota por padrão.
 - [[credenciais-separadas-infra-e-usuario|Credenciais: infraestrutura e usuário]] — identity token do GCP/`apikey` do Kong e JWT do usuário nunca compartilham variável nem header, na aplicação e no Bruno (`gcp_token` × `jwt_token`); sem `X-Serverless-Authorization` pelo Kong
 - [[validar-grafia-do-que-o-usuario-manda]] — conferir a grafia do que o usuário manda (principalmente entre aspas e crases) e avisar antes de usar; regra nas instruções comuns dos agentes
 - [[organizacao-downloads|Organização do ~/Downloads]] — arquivos gerados pelos agentes vão para uma pasta principal em inglês (`artifacts/`, `tests/`, `skills/`, `analyses/`, `reports/`), nunca soltos na raiz
+- [[timeout-de-client-no-codigo|Timeout de client no código]] — timeout de client HTTP é constante no client, não env var no configmap (que leva só URL e credencial)

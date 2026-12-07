@@ -17,7 +17,8 @@ O que o `zendeskapp-dados-basicos-cliente` consome e quem o consome (padrão em 
 
 ### Repositórios internos
 
-_Nada confirmado ainda._
+- `atendimento-zendesk` (hub-eficiencia), via Kong `kong-config` com JWT do proxy do ZAF: `GET /api/v1/zendeskapps/hub-eficiencia/clientes/{cnpj}/resumo|credenciais|memoria|contas-bancarias?ticketId=`, `POST …/eventos`, `GET …/escopo` (MR !14) — `src/app/services/dadosClienteApi.ts`. Planejado (PRD-180706): `GET …/hub-eficiencia/tickets/{ticketId}/pendencias` e `GET /api/v1/zendeskapps/warnings-and-messages/tickets/{ticketId}/avisos?paraQuem=`.
+- Versão antiga (Bitbucket): `relacionamento-service` `GET /especificidades/{idEmpresa}` e `/minuciosos/{idEmpresa}` pelo Kong legado (`relacionamento/zendesk/apps/api`).
 
 ### Libs internas
 

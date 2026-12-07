@@ -33,3 +33,10 @@ tags:
 - 2026-12-04: MR !294 `docs/avisos-e-mensagens-adr` — Draft: [zendeskapp-warnings-and-messages] back-adr
 - 2026-12-04: MR !296 `feat/avisos-status-migracao` — Draft: feat(warnings-and-messages): status Em migração e Migrada pelo processo de migração
 - 2026-12-07: MR !297 `fix/avisos-grupos-guardioes-tabelas-locais` — Draft: fix(warnings-and-messages): grupos e guardiões pelas tabelas locais
+- 2026-12-07: MR !301 `feat/PRD-180705` — Draft: PRD-180705 (4/4) botão Avisos Críticos pela lista de pendências
+- 2026-12-07: MR !298 `feat/PRD-180705-1-catalogo` — Draft: PRD-180705 (1/4) catálogo das pendências do cliente (aberto)
+- 2026-12-07: MR !299 `feat/PRD-180705-2-regras` — PRD-180705 (2/4) regras do Painel e da Central e montagem das pendências (aberto)
+- 2026-12-07: MR !300 `feat/PRD-180705-3-rota` — Draft: PRD-180705 (3/4) rota de pendências do cliente por ticket (aberto)
+- 2026-12-07: MR !303 `feat/PRD-181296-data-mensagem-avisos` — Draft: PRD-181296 Data da mensagem na consulta de avisos por ticket
+- 2026-12-07: MR !304 `feat/PRD-181297-1-relacionamento-client` — Draft: PRD-181297 (1/2) client do relacionamento-service
+- 2026-12-07: MR !305 `feat/PRD-181297-especificidades` — PRD-181297 (2/2) rota de especificidades do cliente por ticket

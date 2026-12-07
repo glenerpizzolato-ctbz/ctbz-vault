@@ -89,6 +89,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Entregas
 
+- [[2026-12-07-api-pendencias-cliente|API de pendências do cliente por ticket (Painel do Assessor + Central de Rotinas)]] — 2026QD3, impacto alto
 - [[2026-11-30-telas-avisos-e-mensagens|Telas do Cadastro de Avisos e Mensagens: conformidade com o design system e E2E]] — 2026QD3, impacto alto
 - [[2026-11-27-api-avisos-e-mensagens|API do Cadastro de Avisos e Mensagens (motor de regras, consulta por ticket e alcance)]] — 2026QD3, impacto alto
 - [[2026-10-29-agrupamento-guias-bp|Agrupamento de guias para o plano BP (e separação Experts SN/LP)]] — 2026QD3, impacto alto
@@ -113,6 +114,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Incidentes
 
+- [[2026-12-07-queda-canais-admin-429|Queda do atendimento-canais-admin em prd (429) diagnosticada e recuperada em ~17 min]] — 2026QD3, impacto alto
 - [[2026-11-10-concorrencia-consumer-guias|Correção do atraso nas notificações de guias após rajada de 63 mil mensagens (experts-service)]] — 2026QD3, impacto medio
 - [[2026-11-09-retentativa-validacao-email|E-mails perdidos no restart do Cloud SQL: causa raiz e retentativa na validação do email-service]] — 2026QD3, impacto alto
 - [[2026-11-03-incidente-ip-4361-ultimate|Incidente IP-4361 nos bots de WhatsApp: diagnóstico e post-mortem]] — 2026QD3, impacto alto

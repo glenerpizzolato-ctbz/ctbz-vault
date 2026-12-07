@@ -18,3 +18,5 @@ Isso vale também quando o pedido do BahCode manda dividir "sem perguntar": ness
 **Why:** na PRD-176511 (atendimento-zendesk, 4 arquivos: whitelist do evento do HubSpot + spec num commit, JSON e README do evento noutro), a corrente saiu com 2 MRs (!216 e !217), e o usuário pediu para juntar: "Não precisa ser 2 MRs separados, pode juntar, tem poucos arquivos". O !216 foi fechado e o !217 passou a apontar para o master com tudo.
 
 **How to apply:** no passo de divisão da skill `/mr` (`~/ctbz-vault/skills/gitlab/mr/SKILL.md`), olhar o `git diff --stat` antes de cortar. Para desfazer uma corrente já registrada no BahCode (não há comando para isso), retirar a task a mais de `extra_mrs` e o need `base` do workspace em `needs` no inventário `~/.local/share/bahcode/features/<id>.json`. Ao trocar o título de um MR draft pelo `glab mr update --title`, o draft cai: rodar `glab mr update <iid> --draft` em seguida.
+
+Relacionada: [[ordem-da-corrente-de-mrs]] (quando dividir, a ordem crescente das tasks).

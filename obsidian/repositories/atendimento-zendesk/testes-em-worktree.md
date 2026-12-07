@@ -27,3 +27,11 @@ O job `test` da pipeline exige cobertura global de **100% em branches** (além d
 ## Worktree com `node_modules` próprio e incompleto (02/12/2026)
 
 Worktrees criadas pelo BahCode já vêm com `node_modules` copiado, mas ele pode estar desatualizado (ex: sem o `pg`, e os testes do painel-assessor falham com "Cannot find module 'pg'"). O `pnpm` global (11.x) recusa instalar sem TTY (`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`) e não lê o lockfile 9.0; usar a versão do Dockerfile: `CI=true npx -y pnpm@9.15.9 install --frozen-lockfile` (~15 s).
+
+## Suíte inteira com o `.env` local: ~20 specs falham sem relação com a mudança (07/12/2026)
+
+O `.env` copiado para a worktree tem `GOOGLE_PROJECT_ID` de um projeto pessoal; specs que conferem o tópico do Pub/Sub montado pela config (tickets, workers de ticket, desconexão, encerramento automático, classificação) esperam `projects/contabilizei-crm-dev/...` e recebem o projeto do `.env`, e falham. Não é regressão: no CI não há `.env`. Para validar a mudança, rodar só os specs da área alterada (e o `test/app.e2e-spec.ts` para o DI) e deixar a suíte inteira para a pipeline.
+
+## Validar uma migration sem banco local (07/12/2026)
+
+`docker run -d --rm --name pg-x -e POSTGRES_PASSWORD=x -p 55439:5432 postgres:15-alpine`, esperar o `pg_isready` e aplicar só o SQL da migration: `docker exec -i pg-x psql -U postgres -v ON_ERROR_STOP=1 < prisma/migrations/<pasta>/migration.sql`. Dá para conferir trigger, CHECK e carga inicial e descartar o container depois (`docker rm -f pg-x`).

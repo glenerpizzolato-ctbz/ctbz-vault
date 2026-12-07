@@ -16,3 +16,4 @@ tags:
 - [[limpeza-alertas-canais]] — limpeza dos alertas ruidosos de Canais (out–nov/2026): critério, tabela do que foi ajustado (email-service, Pub/Sub experts-prd, Ultimate IP, agregador de conversa), pendentes e como alterar regras do Grafana
 - [[alerta-pubsub-unacked-falso-positivo]] — alerta "Pub/Sub Unacked messages" do Cloud Monitoring (experts-prd) dispara falso-positivo nas rajadas do processar-guia-imposto (média de 2h > 100; "116.733" = 116,7); proposta de idade da mensagem > 15 min e casos reais em 30 dias
 - [[causa-raiz-zendesk-ai-agents-2026-11-03]] — causa raiz da Zendesk para a queda dos AI Agents em 03/11/2026 (IP-4361): rotação de segredo que não propagou, HTTP 401 entre serviços, recuperação por região
+- [[queda-429-instancia-unica-2026-12-07]] — atendimento-canais-admin fora em 07/12/2026: 429 'no available instance' com max 1 instância no Cloud Run e importação por agente travando a CPU
