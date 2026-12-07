@@ -31,8 +31,10 @@ O épico PRD-164638 substitui os avisos da Bidu e do Painel do Assessor por um a
 - 7 MRs em draft, 227 testes no módulo com 100% de cobertura, app subindo no e2e.
 - Pendências claras: fonte da certificadora, status "Migrada", comportamento com cliente em ativação.
 - 02/12/2026: a pendência da certificadora foi resolvida ao achar a fonte real (certificado digital no cadastro da plataforma, já usada pelo canais-certificado-digital) e validar no BigQuery que o critério ignorava ~59 mil clientes ativos de outras certificadoras (Safeweb 53.817, Soluti 5.240, Valid e outras) e marcava "sem certificado" como Soluti. Corrigido na consulta por ticket e no alcance (atendimento-zendesk !285/!286, zendeskapp-warnings-and-messages !28).
+- 07/12/2026: o erro na primeira entrada dos seletores de Grupo de atendimento e Guardião (48 a 60s por pod frio contra o limite de ~30s do proxy do ZAF, em 8 pods de prd) foi diagnosticado pelos logs do Kong e corrigido lendo as tabelas sincronizadas do Zendesk (consulta de ~4 ms em prd, sem chamar a API) (atendimento-zendesk !297).
 
 ## Evidências
 
 - [[PRD-179459]], [[plano-api-avisos]] (https://claude.ai/artifact/7mfamWLKVGnosybWnbo3Pe)
 - MRs: https://gitlab.com/ctbz/atendimento/geral/atendimento-zendesk/-/merge_requests/265 (1/7) a /266 (7/7)
+- Cache frio de grupos e guardiões: [[avisos-mensagens-cache-frio-grupos-guardioes]], https://gitlab.com/ctbz/atendimento/geral/atendimento-zendesk/-/merge_requests/297
