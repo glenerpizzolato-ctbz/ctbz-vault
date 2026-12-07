@@ -10,4 +10,4 @@ tags:
 # Histórico de MRs: plataforma-crm-web
 
 ## Histórico
-- 2026-12-04: MR !33 `feat/dados-cliente-status-processo-migracao` — Draft: feat(dados-cliente): status do processo de migração da empresa (aberto)
+- 2026-12-04: MR !33 `feat/dados-cliente-status-processo-migracao` — Draft: feat(dados-cliente): status do processo de migração da empresa
