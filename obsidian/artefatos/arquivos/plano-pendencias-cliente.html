@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendências do cliente por ticket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical write-up for the dev and the PM of PRD-180705
+   IDEA a control-room wiring sheet: one route from ticket to response, two source lanes
+   PICTURE the flowchart of where each of the 22 items is fetched
+   COLOUR steel panel, black ink, alarm red only for what differs from the request
+   TYPE Inter Tight 600 titles + Inter text
+   LAYOUT title and verdict on top, flowchart full width, then rules table, then plan vs request */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4d565e,#a7b0b8);--line:light-dark(#c9d0d6,#353b41);--steel:light-dark(#d5dbe0,#262b30);--red:light-dark(#d81f14,#ff5b4f);--crit:light-dark(#c4170e,#ff6a5f);--att:light-dark(#9a6200,#f2b84b);--inf:light-dark(#1557c0,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+p{margin:.5em 0;max-width:70ch}
+.lead{font-size:17px;max-width:75ch}
+.meta{color:var(--mute);font-size:14px}
+.top{background:var(--steel);border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.nav a:hover{border-color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.fig2{background:var(--panel);border:1px solid var(--line);padding:12px 14px}
+.fig2 b{display:block;font:700 30px/1 "Inter Tight",sans-serif}
+.fig2 span{font-size:14px;color:var(--mute)}
+.fig2.r b{color:var(--red)}
+.scroll{overflow-x:auto}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);padding:16px}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:none}
+svg.flow{display:block;width:100%;min-width:980px;height:auto;color:var(--ink)}
+.flow text{font:13px Inter,sans-serif;fill:currentColor}
+.flow .t{font-weight:600;font-size:14px}
+.flow .s{fill:var(--mute);font-size:12px}
+.flow .r{fill:var(--red);font-weight:600}
+.flow .box{fill:var(--panel);stroke:currentColor;stroke-width:1.4}
+.flow .lane{fill:var(--steel);stroke:none}
+.flow .ln{stroke:currentColor;stroke-width:1.4;fill:none}
+.flow .err{fill:none;stroke:var(--red);stroke-width:1.2;stroke-dasharray:5 4}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--steel)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.CRITICO{color:var(--crit)}.ATENCAO{color:var(--att)}.INFORMATIVO{color:var(--inf)}
+.org{font-size:12px;color:var(--mute);white-space:nowrap}
+.dif td:first-child{font-weight:600}
+.st{font-size:12px;font-weight:600;white-space:nowrap}
+.st.a{color:var(--red)}.st.d{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.card h3{margin:0 0 6px;font:600 17px "Inter Tight",sans-serif}
+ul,ol{margin:.4em 0;padding-left:1.2em}
+li{margin:.25em 0}
+pre{background:var(--panel);border:1px solid var(--line);padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;margin:0}
+.copy{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;margin-bottom:8px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+.copy:focus-visible,.nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Pendências do cliente por ticket</h1>
+<p class="lead">O endpoint resolve o CNPJ do ticket e busca em paralelo duas fontes: 8 alertas na cópia do Painel do Assessor no Postgres e 14 pendências na Central de Rotinas. Depois monta uma lista única de até 22 itens na ordem do catálogo.</p>
+<p class="meta">PRD-180705 · atendimento-zendesk · plano de 07/12/2026 · fontes: planilhas "Pendencias - Tela ZD" e "Regra de alertas - Painel do Assessor", PDF da Central de Rotinas (confidencial, uso interno)</p>
+<div class="figs">
+<div class="fig2"><b>22</b><span>itens no catálogo</span></div>
+<div class="fig2"><b>8</b><span>do Painel do Assessor</span></div>
+<div class="fig2"><b>14</b><span>do Motor de pendências</span></div>
+<div class="fig2"><b>0</b><span>pontos a alinhar</span></div>
+</div>
+<nav class="nav"><a href="#fluxo">Fluxo</a><a href="#itens">Os 22 itens</a><a href="#catalogo">Catálogo</a><a href="#sobreposicao">Sobreposições</a><a href="#fontes">Estados e respostas</a><a href="#contrato">Contrato</a><a href="#mrs">Entregas</a></nav>
+</div></header>
+
+<section class="band" id="fluxo"><div class="wrap">
+<h2>De onde sai cada pendência</h2>
+<figure>
+<div class="scroll">
+<svg class="flow" viewBox="0 0 1180 520" role="img" aria-label="Fluxo: ticket resolve o CNPJ, a situação da empresa define as fontes, Painel e Central são consultados em paralelo e a montagem gera a resposta">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="lane" x="600" y="40" width="300" height="190"/>
+<rect class="lane" x="600" y="290" width="300" height="190"/>
+<text class="s" x="612" y="60">Fonte 1 · Painel do Assessor</text>
+<text class="s" x="612" y="310">Fonte 2 · Motor de pendências</text>
+
+<rect class="box" x="20" y="230" width="140" height="70"/>
+<text class="t" x="90" y="260" text-anchor="middle">Ticket Zendesk</text>
+<text class="s" x="90" y="280" text-anchor="middle">GET …/tickets/:id</text>
+
+<rect class="box" x="200" y="220" width="160" height="90"/>
+<text class="t" x="280" y="250" text-anchor="middle">Ticket → CNPJ</text>
+<text class="s" x="280" y="270" text-anchor="middle">acesso do agente</text>
+<text class="s" x="280" y="288" text-anchor="middle">limite 30/min</text>
+<rect class="err" x="200" y="350" width="160" height="96"/>
+<text class="r" x="280" y="374" text-anchor="middle">401 · 403 · 429</text>
+<text class="r" x="280" y="398" text-anchor="middle">404 sem ticket</text>
+<text class="r" x="280" y="422" text-anchor="middle">422 sem cliente</text>
+<line class="ln" x1="280" y1="310" x2="280" y2="346" marker-end="url(#ar)"/>
+
+<rect class="box" x="400" y="190" width="160" height="150"/>
+<text class="t" x="480" y="216" text-anchor="middle">CNPJ do cliente</text>
+<text x="414" y="250">mesmo CNPJ</text>
+<text x="414" y="272">nas duas fontes,</text>
+<text x="414" y="294">ao mesmo tempo</text>
+<text class="s" x="414" y="322">letras preservadas</text>
+
+<rect class="box" x="620" y="74" width="260" height="140"/>
+<text class="t" x="634" y="100">cliente_resumo (Postgres)</text>
+<text class="s" x="634" y="120">cópia diária da matriz do Painel</text>
+<text x="634" y="146">8 regras sobre as colunas</text>
+<text x="634" y="170">sem linha → sem alertas</text>
+<text class="r" x="634" y="194">OK ou ERRO (sem PARCIAL)</text>
+
+<rect class="box" x="620" y="324" width="260" height="140"/>
+<text class="t" x="634" y="350">Central de Rotinas</text>
+<text class="s" x="634" y="370">todas-pendencias-e-rotinas/{cnpj}</text>
+<text x="634" y="396">14 regras</text>
+<text x="634" y="420">200 → OK</text>
+<text class="r" x="634" y="444">205 → ERRO transitório</text>
+
+<path class="ln" d="M560 240 H585 V144 H616" marker-end="url(#ar)"/>
+<path class="ln" d="M560 290 H585 V394 H616" marker-end="url(#ar)"/>
+<text class="s" x="572" y="272" text-anchor="middle">paralelo</text>
+
+<rect class="box" x="940" y="190" width="200" height="150"/>
+<text class="t" x="954" y="216">Montagem</text>
+<text x="954" y="242">sobreposições</text>
+<text x="954" y="264">catálogo (tabela)</text>
+<text x="954" y="286">plural e quantidade</text>
+<text x="954" y="308">totais por nível</text>
+<text x="954" y="330">completo e defasada</text>
+<path class="ln" d="M880 144 H910 V240 H936" marker-end="url(#ar)"/>
+<path class="ln" d="M880 394 H910 V290 H936" marker-end="url(#ar)"/>
+<text class="s" x="924" y="268" text-anchor="middle">8 + 14</text>
+
+<rect class="box" x="940" y="400" width="200" height="70"/>
+<text class="t" x="954" y="428">200 · lista + fontes</text>
+<text class="r" x="954" y="452">503 · as duas falharam</text>
+<line class="ln" x1="1040" y1="340" x2="1040" y2="396" marker-end="url(#ar)"/>
+
+<line class="ln" x1="160" y1="265" x2="196" y2="265" marker-end="url(#ar)"/>
+<line class="ln" x1="360" y1="265" x2="396" y2="265" marker-end="url(#ar)"/>
+</svg>
+</div>
+<figcaption>As duas fontes rodam em paralelo; a falha de uma deixa a resposta parcial (<code>completo: false</code>), a das duas vira 503. Em vermelho, os casos de falha.</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="itens" style="padding-top:0"><div class="wrap">
+<h2>Os 22 itens, na ordem de exibição</h2>
+<p>Ordem: nível (Crítico, Atenção, Informativo) e, dentro do nível, a ordem da planilha. <code>crit</code> = <code>pendencias.pendenciasCriticas</code> e <code>outras</code> = <code>pendencias.outrasPendencias</code> no JSON da Central.</p>
+<div class="scroll"><table class="stack" id="tItens"><thead><tr><th>#</th><th>Código</th><th>Título</th><th>Nível</th><th>Fonte</th><th>Regra</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="catalogo" style="padding-top:0"><div class="wrap">
+<h2>Catálogo na tabela zendeskapp_dados_cliente_catalogo</h2>
+<p>Banco principal do atendimento-zendesk, criada por migration do Prisma com os 22 itens da planilha. Título, nível, ordem e quantidade mudam por SQL, sem deploy (critérios 5 e 23). A regra de cada item (de qual coluna ou campo ele sai) continua no código, ligada pelo <code>codigo</code>. Em prd, a alteração é um UPDATE executado por quem tem escrita; não há tela de cadastro nesta entrega.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Coluna</th><th>Tipo</th><th>Uso</th></tr></thead><tbody>
+<tr><td><code>codigo</code></td><td>text, PK</td><td>Chave do item, ex: <code>IMPOSTOS_VENCIDOS</code>; liga a linha à regra no código</td></tr>
+<tr><td><code>titulo</code></td><td>text</td><td>Título sem quantidade, ex: "Impostos vencidos"</td></tr>
+<tr><td><code>titulo_singular</code></td><td>text, nulo</td><td>Com quantidade 1, ex: "{quantidade} imposto vencido"</td></tr>
+<tr><td><code>titulo_plural</code></td><td>text, nulo</td><td>Com quantidade maior que 1, ex: "{quantidade} impostos vencidos"</td></tr>
+<tr><td><code>nivel</code></td><td>text, check</td><td>CRITICO, ATENCAO ou INFORMATIVO</td></tr>
+<tr><td><code>ordem</code></td><td>int</td><td>Ordem dentro do nível</td></tr>
+<tr><td><code>origem</code></td><td>text, check</td><td>PAINEL_ASSESSOR ou MOTOR_PENDENCIAS (informativo; a regra decide)</td></tr>
+<tr><td><code>mostra_quantidade</code></td><td>boolean</td><td>false desliga a contagem (critério 5: "Impostos vencidos", quantidade nula)</td></tr>
+<tr><td><code>ativo</code></td><td>boolean</td><td>false tira o item da resposta</td></tr>
+<tr><td><code>atualizado_em</code></td><td>timestamptz</td><td>Atualizado por trigger em todo UPDATE; <code>versaoCatalogo</code> = maior <code>atualizado_em</code></td></tr>
+</tbody></table></div>
+<p class="meta">Leitura a cada chamada (22 linhas) ou cache com TTL de poucos segundos, para "a resposta seguinte" já trazer o título novo. Código que existe na regra mas não na tabela, ou com <code>ativo = false</code>, não aparece e gera um aviso no log.</p>
+</div></section>
+
+<section class="band" id="sobreposicao" style="padding-top:0"><div class="wrap cols">
+<div class="card"><h3>Sobreposições: o mesmo fato aparece uma vez</h3><ul>
+<li>DETRATOR_2_CICLOS ativo → DETRATOR_ULTIMA_PESQUISA some.</li>
+<li>INTEGRACAO_EXPIRADA ativa → SEM_OPEN_FINANCE some. Se a Central falhar, SEM_OPEN_FINANCE aparece.</li>
+<li>Certificado: <code>RENOVACAO_PENDENTE</code> mostra só o vencido; <code>EM_EXPIRACAO</code> mostra só o a vencer.</li>
+<li>Extrato, conta bancária e procuração existem em <code>crit</code> e em <code>outras</code>: contam uma vez.</li>
+<li>Impostos: a quantidade vem das rotinas atrasadas; a flag <code>pendenciaImposto</code> só garante o item sem número.</li>
+</ul></div>
+<div class="card"><h3>Fica de fora da Central</h3><p>Pendências documentais (aplicação financeira até investimento anjo), conciliação fiscal, TotalPass e <code>pendenciaCadastroProlabore</code>; SEM_PRO_LABORE vem do Painel. Para Expert, a Central zera <code>outras</code> (menos a procuração), então integração expirada e a expirar nunca aparecem (exceção prevista no RP10).</p></div>
+</div></section>
+
+<section class="band" id="fontes" style="padding-top:0"><div class="wrap">
+<h2>Estado de cada fonte e respostas HTTP</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Situação</th><th>Fonte</th><th>Status da fonte</th><th>Tentar de novo</th><th>HTTP da API</th></tr></thead><tbody>
+<tr><td>Linha encontrada em <code>cliente_resumo</code></td><td>Painel</td><td>OK; <code>defasada: true</code> se a carga diária tiver mais de 26 h</td><td>—</td><td class="n">200</td></tr>
+<tr><td>CNPJ sem linha em <code>cliente_resumo</code> (ex: ativado depois da carga)</td><td>Painel</td><td>OK, sem alertas</td><td>—</td><td class="n">200</td></tr>
+<tr><td>Erro no Postgres</td><td>Painel</td><td>ERRO</td><td>sim</td><td class="n">200</td></tr>
+<tr><td>Central responde 200</td><td>Motor</td><td>OK</td><td>—</td><td class="n">200</td></tr>
+<tr><td>Central responde 205 (corpo vazio por falha)</td><td>Motor</td><td>ERRO</td><td>sim</td><td class="n">200</td></tr>
+<tr><td>Timeout (cerca de 2,5 s) ou rede</td><td>Motor</td><td>ERRO</td><td>sim</td><td class="n">200</td></tr>
+<tr><td>Central 500 (CNPJ sem empresa) ou 401</td><td>Motor</td><td>ERRO</td><td>não</td><td class="n">200</td></tr>
+<tr><td>Painel e Motor em ERRO</td><td>as duas</td><td>—</td><td>conforme as fontes</td><td class="n">503</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="contrato" style="padding-top:0"><div class="wrap">
+<h2>Contrato proposto</h2>
+<p><code>GET /zendeskapps/hub-eficiencia/tickets/:ticketId/pendencias</code> · exemplo com dados fictícios</p>
+<button class="copy" id="cp" type="button">Copiar JSON</button>
+<pre id="json">{
+  "versaoCatalogo": "2026-12-07T10:00:00-03:00",
+  "completo": true,
+  "totais": { "CRITICO": 2, "ATENCAO": 1, "INFORMATIVO": 0 },
+  "pendencias": [
+    { "codigo": "PRE_CHURN", "titulo": "Pré Churn", "nivel": "CRITICO", "ordem": 1, "quantidade": null, "origem": "PAINEL_ASSESSOR" },
+    { "codigo": "MENSALIDADES_ATRASADAS", "titulo": "2 mensalidades atrasadas", "nivel": "CRITICO", "ordem": 5, "quantidade": 2, "origem": "MOTOR_PENDENCIAS" },
+    { "codigo": "SEM_CONTATO_60_DIAS", "titulo": "Sem contato há mais de 60 dias", "nivel": "ATENCAO", "ordem": 10, "quantidade": null, "origem": "PAINEL_ASSESSOR" }
+  ],
+  "fontes": [
+    { "fonte": "PAINEL_ASSESSOR", "status": "OK", "defasada": false, "atualizadoEm": "2026-12-07T06:10:00-03:00" },
+    { "fonte": "MOTOR_PENDENCIAS", "status": "OK" }
+  ]
+}</pre>
+</div></section>
+
+<section class="band" id="mrs" style="padding-top:0"><div class="wrap">
+<h2>Entregas no atendimento-zendesk, em MRs encadeados</h2>
+<ol>
+<li><b>Catálogo:</b> migration do Prisma criando <code>zendeskapp_dados_cliente_catalogo</code> com os 22 itens, o trigger de <code>atualizado_em</code> e o repositório que monta o catálogo efetivo e a <code>versaoCatalogo</code>.</li>
+<li><b>Fonte Painel:</b> busca a linha do CNPJ em <code>cliente_resumo</code>, sem o filtro de Experts do <code>avisos()</code> atual; 8 regras e <code>defasada</code>.</li>
+<li><b>Fonte Motor:</b> <code>BuscarRotinasService</code> passa a expor o status HTTP (205 vira erro), o DTO ganha <code>idGuia</code>, <code>dataVencimento</code> e a procuração de <code>outras</code>, e as 14 regras ficam num adaptador.</li>
+<li><b>Montagem:</b> função pura com sobreposições, ordem, plural, totais e <code>completo</code>; os critérios de aceite viram testes.</li>
+<li><b>Rota por ticket:</b> 401/403/404/422/429/503, log <code>pendencias_consultadas</code>, coleção Bruno e <code>docs/hub-eficiencia/openapi.yaml</code>.</li>
+<li><b>Botão Avisos Críticos:</b> <code>AvisosResumoService</code> passa a contar pela mesma montagem, com a resposta da Central compartilhada por alguns segundos entre o botão e a lista.</li>
+</ol>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nv={CRITICO:'Crítico',ATENCAO:'Atenção',INFORMATIVO:'Informativo'};
+const P='Painel',M='Motor';
+const itens=[
+['PRE_CHURN','Pré Churn','CRITICO',P,'`flag_cliente_em_pre_churn` = true'],
+['DETRATOR_2_CICLOS','Detrator nos últimos 2 ciclos','CRITICO',P,'`nps_apontamento_ultimos_dois_ciclos` começa com "DETRATOR RECORRENTE" ("DETRATOR 1X" = só uma das duas notas; não conta)'],
+['EMISSAO_NOTA_90_DIAS','Emissão de nota acima de 90 dias','CRITICO',P,'`nf_alerta_emissao_nf` contém "VERIFICAR"'],
+['IMPOSTOS_VENCIDOS','X impostos vencidos','CRITICO',M,'Guias distintas (`idGuia`) em `rotinas` com tipo IMPOSTO e status ATRASADA; se 0 e `crit.pendenciaImposto` ativa, quantidade nula'],
+['MENSALIDADES_ATRASADAS','X mensalidades atrasadas','CRITICO',M,'`crit.pendenciaMensalidade`; quantidade = tamanho de `meses`'],
+['CERTIFICADO_VENCIDO','Certificado Digital vencido','CRITICO',M,'`pendenciaCertificadoDigital.status` RENOVACAO_PENDENTE ou _COM_FUNCIONARIO; AQUISICAO (sem certificado) não aparece'],
+['INTEGRACAO_EXPIRADA','Integração expirada','CRITICO',M,'`outras.pendenciaIntegracaoExpirada` (Expert: nunca)'],
+['CREDENCIAL_PREFEITURA','Credencial da prefeitura pendente','CRITICO',M,'`crit.pendenciaCredencialPrefeitura`'],
+['DETRATOR_ULTIMA_PESQUISA','Detrator na última pesquisa de NPS','ATENCAO',P,'`flag_detrator_ultima_nota_nps`; some com DETRATOR_2_CICLOS'],
+['SEM_CONTATO_60_DIAS','Sem contato há mais de 60 dias','ATENCAO',P,'`flag_ultimo_contato_mais_de_60_dias`'],
+['SALDO_ADIANTAMENTO','Saldo de adiantamento em aberto','ATENCAO',P,'`alerta_saldo_adiantamento` começa com "SALDO ADIANTAMENTO ATIVO"'],
+['EXTRATOS_PENDENTES','Extratos pendentes','ATENCAO',M,'`pendenciaImportacaoExtrato` em `crit` ou `outras`, uma vez'],
+['CERTIFICADO_A_VENCER','Certificado Digital perto de vencer','ATENCAO',M,'status EM_EXPIRACAO, mesmo com `possuiPendencia: false`'],
+['INTEGRACAO_A_EXPIRAR','Integração a expirar','ATENCAO',M,'`outras.pendenciaIntegracaoAExpirar` (Expert: nunca)'],
+['PROCURACAO_ECAC','Procuração no ECAC pendente','ATENCAO',M,'`pendenciaProcuracaoEcac` com `tipoPendencia` diferente de EM_EXPIRACAO, uma vez'],
+['CONTRATO_PRESTACAO_SERVICO','Contrato de prestação de serviço pendente','ATENCAO',M,'`crit.pendenciaContratoPrestacaoServico`'],
+['CARTA_RESPONSABILIDADE','Carta de responsabilidade pendente','ATENCAO',M,'`crit.pendenciaCartaResponsabilidade`'],
+['SEM_PRO_LABORE','Sem Pró-labore definido','INFORMATIVO',P,'`flag_prolabore_nao_definido`'],
+['SEM_OPEN_FINANCE','Sem Open Finance','INFORMATIVO',P,'`flag_nao_possui_open_finance`; some com INTEGRACAO_EXPIRADA'],
+['CONTA_BANCARIA','Conta bancária pendente','INFORMATIVO',M,'`pendenciaCadastroContaBancaria` em `crit` ou `outras`, uma vez'],
+['EXIGIBILIDADE_DOCUMENTAL','Exigibilidade documental pendente','INFORMATIVO',M,'`crit.pendenciaExigibilidadeDocumental`'],
+['TERMO_DEBITOS','Termo de débitos pendente','INFORMATIVO',M,'`crit.pendenciaAceiteTermoDebitos`']];
+const cod=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+document.querySelector('#tItens tbody').innerHTML=itens.map((r,i)=>`<tr><td class="n">${i+1}</td><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td><span class="tag ${r[2]}">${nv[r[2]]}</span></td><td class="org">${r[3]==P?'Painel do Assessor':'Motor de pendências'}</td><td>${cod(r[4])}</td></tr>`).join('');
+
+const b=document.getElementById('cp');
+b.addEventListener('click',()=>{navigator.clipboard.writeText(document.getElementById('json').textContent).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Não foi possível copiar'})});
+}
+</script>
+</body>
+</html>

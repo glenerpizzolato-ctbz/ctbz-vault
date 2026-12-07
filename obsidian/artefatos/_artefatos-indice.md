@@ -30,6 +30,10 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 - [[atendimento-zendesk-avisos-architecture|Aplicativo Zendesk - Mensagens e Avisos - Back ADR]] — módulo do atendimento-zendesk: rotas, guard, motor, dados e serviços; fonte em docs/ do repo (!294)
 - [[zendeskapp-warnings-and-messages-architecture|Aplicativo Zendesk - Mensagens e Avisos - Front ADR]] — app Zendesk: telas, chamada pelo proxy ZAF, parâmetros e deploy; fonte em docs/ do repo (!31)
 
+## Pendências do cliente
+
+- [[plano-pendencias-cliente|Plano da API de pendências do cliente]] — PRD-180705: fluxograma de onde sai cada uma das 22 pendências (Painel no Postgres x Central de Rotinas), empresas inativas e diferenças do plano em relação ao pedido
+
 ## Holerite / Experts
 
 - [[fluxo-holerite-email|Fluxo do Holerite por E-mail]] — BPMN do envio de hoje (function → html-to-pdf → Mandrill) x proposta (function → html-to-pdf → email-service/HubSpot), com pré-requisitos e riscos
