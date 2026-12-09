@@ -19,6 +19,10 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 
 - [[diagramas-archify-html-share|Diagramas Archify no HTML Share]] — padrão do meta-webhooks !8 (ADR-005): diagramas JSON versionados no repo com citações conferidas, publicados no mesmo slug com --update após o merge
 
+## Atendimento OFF (IA por e-mail)
+
+- [[atendimento-off-contabilizei|Atendimento OFF Contabilizei]] — guia visual narrado (recebido do time novo): caminho da mensagem Zendesk → IO → OFF → aida-back → atendimento-zendesk, filtros, espera, pública x privada, flags, tags, links e acessos
+
 ## WhatsApp ativo
 
 - [[mapa-whatsapp-ativo|Mapa do WhatsApp Ativo]] — Projeto do template (squad) x Atendimento do envio (integracao): quais templates aparecem, como cada campo do envio é preenchido, número de saída, resposta e opt-out, com simulador
@@ -35,6 +39,15 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 - [[plano-pendencias-cliente|Plano da API de pendências do cliente]] — PRD-180705: fluxograma de onde sai cada uma das 22 pendências (Painel no Postgres x Central de Rotinas), empresas inativas e diferenças do plano em relação ao pedido
 - [[plano-front-avisos-pendencias|Plano do front de Avisos e Pendências]] — PRD-180706: tela do protótipo interativa com a origem de cada bloco e fluxograma do dado até a fonte; back em prd, contratos, erros e plano do front
 
+## PRCs
+
+- [[optout-survey-blocklist-csat|Blocklist do CSAT → opt-out SURVEY]] — antes (blocklist por CNPJ) x depois (opt-out SURVEY por endereço), caso a caso dos 5 CNPJs e o plano de requisições ao contato-service (PRD-168944)
+- [[prc-156728-basico-sem-jira-abertura|Básico sem Jira de abertura → número não cadastrado]] — BPMN do bot main: regra de 30/11 no Id Empresa Auth desvia Básico sem Jira de abertura para OTP; antes e depois, evidências por hora e correção proposta (PRC-156728)
+
 ## Holerite / Experts
 
 - [[fluxo-holerite-email|Fluxo do Holerite por E-mail]] — BPMN do envio de hoje (function → html-to-pdf → Mandrill) x proposta (function → html-to-pdf → email-service/HubSpot), com pré-requisitos e riscos
+
+## Infra e monitoramento
+
+- [[uptime-kuma-canais-admin|Uptime Kuma no canais-admin]] — Kuma → Kong (consumer key-auth no header) → Cloud Run; como funciona o consumer, o exemplo do CRM (health do próprio Kong) e as opções A-D (PRD-181635)

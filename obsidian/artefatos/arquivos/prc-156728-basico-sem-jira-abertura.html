@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Básico sem Jira de abertura</title>
+<meta name="claude:search" content="Relatório de causa de um chamado de WhatsApp: um fluxograma BPMN do bot de atendimento mostra como, depois de uma edição de regra, clientes do plano Básico sem processo de abertura finalizado passaram a cair na validação por OTP e receber a mensagem de número não cadastrado. Traz o antes e depois, as evidências dos logs, um gráfico por hora e a correção proposta. Também serve como post-mortem ou análise de causa raiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: análise de causa raiz para o time, sóbria e direta
+   IDEA página de jornal com um diagrama de processo (BPMN) do bot no lugar da foto
+   PICTURE o BPMN do bot main: caminho antes de 30/11 (tracejado) e o desvio novo em vermelho
+   COLOUR branco, tinta #121212, vermelho #e3120b para o defeito, ardósia #2e6f8e para o caminho certo, painéis #e3ecf0
+   TYPE Source Serif 4 nos títulos + Inter no texto
+   LAYOUT faixa de título com a conclusão, diagrama em largura total, depois evidências em duas colunas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mut:light-dark(#4f5b62,#a9b6bd);--red:light-dark(#d10f0a,#ff5b4f);--sl:light-dark(#2e6f8e,#7fc0dd);--pan:light-dark(#e3ecf0,#18262d);--rule:light-dark(#c9d3d8,#2a3a42);--task:light-dark(#ffffff,#142027)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:24ch}
+h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
+.lede{font-size:18px;max-width:72ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin-top:22px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.figs div{padding:12px 14px 12px 0}
+.figs b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mut)}
+.red{color:var(--red)}
+.dia{background:var(--pan);padding:clamp(16px,2.5vw,28px) max(5vw,16px)}
+.scroll{overflow-x:auto}
+figure{margin:0}
+.dia svg{display:block;width:100%;min-width:980px;height:auto;max-width:1240px;margin:0 auto;color:var(--ink)}
+figcaption{max-width:1240px;margin:12px auto 0;font-size:14px;color:var(--mut)}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;max-width:1240px;margin:0 auto 12px;font-size:14px}
+.key i{display:inline-block;width:28px;height:0;border-top:3px solid var(--sl);vertical-align:middle;margin-right:6px}
+.key .k2{border-top-style:dashed}
+.key .k3{border-color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+td code,p code,li code{font-size:13.5px;background:var(--pan);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.bars{display:grid;gap:5px;margin-top:8px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.4em;align-items:center;gap:8px;font-size:14px}
+.row .t{color:var(--mut);white-space:nowrap}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:16px;background:var(--pan);position:relative}
+.fill{height:100%;background:var(--sl)}
+.row.after .fill{background:var(--red)}
+.mark{font-size:13px;color:var(--red);padding-left:4.0em;border-left:0;margin:2px 0}
+ol,ul{padding-left:1.2em;margin:0}
+li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mut)}
+.panel{background:var(--pan);padding:16px 18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <span class="tab">PRC-156728 · Engenharia Canais</span>
+  <h1>Desde 30/11, o bot trata cliente Básico sem Jira de abertura como “número não cadastrado”</h1>
+  <p class="lede">O cliente tinha telefone vinculado e empresa ativa, e o bot o identificou corretamente. Uma regra nova no reply <code>Wpp Shared | Id Empresa Auth</code>, alterado na manhã de 30/11/2026 (entre 10:19 e 10:58 BRT), manda todo cliente Básico cujo Jira de abertura não esteja finalizado para o fluxo de ativação. Isso inclui empresas migradas ou abertas fora da Contabilizei, que não têm Jira nenhum: elas acabam no OTP e recebem “o número de telefone que você está usando não está cadastrado”.</p>
+  <div class="figs">
+   <div><b>25/11</b><span>mesmo cliente, mesmos dados: seguiu o fluxo normal</span></div>
+   <div><b class="red">03/12</b><span>mesmo cliente: caiu no OTP duas vezes</span></div>
+   <div><b>0 → 6</b><span>conversas do mesmo perfil desviadas: até 10:19 de 30/11 nenhuma em 12; depois de 10:58, 6 de 6</span></div>
+   <div><b>~ +90/dia</b><span>chamadas de OTP a mais por dia útil (estimativa)</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="dia" aria-label="Fluxograma BPMN">
+ <div class="key"><span><i></i>caminho atual que funciona</span><span><i class="k2"></i>caminho antes de 30/11 (Básico sem Jira)</span><span><i class="k3"></i>desvio novo que gera o erro</span></div>
+ <div class="scroll">
+ <figure>
+ <svg viewBox="0 0 1240 470" role="img" aria-label="BPMN do bot main: depois do Id Empresa Auth, o cliente Básico sem Jira de abertura finalizado é desviado para Id Ativacao, Cliente Inativo e OTP, e recebe número não cadastrado. Antes de 30/11 ele ia direto para o Journey router.">
+  <defs>
+   <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+   <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker>
+   <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--sl)"/></marker>
+  </defs>
+  <g font-family="Inter,system-ui,sans-serif" font-size="13" fill="currentColor">
+  <!-- pool e raias -->
+  <rect x="1" y="1" width="1238" height="468" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+  <line x1="40" y1="110" x2="1239" y2="110" stroke="var(--rule)" stroke-width="1.5"/>
+  <line x1="40" y1="1" x2="40" y2="469" stroke="var(--rule)" stroke-width="1.5"/>
+  <text transform="translate(25 55) rotate(-90)" text-anchor="middle" font-weight="600" font-size="12">Cliente</text>
+  <text transform="translate(25 290) rotate(-90)" text-anchor="middle" font-weight="600" font-size="12">Bot Ultimate · [prod] ctbz wpp main</text>
+
+  <!-- início -->
+  <circle cx="125" cy="55" r="17" fill="var(--task)" stroke="currentColor" stroke-width="1.8"/>
+  <text x="152" y="51">Manda mensagem no WhatsApp</text>
+  <text x="152" y="68" fill="var(--mut)" font-size="12">client chega com BSUID (BR.…)</text>
+  <line x1="125" y1="72" x2="125" y2="220" stroke="currentColor" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- linha de cima -->
+  <g stroke="currentColor" stroke-width="1.6" fill="var(--task)">
+   <rect x="70" y="222" width="110" height="56" rx="9"/>
+   <rect x="210" y="222" width="110" height="56" rx="9"/>
+   <rect x="350" y="222" width="110" height="56" rx="9"/>
+   <rect x="490" y="222" width="120" height="56" rx="9"/>
+   <rect x="900" y="222" width="120" height="56" rx="9" stroke="var(--sl)" stroke-width="2.2"/>
+  </g>
+  <text x="125" y="246" text-anchor="middle">Init session</text><text x="125" y="263" text-anchor="middle" fill="var(--mut)" font-size="12">BSUID → telefone</text>
+  <text x="265" y="246" text-anchor="middle">Ativos Router</text><text x="265" y="263" text-anchor="middle" fill="var(--mut)" font-size="12">sem ativo</text>
+  <text x="405" y="246" text-anchor="middle">Id Empresa</text><text x="405" y="263" text-anchor="middle">Count</text>
+  <text x="550" y="246" text-anchor="middle" font-weight="600">Id Empresa Auth</text><text x="550" y="263" text-anchor="middle" fill="var(--mut)" font-size="12">consulta CNPJ</text>
+  <text x="960" y="246" text-anchor="middle">Flags +</text><text x="960" y="263" text-anchor="middle">Journey router</text>
+  <g stroke="currentColor" stroke-width="1.6" marker-end="url(#a)">
+   <line x1="180" y1="250" x2="208" y2="250"/>
+   <line x1="320" y1="250" x2="348" y2="250"/>
+   <line x1="460" y1="250" x2="488" y2="250"/>
+   <line x1="610" y1="250" x2="652" y2="250"/>
+  </g>
+
+  <!-- gateways -->
+  <g fill="var(--task)" stroke="currentColor" stroke-width="1.8">
+   <path d="M680 224L706 250L680 276L654 250Z"/>
+   <path d="M800 224L826 250L800 276L774 250Z" stroke="var(--red)" stroke-width="2.4"/>
+  </g>
+  <text x="680" y="255" text-anchor="middle" font-size="16" font-weight="600">×</text>
+  <text x="800" y="255" text-anchor="middle" font-size="16" font-weight="600" fill="var(--red)">×</text>
+  <text x="680" y="298" text-anchor="middle" font-size="12">Plano Básico?</text>
+  <text x="800" y="298" text-anchor="middle" font-size="12" fill="var(--red)">Jira de abertura</text>
+  <text x="800" y="313" text-anchor="middle" font-size="12" fill="var(--red)">finalizado?</text>
+  <line x1="706" y1="250" x2="772" y2="250" stroke="currentColor" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="739" y="243" text-anchor="middle" font-size="12">sim</text>
+  <line x1="826" y1="250" x2="898" y2="250" stroke="var(--sl)" stroke-width="2.2" marker-end="url(#as)"/>
+  <text x="862" y="243" text-anchor="middle" font-size="12" fill="var(--sl)">sim</text>
+  <path d="M680 224V180H935V220" fill="none" stroke="var(--sl)" stroke-width="2.2" marker-end="url(#as)"/>
+  <text x="790" y="173" text-anchor="middle" font-size="12" fill="var(--sl)">não (Avançado, Premium…)</text>
+
+  <!-- caminho antigo -->
+  <path d="M550 222V140H990V220" fill="none" stroke="var(--sl)" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#as)"/>
+  <text x="770" y="132" text-anchor="middle" font-size="12" fill="var(--sl)">até 30/11 10:19: Básico sem Jira seguia direto</text>
+
+  <!-- fim normal -->
+  <line x1="1020" y1="250" x2="1093" y2="250" stroke="var(--sl)" stroke-width="2.2" marker-end="url(#as)"/>
+  <circle cx="1112" cy="250" r="17" fill="var(--task)" stroke="var(--sl)" stroke-width="4"/>
+  <text x="1112" y="290" text-anchor="middle" font-size="12">Menu / AIDA Geral</text>
+
+  <!-- desvio novo -->
+  <line x1="800" y1="318" x2="800" y2="350" stroke="var(--red)" stroke-width="2.4" marker-end="url(#ar)"/>
+  <text x="808" y="337" font-size="12" fill="var(--red)">não (statusJira nulo)</text>
+  <g stroke="var(--red)" stroke-width="2.2" fill="var(--task)">
+   <rect x="745" y="352" width="110" height="56" rx="9"/>
+   <rect x="885" y="352" width="110" height="56" rx="9"/>
+   <rect x="1025" y="352" width="110" height="56" rx="9"/>
+  </g>
+  <text x="800" y="376" text-anchor="middle">Id Ativacao</text><text x="800" y="393" text-anchor="middle" fill="var(--mut)" font-size="12">0 processos</text>
+  <text x="940" y="376" text-anchor="middle">Cliente Inativo</text><text x="940" y="393" text-anchor="middle" fill="var(--mut)" font-size="12">0 inativas</text>
+  <text x="1080" y="376" text-anchor="middle">OTP</text><text x="1080" y="393" text-anchor="middle" fill="var(--mut)" font-size="12">telefone “novo”</text>
+  <g stroke="var(--red)" stroke-width="2.2" marker-end="url(#ar)">
+   <line x1="855" y1="380" x2="883" y2="380"/>
+   <line x1="995" y1="380" x2="1023" y2="380"/>
+   <line x1="1135" y1="380" x2="1170" y2="380"/>
+  </g>
+  <circle cx="1190" cy="380" r="17" fill="var(--task)" stroke="var(--red)" stroke-width="4"/>
+  <path d="M1181 374h18v12h-18zM1181 374l9 7 9-7" fill="none" stroke="var(--red)" stroke-width="1.6"/>
+  <text x="1190" y="420" text-anchor="middle" font-size="12" fill="var(--red)">“número não</text>
+  <text x="1190" y="435" text-anchor="middle" font-size="12" fill="var(--red)">cadastrado”</text>
+
+  <!-- anotações -->
+  <path d="M470 330h-8v84h8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="550" y1="278" x2="470" y2="330" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="474" y="347" font-size="12">Resposta da consulta CNPJ:</text>
+  <text x="474" y="364" font-size="12">telefone vinculado · empresa ativa</text>
+  <text x="474" y="381" font-size="12">categoriaPlano BASICO</text>
+  <text x="474" y="398" font-size="12" fill="var(--red)">jiraFinalizado false · statusJira null</text>
+  <path d="M70 330h-8v50h8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="125" y1="278" x2="70" y2="330" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="74" y="347" font-size="12">telefone +55 41 9…563 resolvido</text>
+  <text x="74" y="364" font-size="12">certo: o BSUID não é a causa</text>
+  </g>
+ </svg>
+ </figure>
+ </div>
+ <figcaption>Os nomes dos nós são os replies da Ultimate que aparecem no log da conversa de 03/12. O gateway vermelho é a regra adicionada ao <code>Id Empresa Auth</code> na manhã de 30/11 (entre 10:19 e 10:58). Role para o lado em telas estreitas.</figcaption>
+</section>
+
+<section class="band">
+ <div class="wrap cols">
+  <div>
+   <h2>O mesmo cliente, antes e depois da edição</h2>
+   <table class="stack">
+    <thead><tr><th></th><th>25/11 (antes)</th><th>03/12 (depois)</th></tr></thead>
+    <tbody>
+     <tr><td>Reply</td><td>mesmo <code>Id Empresa Auth</code></td><td>mesmo <code>Id Empresa Auth</code></td></tr>
+     <tr><td>Consulta CNPJ</td><td>vinculado, BASICO, jiraFinalizado false, statusJira null</td><td>idêntica</td></tr>
+     <tr><td>Caminho</td><td>flags → Journey router → AIDA Geral</td><td class="red">Id Ativacao → Cliente Inativo → OTP</td></tr>
+     <tr><td>Resultado</td><td>atendido pelo WhatsApp</td><td class="red">“número não cadastrado”, duas vezes</td></tr>
+    </tbody>
+   </table>
+   <p class="note">O reply guarda só a última gravação (30/11, 11:24 BRT) e a Ultimate não mostra histórico de replies, então a versão anterior não pode ser lida. O comportamento dela fica provado pelas conversas de 25/11, 27/11 e da manhã de 30/11.</p>
+  </div>
+  <div>
+   <h2>Toda conversa do mesmo perfil muda de caminho na manhã de 30/11</h2>
+   <p class="note" style="margin:0">Conversas do bot main em que a consulta CNPJ voltou com telefone vinculado, empresa ativa, plano Básico e statusJira nulo, lidas uma a uma no log da Ultimate.</p>
+   <table><thead><tr><th>Janela (BRT)</th><th>Conversas lidas</th><th>Perfil</th><th>Fluxo normal</th><th>Id Ativacao</th></tr></thead><tbody>
+    <tr><td>27/11, 9h às 13h</td><td>3.036</td><td>7</td><td>7</td><td>0</td></tr>
+    <tr><td>30/11, 6h às 10:19</td><td>~3.200</td><td>7</td><td>7</td><td>0</td></tr>
+    <tr><td>30/11, 10:20 às 10:58</td><td>844</td><td>0</td><td>–</td><td>–</td></tr>
+    <tr class="red"><td>30/11, 10:58 às 12:45</td><td>~1.900</td><td>6</td><td>0</td><td>6</td></tr>
+   </tbody></table>
+   <p class="note">A última gravação do reply é das 11:24, mas o desvio já aparece às 10:58: houve mais de um salvamento naquela manhã. Por dia útil, as chamadas de OTP passaram de cerca de 270 (23 a 27/11) para cerca de 360 (30/11 a 08/12); a proporção por hora oscila muito (2% a 4% numa segunda normal) e não serve sozinha como prova.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap cols">
+  <div>
+   <h2>Correção proposta: só desviar quando há abertura em andamento</h2>
+   <ol>
+    <li>No <code>Id Empresa Auth</code>, mandar para <code>Id Ativacao</code> só quando <code>aberturaEmpresa</code> for verdadeiro, ou quando <code>statusJira</code> estiver preenchido e não for finalizado. Com <code>statusJira</code> nulo, seguir para as flags e o Journey router, como antes.</li>
+    <li>Validar no simulador com uma empresa Básico migrada e com uma Básico em abertura (o caso que motivou a regra).</li>
+    <li>Abrir a ACR e ligar o PRC-156728 a ela.</li>
+    <li>Levantar as conversas com “não cadastrado” desde 30/11 em que a consulta CNPJ voltou com telefone vinculado, para avaliar um retorno ativo.</li>
+    <li>Depois da correção, pedir ao cliente que chame de novo e fechar o PRC.</li>
+   </ol>
+  </div>
+  <div class="panel">
+   <h2>Descartado na investigação</h2>
+   <ul>
+    <li><b>Bloqueio de plano.</b> Básico com ramo comércio tem o fluxo CRM liberado, e a mensagem de plano é outra.</li>
+    <li><b>BSUID da Meta.</b> O client chega como <code>BR.…</code>, mas o Init session resolve o telefone certo.</li>
+    <li><b>Cadastro.</b> O telefone está vinculado e a autenticação <code>basico-padrao</code> responde AUTENTICADO_VERIFICADO.</li>
+    <li><b>Falha pontual.</b> As duas mensagens de 03/12 seguiram o mesmo caminho, e a mudança de patamar no OTP se mantém nos dias seguintes.</li>
+   </ul>
+   <p class="note">Fontes: log de conversas da Ultimate (bot main), logs do atendimento-api-gateway e do GKE de prd, Sunshine. Consultas só de leitura em 09/12/2026.</p>
+  </div>
+ </div>
+</section>
+
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uptime Kuma no canais-admin</title>
+<meta name="claude:search" content="Plano técnico com diagramas para monitorar um serviço Cloud Run no Uptime Kuma sem expor rotas sem autenticação. Explica como funciona um consumer key-auth no Kong, analisa o exemplo de health check do gateway do CRM e compara as opções de caminho e credencial. Lembra uma ficha técnica de engenharia com fluxos de requisição.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ficha técnica de engenharia, objetiva, a decisão primeiro.
+   IDEA: um datasheet de rede, com cada opção desenhada como o caminho de uma requisição.
+   PICTURE: o fluxo Kuma → Azion → Kong → Cloud Run, com a credencial de cada salto.
+   COLOUR and TYPE: faixa cobalto #1240e0, branco, zonas #eef2ff; Space Grotesk + Inter.
+   LAYOUT: faixa de título, figura grande, depois seções empilhadas com tabelas exatas. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#4a5068,#9aa2bd);--zone:light-dark(#eef2ff,#121833);--line:light-dark(#c9d2f0,#2a3359);--co:#1240e0;--coi:light-dark(#1240e0,#7d9bff);--ok:light-dark(#0b7a43,#4fd18f);--bad:light-dark(#c4271b,#ff7a6e);--warn:light-dark(#8a5a00,#ffc65a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.2vw,44px)}h2{font-size:clamp(22px,2.6vw,30px);margin-top:.2em}h3{font-size:18px;margin-top:1.4em}
+p,li{max-width:72ch}a{color:var(--coi)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--zone);border:1px solid var(--line);padding:14px 16px;border-radius:8px;font-size:13.5px;line-height:1.5}
+pre code{background:none;padding:0}
+.strip{background:var(--co);color:#fff;padding:clamp(22px,3.4vw,44px) max(5vw,16px) clamp(18px,2.6vw,30px)}
+.strip p{color:#dfe6ff;margin:.2em 0 0;font-size:17px}
+.strip .tag{display:inline-block;font-size:13px;background:#ffffff22;border:1px solid #ffffff55;border-radius:99px;padding:2px 10px;margin-bottom:12px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid var(--line)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--coi);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.zone{background:var(--zone)}
+.zone>.band{padding-block:clamp(28px,4vw,56px)}
+figure{margin:0}figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:90ch}
+.fig{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:clamp(10px,2vw,22px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg)}
+.card h3{margin-top:0}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:18px 0 26px}
+.verdict div{border-left:4px solid var(--coi);background:var(--zone);padding:12px 16px;border-radius:0 8px 8px 0}
+.verdict b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:2px}
+.att{border:1px solid var(--bad);border-left-width:4px;border-radius:8px;padding:12px 16px;margin:0 0 22px;background:light-dark(#fff5f4,#1e1113)}
+.att b{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:"Space Grotesk",sans-serif;font-weight:600;background:var(--zone)}
+tr.rec td{background:light-dark(#f2f6ff,#111a3a)}
+.pill{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.g{color:var(--ok)}.r{color:var(--bad)}.y{color:var(--warn)}
+ol.steps{padding-left:1.2em}ol.steps li{margin:.45em 0}
+.copy{float:right;font:500 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 12px;min-height:34px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--coi)}
+/* SVG */
+.box{fill:var(--bg);stroke:currentColor;stroke-width:1.4}
+.boxz{fill:var(--zone);stroke:var(--line);stroke-width:1.2}
+.boxk{fill:var(--zone);stroke:var(--coi);stroke-width:2}
+.lab{font:600 14px "Space Grotesk",sans-serif;fill:currentColor}
+.sub{font:12px Inter,sans-serif;fill:var(--mute)}
+.edge{font:500 12px Inter,sans-serif;fill:currentColor}
+.ln{stroke:currentColor;stroke-width:1.6;fill:none}
+.lnk{stroke:var(--coi);stroke-width:2.4;fill:none}
+.lnb{stroke:var(--bad);stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+.tb{fill:var(--bad);font:600 12px Inter,sans-serif}.tg{fill:var(--ok);font:600 12px Inter,sans-serif}.tk{fill:var(--coi);font:600 12px Inter,sans-serif}
+.lane{font:600 15px "Space Grotesk",sans-serif;fill:currentColor}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1240e0"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4271b"/></marker>
+</defs></svg>
+
+<header class="strip">
+<span class="tag">PRD-181635 · atendimento-canais-admin (prd) · 08/12/2026</span>
+<h1>O Kuma deve chegar ao canais-admin pelo Kong, com uma chave própria</h1>
+<p>O caminho recomendado é <b>Kuma → Kong (key-auth + acl) → Cloud Run</b>. É o padrão dos outros serviços do time e continua funcionando quando o Cloud Run for fechado (Fase 3).</p>
+</header>
+<nav class="scroll" aria-label="Seções">
+<a href="#recomendado">Plano recomendado</a><a href="#consumer">Como funciona o consumer</a><a href="#crm">O exemplo do CRM</a><a href="#opcoes">Opções</a><a href="#fase3">Fechar o Cloud Run</a><a href="#passos">Passo a passo</a>
+</nav>
+
+<section class="band" id="recomendado">
+<div class="att"><b>Atenção agora:</b> em 08/12/2026, o <code>GET …run.app/api/atendimento-canais/api/healthz</code> responde <b>200 sem JWT</b> na internet. O !261 (Fase 0) ainda não está em prd. Enquanto ele não sair, a regra “nenhuma rota exposta sem autenticação” está quebrada nessa rota.</div>
+<h2>Plano recomendado</h2>
+<figure class="fig">
+<svg viewBox="0 0 1080 330" role="img" aria-label="O Uptime Kuma manda a chave no header, passa pela Azion e pelo Kong, que valida a chave e o grupo ACL e encaminha ao Cloud Run do admin. A internet sem a chave recebe 401 no Kong.">
+<rect class="box" x="10" y="110" width="160" height="78" rx="8"/><text class="lab" x="90" y="143" text-anchor="middle">Uptime Kuma</text><text class="sub" x="90" y="164" text-anchor="middle">monitor HTTP 60 s</text>
+<rect class="boxz" x="250" y="110" width="160" height="78" rx="8"/><text class="lab" x="330" y="143" text-anchor="middle">Azion (edge)</text><text class="sub" x="330" y="164" text-anchor="middle">libera o path_prefix</text>
+<rect class="boxk" x="490" y="80" width="250" height="140" rx="8"/><text class="lab" x="615" y="108" text-anchor="middle">Kong · api.contabilizei.com.br</text>
+<rect class="box" x="510" y="122" width="210" height="34" rx="5"/><text class="edge" x="615" y="144" text-anchor="middle">key-auth: acha o consumer</text>
+<rect class="box" x="510" y="166" width="210" height="34" rx="5"/><text class="edge" x="615" y="188" text-anchor="middle">acl: grupo canais-admin?</text>
+<rect class="box" x="830" y="110" width="236" height="78" rx="8"/><text class="lab" x="948" y="143" text-anchor="middle">Cloud Run admin</text><text class="sub" x="948" y="164" text-anchor="middle">/api/atendimento-canais/api/healthz</text>
+<line class="lnk" x1="170" y1="149" x2="246" y2="149" marker-end="url(#ak)"/>
+<line class="lnk" x1="410" y1="149" x2="486" y2="149" marker-end="url(#ak)"/>
+<line class="lnk" x1="740" y1="149" x2="826" y2="149" marker-end="url(#ak)"/>
+<text class="tk" x="208" y="100" text-anchor="middle">GET /atendimento-canais-admin</text><text class="tk" x="208" y="116" text-anchor="middle">/api/healthz</text>
+<text class="tk" x="90" y="214" text-anchor="middle">header x-ctbz-api-gateway-token</text>
+<text class="edge" x="785" y="138" text-anchor="middle">HTTPS</text>
+<path class="ln" d="M948 188 V250 H90 V192" marker-end="url(#a)"/><text class="tg" x="520" y="244" text-anchor="middle">302 (healthz exige JWT): ACEITO 200–399, sem seguir redirect</text>
+<rect class="boxz" x="250" y="10" width="160" height="50" rx="8"/><text class="lab" x="330" y="40" text-anchor="middle">Internet sem chave</text>
+<path class="lnb" d="M410 35 H615 V76" marker-end="url(#ab)"/><text class="tb" x="520" y="28" text-anchor="middle">401 No API key found</text>
+<text class="sub" x="540" y="300" text-anchor="middle">Kong → Cloud Run hoje vai pela URL pública do run.app. Na Fase 3, o Kong passa a mandar um ID token do Google (plugin upstream-google-id-token).</text>
+</svg>
+<figcaption>A chave fica só entre o Kuma e o Kong. Para o Cloud Run, o Kong é um cliente como qualquer outro: hoje o run.app é aberto, e depois da Fase 3 o Kong se autentica com o próprio service account.</figcaption>
+</figure>
+<div class="verdict">
+<div><b>Por que essa opção</b>Usa o mesmo padrão de contato-service, bots-api e email-service (<code>uptime-kuma-to-&lt;serviço&gt;</code>), não põe segredo no código do app e sobrevive ao fechamento do run.app.</div>
+<div><b>O que ela custa</b>Um MR no <code>kong-config</code>, a variável <code>DECK_*</code> com o DevOps e a regra do path na Azion. Estimativa: meio dia de trabalho, mais a espera pelo DevOps.</div>
+<div><b>Ponte enquanto isso</b>Depois do !261, o Kuma pode chamar o run.app direto, sem chave, aceitando o 302 (opção D). Isso não exige nenhum MR. Quando o Kong estiver pronto, o monitor troca de URL.</div>
+</div>
+</section>
+
+<div class="zone"><section class="band" id="consumer">
+<h2>Como funciona um consumer no Kong para um Cloud Run</h2>
+<p>O consumer é uma identidade que existe <b>só dentro do Kong</b>. O Cloud Run não sabe que ele existe. São duas credenciais em dois saltos diferentes, e elas nunca se misturam:</p>
+<figure class="fig">
+<svg viewBox="0 0 1080 300" role="img" aria-label="A credencial do consumer vale só entre o cliente e o Kong. Entre o Kong e o Cloud Run vale o IAM do Google: hoje aberto, na Fase 3 com ID token e run.invoker.">
+<rect class="boxz" x="10" y="20" width="520" height="190" rx="10"/><text class="lab" x="30" y="46">Salto 1 · quem chama o Kong</text>
+<rect class="box" x="30" y="64" width="230" height="128" rx="6"/>
+<text class="lab" x="44" y="88">consumer</text>
+<text class="sub" x="44" y="110">username: uptime-kuma-to-</text><text class="sub" x="44" y="126">  atendimento-canais-admin</text>
+<text class="sub" x="44" y="148">keyauth: ${DECK_UPTIME_KUMA_…}</text>
+<text class="sub" x="44" y="170">acls: group canais-admin</text>
+<rect class="box" x="290" y="64" width="220" height="128" rx="6"/>
+<text class="lab" x="304" y="88">service / route</text>
+<text class="sub" x="304" y="110">key-auth: header</text><text class="sub" x="304" y="126">  x-ctbz-api-gateway-token</text>
+<text class="sub" x="304" y="148">acl allow:</text><text class="sub" x="304" y="164">  atendimento-canais-admin</text>
+<line class="ln" x1="260" y1="128" x2="286" y2="128" marker-end="url(#a)"/>
+<rect class="boxz" x="560" y="20" width="510" height="190" rx="10"/><text class="lab" x="580" y="46">Salto 2 · Kong chama o Cloud Run</text>
+<rect class="box" x="580" y="64" width="225" height="128" rx="6"/>
+<text class="lab" x="594" y="88">Hoje</text>
+<text class="sub" x="594" y="110">INGRESS: all</text><text class="sub" x="594" y="126">ALLOW_UNAUTHENTICATED: true</text>
+<text class="tb" x="594" y="152">run.app aberto: Kong não</text><text class="tb" x="594" y="168">precisa de credencial</text>
+<rect class="boxk" x="825" y="64" width="225" height="128" rx="6"/>
+<text class="lab" x="839" y="88">Fase 3</text>
+<text class="sub" x="839" y="110">plugin upstream-google-</text><text class="sub" x="839" y="126">  id-token (SA do Kong)</text>
+<text class="sub" x="839" y="148">run.invoker para a SA</text>
+<text class="tg" x="839" y="170">sem allUsers no IAM</text>
+<line class="ln" x1="805" y1="128" x2="821" y2="128" marker-end="url(#a)"/>
+<text class="sub" x="540" y="250" text-anchor="middle">Valor da chave: variável DECK_* cadastrada pelo DevOps no CI do kong-config. O arquivo só tem a referência ${{ env "…" }}.</text>
+<text class="sub" x="540" y="272" text-anchor="middle">Na resposta, o Kong tira o header da chave (hide_credentials) e o grupo ACL (hide_groups_header) antes de chegar ao app.</text>
+</svg>
+<figcaption>Criar o consumer não cria nenhuma permissão no GCP. Quem decide se o Kong entra no Cloud Run é o IAM do Cloud Run, configurado no repositório <code>pipeline</code>.</figcaption>
+</figure>
+<h3>Como o Kong decide, requisição por requisição</h3>
+<ol class="steps">
+<li>A rota casa pelo host (<code>api.contabilizei.com.br</code>), pelo path (<code>/atendimento-canais-admin/api/healthz</code>) e pelo método (<code>GET</code>).</li>
+<li><b>key-auth</b> lê o header <code>x-ctbz-api-gateway-token</code> e procura a credencial. Sem header: <code>401 No API key found in request</code>. Com chave inválida: <code>401 Invalid authentication credentials</code>.</li>
+<li><b>acl</b> confere se o consumer encontrado está num grupo do <code>allow</code>. Se não estiver: <code>403 You cannot consume this service</code>. Isso impede que a chave de outro serviço (o Bruno, por exemplo) entre aqui.</li>
+<li><b>path-prefix</b> tira <code>/atendimento-canais-admin</code>, e o <code>path</code> do service põe <code>/api/atendimento-canais</code> na frente. O app recebe <code>/api/atendimento-canais/api/healthz</code>.</li>
+<li>O Kong chama <code>atendimento-canais-admin-prd-852985851006.us-central1.run.app:443</code> com <code>preserve_host: false</code>. O Host precisa ser o do run.app, senão o Google Frontend responde 404.</li>
+</ol>
+</section></div>
+
+<section class="band" id="crm">
+<h2>O exemplo do CRM verifica o gateway, não o backend</h2>
+<p>O monitor da status page <code>canais</code> chama <code>https://atendimento.ctbz.com.br/gateway/health/status/ready?auth_token=…</code>. No <code>atendimento-api-gateway</code> (Bitbucket, <code>config/kong-template-prod.yaml</code>), essa rota é:</p>
+<figure class="fig">
+<svg viewBox="0 0 1080 270" role="img" aria-label="O monitor do CRM passa pelo load balancer até o Kong do atendimento-api-gateway, que responde o próprio status em localhost:8100. Os backends atrás do Kong não entram na verificação.">
+<rect class="box" x="10" y="90" width="150" height="70" rx="8"/><text class="lab" x="85" y="121" text-anchor="middle">Uptime Kuma</text><text class="sub" x="85" y="141" text-anchor="middle">?auth_token=…</text>
+<rect class="boxz" x="210" y="90" width="190" height="70" rx="8"/><text class="lab" x="305" y="121" text-anchor="middle">atendimento.ctbz.com.br</text><text class="sub" x="305" y="141" text-anchor="middle">Load balancer do Google</text>
+<rect class="boxk" x="450" y="40" width="300" height="170" rx="8"/><text class="lab" x="600" y="66" text-anchor="middle">Cloud Run atendimento-api-gateway</text><text class="sub" x="600" y="84" text-anchor="middle">Kong DB-less · ingress internal-and-cloud-lb</text>
+<rect class="box" x="470" y="100" width="260" height="40" rx="5"/><text class="edge" x="600" y="118" text-anchor="middle">/gateway/health · key-auth (auth_token)</text><text class="sub" x="600" y="133" text-anchor="middle">acl gcp · kong-path-allow /status/ready</text>
+<rect class="box" x="470" y="155" width="260" height="40" rx="5"/><text class="edge" x="600" y="180" text-anchor="middle">localhost:8100/status/ready (Kong)</text>
+<line class="ln" x1="600" y1="140" x2="600" y2="151" marker-end="url(#a)"/>
+<rect class="boxz" x="810" y="40" width="260" height="170" rx="8"/><text class="lab" x="940" y="66" text-anchor="middle">Backends</text><text class="sub" x="940" y="90" text-anchor="middle">plataforma-crm-web</text><text class="sub" x="940" y="110" text-anchor="middle">atendimento-zendesk</text><text class="sub" x="940" y="130" text-anchor="middle">zendesk apps…</text>
+<line class="ln" x1="160" y1="125" x2="206" y2="125" marker-end="url(#a)"/>
+<line class="ln" x1="400" y1="125" x2="446" y2="125" marker-end="url(#a)"/>
+<path class="lnb" d="M750 125 H806"/><text class="tb" x="778" y="232" text-anchor="middle">não verificados por esse monitor</text>
+</svg>
+<figcaption><code>localhost:8100</code> é o status do próprio Kong. Um 200 ali quer dizer que o gateway está de pé. Os serviços atrás dele não são chamados.</figcaption>
+</figure>
+<div class="grid2" style="margin-top:20px">
+<div class="card"><h3>O que vale levar para o admin</h3>
+<ul><li><b>Cloud Run fechado atrás de load balancer</b>: <code>--ingress=internal-and-cloud-load-balancing</code>. O run.app não responde da internet, só pelo LB. É o desenho da Fase 3.</li>
+<li><b>Consumer + key-auth + acl</b> numa rota dedicada ao health, liberando um único path (<code>kong-path-allow</code>). É a mesma ideia do consumer do Kuma no <code>kong-config</code>.</li>
+<li>A status page <b><code>canais</code></b> já existe. O monitor do admin entra nela, e não na <code>experts</code>.</li></ul></div>
+<div class="card"><h3>O que não copiar</h3>
+<ul><li><b>Chave na query string</b> (<code>key_in_query</code> é o padrão do key-auth). Ela vai para o log do LB, do Kong e do Cloud Logging, e o vault já registra vazamento de <code>auth_token</code> em log. O Kuma aceita header, então a chave vai no header.</li>
+<li><b>Verificar só o gateway</b>: a queda de 07/12 foi um 429 do Cloud Run do admin. Um health do Kong não teria pegado.</li>
+<li><b>Gateway de outro time</b>: o repositório é do CRM, fica no Bitbucket (o <code>git fetch</code> local foi recusado), e o deploy é por envsubst + <code>gcloud run deploy</code>.</li></ul></div>
+</div>
+</section>
+
+<div class="zone"><section class="band" id="opcoes">
+<h2>Opções: o caminho e a credencial de cada uma</h2>
+<figure class="fig">
+<svg viewBox="0 0 1080 470" role="img" aria-label="Quatro caminhos do Kuma até o canais-admin: A pelo kong-config com chave no header; B pelo gateway do CRM com auth_token; C direto no run.app com segredo validado pelo app; D direto no run.app sem chave aceitando 302.">
+<g>
+<text class="lane" x="10" y="52">A</text><text class="tk" x="34" y="52">recomendada</text>
+<rect class="box" x="150" y="28" width="120" height="40" rx="6"/><text class="edge" x="210" y="53" text-anchor="middle">Kuma</text>
+<rect class="boxz" x="330" y="28" width="120" height="40" rx="6"/><text class="edge" x="390" y="53" text-anchor="middle">Azion</text>
+<rect class="boxk" x="510" y="28" width="220" height="40" rx="6"/><text class="edge" x="620" y="53" text-anchor="middle">Kong kong-config (key-auth)</text>
+<rect class="box" x="800" y="28" width="250" height="40" rx="6"/><text class="edge" x="925" y="53" text-anchor="middle">Cloud Run admin · healthz</text>
+<line class="lnk" x1="270" y1="48" x2="326" y2="48" marker-end="url(#ak)"/><line class="lnk" x1="450" y1="48" x2="506" y2="48" marker-end="url(#ak)"/><line class="lnk" x1="730" y1="48" x2="796" y2="48" marker-end="url(#ak)"/>
+<text class="sub" x="150" y="90">chave no header · consumer uptime-kuma-to-atendimento-canais-admin</text>
+</g>
+<line x1="10" y1="112" x2="1070" y2="112" stroke="var(--line)"/>
+<g>
+<text class="lane" x="10" y="160">B</text>
+<rect class="box" x="150" y="136" width="120" height="40" rx="6"/><text class="edge" x="210" y="161" text-anchor="middle">Kuma</text>
+<rect class="boxz" x="330" y="136" width="120" height="40" rx="6"/><text class="edge" x="390" y="161" text-anchor="middle">LB atendimento</text>
+<rect class="box" x="510" y="136" width="220" height="40" rx="6"/><text class="edge" x="620" y="161" text-anchor="middle">Kong do CRM (rota nova)</text>
+<rect class="box" x="800" y="136" width="250" height="40" rx="6"/><text class="edge" x="925" y="161" text-anchor="middle">Cloud Run admin · healthz</text>
+<line class="ln" x1="270" y1="156" x2="326" y2="156" marker-end="url(#a)"/><line class="ln" x1="450" y1="156" x2="506" y2="156" marker-end="url(#a)"/><line class="ln" x1="730" y1="156" x2="796" y2="156" marker-end="url(#a)"/>
+<text class="sub" x="150" y="198">auth_token · MR no atendimento-api-gateway (repo do CRM, Bitbucket)</text>
+</g>
+<line x1="10" y1="220" x2="1070" y2="220" stroke="var(--line)"/>
+<g>
+<text class="lane" x="10" y="268">C</text>
+<rect class="box" x="150" y="244" width="120" height="40" rx="6"/><text class="edge" x="210" y="269" text-anchor="middle">Kuma</text>
+<rect class="box" x="800" y="244" width="250" height="40" rx="6"/><text class="edge" x="925" y="269" text-anchor="middle">run.app · app valida segredo</text>
+<line class="ln" x1="270" y1="264" x2="796" y2="264" marker-end="url(#a)"/>
+<text class="edge" x="533" y="256" text-anchor="middle">header x-health-token (segredo no app)</text>
+<text class="sub" x="150" y="306">código novo no guardiaoMiddleware · segredo no Secret Manager · run.app continua público</text>
+</g>
+<line x1="10" y1="328" x2="1070" y2="328" stroke="var(--line)"/>
+<g>
+<text class="lane" x="10" y="376">D</text><text class="y" x="34" y="376" style="font:600 12px Inter">ponte</text>
+<rect class="box" x="150" y="352" width="120" height="40" rx="6"/><text class="edge" x="210" y="377" text-anchor="middle">Kuma</text>
+<rect class="box" x="800" y="352" width="250" height="40" rx="6"/><text class="edge" x="925" y="377" text-anchor="middle">run.app · healthz exige JWT</text>
+<line class="ln" x1="270" y1="372" x2="796" y2="372" marker-end="url(#a)"/>
+<text class="edge" x="533" y="364" text-anchor="middle">sem credencial · aceita 302</text>
+<text class="sub" x="150" y="414">zero MR depois do !261 · deixa de funcionar quando a Fase 3 fechar o run.app</text>
+</g>
+<text class="tb" x="540" y="455" text-anchor="middle">Fora: chamar pelo admin.ctbz.com.br. O IAP exige um ID token do Google renovado a cada hora, e o Kuma não gera isso.</text>
+</svg>
+<figcaption>O que muda entre as opções é o salto entre o Kuma e o app: quem guarda o segredo (Kong, gateway do CRM, app ou ninguém) e se o caminho continua de pé depois da Fase 3.</figcaption>
+</figure>
+<div class="scroll" style="margin-top:20px">
+<table class="stack">
+<thead><tr><th>Opção</th><th>Como</th><th>Custo (estimativa)</th><th>Prós</th><th>Contras</th><th>Sobrevive à Fase 3?</th></tr></thead>
+<tbody>
+<tr class="rec"><td><b>A · kong-config + consumer</b> <span class="pill g">recomendada</span></td><td>Upstream para o run.app, rota pública só do healthz em <code>api.contabilizei.com.br</code>, consumer do Kuma com a chave no header.</td><td>Baixo: 1 MR e o DevOps (<code>DECK_*</code> + regra da Azion)</td><td>Padrão do time, segredo fora do app, uma chave por cliente e revogável</td><td>Põe o Kong e a Azion no caminho, que os usuários do admin não usam (eles entram pelo IAP). Uma falha no Kong pode dar falso alarme.</td><td><span class="pill g">sim</span>, com <code>upstream-google-id-token</code></td></tr>
+<tr><td><b>B · gateway do CRM</b></td><td>Nova rota no <code>atendimento-api-gateway</code> apontando para o healthz do admin, com <code>auth_token</code>.</td><td>Médio: repo e deploy de outro time</td><td>Mesmo host do monitor que já existe na status page <code>canais</code></td><td>Repo do CRM no Bitbucket, sem acesso nosso. Chave na query, que vai para os logs.</td><td><span class="pill y">sim</span>, se o gateway mandar o ID token</td></tr>
+<tr><td><b>C · segredo no app</b></td><td>O healthz aceita um header com segredo próprio além do JWT, e o Kuma chama o run.app direto.</td><td>Baixo a médio: código + Secret Manager + pipeline</td><td>Sem Kong e sem Azion. Pode responder 200 de verdade.</td><td>Segundo meio de autenticação no app. Rotação manual. O run.app continua exposto.</td><td><span class="pill r">não</span></td></tr>
+<tr><td><b>D · run.app aceitando 302</b> <span class="pill y">ponte</span></td><td>Depois do !261, o monitor chama o run.app sem token, com max redirects 0 e códigos aceitos 200-399.</td><td>Nenhum: só cadastrar o monitor</td><td>Imediato. O 302 vem do app, então prova que o event loop respondeu.</td><td>Depende do run.app aberto, que a Fase 3 quer fechar. Não pega falha no LB/IAP do admin.</td><td><span class="pill r">não</span></td></tr>
+</tbody></table></div>
+<p style="margin-top:16px;color:var(--mute);font-size:14px">Em A, B e D o monitor aceita 302 enquanto o healthz exigir JWT. Um 200 de verdade só depois da Fase 3, quando o healthz deixar de ser alcançável da internet.</p>
+</section></div>
+
+<section class="band" id="fase3">
+<h2>Fechar o Cloud Run: o que muda no salto Kong → Cloud Run</h2>
+<div class="grid2">
+<div class="card"><h3>No repositório pipeline (Cloud Run)</h3>
+<ul><li><code>INGRESS: internal-and-cloud-load-balancing</code>: libera só o LB do <code>admin.ctbz.com.br</code> e a VPC, que é por onde o Kong de prd chega.</li>
+<li><code>ALLOW_UNAUTHENTICATED: false</code>: remove o <code>allUsers</code> do <code>roles/run.invoker</code>.</li>
+<li><code>roles/run.invoker</code> para a SA dos nós do Kong de prd e para o agente do IAP/LB do admin. Testar o IAP antes de prd.</li></ul></div>
+<div class="card"><h3>No kong-config</h3>
+<p>Adicionar o plugin que os Cloud Run fechados de crosssell já usam (<code>central-documentos-ps</code>, <code>integrador-crm-hubspot</code>):</p>
+<pre><code>- name: upstream-google-id-token
+  enabled: true
+  config:
+    id_token_cache_ttl: 3500
+  tags:
+    - atendimento-canais-admin</code></pre>
+<p>O Kong gera um ID token com a própria SA e manda no salto até o Cloud Run. O consumer do Kuma não muda.</p></div>
+</div>
+</section>
+
+<div class="zone"><section class="band" id="passos">
+<h2>Passo a passo da opção A</h2>
+<ol class="steps">
+<li><b>Fase 0:</b> merge e deploy do !261. Conferir <code>curl -i …run.app/api/atendimento-canais/api/healthz</code> → <code>302</code> (hoje responde 200).</li>
+<li><b>Ponte (opcional):</b> cadastrar o monitor D no Kuma, na status page <code>canais</code>.</li>
+<li>Conferir se alguém usa a rota interna atual <code>api-gateway.ctbz.prd/atendimento-canais-admin</code>, que hoje aponta para o GKE desativado.</li>
+<li>Abrir o MR no <code>kong-config</code> (<code>prd/atendimento-canais/atendimento-canais-admin/atendimento-canais-admin.yml</code>): service com <code>https</code>/<code>443</code>, upstream no run.app, rota pública só <code>GET /atendimento-canais-admin/api/healthz</code> com key-auth + acl, e o consumer. Explicar no MR por que a rota é pública.</li>
+<li><b>DevOps:</b> valor da <code>DECK_UPTIME_KUMA_TO_ATENDIMENTO_CANAIS_ADMIN</code> e a regra da Azion para o <code>path_prefix</code> (<code>kong-&lt;squad&gt;</code> + exceção do “403: Check Authorization Token”). Guardar a chave no cofre do time.</li>
+<li>Validar pela URL pública: sem chave → <code>401</code> em JSON (Kong), com chave → <code>302</code> do app. Um <code>403</code> em HTML quer dizer que a Azion ainda está barrando.</li>
+<li>Trocar a URL do monitor para <code>https://api.contabilizei.com.br/atendimento-canais-admin/api/healthz</code> com o header, mantendo max redirects 0 e códigos aceitos 200-399.</li>
+<li>Abrir o card da Fase 3 (Cloud Run fechado + <code>upstream-google-id-token</code>).</li>
+</ol>
+<h3>Trecho do kong-config <button class="copy" id="cp" type="button">Copiar</button></h3>
+<pre><code id="yml">routes:
+  - name: atendimento-canais-admin.healthz.public
+    hosts:
+      - api.contabilizei.com.br
+    paths:
+      - /atendimento-canais-admin/api/healthz
+    methods:
+      - GET
+    protocols:
+      - https
+    path_handling: v0
+    preserve_host: false
+    plugins:
+      - name: key-auth
+        config:
+          hide_credentials: true
+          key_in_header: true
+          key_in_query: false
+          key_names:
+            - x-ctbz-api-gateway-token
+      - name: acl
+        config:
+          hide_groups_header: true
+          allow:
+            - atendimento-canais-admin
+
+consumers:
+  - username: uptime-kuma-to-atendimento-canais-admin
+    acls:
+      - group: atendimento-canais-admin
+    keyauth_credentials:
+      - key: '${{ env "DECK_UPTIME_KUMA_TO_ATENDIMENTO_CANAIS_ADMIN" }}'
+    tags:
+      - atendimento-canais-admin</code></pre>
+<p style="color:var(--mute);font-size:14px">Esboço: o service, o <code>path-prefix</code> e o upstream seguem o formato do <code>central-documentos-ps.yaml</code>. <code>key_in_query: false</code> é o que impede repetir o <code>?auth_token=</code> do exemplo do CRM.</p>
+</section></div>
+
+<script>{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('yml').textContent);b.textContent='Copiado'}catch(e){b.textContent='Selecione e copie'}setTimeout(()=>{b.textContent='Copiar'},1800)});
+}</script>
+</body>
+</html>

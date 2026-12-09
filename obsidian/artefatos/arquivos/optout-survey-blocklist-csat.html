@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocklist do CSAT → opt-out SURVEY</title>
+<meta name="claude:search" content="Documento técnico que compara o bloqueio de pesquisa CSAT pela antiga tabela blocklist por CNPJ com o opt-out SURVEY por endereço no contato-service. Mostra o fluxo antes e depois, a situação de cada um dos cinco CNPJs e o plano de requisições à API (empresa, contato, opt-out em lote, conferência). Visual de mesa de planejamento, com tabelas e blocos de código copiáveis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical write-up for the dev and the team, decision first
+   IDEA a planning-office change order: old rule struck, new rule ruled in, one sheet per case
+   PICTURE two ruled lanes, antes and depois, from the ticket to the block, with the stopping point marked
+   COLOUR stone ground, black ink, brick accent for what changes, white panels; night stone-black
+   TYPE Schibsted Grotesk throughout, JetBrains Mono for code
+   LAYOUT title + verdict, the two lanes full width, then comparison table, cases, requests in order */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#5d5852,#a69f96);--pan:light-dark(#ffffff,#211e1b);--rule:light-dark(#c9c4bc,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);--ok:light-dark(#2f6b3a,#7cc98a);--code:light-dark(#f4f2ee,#12100e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:800;max-width:22ch}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;max-width:64ch}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--pan);font-size:15px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--brick)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.lanes{display:grid;gap:14px;margin-top:26px}
+.lane{background:var(--pan);border:1px solid var(--rule);padding:16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.lane .tag{font-weight:800;font-size:20px}
+.lane.old .tag{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--brick)}
+.lane.new .tag{color:var(--brick)}
+.steps{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.st{flex:1 1 150px;border:1px solid var(--rule);padding:10px 12px;background:var(--bg);font-size:14px;line-height:1.35;position:relative}
+.st b{display:block;font-size:15px}
+.st.stop{border:2px solid var(--brick)}
+.st.stop b{color:var(--brick)}
+.arr{align-self:center;color:var(--mut);font-size:18px;flex:none}
+@media(max-width:600px){.lane{grid-template-columns:1fr}.arr{transform:rotate(90deg);width:100%;text-align:center}.st{flex-basis:100%}}
+table{border-collapse:collapse;width:100%;background:var(--pan);font-size:15px}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink);background:var(--pan)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.cmp td:first-child{font-weight:700;width:20%}
+.cmp td:nth-child(2){color:var(--mut)}
+.pill{display:inline-block;padding:1px 8px;border:1px solid currentColor;font-size:13px;white-space:nowrap}
+.pill.r{color:var(--brick)}.pill.g{color:var(--ok)}.pill.m{color:var(--mut)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.case{background:var(--pan);border:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:10px}
+.case header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.case header h3{margin:0;font-size:20px}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab>div{border-top:1px solid var(--rule);padding-top:8px;font-size:15px}
+.ab .k{font-weight:700;font-size:14px;margin-bottom:4px}
+.ab .old .k{color:var(--mut)}.ab .new .k{color:var(--brick)}
+.ab ol,.ab ul{margin:0;padding-left:18px}
+@media(max-width:600px){.ab{grid-template-columns:1fr}}
+.req{background:var(--pan);border:1px solid var(--rule);margin-bottom:16px}
+.req header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.req header .no{font-weight:800;color:var(--brick);font-size:22px}
+.req header h3{margin:0;flex:1 1 240px}
+.req .body{padding:14px 16px}
+.verb{font:500 14px "JetBrains Mono",monospace;white-space:nowrap}
+.blk{position:relative;margin:10px 0}
+pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;margin:0;overflow-x:auto;font:13px/1.5 "JetBrains Mono",monospace}
+.cp{position:absolute;top:6px;right:6px;font:600 13px "Schibsted Grotesk",sans-serif;background:var(--pan);color:var(--ink);border:1px solid var(--rule);padding:6px 10px;min-height:32px;cursor:pointer}
+.cp:focus-visible,.nav a:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+.note{border-left:3px solid var(--brick);padding:8px 12px;background:var(--pan);font-size:15px;margin:12px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mut)}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>A blocklist do CSAT era por CNPJ; agora o bloqueio é por endereço</h1>
+<p class="lead">Desde 11/11/2026 o CSAT sai do survey-service, que não lê a tabela <code>blocklist</code> do experts-service. Para devolver o bloqueio aos 5 CNPJs, registramos o opt-out <code>SURVEY</code> no contato-service para o WhatsApp e o e-mail do sócio responsável de cada empresa. São 8 endereços em 4 CNPJs: o #5 já está coberto. Antes disso, cadastramos 3 empresas e 3 contatos que não existem no contato-service. Tudo pela API, sem mudar código.</p>
+<div class="lanes" aria-label="Fluxo antes e depois">
+ <div class="lane old"><div class="tag">Antes</div><div class="steps">
+  <div class="st"><b>Ticket resolvido</b>Zendesk</div><span class="arr">→</span>
+  <div class="st"><b>Motor de CSAT</b>experts-service, <code>RunSurveyCsatEngine</code></div><span class="arr">→</span>
+  <div class="st stop"><b>CNPJ na blocklist?</b><code>blocklist.includes(CNPJ)</code>: nenhuma pesquisa para a empresa</div><span class="arr">→</span>
+  <div class="st"><b>WhatsApp</b>atendimento-zendesk</div>
+ </div></div>
+ <div class="lane new"><div class="tag">Depois</div><div class="steps">
+  <div class="st"><b>Ticket resolvido</b>Zendesk</div><span class="arr">→</span>
+  <div class="st"><b>survey-service</b>monta o CSAT; não lê a blocklist</div><span class="arr">→</span>
+  <div class="st"><b>Worker de envio</b>atendimento-zendesk (<code>WORKER_CSAT</code>) ou email-service</div><span class="arr">→</span>
+  <div class="st stop"><b>Endereço com opt-out?</b>contato-service: canal + endereço + <code>SURVEY</code> + empresa → <code>BLOQUEADA_OPTOUT</code></div>
+ </div></div>
+</div>
+</div></section>
+
+<nav class="nav" aria-label="Seções"><a href="#diferencas">O que muda</a><a href="#casos">Caso a caso</a><a href="#requisicoes">Requisições</a><a href="#decisao">Decisão em aberto</a><a href="#depois">Depois do registro</a></nav>
+
+<section class="band" id="diferencas"><div class="wrap">
+<h2>O bloqueio deixou de valer para a empresa e passou a valer para cada endereço</h2>
+<div class="scroll"><table class="cmp stack">
+<thead><tr><th>Aspecto</th><th>Antes: blocklist</th><th>Depois: opt-out SURVEY</th></tr></thead>
+<tbody>
+<tr><td>Onde fica</td><td>Tabela <code>blocklist</code> (experts-service): <code>cnpj</code> ou <code>id_processo_abertura</code></td><td><code>contact_optout</code> (contato-service): canal, endereço, finalidade, empresa, <code>opted_out</code></td></tr>
+<tr><td>Granularidade</td><td>CNPJ: qualquer contato da empresa deixava de receber</td><td>Endereço (telefone ou e-mail), restrito à empresa do atendimento</td></tr>
+<tr><td>Quem registra</td><td>Dev, com INSERT no banco de prd</td><td>Atendimento pela tela do admin, ou API (<code>POST /optouts</code>, <code>/optouts/batch</code>)</td></tr>
+<tr><td>Pré-requisito</td><td>Nenhum</td><td>A empresa existir no contato-service (404 sem ela). O contato é opcional, mas criá-lo pede CPF</td></tr>
+<tr><td>Canais</td><td>Só WhatsApp (o experts-service não enviava CSAT por e-mail)</td><td>WhatsApp e e-mail. O CSAT por e-mail está desligado hoje; o opt-out já o cobre quando for ligado</td></tr>
+<tr><td>Contato novo da empresa</td><td>Bloqueado junto, pelo CNPJ</td><td>Volta a receber até ter o próprio opt-out (ponto para produto)</td></tr>
+<tr><td>NPS</td><td>Não cobria</td><td>Cobre os templates do squad <code>SURVEY</code></td></tr>
+<tr><td>Histórico</td><td>Só <code>created_at</code></td><td><code>source</code>, <code>requestedBy</code>, <code>reason</code> e tabela de histórico; revogação com <code>optedOut: false</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="casos" style="padding-top:0"><div class="wrap">
+<h2>Caso a caso: 3 empresas novas, 1 contato completado e 1 caso já resolvido</h2>
+<p class="mut small">Contatos vêm dos sócios da plataforma (<code>dw_contabilizeiapp.Socio</code>, 09/12/2026) e batem com os telefones que receberam CSAT. CPF, telefone e e-mail estão mascarados nesta página; os valores completos estão no plano local da demanda.</p>
+<div class="cases" id="caseList"></div>
+</div></section>
+
+<section class="band" id="requisicoes" style="padding-top:0"><div class="wrap">
+<h2>Requisições em ordem: empresa, contato, opt-out, conferência</h2>
+<p>Coleção Bruno do contato-service, ambiente <code>prd</code> (<code>base_url</code> = <code>https://api.contabilizei.com.br/contato-service</code>, header <code>x-ctbz-api-gateway-token</code>). Todas são idempotentes: repetir é seguro. Valores com <code>•</code> estão mascarados.</p>
+<div id="reqList"></div>
+</div></section>
+
+<section class="band" id="decisao" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>Decisão em aberto: os outros sócios</h2>
+<p>A blocklist bloqueava a empresa inteira. O plano acima cobre o sócio responsável, que é quem abre os atendimentos e recebeu os CSATs. Espelhar a blocklist por inteiro inclui também as outras sócias com contato. Recomendação: rodar o núcleo agora e levar o bloco extra a produto, junto da pergunta "empresa não quer pesquisa x opt-out por contato".</p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>CNPJ</th><th>Sócio</th><th>Endereços</th><th>Requisições extras</th></tr></thead>
+<tbody>
+<tr><td>#4 10526362000174</td><td>Julia M.</td><td>1 WhatsApp, 2 e-mails</td><td>1 contato, 3 opt-outs</td></tr>
+<tr><td>#5 42671353000163</td><td>Priscilla L.</td><td>1 WhatsApp, 1 e-mail</td><td>1 contato, 2 opt-outs</td></tr>
+<tr><td>#3 45613579000104</td><td>Romulo S.</td><td>nenhum na plataforma</td><td>nada a bloquear</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="depois" style="padding-top:0"><div class="wrap">
+<h2>Pronto quando os 8 endereços conferirem e o atendimento puder repetir sozinho</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Passo</th><th>Como</th><th>Esperado</th></tr></thead>
+<tbody>
+<tr><td>Conferir no banco (prd, só leitura)</td><td><code>contact_optout</code> por endereço em <code>prd_atendimento_canais_contato_service</code></td><td>8 linhas <code>SURVEY</code>, <code>opted_out = true</code></td></tr>
+<tr><td>Medir o ganho</td><td><code>survey_dispatch</code> em <code>prd_atendimento_canais_survey_service</code></td><td>Nenhum CSAT novo para os 5 CNPJs</td></tr>
+<tr><td>Playbook PRD-168944</td><td>Trocar o INSERT na blocklist pelo opt-out SURVEY por contato no admin</td><td>Próximo PRC resolvido pelo atendimento</td></tr>
+<tr><td>Runbook da virada</td><td>Avisar o dono do survey-service para fechar o passo 8</td><td>Blocklist sai na limpeza do legado</td></tr>
+</tbody></table></div>
+</div></section>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cases=[
+ {n:1,cnpj:'57363076000107',pill:['r','empresa e contato novos'],envios:'0 envios',socio:'Beatriz B.',wa:'+5543•••••3594',em:'bi•••@gmail.com',
+  antes:'Linha com o CNPJ na blocklist. Sem envios registrados; o contato não era conhecido.',
+  depois:['Cadastrar a empresa (passo 2)','Criar o contato com CPF, WhatsApp e e-mail (passo 3)','Opt-out SURVEY nos 2 endereços (passo 4)']},
+ {n:2,cnpj:'58268534000183',pill:['r','recebeu CSAT após a virada'],envios:'6 envios, último 23/11/2026',socio:'Claudio C.',wa:'+5511•••••0666',em:'ca•••@gmail.com',
+  antes:'Linha com o CNPJ na blocklist. Depois da virada, o survey-service não a leu e o WhatsApp voltou a receber.',
+  depois:['Cadastrar a empresa (passo 2)','Criar o contato com CPF, WhatsApp e e-mail (passo 3)','Opt-out SURVEY nos 2 endereços (passo 4)']},
+ {n:3,cnpj:'45613579000104',pill:['r','empresa e contato novos'],envios:'12 envios, último 12/11/2025',socio:'Julia C. M.',wa:'+5521•••••0551',em:'ju•••@hotmail.com',
+  antes:'Linha com o CNPJ na blocklist. Sem envio depois da virada, mas sem nada que o impeça.',
+  depois:['Cadastrar a empresa (passo 2)','Criar o contato com CPF, WhatsApp e e-mail (passo 3)','Opt-out SURVEY nos 2 endereços (passo 4)']},
+ {n:4,cnpj:'10526362000174',pill:['r','recebeu CSAT após a virada'],envios:'15 envios, último 16/11/2026',socio:'Adrian C.',wa:'+5521•••••8687',em:'aq•••@gmail.com',
+  antes:'Linha com o CNPJ na blocklist. Empresa e contato já estavam no contato-service, sem opt-out.',
+  depois:['Empresa já existe','Completar o contato com o CPF: a pessoa é reaproveitada pelo telefone e o vínculo PARTNER já existe (passo 3)','Opt-out SURVEY nos 2 endereços (passo 4)']},
+ {n:5,cnpj:'42671353000163',pill:['g','já resolvido'],envios:'4 envios, último 12/05/2026',socio:'Bruno L.',wa:'+5511•••••7147',em:'br•••@gmail.com',
+  antes:'Linha com o CNPJ na blocklist.',
+  depois:['Opt-out SURVEY já registrado no WhatsApp e no e-mail','Nada a fazer no núcleo']}
+];
+document.getElementById('caseList').innerHTML=cases.map(c=>`<article class="case">
+<header><h3>#${c.n} · ${esc(c.cnpj)}</h3><span class="pill ${c.pill[0]}">${esc(c.pill[1])}</span></header>
+<div class="small mut">${esc(c.envios)} · sócio responsável ${esc(c.socio)} · WhatsApp <code>${esc(c.wa)}</code> · e-mail <code>${esc(c.em)}</code></div>
+<div class="ab"><div class="old"><div class="k">Antes</div>${esc(c.antes)}</div>
+<div class="new"><div class="k">Depois</div><ol>${c.depois.map(d=>`<li>${esc(d)}</li>`).join('')}</ol></div></div>
+</article>`).join('');
+
+const REQ='glener.pizzolato@contabilizei.com.br',RS='Migração da blocklist do CSAT (experts-service) para o opt-out SURVEY - PRD-168944';
+const opt=(channel,address,companyCode)=>({channel,address,purpose:'SURVEY',optedOut:true,source:'CLIENT_REQUEST',requestedBy:REQ,reason:RS,companyCode});
+const ct=(name,lastName,cpf,phone,email,cnpj)=>({person:{name,lastName,identifiers:[{type:'CPF',code:cpf}]},phones:[{type:'MOBILE',phoneNumber:phone,isPrimary:true}],emails:[{address:email,isPrimary:true}],company:{type:'CNPJ',code:cnpj},membership:{role:'PARTNER'}});
+const J=o=>JSON.stringify(o,null,2);
+const reqs=[
+ {t:'Conferir as empresas',v:'GET',p:'/api/v1/companies?code=<CNPJ>',bru:'companies/find-company',
+  d:'Uma chamada para cada um dos 5 CNPJs. Esperado: 404 no #1, #2 e #3; 200 no #4 e #5.',b:[]},
+ {t:'Cadastrar as 3 empresas que faltam',v:'POST',p:'/api/v1/companies',bru:'companies/resolve-company',
+  d:'Uma chamada por CNPJ. 201 com created: true; 200 se já existir. legalName é opcional. Os dígitos verificadores foram conferidos.',
+  b:[['#1',{identifiers:[{type:'CNPJ',code:'57363076000107'}]}],['#2',{identifiers:[{type:'CNPJ',code:'58268534000183'}]}],['#3',{identifiers:[{type:'CNPJ',code:'45613579000104'}]}]]},
+ {t:'Criar ou completar os contatos',v:'POST',p:'/api/v1/contacts',bru:'contacts/create-contact',
+  d:'Exige ao menos um documento da pessoa. No #4 a pessoa é achada pelo telefone, ganha só o CPF e o vínculo existente é devolvido. Esperado: 201 com a empresa em companies e role PARTNER.',
+  b:[['#1',ct('Beatriz','Maria V. V. B.','070••••••17','+5543•••••3594','bi•••@gmail.com','57363076000107')],
+     ['#2',ct('Claudio','C•••','058••••••24','+5511•••••0666','ca•••@gmail.com','58268534000183')],
+     ['#3',ct('Julia','Sarmento C. M.','097••••••41','+5521•••••0551','ju•••@hotmail.com','45613579000104')],
+     ['#4',ct('Adrian','Quintanilha C.','054••••••25','+5521•••••8687','aq•••@gmail.com','10526362000174')]]},
+ {t:'Registrar os 8 opt-outs SURVEY em lote',v:'POST',p:'/api/v1/optouts/batch',bru:'optouts/register-optouts-batch',
+  d:'Esperado: 200 com 8 results em status "fulfilled". Um "rejected" 404 indica empresa não cadastrada no passo 2: cadastrar e reenviar só o item. Os telefones do #2, #3 e #4 e o e-mail do #4 já eram conhecidos; os demais vêm da plataforma.',
+  b:[['Lote',[opt('WHATSAPP','+5543•••••3594','57363076000107'),opt('EMAIL','bi•••@gmail.com','57363076000107'),opt('WHATSAPP','+5511•••••0666','58268534000183'),opt('EMAIL','ca•••@gmail.com','58268534000183'),opt('WHATSAPP','+5521•••••0551','45613579000104'),opt('EMAIL','ju•••@hotmail.com','45613579000104'),opt('WHATSAPP','+5521•••••8687','10526362000174'),opt('EMAIL','aq•••@gmail.com','10526362000174')]]]},
+ {t:'Conferir pela API',v:'POST',p:'/api/v1/optouts/search',bru:'optouts/search-optouts-batch',
+  d:'Uma chamada por canal; o cache dura 5 minutos. Esperado: cada endereço com um item scope "ADDRESS" e optedOut: true. Depois, GET /api/v1/contacts?code=<CNPJ> para ver o contato ligado à empresa.',
+  b:[['WhatsApp',{channel:'WHATSAPP',addresses:['+5543•••••3594','+5511•••••0666','+5521•••••0551','+5521•••••8687'],purpose:'SURVEY'}],['E-mail',{channel:'EMAIL',addresses:['bi•••@gmail.com','ca•••@gmail.com','ju•••@hotmail.com','aq•••@gmail.com'],purpose:'SURVEY'}]]}
+];
+document.getElementById('reqList').innerHTML=reqs.map((r,i)=>`<article class="req">
+<header><span class="no">${i+1}</span><h3>${esc(r.t)}</h3><span class="verb">${esc(r.v)} ${esc(r.p)}</span></header>
+<div class="body"><p>${esc(r.d)}</p><p class="small mut">Bruno: <code>${esc(r.bru)}</code></p>
+${r.b.map(([lab,o])=>`<div class="blk"><div class="small mut">${esc(lab)}</div><pre>${esc(J(o))}</pre><button class="cp" type="button">Copiar</button></div>`).join('')}</div>
+</article>`).join('')+`<p class="note">CPF, telefones e e-mails estão mascarados nesta página; os bodies completos estão em <code>plano-requisicoes.md</code>, na pasta local da demanda.</p>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const t=b.parentElement.querySelector('pre').textContent;
+ Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecione e copie'}).finally(()=>setTimeout(()=>{b.textContent='Copiar'},1800))});
+}
+</script>
+</body>
+</html>

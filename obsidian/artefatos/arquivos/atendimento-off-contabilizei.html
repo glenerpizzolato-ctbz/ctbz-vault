@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atendimento OFF Contabilizei</title>
+<meta name="claude:search" content="Guia visual do atendimento OFF da Contabilizei: como a IA responde tickets de e-mail, formulário e API no Zendesk. Mostra o caminho de uma mensagem entre Zendesk, inbound-outbound-ai, contador-inteligente-off e aida-back, os filtros, a espera antes da resposta, a decisão entre resposta pública e privada, os tópicos Pub/Sub e os links de repositórios, painéis, planilhas e console do GCP. Parece um mapa de sistema com fluxograma interativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Design System Contabilizei, tema light: navy no texto, ciano e amarelo como acentos.
+   Montserrat em títulos e rótulos, Lato no corpo, raio de 12px. */
+:root{color-scheme:light;--navy:#002868;--deep:#001940;--cy:#04f7f7;--ye:#fcdf51;--bg:#ffffff;--soft:#f4f7fb;--line:#e3e6e9;--ok:#68b447;--warn:#f1c232;--bad:#cc3c3c;--link:#0033b7;--mut:#4a5a78;--r:12px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--deep);font:16px/1.6 Lato,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.lab,nav a,.chip,.st b,th{font-family:Montserrat,Arial,sans-serif}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.15;letter-spacing:-.015em;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px}
+.in>h2{margin-bottom:20px}
+a{color:var(--link);text-underline-offset:2px}
+code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 4px;white-space:nowrap}
+.alt code{background:#fff}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+.lead{font-size:18px;color:var(--mut)}
+.lab{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 8px}
+.note{font-size:15px;color:var(--mut);margin-top:14px}
+.nw{white-space:nowrap}
+/* topo */
+.top{background:var(--navy);color:#fff;padding-bottom:28px}
+.top .lead{color:#dbe4f5}
+.hl{text-decoration:underline;text-decoration-color:var(--cy);text-decoration-thickness:3px;text-underline-offset:5px;color:#fff}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+nav a{flex:none;font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;padding:9px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+nav a:focus-visible{background:var(--soft);outline:3px solid var(--navy);outline-offset:-3px}
+/* linha da mensagem */
+.hint{font:600 13px Montserrat,Arial,sans-serif;color:#b9c6e2;margin:22px 0 8px}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{font-size:14px;font-weight:600;line-height:1.2;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#fff}
+.chip:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--cy);border-color:var(--cy);color:var(--deep)}
+.metro{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.metro .track,.metro .fill{position:absolute;border-radius:3px;pointer-events:none}
+.metro .track{background:rgba(255,255,255,.22)}
+.metro .fill{background:var(--cy);transition:width .5s ease,height .5s ease}
+.st{position:relative;text-align:center;padding:0 4px;cursor:pointer;background:none;border:0;color:#fff;font:inherit;border-radius:12px}
+.st .dot{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 10px;border-radius:50%;background:var(--deep);border:4px solid #5f79a8;font:800 15px Montserrat,Arial,sans-serif;position:relative;z-index:1;transition:background-color .3s,border-color .3s,color .3s}
+.st b{display:block;font-size:14px;line-height:1.2}
+.st small{display:block;font-size:13px;color:#b9c6e2;line-height:1.3;margin-top:3px}
+.st.on .dot{border-color:var(--cy);background:var(--cy);color:var(--deep)}
+.st.stop .dot{border-color:var(--ye);background:var(--ye);color:var(--deep)}
+.st.off .lbl{opacity:.5}
+.st.off .dot{color:#9fb0d0}
+.st[aria-pressed=true] .dot{box-shadow:0 0 0 4px #fff}
+.st:hover b{text-decoration:underline}
+.st:focus-visible{outline:3px solid var(--ye);outline-offset:4px}
+.res{margin-top:22px;background:#fff;color:var(--deep);border-radius:var(--r);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;border-left:8px solid var(--cy)}
+.res.stop{border-left-color:var(--ye)}
+.res .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 18px Montserrat,Arial,sans-serif;background:var(--cy);color:var(--deep)}
+.res.stop .ic{background:var(--ye)}
+.res h3{margin-bottom:4px}
+.res p{margin:0;color:var(--mut)}
+@media(max-width:760px){.metro{grid-template-columns:minmax(0,1fr);gap:12px}.st{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;text-align:left;align-items:center;padding:0}.st .dot{margin:0}}
+/* grades e cartões */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card p{font-size:15px}
+.card p:last-child{margin:0}
+@media(max-width:1000px){.g2{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(min-width:1001px){.stick{position:sticky;top:76px;align-self:start}}
+@media(max-width:940px){.g3{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font:700 12px/1.3 Montserrat,Arial,sans-serif;padding:3px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tag.ok{background:#e8f4e1;border-color:#cfe6c2}
+.tag.no{background:#f9e3e3;border-color:#efc6c6}
+.tag.y{background:#fdf3c4;border-color:#f3e08a}
+/* canais */
+.src{display:grid;gap:10px;align-content:start}
+.srow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.srow svg{width:44px;height:44px}
+.srow b{font-family:Montserrat,Arial,sans-serif;font-size:15px}
+.srow p{margin:0;color:var(--mut);font-size:15px;line-height:1.35}
+/* conversa */
+.chat{display:grid;gap:10px;align-content:start;padding-right:12px}
+.msg{max-width:88%;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.45;position:relative}
+.msg .who{display:block;font:700 12px Montserrat,Arial,sans-serif;color:var(--mut);margin-bottom:2px}
+.msg.cli{background:#fff;border:1px solid var(--line);justify-self:start}
+.msg.ia{background:var(--navy);color:#fff;justify-self:end}
+.msg.ia .who{color:#b9c6e2}
+.msg.hum{background:#fdf3c4;justify-self:end}
+.msg.cli:after{content:attr(data-n);position:absolute;right:-12px;top:-10px;width:28px;height:28px;border-radius:50%;background:var(--cy);font:800 13px Montserrat,Arial,sans-serif;display:grid;place-items:center;color:var(--deep)}
+.msg.cli.x:after{background:var(--line)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-top:4px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:14px;height:14px;border-radius:50%;background:var(--cy);flex:none}
+.leg i.x{background:var(--line)}
+/* espera */
+.tl{margin:26px 0 10px}
+.bar,.ticks{display:grid;grid-template-columns:18% minmax(0,1fr) minmax(0,1fr)}
+.bar{min-height:58px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.bar div{display:grid;place-items:center;font:700 13px/1.2 Montserrat,Arial,sans-serif;text-align:center;padding:8px;text-wrap:balance}
+.b1{background:var(--navy);color:#fff}
+.b2{background:repeating-linear-gradient(135deg,#fff 0 10px,var(--soft) 10px 20px);color:var(--navy);border-right:2px dashed var(--navy)}
+.b3{background:var(--cy);color:var(--deep)}
+.ticks{font-size:13px;color:var(--mut);margin-top:6px}
+.ticks .end{grid-column:3;display:flex;justify-content:space-between}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:760px){.ev{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr)}.b2{border-right:0;border-bottom:2px dashed var(--navy)}.ticks{display:none}}
+/* funil */
+.funnel{display:grid;gap:8px;counter-reset:f;align-content:start}
+.fs{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;min-height:52px}
+.fs:before{counter-increment:f;content:counter(f);width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 13px Montserrat,Arial,sans-serif;color:var(--navy)}
+.fs:hover{border-color:#b9c6e2}
+.fs[aria-expanded=true]{border-color:var(--navy);box-shadow:inset 4px 0 0 var(--navy)}
+.fs:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.fs b{display:block;font:700 15px/1.3 Montserrat,Arial,sans-serif}
+.fs .d{display:none;color:var(--mut);font-size:15px;line-height:1.45;margin-top:3px}
+.fs[aria-expanded=true] .d{display:block}
+.fs .w{font:600 12px Montserrat,Arial,sans-serif;color:var(--mut);white-space:nowrap}
+.fsep{font:700 12px Montserrat,Arial,sans-serif;color:var(--mut);margin:8px 0 0}
+.temas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+/* escada de visibilidade */
+.ladder{display:grid;gap:0;counter-reset:r;align-content:start}
+.rung{display:grid;grid-template-columns:30px 130px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.rung:first-child{border-top:0}
+.rung:before{counter-increment:r;content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 13px Montserrat,Arial,sans-serif;color:var(--navy)}
+.rung .q{font:700 14px/1.3 Montserrat,Arial,sans-serif;color:var(--navy);padding-top:5px}
+.rung p{margin:0;font-size:15px;color:var(--mut);padding-top:3px}
+@media(max-width:600px){.rung{grid-template-columns:30px minmax(0,1fr)}.rung p{grid-column:2;padding-top:0}}
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.pp .card{border-top:6px solid var(--ok)}
+.pp .card.pv{border-top-color:var(--ye)}
+.pp h3{margin-top:8px}
+@media(max-width:520px){.pp{grid-template-columns:minmax(0,1fr)}}
+/* diagrama */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r)}
+.scroll:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.swipe{display:none;font:600 13px Montserrat,Arial,sans-serif;color:var(--mut);margin:0 0 8px}
+@media(max-width:1020px){.swipe{display:block}}
+.seq{min-width:900px;width:100%;height:auto;display:block}
+.seq text{font-family:Lato,Arial,sans-serif;fill:var(--deep);paint-order:stroke;stroke:var(--soft);stroke-width:6px;stroke-linejoin:round}
+.seq .h{font:700 14px Montserrat,Arial,sans-serif;stroke:none}
+.seq .t{font-size:13px}
+.seq .tp{font:600 12px ui-monospace,Menlo,Consolas,monospace;fill:var(--navy)}
+.seq .r{font-size:13px;fill:#a32f2f}
+/* tabelas */
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th{font-size:13px;text-align:left;color:var(--mut);font-weight:700;border-bottom:2px solid var(--navy);padding:8px 12px}
+td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+@media(max-width:820px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{border:0;padding:3px 14px}.stack td[data-l]:before{content:attr(data-l);display:block;font:700 12px Montserrat,Arial,sans-serif;color:var(--mut)}}
+.dl{margin:0;padding:0;list-style:none}
+.dl li{padding:10px 14px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.dl li:first-child{border-top:0}
+.dl li>span{display:block;color:var(--mut);margin-top:3px}
+ol.steps{padding-left:22px;margin:0 0 12px}
+ol.steps li{margin-bottom:6px}
+/* links */
+.lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}
+.lk .card h3{font-size:16px;display:flex;align-items:center;gap:8px}
+.lk .card h3:before{content:"";width:12px;height:12px;border-radius:3px;background:var(--cy);border:1px solid var(--navy);flex:none}
+.lk ul{list-style:none;margin:0;padding:0}
+.lk li{padding:6px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.lk li:first-child{border-top:0}
+.lk li>span{display:block;font-size:13px;color:var(--mut)}
+.foot{background:var(--deep);color:#b9c6e2;font-size:14px}
+.foot p{margin:0}
+.foot a{color:#fff}
+@media(max-width:420px){code{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* player da narração */
+.ply{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--deep);color:#fff;box-shadow:0 -4px 18px rgba(0,25,64,.25);padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom,0px))}
+.ply .row{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.ply .bt{display:flex;gap:6px}
+.ply button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.ply button:hover{border-color:#fff}
+.ply button:focus-visible,.ply select:focus-visible,.ply .pg:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.ply #pp{background:var(--cy);border-color:var(--cy);color:var(--deep)}
+.ply svg{width:18px;height:18px;fill:currentColor}
+.ply .mid{display:grid;gap:6px}
+.ply .tt{display:flex;justify-content:space-between;gap:10px;font:600 14px Montserrat,Arial,sans-serif}
+.ply .tt span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ply .tm{font:13px Lato,Arial,sans-serif;color:#b9c6e2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ply .pg{height:8px;border-radius:4px;background:rgba(255,255,255,.2);cursor:pointer;position:relative}
+.ply .pg i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--cy);width:0}
+.ply .rt{display:flex;gap:8px;align-items:center}
+.ply select{height:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:var(--deep);color:#fff;font:600 14px Montserrat,Arial,sans-serif;padding:0 8px;max-width:220px}
+.ply label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body{padding-bottom:96px}
+section.falando,header.falando{box-shadow:inset 6px 0 0 var(--cy)}
+@media(max-width:720px){.ply .row{grid-template-columns:auto minmax(0,1fr)}.ply .rt{grid-column:1/3}.ply select{flex:1;max-width:none}body{padding-bottom:150px}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="in">
+    <h1>Atendimento OFF da Contabilizei</h1>
+    <p class="lead">A IA responde no Zendesk os tickets que chegam por <span class="hl">e-mail, formulário e API</span>. Cada mensagem do cliente passa por filtros, espera de 15 a 30&nbsp;minutos, é respondida pelo Jarvis e sai como resposta pública ao cliente ou como nota interna para um analista.</p>
+    <p class="hint" id="hint">Escolha um cenário ou toque numa etapa da linha</p>
+    <div class="scen" role="group" aria-labelledby="hint">
+      <button type="button" class="chip" data-s="0" aria-pressed="true">Dúvida sobre nota fiscal</button>
+      <button type="button" class="chip" data-s="1" aria-pressed="false">Analista comenta no ticket</button>
+      <button type="button" class="chip" data-s="2" aria-pressed="false">Grupo fora da lista</button>
+      <button type="button" class="chip" data-s="3" aria-pressed="false">Cliente irritado</button>
+      <button type="button" class="chip" data-s="4" aria-pressed="false">Nova mensagem na espera</button>
+      <button type="button" class="chip" data-s="5" aria-pressed="false">Regra manda privado</button>
+    </div>
+    <div class="metro" id="metro" role="group" aria-label="Etapas do caminho da mensagem">
+      <div class="track" id="track"></div>
+      <div class="fill" id="fill"></div>
+      <button type="button" class="st" aria-pressed="false"><span class="dot">1</span><span class="lbl"><b>Zendesk</b><small>e-mail, formulário, API</small></span></button>
+      <button type="button" class="st" aria-pressed="false"><span class="dot">2</span><span class="lbl"><b>IO</b><small>monta o contexto</small></span></button>
+      <button type="button" class="st" aria-pressed="false"><span class="dot">3</span><span class="lbl"><b>Filtros</b><small>OFF, etapa PREPARE</small></span></button>
+      <button type="button" class="st" aria-pressed="false"><span class="dot">4</span><span class="lbl"><b>Espera</b><small>15 a 30 min</small></span></button>
+      <button type="button" class="st" aria-pressed="false"><span class="dot">5</span><span class="lbl"><b>IA</b><small>Jarvis, no <span class="nw">aida-back</span></small></span></button>
+      <button type="button" class="st" aria-pressed="false"><span class="dot">6</span><span class="lbl"><b>Pública ou privada</b><small>regras e score</small></span></button>
+      <button type="button" class="st" aria-pressed="false"><span class="dot">7</span><span class="lbl"><b>Gravação</b><small>no Zendesk</small></span></button>
+    </div>
+    <div class="res" id="res" aria-live="polite"><div class="ic" id="ric" aria-hidden="true">✓</div><div><h3 id="rh"></h3><p id="rp"></p></div></div>
+  </div>
+</header>
+
+<nav aria-label="Seções"><div class="in">
+  <a href="#origem">De onde vem</a><a href="#interacao">Interação</a><a href="#espera">Espera</a><a href="#filtros">Filtros</a><a href="#visibilidade">Pública ou privada</a><a href="#tecnico">Por dentro</a><a href="#cliente">Mensagem ao cliente</a><a href="#config">Configuração</a><a href="#links">Links</a><a href="#acessos">Acessos</a>
+</div></nav>
+
+<main>
+<section class="band" id="origem"><div class="in"><h2>Tudo que não é conversa ao vivo</h2>
+<div class="g2">
+  <div>
+    <p>O atendimento da Contabilizei tem dois lados. O <b>ON</b> é a conversa em tempo real, por WhatsApp e chat. O <b>OFF</b> é o atendimento assíncrono por ticket no Zendesk: o cliente escreve e a resposta vem depois.</p>
+    <p>O OFF atende tickets criados por e-mail, formulário web, API, serviço web e acompanhamento de ticket fechado. Tickets criados por WhatsApp, Mensagens e Web Widget são descartados antes, num filtro da assinatura Pub/Sub do IO.</p>
+    <p>O ON também alimenta o OFF. Quando a conversa precisa virar trabalho de uma área, o <span class="nw">aida-back</span> abre um ticket no Zendesk pela API. É assim na formalização de atendimento fora do horário, em serviços adicionais e em chamados como cancelamento, declarações e resultados. Se o ticket cai numa fila que o OFF atende, segue o mesmo caminho.</p>
+  </div>
+  <div class="src">
+    <div class="srow"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="36" height="24" rx="4" fill="#002868"/><path d="M6 13l16 11 16-11" stroke="#04f7f7" stroke-width="3" fill="none"/></svg><div><b>E-mail</b><p>o cliente escreve ou responde ao suporte</p></div><span class="tag ok">OFF</span></div>
+    <div class="srow"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="4" fill="#002868"/><rect x="13" y="11" width="18" height="4" rx="2" fill="#04f7f7"/><rect x="13" y="19" width="18" height="4" rx="2" fill="#fff"/><rect x="13" y="27" width="11" height="4" rx="2" fill="#fff"/></svg><div><b>Formulário web</b><p>formulário de contato</p></div><span class="tag ok">OFF</span></div>
+    <div class="srow"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#002868"/><path d="M15 16l-6 6 6 6M29 16l6 6-6 6M25 13l-6 18" stroke="#04f7f7" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>API e serviço web</b><p>sistemas internos, inclusive o ON abrindo ticket</p></div><span class="tag ok">OFF</span></div>
+    <div class="srow"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 5a17 17 0 0 0-14.6 25.7L5 39l8.6-2.3A17 17 0 1 0 22 5z" fill="#e3e6e9"/><path d="M15 18h14M15 24h9" stroke="#4a5a78" stroke-width="3" stroke-linecap="round"/></svg><div><b>WhatsApp e chat</b><p>atendidos ao vivo pelo ON</p></div><span class="tag no">fora</span></div>
+  </div>
+</div></div></section>
+
+<section class="band alt" id="interacao"><div class="in"><h2>A unidade é a interação, não o ticket</h2>
+<div class="g2">
+  <div>
+    <p>Um ticket é uma conversa longa. O OFF trata cada <b>mensagem pública do cliente</b> em separado: cada uma é uma interação, com seus filtros, sua resposta e seu registro de auditoria. No mesmo ticket, a IA pode responder a interação 1 e ficar fora da interação 3.</p>
+    <p>Comentário de analista, nota interna e mensagem automática não acionam a IA. Se a IA respondeu em público e depois um humano respondeu, a IA não volta para aquele ticket.</p>
+    <p>Por isso as métricas do OFF contam mensagens. A tabela <code>mensagens_off</code> tem uma linha por mensagem do cliente, e um ticket pode aparecer várias vezes.</p>
+  </div>
+  <div>
+    <div class="chat" role="group" aria-label="Exemplo de ticket com três interações">
+      <div class="msg cli" data-n="1"><span class="who">Cliente, por e-mail</span>Bom dia, preciso da segunda via da guia do DAS de outubro.</div>
+      <div class="msg ia"><span class="who">Contador Inteligente (IA)</span>Olá! A guia do DAS de outubro está disponível na plataforma…</div>
+      <div class="msg cli" data-n="2"><span class="who">Cliente</span>Obrigado! E o pró-labore, muda alguma coisa este mês?</div>
+      <div class="msg ia"><span class="who">Contador Inteligente (IA)</span>Sobre o pró-labore deste mês…</div>
+      <div class="msg hum"><span class="who">Analista responde</span>Vou acompanhar seu caso a partir daqui.</div>
+      <div class="msg cli x" data-n="3"><span class="who">Cliente</span>Perfeito, aguardo.</div>
+      <div class="leg"><span><i></i>interação respondida pela IA</span><span><i class="x"></i>interação barrada nos filtros</span></div>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="band" id="espera"><div class="in">
+  <h2>Por que a resposta espera de 15 a 30&nbsp;minutos</h2>
+  <p class="lead">Quando a mensagem passa nos filtros, a IA assume o ticket na hora. A resposta só sai depois de um tempo sorteado entre 15 e 30&nbsp;minutos.</p>
+  <div class="tl" role="img" aria-label="Linha do tempo: a mensagem chega, passa nos filtros e a IA assume. A espera mínima é de 15 minutos e a resposta sai num minuto sorteado entre 15 e 30.">
+    <div class="bar"><div class="b1">Filtros, IA assume</div><div class="b2">Espera mínima de 15&nbsp;min</div><div class="b3">A resposta sai aqui, em minuto sorteado</div></div>
+    <div class="ticks"><span>mensagem chega</span><span class="end"><span class="nw">+15 min</span><span class="nw">+30 min</span></span></div>
+  </div>
+  <div class="ev">
+    <div class="card"><h3>Ritmo de atendimento humano</h3><p>A IA assume antes da espera de propósito: o atendimento precisa ter o ritmo de um analista, não o de uma resposta automática em segundos.</p></div>
+    <div class="card"><h3>O que zera o relógio</h3><p>No fim da espera, o OFF confere o ticket. Se chegou outra mensagem pública, se o ticket foi atribuído a outra pessoa ou se mudou para um grupo não atendido, a resposta é descartada. A mensagem nova do cliente começa a própria espera.</p></div>
+    <div class="card"><h3>Ninguém fica no limbo</h3><p>A IA vira responsável já na entrada, com a tag <code>sys_ia_off_aguardando</code>. Se ela não responder em cerca de 1&nbsp;hora, uma automação do Zendesk tira a IA do ticket e ele volta à fila do time.</p></div>
+  </div>
+  <p class="note">Sem espera: ticket importado ou reprocessado, cliente Experts, oferta de continuar no WhatsApp (JUMP), cliente inativo e acompanhamento de serviço adicional (FUP-ASA).</p>
+</div></section>
+
+<section class="band alt" id="filtros"><div class="in"><h2>O que atendemos e o que não atendemos</h2>
+<div class="g2">
+  <div class="stick">
+    <p>Os filtros rodam em ordem na etapa PREPARE. O primeiro que barra encerra a interação, e o motivo fica gravado na auditoria. Alguns pré-filtros podem deixar a mensagem seguir, com as condições da política <code>pre_filter_policies</code>.</p>
+    <p class="lab" style="margin-top:18px">Atendemos</p>
+    <p style="font-size:15px">Mensagem pública do cliente, em ticket novo ou aberto, num grupo liberado, sem humano atribuído, com CNPJ identificado, cliente ativo, temperatura não alta e tema aceito.</p>
+    <p class="lab" style="margin-top:18px">Temas aceitos</p>
+    <div class="temas">
+      <span class="tag ok">Impostos</span><span class="tag ok">Notas fiscais</span><span class="tag ok">Pró-labore</span><span class="tag ok">Pendências do Simples e Lucro Presumido</span><span class="tag ok">Declarações e documentos</span><span class="tag ok">Contas e extratos bancários</span><span class="tag ok">Informe de rendimentos e IR</span><span class="tag ok">Pendências contábeis</span><span class="tag ok">Mensalidade</span><span class="tag ok">Certificado digital</span><span class="tag ok">Acesso e plataforma</span><span class="tag ok">Serviços adicionais</span><span class="tag ok">Saudação</span>
+    </div>
+    <p class="lab" style="margin-top:14px">Contabilizei Bank</p>
+    <div class="temas">
+      <span class="tag ok">Abertura de conta</span><span class="tag ok">App</span><span class="tag ok">Cartões</span><span class="tag ok">Extratos e transações</span><span class="tag ok">Câmbio</span><span class="tag ok">Fintech e integrações</span><span class="tag ok">Débito automático e cobrança</span><span class="tag ok">Troubleshooting</span>
+    </div>
+    <p class="note" style="font-size:14px">Anexos lidos pela IA: imagem (JPG, PNG, WebP), PDF, XML, TXT, CSV, MP4 e planilha XLSX, que é convertida. O IO abre arquivos ZIP e descarta OFX, assinaturas digitais e imagens minúsculas. Mensagem em que todos os anexos são de tipo não aceito é barrada.</p>
+  </div>
+  <div>
+    <p class="lab">Filtros em ordem. Toque para ver o detalhe.</p>
+    <div class="funnel" id="funnel"></div>
+  </div>
+</div></div></section>
+
+<section class="band" id="visibilidade"><div class="in"><h2>Pública ou privada</h2>
+<div class="g2">
+  <div>
+    <p>Toda resposta da IA sai de um de dois jeitos. A decisão desce uma escada: qualquer degrau pode mandar para privado, e nenhum devolve para público.</p>
+    <div class="pp">
+      <div class="card"><span class="tag ok">Pública</span><h3>Vai para o cliente</h3><p>Comentário público no ticket, e o Zendesk envia o e-mail. Se a regra tiver status, o ticket muda junto, por exemplo para resolvido.</p></div>
+      <div class="card pv"><span class="tag y">Privada</span><h3>Fica para o analista</h3><p>Nota interna com a resposta sugerida. A IA solta o ticket, que volta à fila do time.</p></div>
+    </div>
+  </div>
+  <div class="ladder">
+    <div class="rung"><span class="q">Experts</span><p>Cliente Experts recebe sempre resposta privada.</p></div>
+    <div class="rung"><span class="q">Anexo</span><p>Ticket com anexo só casa com regra que tenha <code>allow_attachments</code>.</p></div>
+    <div class="rung"><span class="q">Regras de rollout</span><p><code>public_response_rollout_rules</code>, por grupo e subtema. A primeira regra que casa decide. O modo <code>shadow</code> registra o que seria público e envia privado. Sem regra que case, privado.</p></div>
+    <div class="rung"><span class="q">Chave geral</span><p><code>public_responses</code> desligada manda tudo para privado.</p></div>
+    <div class="rung"><span class="q">Teto privado</span><p>Mensagem que seguiu por política de pré-filtro com teto privado, ou ticket com analista atribuído, só recebe nota interna.</p></div>
+    <div class="rung"><span class="q">Score LLM</span><p>Juízes avaliam a resposta quando a regra tem <code>score_gate</code>. Com o gate ativo, bloqueio ou erro rebaixa para privado. O score nunca promove.</p></div>
+  </div>
+</div></div></section>
+
+<section class="band alt" id="tecnico"><div class="in">
+  <h2>Por dentro: quem fala com quem</h2>
+  <p class="lead">No caminho do ticket, os serviços conversam por Pub/Sub e Cloud Tasks, no projeto GCP <code>aida-prd</code>. A chamada direta é do OFF ao <span class="nw">aida-back</span>, por HTTP.</p>
+  <figure>
+    <p class="swipe">Role o diagrama para o lado para ver tudo.</p>
+    <div class="scroll" tabindex="0" role="group" aria-label="Diagrama de sequência, com rolagem lateral em telas estreitas">
+    <svg class="seq" viewBox="0 0 1120 610" role="img" aria-label="Sequência: o Zendesk publica o comentário, o IO monta o contexto e publica para o OFF. O OFF roda a PREPARE, consulta o aida-back, assume o ticket, espera, roda a PROCESS, chama o Jarvis e publica a resposta. O IO envia o comando ao atendimento-zendesk, que grava no Zendesk. Recusas voltam ao OFF.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#002868"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cc3c3c"/></marker></defs>
+      <g id="lanes"></g>
+      <g id="arrows"></g>
+    </svg>
+    </div>
+    <figcaption>A ida e a volta passam pelo IO. Os webhooks do Zendesk chegam por tópicos do projeto <code>contabilizei-crm</code>: tickets, comentários e CSAT. OFF e IO só gravam no Zendesk pelo atendimento-zendesk. Recusas do Zendesk (401, 404 e 422) voltam ao OFF e ficam na auditoria.</figcaption>
+  </figure>
+  <div class="g3" style="margin-top:26px">
+    <div class="card"><h3>inbound-outbound-ai (IO)</h3><p>Recebe os eventos do Zendesk, guarda ticket, comentários e anexos (bucket <code>aida-files-prd</code>) e publica o contexto para o OFF. Na volta, traduz a resposta em comandos de gravação. Também importa tickets. Não aplica regra de negócio.</p></div>
+    <div class="card"><h3>contador-inteligente-off (OFF)</h3><p>O núcleo: filtros, espera, agentes em Google ADK, decisão pública ou privada, Score LLM, JUMP e acompanhamentos. Grava estado e auditoria no Firestore <code>contador-inteligente-off</code>.</p></div>
+    <div class="card"><h3>aida-back</h3><p>Backend de IA compartilhado com o ON: classificação de temas, Jarvis com a base de conhecimento, temperatura, guardrails, transferência, transcrição de anexos e pré-checks da empresa.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="cliente"><div class="in"><h2>Como a mensagem chega ao cliente</h2>
+<div class="g2">
+  <div>
+    <p>O OFF não escreve no Zendesk. Ele publica a decisão no tópico <code>inbound-outbound-ai-aida-responses</code>, e o resto é transporte:</p>
+    <ol class="steps">
+      <li>O IO monta a gravação com o autor <b>Contador Inteligente</b>.</li>
+      <li>Publica em <code>atendimento-zendesk-atualizar-ticket</code>, no projeto <code>contabilizei-crm</code>.</li>
+      <li>O atendimento-zendesk aplica as tags e grava o comentário público ou a nota interna.</li>
+      <li>O status vai em seguida. No caminho padrão, numa segunda gravação 10&nbsp;segundos depois. Com a flag <code>gravacao_por_tags_de_acao_enabled</code>, por tags de ação que disparam gatilhos do Zendesk.</li>
+      <li>O Zendesk manda o e-mail ao cliente, como faria com a resposta de um analista.</li>
+    </ol>
+  </div>
+  <div>
+    <p class="lab">Tags que aparecem nos tickets</p>
+    <div class="tw"><ul class="dl">
+      <li><code>sys_ia_off_aguardando</code><span>a IA é a responsável e deve uma resposta neste ciclo</span></li>
+      <li><code>sys_ia_off_sem_resposta</code><span>passou cerca de 1&nbsp;hora sem resposta e a automação tirou a IA do ticket</span></li>
+      <li><code>sys_ia_off_acao_*</code><span>pede ao Zendesk para aguardar o cliente, colocar em espera ou encerrar</span></li>
+      <li><code>sys_ia_off_temperatura_alta</code><span>cliente irritado, ticket devolvido a um humano</span></li>
+      <li><code>sys_ia_off_cliente_pediu_humano</code><span>o cliente pediu atendimento humano</span></li>
+      <li><code>sys_ia_off_jump_*</code><span>oferta de continuar no WhatsApp (JUMP)</span></li>
+      <li><code>ia_fup_*</code> <code>ia_asa_finalizado</code><span>acompanhamento de serviço adicional</span></li>
+    </ul></div>
+  </div>
+</div></div></section>
+
+<section class="band alt" id="config"><div class="in">
+  <h2>O que se liga e desliga sem deploy</h2>
+  <p class="lead">O comportamento em produção vem do ConfigCat, na config Atendimento OFF, e dos gatilhos e automações do Zendesk. Os valores mudam. Consulte sempre a fonte.</p>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Flag</th><th>Para que serve</th><th>Desligada, vazia ou em erro</th></tr></thead>
+    <tbody>
+      <tr><td><code>contador_inteligente_off_enabled</code></td><td>liga e desliga o OFF inteiro</td><td>desligada, nada é atendido</td></tr>
+      <tr><td><code>allowed_zendesk_groups</code></td><td>lista de grupos (filas) atendidos</td><td>vazia, inválida ou em erro, barra tudo</td></tr>
+      <tr><td><code>public_response_rollout_rules</code></td><td>quais grupos e subtemas recebem resposta pública, e com que status</td><td>sem regra que case, privado</td></tr>
+      <tr><td><code>public_responses</code></td><td>chave geral da resposta pública</td><td>desligada ou em erro, tudo privado</td></tr>
+      <tr><td><code>pre_filter_policies</code></td><td>deixa certos pré-filtros seguirem, com teto de visibilidade</td><td>vazia, os pré-filtros barram</td></tr>
+      <tr><td><code>blocked_zendesk_tags</code> <code>blocked_emails</code></td><td>bloqueio por tag ou por remetente</td><td>em erro, não bloqueia</td></tr>
+      <tr><td><code>gravacao_por_tags_de_acao_enabled</code></td><td>status por tags de ação e gatilhos, avaliada por ticket</td><td>desligada, o status vai numa segunda gravação</td></tr>
+      <tr><td><code>on_offer_enabled</code> <code>jump_*</code></td><td>oferta de continuar a conversa no WhatsApp</td><td>desligada, sem oferta</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="font-size:14px">Detalhe: a lista de grupos ignora espaços nas pontas do nome, mas a regra de rollout compara o nome exato. Grupo com espaço sobrando passa no filtro e sai privado.</p>
+</div></section>
+
+<section class="band" id="links"><div class="in">
+  <h2>Links</h2>
+  <div class="lk" id="lk"></div>
+</div></section>
+
+<section class="band alt" id="acessos"><div class="in">
+  <h2>Acessos</h2>
+  <p class="lead">Cada ferramenta tem o seu responsável. Leitura cobre quase todo o dia a dia. Escrita em produção, só combinada com o time.</p>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Onde</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td>GitLab, grupo <code>ctbz/inteligencia-artificial</code></td><td>código de IO, OFF, <span class="nw">aida-back</span>, <span class="nw">aida-front</span> e <span class="nw">aida-analytics</span></td></tr>
+      <tr><td>GCP <code>aida-prd</code> e <code>aida-stg</code></td><td>logs, Pub/Sub, Cloud Tasks, Firestore, Cloud Run e alertas</td></tr>
+      <tr><td>GCP <code>contabilizei-crm</code></td><td>tópicos de webhook do Zendesk e de gravação</td></tr>
+      <tr><td>BigQuery <code>contabilizei-data</code></td><td>tabela <code>aida_prd_trusted.mensagens_off</code></td></tr>
+      <tr><td>Zendesk</td><td>tickets, grupos, gatilhos e automações</td></tr>
+      <tr><td>ConfigCat</td><td>flags e regras de rollout</td></tr>
+      <tr><td>Painel AIDA (<span class="nw">aida-front</span>)</td><td>telas Atendimento Offline e Avaliação Publicável, e importação de tickets</td></tr>
+      <tr><td>Google Chat e planilhas</td><td>canal de alertas, Acompanhamento OFF e Mensagens OFF</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="in">
+  <p>Conteúdo conferido no código da master em 09/12/2026. A referência viva, com arquivo e linha de cada afirmação, é o <a href="https://gitlab.com/ctbz/inteligencia-artificial/atendimento/contador-inteligente-off/-/blob/master/docs/mapa-ecossistema.md">mapa do ecossistema</a> no repositório do OFF.</p>
+</div></footer>
+
+<script>
+{
+const C='https://console.cloud.google.com/',P='?project=aida-prd',G='https://gitlab.com/ctbz/';
+const OFFR=G+'inteligencia-artificial/atendimento/contador-inteligente-off';
+const IOR=G+'inteligencia-artificial/geral/inbound-outbound-ai';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* Linha da mensagem. stop = última etapa alcançada (0 a 6); priv = chegou ao fim como nota interna. */
+const LAST=6;
+const scen=[
+ {stop:6,t:'Respondida em público',p:'Passou em todos os filtros, esperou, o Jarvis respondeu e a regra do grupo liberou a resposta pública. O cliente recebe o e-mail.'},
+ {stop:2,t:'Só registrada',p:'Só mensagem pública do cliente aciona a IA. Comentário de analista ou nota interna fica apenas registrado no OFF.'},
+ {stop:2,t:'Barrada: grupo fora da lista',p:'O ticket está numa fila que não consta em allowed_zendesk_groups. A IA não assume e o time atende normalmente. Se o ticket entrar depois numa fila atendida, a mensagem é reprocessada.'},
+ {stop:2,t:'Barrada: temperatura alta',p:'A medição de temperatura classifica a mensagem como alta. A IA não responde, e o ticket ganha a tag sys_ia_off_temperatura_alta e fica com um analista.'},
+ {stop:3,t:'Descartada na espera',p:'Chegou outra mensagem pública durante os 15 a 30 minutos. Esta interação é descartada. A mensagem nova passa pelos filtros e começa a própria espera.'},
+ {stop:6,priv:1,t:'Gravada como nota interna',p:'O Jarvis respondeu, mas nenhuma regra de rollout liberou o público, ou o Score LLM bloqueou. A resposta vai como nota interna e a IA solta o ticket para o time.'}
+];
+const det=[
+ 'O ticket chega por e-mail, formulário ou API. O Zendesk dispara webhooks, que viram mensagens Pub/Sub.',
+ 'O IO guarda ticket, comentário e anexos e publica o contexto completo da mensagem para o OFF.',
+ 'Verificações em ordem: canal, autor, grupo, status, humano atribuído, CNPJ, cliente ativo, temperatura e tema. Se passar, a IA assume o ticket.',
+ 'Tempo sorteado entre 15 e 30 minutos. No fim, o OFF confere se nada mudou no ticket.',
+ 'Os agentes do OFF chamam o Jarvis no aida-back, que consulta a base de conhecimento e escreve a resposta.',
+ 'Regras do ConfigCat por grupo e subtema, chave geral e Score LLM decidem entre comentário público e nota interna.',
+ 'O IO envia o comando e o atendimento-zendesk grava comentário, tags e status. Recusas do Zendesk voltam ao OFF.'
+];
+const metro=$('metro'),track=$('track'),fill=$('fill'),res=$('res');
+const st=[...metro.querySelectorAll('.st')],chips=[...document.querySelectorAll('.chip')];
+let cur=0;
+function centro(k){const m=metro.getBoundingClientRect(),d=st[k].querySelector('.dot').getBoundingClientRect();return{x:d.left-m.left+d.width/2,y:d.top-m.top+d.height/2}}
+/* A barra é medida nas bolinhas, então vale na linha horizontal e na vertical do mobile. */
+function barra(anim){
+  fill.style.transition=anim===true?'':'none';
+  const a=centro(0),z=centro(LAST),s=centro(scen[cur].stop),vert=z.y-a.y>z.x-a.x,T=6;
+  for(const [el,fim] of [[track,z],[fill,s]]){
+    el.style.left=(vert?a.x-T/2:a.x)+'px';el.style.top=(vert?a.y:a.y-T/2)+'px';
+    el.style.width=(vert?T:fim.x-a.x)+'px';el.style.height=(vert?fim.y-a.y:T)+'px';
+  }
+}
+function painel(parou,icone,titulo,texto){res.classList.toggle('stop',parou);$('ric').textContent=icone;$('rh').textContent=titulo;$('rp').textContent=texto}
+function show(i){
+  cur=i;const s=scen[i],fim=s.stop===LAST,parou=!fim||!!s.priv;
+  chips.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  st.forEach((e,k)=>{
+    e.setAttribute('aria-pressed','false');
+    e.classList.toggle('on',k<s.stop||(k===s.stop&&!parou));
+    e.classList.toggle('stop',k===s.stop&&parou);
+    e.classList.toggle('off',k>s.stop);
+  });
+  barra(true);
+  painel(parou,fim?(s.priv?'!':'✓'):'×',s.t,s.p);
+}
+chips.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+st.forEach((e,k)=>e.addEventListener('click',()=>{
+  st.forEach((o,j)=>o.setAttribute('aria-pressed',String(j===k)));
+  painel(false,String(k+1),e.querySelector('b').textContent,det[k]);
+}));
+show(0);
+if('ResizeObserver' in window)new ResizeObserver(barra).observe(metro);else addEventListener('resize',barra);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(barra);
+
+/* Filtros na ordem do código: pré-checks e depois checks finais. */
+const fl=[
+ ['Chave geral do OFF','contador_inteligente_off_enabled desligada barra tudo.','ConfigCat'],
+ ['Canal','Ticket criado por e-mail, formulário web, API, serviço web ou acompanhamento de ticket fechado.','Zendesk'],
+ ['Mensagem pública','Nota interna não aciona a IA.','Zendesk'],
+ ['Autor é o cliente','Mensagem de analista ou de sistema fica só registrada.','IO'],
+ ['Experts','Cliente Experts só entra com o rollout de Experts ligado, e sempre com resposta privada.','ConfigCat'],
+ ['Grupo liberado','O nome do grupo precisa estar em allowed_zendesk_groups. Ticket sem grupo é barrado, salvo com a triagem sem grupo ligada.','ConfigCat'],
+ ['Tags e remetentes bloqueados','blocked_zendesk_tags, blocked_emails e remetente automático, como noreply.','ConfigCat'],
+ ['Status do ticket','Novo ou aberto. Pendente só no FUP-ASA e na solicitação de serviço do CFF Corrente. Em espera só na janela do JUMP.','Zendesk'],
+ ['IA não foi substituída','Se a IA respondeu em público e depois um humano respondeu, ela não volta ao ticket.','OFF'],
+ ['Anexos','Se a mensagem tem anexos, pelo menos um precisa ser de tipo aceito.','OFF'],
+ ['Sem humano atribuído','Ticket com analista responsável não é da IA. Com a política ligada, ela segue como copiloto, só com nota interna.','Zendesk'],
+ ['CNPJ identificado','E-mail ligado a várias empresas fica sem resposta. Sem CNPJ, no primeiro contato a IA envia a resposta padrão de LGPD e resolve o ticket.','plataforma'],
+ ['Cliente ativo','Inativo só segue por rota própria, quando a categoria está ligada. Na fila de cobrança, só inativo por inadimplência.','aida-back'],
+ ['Temperatura','Mensagem com temperatura alta volta para um analista, com a tag sys_ia_off_temperatura_alta.','aida-back'],
+ ['Tema aceito','O classificador precisa devolver pelo menos um tema aceito.','aida-back'],
+ ['Pré-checks da empresa','Barra cliente crítico, em abertura, migração em rascunho, comércio com tema fiscal e cliente na blocklist.','aida-back'],
+ ['Acompanhamento','Ticket com a tag acompanhamento é barrado se o original está em fila não atendida ou se um humano respondeu por último no mesmo assunto.','OFF']
+];
+$('funnel').innerHTML=fl.map((f,i)=>`<button type="button" class="fs" aria-expanded="false" aria-controls="fd${i}"><span><b>${esc(f[0])}</b><span class="d" id="fd${i}">${esc(f[1])}</span></span><span class="w">${esc(f[2])}</span></button>`).join('');
+document.querySelectorAll('.fs').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'))));
+
+/* Rótulo de cada célula nas tabelas empilhadas do mobile. */
+document.querySelectorAll('table.stack').forEach(t=>{
+  const h=[...t.querySelectorAll('th')].map(x=>x.textContent);
+  t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(i>0&&h[i])c.dataset.l=h[i]}));
+});
+
+/* Diagrama de sequência. */
+const lanes=['Zendesk','IO','OFF','aida-back','atendimento-zendesk'],X=[86,330,596,826,1022],BW=[150,150,150,150,184];
+$('lanes').innerHTML=lanes.map((n,i)=>`<line x1="${X[i]}" y1="54" x2="${X[i]}" y2="600" stroke="#c9d2e3" stroke-width="2" stroke-dasharray="4 5"/><rect x="${X[i]-BW[i]/2}" y="14" width="${BW[i]}" height="40" rx="10" fill="${i==2?'#002868':'#fff'}" stroke="#002868" stroke-width="1.5"/><text class="h" x="${X[i]}" y="39" text-anchor="middle" style="fill:${i==2?'#fff':'#002868'}">${esc(n)}</text>`).join('');
+const A=[
+ [0,1,96,'zendesk-webhooks-comments','tp'],
+ [1,2,144,'inbound-outbound-ai-comment-events','tp'],
+ [2,2,192,'Cloud Task PREPARE: filtros','t'],
+ [2,3,240,'temas, temperatura, pré-checks','t'],
+ [2,1,288,'IA assume, com a tag de espera','t'],
+ [2,2,336,'Cloud Task PROCESS: 15 a 30 min depois','t'],
+ [2,3,384,'Jarvis, guardrails, transferência','t'],
+ [2,1,432,'inbound-outbound-ai-aida-responses','tp'],
+ [1,4,480,'atendimento-zendesk-atualizar-ticket','tp'],
+ [4,0,528,'grava comentário, tags e status no ticket','t'],
+ [4,2,576,'recusa 401, 404 ou 422','r']
+];
+$('arrows').innerHTML=A.map(([a,b,y,l,c])=>{
+  const red=c=='r';
+  if(a==b)return `<path d="M${X[a]} ${y-14} h46 v22 h-38" fill="none" stroke="#002868" stroke-width="2" marker-end="url(#ar)"/><text class="t" x="${X[a]+58}" y="${y+2}">${esc(l)}</text>`;
+  const x1=X[a]+(b>a?4:-4),x2=X[b]+(b>a?-6:6),mx=(X[a]+X[b])/2;
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${red?'#cc3c3c':'#002868'}" stroke-width="2" ${red?'stroke-dasharray="6 4"':''} marker-end="url(#${red?'ay':'ar'})"/><text class="${esc(c)}" x="${mx}" y="${y-8}" text-anchor="middle">${esc(l)}</text>`;
+}).join('');
+
+const L=[
+ ['Repositórios',[
+  ['contador-inteligente-off',OFFR,'o núcleo do OFF'],
+  ['inbound-outbound-ai',IOR,'IO: entrada e saída do Zendesk'],
+  ['aida-back',G+'inteligencia-artificial/atendimento/aida-back','Jarvis, temas, base de conhecimento'],
+  ['aida-front',G+'inteligencia-artificial/atendimento/aida-front','painel AIDA'],
+  ['aida-analytics',G+'inteligencia-artificial/aida-analytics','contexto de dados e relatórios'],
+  ['atendimento-zendesk',G+'atendimento/geral/atendimento-zendesk','grava no Zendesk (outro time)']]],
+ ['Documentação',[
+  ['Mapa do ecossistema',OFFR+'/-/blob/master/docs/mapa-ecossistema.md','fluxo, contratos, tags, flags'],
+  ['Filtros do ticket',OFFR+'/-/blob/master/docs/filtros-processamento-ticket.md','ordem e motivo de cada filtro'],
+  ['Visibilidade da resposta',OFFR+'/-/blob/master/docs/visibilidade-resposta.md','pública ou privada'],
+  ['Guia do OFF (AGENTS.md)',OFFR+'/-/blob/master/AGENTS.md','visão geral do repositório'],
+  ['Integração com o aida-back',G+'inteligencia-artificial/atendimento/aida-back/-/blob/master/docs/integracao-canal-off.md','rotas e contratos'],
+  ['Gatilhos de ação do Zendesk',IOR+'/-/blob/master/docs/zendesk/gatilhos-de-acao.md','status por tags de ação'],
+  ['Catálogo de alertas',OFFR+'/-/blob/master/docs/alertas-off-io.md','o que cada alerta mede']]],
+ ['Acompanhamento',[
+  ['Planilha Acompanhamento OFF','https://docs.google.com/spreadsheets/d/1x1dpA6YYYFyRpAex_g8r7p0Skod39-ZZyu6yzlCIlog','roadmap, correções e histórico'],
+  ['Planilha Mensagens OFF','https://docs.google.com/spreadsheets/d/19QZS4U9r6bVyk5HZ7A6fjbTlXPC9WfWDA2Fm4EFE9M0','indicadores a partir do BigQuery'],
+  ['Canal de alertas','https://chat.google.com/room/AAQA4XRs2wo','AIDA OFF e IO · Alertas de Produção'],
+  ['Painel: visão geral do OFF',C+'monitoring/dashboards/builder/1acb8b41-9722-40e6-98aa-d566152fcedb'+P,'Cloud Monitoring'],
+  ['Painel: visão geral do IO',C+'monitoring/dashboards/builder/786df442-7fb8-4e14-9d1e-92797d2cb035'+P,'Cloud Monitoring'],
+  ['Painel: alertas do OFF',C+'monitoring/dashboards/builder/1da9ff17-4c5f-4122-b1b4-2c2f9f31b23a'+P,'limites e o que fazer'],
+  ['Políticas de alerta',C+'monitoring/alerting/policies'+P,'Cloud Monitoring']]],
+ ['Serviços no Cloud Run',[
+  ['contador-inteligente-off-prd',C+'run/detail/us-central1/contador-inteligente-off-prd/metrics'+P,'OFF'],
+  ['inbound-outbound-ai-prd',C+'run/detail/us-central1/inbound-outbound-ai-prd/metrics'+P,'IO'],
+  ['aida-back-prd',C+'run/detail/us-central1/aida-back-prd/metrics'+P,'aida-back'],
+  ['Logs do aida-prd',C+'logs/query'+P,'Logs Explorer']]],
+ ['Pub/Sub',[
+  ['inbound-outbound-ai-comment-events',C+'cloudpubsub/topic/detail/inbound-outbound-ai-comment-events'+P,'IO → OFF: mensagens'],
+  ['inbound-outbound-ai-ticket-updates',C+'cloudpubsub/topic/detail/inbound-outbound-ai-ticket-updates'+P,'IO → OFF: mudanças no ticket'],
+  ['inbound-outbound-ai-csat-events',C+'cloudpubsub/topic/detail/inbound-outbound-ai-csat-events'+P,'IO → OFF: avaliação CSAT'],
+  ['inbound-outbound-ai-aida-responses',C+'cloudpubsub/topic/detail/inbound-outbound-ai-aida-responses'+P,'OFF → IO: respostas'],
+  ['atendimento-zendesk-atualizar-ticket',C+'cloudpubsub/topic/detail/atendimento-zendesk-atualizar-ticket?project=contabilizei-crm','IO → atendimento-zendesk'],
+  ['Recusas do Zendesk',C+'cloudpubsub/subscription/detail/contador-inteligente-off-recusas-zendesk-sub'+P,'atendimento-zendesk → OFF'],
+  ['Todas as assinaturas',C+'cloudpubsub/subscription/list'+P,'inclui as de DLQ']]],
+ ['Filas, dados e arquivos',[
+  ['Fila PREPARE',C+'cloudtasks/queue/us-central1/contador-inteligente-off-prepare/tasks'+P,'filtros, uma tentativa'],
+  ['Fila PROCESS',C+'cloudtasks/queue/us-central1/contador-inteligente-off-process/tasks'+P,'resposta, até 4 tentativas'],
+  ['Fila do IO',C+'cloudtasks/queue/us-central1/inbound-outbound-event-aggregation/tasks'+P,'importação e reprocessamento'],
+  ['Firestore do OFF',C+'firestore/databases/contador-inteligente-off/data'+P,'auditoria e controle do ticket'],
+  ['Firestore do IO',C+'firestore/databases/inbound-outbound-ai/data'+P,'tickets, comentários, contextos'],
+  ['Bucket de anexos',C+'storage/browser/aida-files-prd'+P,'aida-files-prd'],
+  ['BigQuery mensagens_off',C+'bigquery?project=contabilizei-data','aida_prd_trusted.mensagens_off']]],
+ ['Ferramentas',[
+  ['Zendesk','https://contabilizei.zendesk.com','tickets, gatilhos, automações'],
+  ['ConfigCat','https://app.configcat.com','config Atendimento OFF']]]
+];
+$('lk').innerHTML=L.map(([h,items])=>`<div class="card"><h3>${esc(h)}</h3><ul>${items.map(([n,u,d])=>`<li><a href="${esc(u)}">${esc(n)}</a><span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('');
+
+/* Palavra com hífen (e-mail, aida-back, pré-checks) não quebra no hífen. */
+const hif=/[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)+/gu,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nos=[];
+while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(p&&!p.closest('script,style,svg,code,.nw,.chip,.tag')&&n.nodeValue.includes('-'))nos.push(n)}
+for(const n of nos){
+  const t=n.nodeValue,f=document.createDocumentFragment();let i=0,m;hif.lastIndex=0;
+  while((m=hif.exec(t))){f.append(t.slice(i,m.index));const s=document.createElement('span');s.className='nw';s.textContent=m[0];f.append(s);i=m.index+m[0].length}
+  if(i){f.append(t.slice(i));n.replaceWith(f)}
+}
+barra();
+}
+</script>
+
+<div class="ply" role="region" aria-label="Narração da página">
+ <audio id="au" preload="metadata"></audio>
+ <div class="row">
+  <div class="bt">
+   <button type="button" id="pv" aria-label="Capítulo anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+   <button type="button" id="pp" aria-label="Tocar narração"><svg viewBox="0 0 24 24" id="ppi"><path d="M7 4l14 8-14 8z"/></svg></button>
+   <button type="button" id="nx" aria-label="Próximo capítulo"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div>
+  <div class="mid">
+   <div class="tt"><span id="ct">Narração: toque em tocar para começar</span><span class="tm" id="tm">0:00 / 0:00</span></div>
+   <div class="pg" id="pg" role="slider" tabindex="0" aria-label="Posição no capítulo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pgi"></i></div>
+  </div>
+  <div class="rt">
+   <label for="cap">Capítulo</label><select id="cap"></select>
+   <label for="vel">Velocidade</label><select id="vel"><option value="0.9">0,9x</option><option value="1" selected>1x</option><option value="1.15">1,15x</option><option value="1.3">1,3x</option></select>
+  </div>
+ </div>
+</div>
+<script>
+{
+const caps=[['01','Abertura','top'],['02','A linha da mensagem','top'],['03','Os cenários','top'],['04','De onde vêm os tickets','origem'],['05','Interação, não ticket','interacao'],['06','A espera','espera'],['07','Os filtros','filtros'],['08','Pública ou privada','visibilidade'],['09','Por dentro','tecnico'],['10','Como a mensagem chega ao cliente','cliente'],['11','Configuração','config'],['12','Links e acessos','links']];
+const $=id=>document.getElementById(id),au=$('au'),sel=$('cap');
+sel.innerHTML=caps.map((c,i)=>`<option value="${i}">${c[0]} ${c[1]}</option>`).join('');
+let i=0;
+const fmt=t=>{t=Math.max(0,t|0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const alvo=k=>k=='top'?document.querySelector('header'):document.getElementById(k);
+function marca(){document.querySelectorAll('.falando').forEach(e=>e.classList.remove('falando'));const e=alvo(caps[i][2]);if(e){e.classList.add('falando');if(!au.paused||au.dataset.go)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}}
+function carrega(k,tocar){i=Math.max(0,Math.min(caps.length-1,k));sel.value=i;au.src='audio/'+caps[i][0]+'.mp3';au.playbackRate=+$('vel').value;$('ct').textContent=caps[i][0]+' '+caps[i][1];au.dataset.go=tocar?'1':'';marca();if(tocar)au.play().catch(()=>{})}
+function icone(){$('ppi').innerHTML=au.paused?'<path d="M7 4l14 8-14 8z"/>':'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';$('pp').setAttribute('aria-label',au.paused?'Tocar narração':'Pausar narração')}
+$('pp').addEventListener('click',()=>{if(!au.src)carrega(0,true);else if(au.paused)au.play().catch(()=>{});else au.pause()});
+$('pv').addEventListener('click',()=>{if(au.currentTime>3)au.currentTime=0;else carrega(i-1,!au.paused||!au.src)});
+$('nx').addEventListener('click',()=>carrega(i+1,true));
+sel.addEventListener('change',()=>carrega(+sel.value,true));
+$('vel').addEventListener('change',()=>{au.playbackRate=+$('vel').value});
+au.addEventListener('play',icone);au.addEventListener('pause',icone);
+au.addEventListener('ended',()=>{if(i<caps.length-1)setTimeout(()=>carrega(i+1,true),900);else icone()});
+au.addEventListener('timeupdate',()=>{const d=au.duration||0,p=d?au.currentTime/d*100:0;$('pgi').style.width=p+'%';$('pg').setAttribute('aria-valuenow',Math.round(p));$('tm').textContent=fmt(au.currentTime)+' / '+fmt(d)});
+au.addEventListener('loadedmetadata',()=>{$('tm').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)});
+$('pg').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration});
+$('pg').addEventListener('keydown',e=>{if(!au.duration)return;if(e.key=='ArrowRight'){au.currentTime=Math.min(au.duration,au.currentTime+5);e.preventDefault()}if(e.key=='ArrowLeft'){au.currentTime=Math.max(0,au.currentTime-5);e.preventDefault()}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,button,.pg'))return;if(e.code=='Space'&&au.src){e.preventDefault();au.paused?au.play().catch(()=>{}):au.pause()}});
+}
+</script>
+</body>
+</html>
