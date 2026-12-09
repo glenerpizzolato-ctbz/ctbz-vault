@@ -17,3 +17,4 @@ Repositório em `~/repositories/teste-e2e-plataforma-crm` (GitLab [`ctbz/excelen
 - [[rodar-testes-e2e-plataforma-crm]] — como instalar (binário do Cypress versionado no repo), rodar local em stg/dev03 (precisa de VPN, sem ela stg responde 403) e como roda na pipeline (template `e2e-plataforma-crm` no post-staging de outros repos, filtro `@regression+@autoatendimento`, Currents)
 - [[e2e-criticos-canais]] — métrica de E2E crítico do squad Canais no Metabase: quais `test_key` são do Canais, qual spec cobre cada uma e por que o #3 (finalizar atendimento via chat) não conta
 - [[dependencias-teste-e2e-plataforma-crm|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[historico-mrs-teste-e2e-plataforma-crm|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
