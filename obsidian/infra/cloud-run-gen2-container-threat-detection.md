@@ -25,6 +25,6 @@ Conferir o ambiente atual do serviço: `gcloud run services describe <servico> -
 
 Mínimos confirmados na doc do Cloud Run em 2026-10-30: "The second generation execution environment requires at least 512 MiB of memory" e, para CPU < 1, "You must use the first generation execution environment".
 
-Casos: [[_html-to-pdf-indice|html-to-pdf]] (dev, 2026-10-30, job 17621904604; corrigido em dev e prd no pipeline!3282).
+Casos: [[_html-to-pdf-indice|html-to-pdf]] (dev, 2026-10-30, job 17621904604; corrigido em dev e prd no pipeline!3282). [[_experts-alertas-indice|experts-alertas]] (dev e prd, 2026-12-08, tag `1.0.52`, primeiro deploy pelo pipeline novo; jobs 18770330741 e 18770477657; gen2 + `MEMORY: 512Mi` no pipeline!3819).
 
 Depois do merge no `pipeline`, não dar retry no job que falhou: a config do `custom/` entra quando a pipeline é criada, então o retry provavelmente repetiria o gen1 (não testado). Criar uma pipeline nova na tag (`glab ci run -R <repo> -b <tag>`). No html-to-pdf, a pipeline nova da tag `0.0.4` (#3010578280) subiu a revisão `html-to-pdf-00005-rfb` em gen2.
