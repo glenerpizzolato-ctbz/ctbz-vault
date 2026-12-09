@@ -123,6 +123,7 @@ Fora do mapeamento por decisão do usuário: `back-payments-service`, `back-emai
 - [[_sentinela-atendimento-indice|sentinela-atendimento]]
 - [[_sla-scripts-indice|sla-scripts]]
 - [[_sql2bq-indice|sql2bq]]
+- [[_survey-service-indice|survey-service]]
 - [[_team-kb-indice|team-kb]]
 - [[_team-knowledge-base-indice|team-knowledge-base]]
 - [[_tarefas-assessor-admin-indice|tarefas-assessor-admin]]
