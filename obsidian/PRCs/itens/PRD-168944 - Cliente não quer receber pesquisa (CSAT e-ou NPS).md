@@ -1,6 +1,6 @@
 ---
 name: prc-cliente-nao-quer-receber-pesquisa-csat-nps
-description: PRC — cliente pede para não receber mais pesquisa; separar CSAT (blocklist do experts-service) de CSAT+NPS (opt-out do contato-service via front admin)
+description: "PRC — cliente pede para não receber mais pesquisa (CSAT e/ou NPS): opt-out SURVEY por contato no admin (contato-service); a blocklist do experts-service não vale mais desde a virada do CSAT (11/11/2026)"
 metadata:
   type: reference
 tags:
@@ -12,12 +12,15 @@ dominio:
   - csat
   - notificacoes
 sistemas:
+  - survey-service
   - experts-service
   - contato-service
   - atendimento-canais-admin
 acr:
   - "[[PRD-168944]]"
   - "[[PRD-178071]]"
+relacionados:
+  - "[[PRD-182047]]"
 ocorrencias:
   - PRC-146015
   - PRC-148207
@@ -40,27 +43,15 @@ listagem ("retirar pesquisa de insatisfação").
 - Exemplo: [PRC-152662](https://contabilizeicontabilidade.atlassian.net/browse/PRC-152662)
   — Exclusão pesquisa CSAT (cliente questiona a quantidade de CSAT enviada em cada interação; só CSAT)
 
-## Primeiro passo: separar CSAT de NPS
+## Como resolver: opt-out `SURVEY` por contato no admin (desde 09/12/2026)
 
-CSAT e NPS são ambos uma "pesquisa" para o cliente, então é preciso entender
-**qual** ele não quer receber — a solução é diferente.
+CSAT e NPS se resolvem do mesmo jeito: registrar o opt-out com a finalidade **`SURVEY`** (pesquisa) no `contato-service`, pela tela de opt-out do admin (`https://admin.ctbz.com.br/api/atendimento-canais/contatos/empresas`). **Não fazer INSERT na `blocklist` do experts-service**: desde a virada do CSAT para o `survey-service` (11/11/2026) ninguém mais a lê, e ela sai na limpeza do legado. A migração dos 5 CNPJs que estavam nela foi feita no [[PRD-182047]] (artefato [[optout-survey-blocklist-csat]]).
 
-### Somente CSAT → `blocklist` do `experts-service`
-
-- Inserir o CNPJ (ou `id_processo_abertura`) na tabela `blocklist` do repositório `experts-service`.
-- O motor de CSAT (`RunSurveyCsatEngineConsumer`, em
-  `src/consumers/survey-csat/run-survey-csat-engine`) consulta
-  `BlocklistService.includes()` em `resolveContext()` e interrompe o envio
-  quando o identificador está na tabela.
-- Também é consultada nos fluxos de follow-up (`csat-fup.service.ts`) e
-  transbordo (`process-ticket-jira-closed.usecase.ts`).
-
-### CSAT **e** NPS → opt-out do `contato-service`
-
-- Usar o opt-out pelo front admin:
-  `https://admin.ctbz.com.br/api/atendimento-canais/contatos/empresas`
-- É o opt-out do `contato-service`, consumido pelo `atendimento-zendesk`
-  (envio de ativo WPP).
+- **O opt-out é por endereço, não por CNPJ:** canal (WhatsApp ou e-mail) + telefone/e-mail + finalidade + empresa. A blocklist bloqueava a empresa inteira; o opt-out só bloqueia os endereços registrados, e um contato novo da empresa volta a receber até ter o próprio opt-out. Registrar **todos os endereços do cliente** que recebem pesquisa, nos dois canais, para **cada empresa** dele (ver a armadilha do par telefone + empresa abaixo).
+- **E-mail respeita o opt-out:** o `survey-service` manda `optout_purpose: SURVEY` e o `email-service` consulta o `contato-service` antes de enviar. Hoje o CSAT/NPS por e-mail está desligado, mas registrar o e-mail já deixa o bloqueio pronto para quando ligar.
+- **Endereço ou empresa que não está no contato-service:** a tela grava com a empresa (`companyCode` obrigatório) e a empresa precisa existir (404). Se faltar, cadastrar pela API (coleção Bruno do contato-service): `POST /api/v1/companies` (CNPJ), `POST /api/v1/contacts` (exige um documento da pessoa, ex: CPF dos sócios em `dw_contabilizeiapp.Socio`) e `POST /api/v1/optouts` com `purpose: SURVEY` e `optedOut: true`. Pelo `api.contabilizei.com.br`, usar a rota individual: o `/optouts/batch` e parênteses no `reason` são barrados pelo WAF da Azion ([[azion-waf-bloqueia-body]]). Detalhes em [[optout-empresa-obrigatoria]] e [[vincular-contato-empresa]].
+- **Conferir:** `GET /api/v1/optouts?channel=&address=&purpose=SURVEY&companyCode=` volta `scope: ADDRESS`, `optedOut: true` (cache de 5 min), ou `contact_optout` em `prd_atendimento_canais_contato_service` (só leitura).
+- **NPS de outros squads** (HubSpot, corretora, CSAT manual com template `EXPERTS`) não caem no `SURVEY`: ver o levantamento abaixo.
 
 ### Validação no código (2026-11-18)
 

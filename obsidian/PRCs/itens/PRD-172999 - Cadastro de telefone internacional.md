@@ -20,15 +20,16 @@ ocorrencias:
   - PRC-153204
   - PRC-154248
   - PRC-155742
-qtd_ocorrencias: 4
-ultima_ocorrencia: 2026-11-23
+  - PRC-157080
+qtd_ocorrencias: 5
+ultima_ocorrencia: 2026-12-08
 ---
 
 # Cadastro de telefone internacional
 
 ## Sintoma
 
-- Cliente reside no exterior e pede para cadastrar um número internacional (ex: +39 Itália, +34 Espanha). A stack modela telefone como brasileiro (ver ACR arquivada PRD-162752, "Domínio telefone modelado como Brasil em toda a stack"), então o cadastro não é feito pela plataforma.
+- Cliente reside no exterior e pede para cadastrar um número internacional (ex: +39 Itália, +34 Espanha, +49 Alemanha). Às vezes vem escrito como "trocar o telefone" (PRC-157080): a solução é a mesma, o cadastro internacional é aditivo. A stack modela telefone como brasileiro (ver ACR arquivada PRD-162752, "Domínio telefone modelado como Brasil em toda a stack"), então o cadastro não é feito pela plataforma.
 
 ## Como resolver
 
@@ -46,6 +47,7 @@ ultima_ocorrencia: 2026-11-23
 ## Como vincular e fechar o PRC
 
 - Link `Problem/Incident` no `createJiraIssueLink`: `inwardIssue` = PRD-172999, `outwardIssue` = PRC (o PRC **is caused by** a ACR).
+- Se o PRC estiver em `To-do`, o `Solved` não aparece: passar antes por `Started` (61, → Em Andamento); depois `Solved` é o 121. O `assignee` não está na tela do `Solved` (400 se for enviado junto): atribuir antes com `editJiraIssue`, se precisar.
 - Transição `Solved` (→ Concluído) com os campos usados nos PRCs anteriores (PRC-153094/153204):
   - Classificação do chamado (N3) (`customfield_18430`): Expert - Projetos (`31450`)
   - Devido ou Indevido? (`customfield_19805`): Devido (`22182`)
