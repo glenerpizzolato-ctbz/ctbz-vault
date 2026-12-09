@@ -15,3 +15,5 @@ caminho: ~/repositories/experts-alertas
 Repositório em `~/repositories/experts-alertas`. Notas sobre ele (como rodar localmente, como testar, como funciona cada fluxo, particularidades), uma linha por nota.
 
 - [[dependencias-experts-alertas|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[seguranca-rotas-anonimas-prd-181363|Segurança: rotas anônimas e vazamento de tokens (PRD-181363)]] — chamadores, tráfego real, deploy pelo repo `pipeline`, clone desatualizado e armadilhas da rotação
+- [[historico-mrs-experts-alertas|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
