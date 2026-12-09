@@ -11,6 +11,10 @@ tags:
 
 Como obter tokens, liberar IP e chamar APIs internas (Bruno, curl) em dev/prd. Uma nota por assunto. Nunca guardar valores de token ou cookie aqui, só o passo a passo.
 
+## WAF
+
+- [[azion-waf-bloqueia-body|WAF da Azion bloqueando o body]] — 400 HTML "Azion - Default error page": parênteses, escapes \u e body em array (contato-service /optouts/batch); como isolar sem gravar e contornar
+
 ## SSO
 
 - [[sso-token-dev-prd|Token do SSO (dev/prd) para chamar APIs internas]] — gerar o token pelo Bruno, `.env` da collection, armadilhas de User-Agent/sistema e 401/403

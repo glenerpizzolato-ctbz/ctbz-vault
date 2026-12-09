@@ -29,3 +29,9 @@ Credenciais: `config.app.services.sunshine.appId` e `.token` da cloud function `
 > A tag `telefone:` pode vir com o BSUID (`+BR.2701...`) em vez do número. Usar primeiro o `metadata["5359989415708"]`.
 
 A API tem rate limit: com 8 threads, o ritmo caiu de ~300 para ~100 conversas por minuto. Caso de uso: o mapeamento dos clientes afetados no incidente da Ultimate em 2026-11-03 (ver [[eventos-de-erro-ultimate]]).
+
+## BSUID no bot main não quebra a identificação (PRC-156728)
+
+Em 2026-12-03, numa conversa em que o client WhatsApp já vinha com BSUID (`BR.…`), o `Init session` do bot main resolveu o telefone certo (variáveis `telefone`, `childBsuid` e `externalIdSunco` separadas no log da Ultimate). O "número não cadastrado" daquele caso tinha outra causa: veja [[PRD-181977 - Cliente Básico ativo recebe número não cadastrado no WhatsApp (sem Jira de abertura finalizado)]].
+
+Para ler o log de uma conversa da Ultimate (só leitura, com a sessão do dashboard aberta), use `POST /ai-agents/dashboard/api/conversation-log/read-by-conversation-id` com `{botId, conversationId}` (o UUID da Ultimate). Ele devolve `conversation` (com `platformConversationId`, `labels` das integrações) e `log` (eventos `action`, `apiIntegration` com `scenarioName` e `variableMappings`, `message`, cada um com `replyId`). Os nomes dos replies saem de `reply/read-partial-replies`. Para achar o UUID, filtre os *Registros de conversas* pelo texto de uma mensagem do cliente (parâmetro `messageQuery` da URL).

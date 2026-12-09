@@ -1,0 +1,23 @@
+---
+name: azion-waf-bloqueia-body
+description: "api.contabilizei.com.br passa pelo WAF da Azion: 400 com página HTML 'Azion - Default error page' (Status Code 0) quando o body tem parênteses ou escapes \\u, e em rotas com body em array (ex: contato-service /optouts/batch); como isolar sem gravar e como contornar"
+metadata:
+  type: reference
+tags:
+  - apis
+  - waf
+  - azion
+---
+
+# WAF da Azion bloqueando o body (api.contabilizei.com.br)
+
+Visto em 2026-12-09 chamando o contato-service de prd pelo Kong (`https://api.contabilizei.com.br/contato-service`).
+
+- **Sintoma:** `400` com HTML `<title>Azion - Default error page</title>`, "Bad Request", `Status Code 0`, Edge Location e Request ID. Não é a aplicação (ela responde JSON), então nada foi gravado.
+- **O que disparou:**
+  - parênteses no texto livre do body (ex: `"reason": "... (experts-service) ..."`);
+  - acentos enviados como escape `ç` (padrão do `json.dumps` do Python): mandar o JSON em UTF-8 cru (`ensure_ascii=False`) passa;
+  - `POST /contato-service/api/v1/optouts/batch` com body em array: bloqueado até com um item mínimo, enquanto `POST /optouts` e `POST /optouts/search` (objeto) passam.
+- **Como isolar sem gravar:** repetir a chamada com uma chave que a aplicação recusa (ex: `companyCode` inexistente → 404 JSON). JSON = passou do WAF; HTML = WAF. Remover um campo por vez.
+- **Contorno:** texto livre sem parênteses, UTF-8 cru e, no contato-service, a rota individual `POST /api/v1/optouts` em vez do lote. A tela do atendimento-canais-admin chama pelo proxy do servidor (`CONTATO_SERVICE_BASE_URL`); se esse endereço também passar pela Azion, o "Recusar todas" (lote) pode cair no mesmo bloqueio — não conferido.
+- **Outra armadilha da mesma sessão:** token entre aspas no `docs/bruno/.env` dá `401 Unauthorized` do Kong (sem o header seria `No API key found in request`). Tirar as aspas.
