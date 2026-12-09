@@ -39,7 +39,10 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- **Bot do WhatsApp (retorno do ativo do agrupamento, PRD-147880)**, via Kong, consumer `bots-api-to-microsservico-agrupamento-guias`: `GET /agrupamento-guias/notificacao/diagnostico?cnpj=…` (sempre com `considerarPeriodoBlackout=true&apenasCompetenciaAtual=true`, nunca `externalId`). Fonte: logs do Kong de prd, 2026-11-09 a 2026-12-09 (22 chamadas). O chamador real fica fora de `~/repositories` (bot/Ultimate pelo `bots-api`). Rota em `NotificacaoApi.kt`.
+- **[[_experts-service-indice|experts-service]]**, via Kong (`api-gateway.contabilizei.com/agrupamento-guias`, headers `client_id`/`access_token` de `AGRUPAMENTO_GUIAS_*`), consumer de prd `deck_heimdall_legacy_to_many_6dhgu344`: `GET /agrupamento-guias/enviou-notificacao-agrupamento/WHATSAPP/idEmpresa/{id}` (1285 chamadas em 30 dias), em `src/infra/http-clients/microsservico-agrupamento-guias/index.ts`. Ver [[notificacao-individual-guias-x-agrupamento]].
+- **Cloud Scheduler** (`terraform/{dev,prd}/scheduler.tf`): rotas de lote/job (ver [[seguranca-farol-bfla-bola]]).
+- `GET /guia/{id}`: sem chamador (removida no !107).
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

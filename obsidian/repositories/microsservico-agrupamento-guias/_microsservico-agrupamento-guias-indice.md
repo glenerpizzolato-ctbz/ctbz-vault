@@ -33,3 +33,4 @@ A parte de notificação foi portada para o [[_agrupamento-guias-service-indice|
 - [[vault-roleset-binding-por-recurso|Binding por recurso no vault-roleset (genérica)]] — funciona, mas exige ação manual do DevOps na SA do Vault a cada mudança de tópico/subscription
 - [[historico-mrs-microsservico-agrupamento-guias|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
 - [[dependencias-microsservico-agrupamento-guias|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[seguranca-farol-bfla-bola]] — achados do Farol (P2): rotas de job/lote/exclusão sem autorização (BFLA) e consultas de diagnóstico/guia sem verificar o dono (BOLA); rotas, chamadores e correção
