@@ -16,3 +16,4 @@ Repositório em `~/repositories/experts-bruno`. Notas sobre ele (como rodar loca
 
 - [[colecao-contabilizeiapp]] — coleção do plataforma-monolito (`contabilizeiapp`): ambientes, `.env` e como gerar o token do SSO de dev (SSO de teste, `monolito-dev-0N`) e de prd para as chamadas funcionarem
 - [[dependencias-experts-bruno|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[historico-mrs-experts-bruno|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
