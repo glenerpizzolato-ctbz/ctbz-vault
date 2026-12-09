@@ -5,6 +5,7 @@
 - [Retrospectivas](retros/_retros-indice.md) — histórico das retros do time e pauta da próxima
 - [Comunicação](comunicacao/_comunicacao-indice.md) — onde enviar mensagens por assunto (espaços do Google Chat etc.) e como enviar
 - [APIs](apis/_apis-indice.md) — como chamar APIs internas: tokens (SSO dev/prd), liberação de IP e requisições pelo Bruno/curl
+- [Atendimento OFF](atendimento-off/_atendimento-off-indice.md) — IA atendimento OFF (e-mail/formulário/API no Zendesk): ecossistema contador-inteligente-off + inbound-outbound-ai + aida-back, filtros, espera, pública x privada, flags, links e acessos
 - [Ultimate](ultimate/_ultimate-indice.md) — bots de WhatsApp na Ultimate: roteamento para grupos do Zendesk (N1 Ativação por SOCI), endpoints dos fluxos e testes
 - [Artefatos](artefatos/_artefatos-indice.md) — páginas visuais geradas pelo Claude (claude.ai/artifact) guardadas como referência: link, assunto e o HTML-fonte para republicar
 - [Apps Zendesk](zendesk-apps/_zendesk-apps-indice.md) — apps do Zendesk (ZAF, zcli) do atendimento: secrets e parâmetros, deploy e particularidades comuns a todos os zendeskapp-*
