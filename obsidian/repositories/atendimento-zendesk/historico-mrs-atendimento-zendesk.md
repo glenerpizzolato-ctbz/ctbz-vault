@@ -40,3 +40,4 @@ tags:
 - 2026-12-07: MR !303 `feat/PRD-181296-data-mensagem-avisos` — Draft: PRD-181296 Data da mensagem na consulta de avisos por ticket
 - 2026-12-07: MR !304 `feat/PRD-181297-1-relacionamento-client` — Draft: PRD-181297 (1/2) client do relacionamento-service
 - 2026-12-07: MR !305 `feat/PRD-181297-especificidades` — PRD-181297 (2/2) rota de especificidades do cliente por ticket
+- 2026-12-08: MR !309 `fix/PRD-180706-aba-atendente-logado` — Draft: PRD-180706 aba Para o atendente pelo atendente logado

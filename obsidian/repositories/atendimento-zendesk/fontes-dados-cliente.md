@@ -50,6 +50,12 @@ A tabela local `tickets` já espelha o ticket com `organization_cnpj`, `organiza
 - `contabilizei-contabilake.operacao_cliente.cnae_empresas` (já lido pelo painel-sync).
 - O `src/domain/painel-sync` já tem o motor que copia tabelas do BigQuery para o Postgres por manifest. O banco `painel-assessor` (`dim_cliente`, `dim_cnae`, `dim_certificado`) cobre **só a carteira Experts**: não serve como base geral.
 
+## Sócios da empresa (nome, CPF, telefone, e-mail) — 09/12/2026
+
+- Base inteira, quase atual: `contabilizei-dataflow.dw_contabilizeiapp.Socio` (cópia da entidade `Socio` da plataforma; atualizada no dia, ~520 mil linhas). Filtrar por `cnpjEmpresa` (só dígitos). Colunas úteis: `nome`, `cpf` (só dígitos), `telefone` (DDD + número, sem +55), `email`, `administrador`, `responsavelReceita` (o sócio responsável), `situacaoColaborador`, `categoria`. Um sócio pode vir repetido (linha de cadastro e de pró-labore, ou e-mails diferentes): deduplicar por CPF.
+- **Tem muito dado sensível** (RG, CNH, filiação, endereço, remuneração, dependentes): selecionar só as colunas necessárias. A tabela `Responsavel` (`cpf`, `email`, `listaTelefone`, `listaEmpresa`) é o login/responsável da plataforma.
+- Uso: completar o contato no contato-service, que exige documento da pessoa no `POST /api/v1/contacts` (ver [[vincular-contato-empresa]]).
+
 ## Datastore x outras fontes
 
 O crm-web e a plataforma (`getByCnpj`, `cnae-empresa`) leem o cadastro no Datastore da plataforma (Objectify, `EmpresaFacade.getByCnpj`), em tempo real. Fora do Datastore da plataforma: certificadora (serviço `contabilizei-certificados`), Zendesk (API), tabela `tickets` (Postgres do atendimento-zendesk) e o BigQuery (cópia).
