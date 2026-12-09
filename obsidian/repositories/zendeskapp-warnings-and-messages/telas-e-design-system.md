@@ -96,3 +96,7 @@ Os 13 ajustes visuais/de texto do [[PRD-180391]] (sub-task PRD-180402) saíram e
 Evidência local sem Zendesk: `VITE_MOCK_API=true pnpm exec vite --port <porta> --open false` e um script do Playwright em Python (`python3` já tem o pacote e os navegadores em `~/.cache/ms-playwright`) que abre `/iframe.html`, monta a tela e mede o que o item pede (altura, largura, cor computada, texto). Armadilhas: o rodapé fixo do cadastro cobre elementos no fim da tela (esconder com `visibility: hidden` antes do print de elemento) e o popover do seletor leva ~1 s para sumir depois do Aplicar. Os prints foram para os comentários do PRD-180403 pelo fluxo de [[jira-anexar-imagens-comentario]].
 
 A transição da sub-task de Pull Request para "Pronto para teste" (id 191) foi recusada pelo Jira com os MRs ainda abertos.
+
+## Campo de CNPJ / processo no protótipo (conferido em 2026-12-09)
+
+No protótipo do épico (`Cadastro de Avisos e Mensagens - versão final.html`, anexo do [[PRD-164638]]; cópia local em `~/Downloads/`), os critérios "CNPJ" e "Processo de abertura" são um campo de etiquetas (`tagin`) sem lista de sugestões: o usuário digita e o valor vira etiqueta com **Enter**, **vírgula** ou ao **sair do campo** (blur). Aceita vários de uma vez colados, separados por espaço, vírgula ou ponto e vírgula. CNPJ sem 14 dígitos dá "inválido" e o que não existe dá "não encontrado" (erro embaixo do campo); duplicado é ignorado. Backspace com o campo vazio remove a última etiqueta. Placeholder: "Digite o CNPJ e tecle Enter" e, depois do primeiro, "Outro CNPJ".
