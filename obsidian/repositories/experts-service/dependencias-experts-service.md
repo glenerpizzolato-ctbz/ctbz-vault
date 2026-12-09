@@ -18,6 +18,8 @@ O que o `experts-service` consome e quem o consome (padrão em [[dependencias-en
 ### Repositórios internos
 
 - `contato-service`: client HTTP `src/infra/http-clients/contato-service/` (token `TOKEN_CONTATO_SERVICE`), rotas a conferir; o opt-out da notificação individual de guias passa pelo `email-service`, ver [[notificacao-individual-guias-x-agrupamento]]
+- [[_microsservico-agrupamento-guias-indice|microsservico-agrupamento-guias]]: `GET /agrupamento-guias/enviou-notificacao-agrupamento/WHATSAPP/idEmpresa/{id}` via Kong (consumer de prd `deck_heimdall_legacy_to_many_6dhgu344`, headers `client_id`/`access_token` de `AGRUPAMENTO_GUIAS_*`), em `src/infra/http-clients/microsservico-agrupamento-guias/index.ts`. Desde o !107 do agrupamento a rota só aceita os consumers listados (403 para os demais): trocar a chave do experts-service exige atualizar `contabilizei.seguranca.consumidores-permitidos` lá.
+- `experts-alertas`: `POST /v1/feedback-hub-alerts`, em `src/infra/http-clients/experts-alerts/index.ts` (hoje sem autenticação; PRD-181363 vai exigir).
 
 ### Libs internas
 
