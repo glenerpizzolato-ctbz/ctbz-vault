@@ -17,7 +17,7 @@ O que o `experts-twilio` consome e quem o consome (padrão em [[dependencias-ent
 
 ### Repositórios internos
 
-_Nada confirmado ainda._
+- `experts-alertas`: `POST /v1/feedback-hub-alerts`, em `src/infrastructure/http/client/experts-alertas/experts-alertas.http.ts` (hoje sem autenticação; PRD-181363 vai exigir).
 
 ### Libs internas
 
