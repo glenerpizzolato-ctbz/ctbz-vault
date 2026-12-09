@@ -9,6 +9,12 @@ tags:
 
 # Vincular contato a empresa (contato-service)
 
+> [!WARNING]
+> **Atualizado em 2026-12-09 (master `2cd5257`, já em prd):** o fluxo abaixo do upsert de empresa no `POST /contacts` é antigo. Hoje:
+> - A empresa é cadastrada antes, em `POST /api/v1/companies` (`companies/resolve-company.bru`), com `identifiers: [{ type: CNPJ|PROCESSO|UIDC|LEAD, code }]` e `legalName` opcional; idempotente (201 criou, 200 já existia). Consulta: `GET /api/v1/companies?code=<código>` (`find-company.bru`). Em prd a empresa fica em `company` + `company_identifier`.
+> - `POST /api/v1/contacts` não cria mais empresa (404 se o identificador não existe) e exige `person.identifiers` (ao menos um documento, CPF de preferência; 400 sem ele). `company` é `{ type, code }`.
+> - Vincular pessoa existente: `POST /api/v1/contacts/:personId/companies` (`link-contact-company.bru`), body `{ company: { type, code }, role, phoneNumber?, emailAddress? }`.
+
 Não existe rota dedicada de "vincular". O vínculo (`membership`) é feito pelo `POST /api/v1/contacts` (Bruno: `docs/bruno/contacts/create-contact.bru`), que funciona como um upsert:
 
 1. Procura persons existentes pelos `phones[].phoneNumber` e `emails[].address` informados. Se acharem mais de uma person diferente → 409 (ambíguo).

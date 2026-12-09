@@ -29,3 +29,7 @@ where o.address = '+55<telefone>' order by o.updated_at desc;
 ```
 
 Correção: apagar (ou revogar) a linha legada, o que é escrita em prd e fica com o usuário; a API não alcança a linha sem empresa. O cache do contato-service tem TTL de 5 min (`OPTOUT_CACHE_TTL_SECONDS`).
+
+## Só a empresa precisa existir, não a pessoa (2026-12-09)
+
+O `RegisterOptoutUsecase` exige a empresa (`companyCode`, 404 se não existir), mas a pessoa não: `resolvePersonId` só liga a manifestação ao titular quando o endereço já tem contato. Para bloquear um telefone ou e-mail que não está no contato-service, basta cadastrar a empresa (`POST /api/v1/companies`) e registrar o opt-out; criar o contato (que exige CPF/documento) é opcional. Sem titular, a regra de canal único de `TAX` não se aplica. Usado na migração da blocklist do CSAT para `SURVEY` (PRD-168944).
