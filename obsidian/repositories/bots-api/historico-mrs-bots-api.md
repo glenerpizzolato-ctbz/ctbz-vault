@@ -11,3 +11,4 @@ tags:
 
 ## Histórico
 - 2026-11-19: MR !161 `fix/bots-api-node-alpine` — fix(docker): volta a imagem base para node:24-alpine
+- 2026-12-09: MR !166 `fix/keycloak-jwt-signature` — Draft: fix(auth): validar assinatura do JWT no KeycloakMiddleware (aberto)

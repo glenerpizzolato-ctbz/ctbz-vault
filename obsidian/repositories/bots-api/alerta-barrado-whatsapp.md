@@ -31,3 +31,7 @@ O contato barrado não abre ticket na hora: depois de 1h sem resposta o bot esca
 - Desligar sem deploy: `SET barrado-whatsapp:off 1` no Redis (`DEL` religa).
 - Log: `barradoWhatsappStep: 'alerted'`.
 - Não consulta Plataforma nem Abertura: quem recebe confere o caso pelas tags (plano da empresa, processo de abertura). Bom ponto de partida: skills `find-company-whatsapp-auth` / `analyze-activation-drop` e [[retorno-ativo-plano-sem-whatsapp]] (quando o bloqueio de plano é esperado).
+
+## Efeito colateral da regra de ativação do Básico
+
+Desde 2026-11-30, o reply `Wpp Shared | Id Empresa Auth` manda para `Id Ativacao` todo Básico sem Jira de abertura finalizado, inclusive empresa ativa e migrada (`statusJira: null`). Esses clientes recebem "número não cadastrado" (não a mensagem de plano), então este alerta não os pega. Veja [[PRD-181977 - Cliente Básico ativo recebe número não cadastrado no WhatsApp (sem Jira de abertura finalizado)]].

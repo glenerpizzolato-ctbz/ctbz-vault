@@ -1,0 +1,42 @@
+---
+name: seguranca-keycloak-middleware-sem-assinatura
+description: "Achado do Farol (P2, severidade crítica): o KeycloakMiddleware do bots-api usa keycloak.jwt.decode, que não valida a assinatura do JWT, e protege as rotas /bff (horários de atendimento e warning-messages)"
+metadata:
+  type: reference
+tags:
+  - bots-api
+  - seguranca
+  - farol
+---
+
+# KeycloakMiddleware decodifica o JWT sem validar assinatura
+
+Achado do Farol `fd:092849ccdbd7…` (P2, score 2.8, severidade **crítica**, A07/CWE-287, IA "indício forte", exposição "Interna (confirmada)"). Em 2026-12-09 estava `Novo`, sem responsável, com status da IA `Ainda presente`.
+
+- `src/infra/auth/keycloak/middleware.ts`: o `preHandler` síncrono chama `keycloak.jwt.decode(jwt)` da `keycloak-backend` (^5.1.0), confere só `isExpired()` e se `aud` inclui `experts-service`, e grava o conteúdo em `req.user`. Confirmado na `master` (2026-12-09).
+- Na lib, `decode()` só faz o parse do payload; `verify()` valida online (chama o `userinfo` do realm) e `verifyOffline(token, cert)` valida a assinatura RS256 com a chave pública. O `Config.keycloak.url` só seria usado pelo `verify`.
+- Consequência: um JWT forjado (qualquer assinatura, ou `alg: none`) com `aud: ["experts-service"]`, `exp` no futuro e papéis em `resource_access['experts-service'].roles` passa pelo middleware e pelo `hasRole`.
+- Quem usa o middleware: `src/shared/business_hours/routes/business-hour.bff.ts` e `src/domain/ultimateai/warning-messages/warning-messages.bff.ts`, ambos registrados com prefixo `/bff`. O comentário do `warning-messages.bff.ts` diz que o gateway mapeia `/api/bots-api/*` para `/bff/*` (acesso pelo navegador). Então a exposição "Interna" do Farol provavelmente subestima o risco.
+- O mesmo comentário registra que as rotas sem o prefixo `/bff` continuam existindo **sem autenticação**: a proteção depende de elas não estarem publicadas no gateway.
+- O `middleware.spec.ts` mocka `keycloak.jwt.decode`, então os testes atuais não pegariam a troca.
+
+## Correção sugerida pelo Farol
+
+1. Tornar o hook `async` e usar validação de assinatura: `await keycloak.jwt.verify(jwt)` (online, uma chamada ao Keycloak por request) ou, melhor, validação OIDC/JWKS local (`jose`/`@fastify/jwt`) com `algorithms: ['RS256']`, `issuer` do realm `ctbz` e `audience: 'experts-service'`.
+2. Testes com JWT de assinatura inválida e com `alg: 'none'` esperando 401.
+3. Opcional: validar o JWT também no Kong para a rota `bots-api.bff.route`.
+
+## Correção (2026-12-09, branch `fix/keycloak-jwt-signature`, [MR !166](https://gitlab.com/ctbz/experts/atendimento-canais/bots-api/-/merge_requests/166))
+
+- O middleware passou a validar o JWT localmente com `jose` (`createRemoteJWKSet` em `<KEYCLOAK_URL>/realms/ctbz/protocol/openid-connect/certs` + `jwtVerify` com `algorithms: ['RS256']`, `issuer` e `audience: 'experts-service'`). `req.user`/`req.token` continuam iguais (o `Token` da `keycloak-backend` é montado só depois da verificação).
+- `KEYCLOAK_URL`: em produção e dev o `bots-api` roda no **GKE**, e os ConfigMaps do `k8s-configmap` (`contabilizei-*-01/.../atendimento-canais-*/bots-api.yaml`) definem `KEYCLOAK_URL` (dev `kc-dev`, prd `kc.ctbz.com.br`). O Cloud Run `bots-api` está parado e não tem a variável: não usar ele para conferir env (erro cometido e corrigido em 2026-12-09). O default do código passou a depender de `isPrd()` só como defesa.
+- Em 2026-12-09, `kc-dev` e `kc` publicavam o mesmo par de chaves no JWKS (kid `ah2CWxkJ…` RS256 `sig`), mas o `iss` difere, então o default por ambiente continua necessário.
+- Um token RS256 forjado foi recusado contra o JWKS real de `kc-dev` (`ERR_JWS_SIGNATURE_VERIFICATION_FAILED`).
+
+## Teste em dev (2026-12-09)
+
+- A vulnerabilidade era explorável **pela internet**: a rota `bots-api.bff.route` do Kong (`api-dev.contabilizei.com.br/bots-api/bff/*`, e em prd `api.contabilizei.com.br/bots-api/bff/*`) não tem plugin de auth; um JWT `alg: none` recebia 200 em `GET /bots-api/bff/ultimate-ai/v1/warning-messages` em dev.
+- **Armadilha do issuer**: o Keycloak põe no `iss` o host do login. O admin (`admin-dev-02`) loga por `entrar-dev.ctbz.com.br`, então o token real tem `iss https://entrar-dev.ctbz.com.br/realms/ctbz`. A 1ª versão, só com `kc-dev`, deu 401 no front (`ERR_JWT_CLAIM_VALIDATION_FAILED`, claim `iss`). A correção aceita `kc` + `entrar` por ambiente (`KEYCLOAK_ISSUER_URLS`).
+- `kc`, `entrar`, `kc-dev` e `entrar-dev` publicam **a mesma chave de assinatura** (kid `ah2CWxkJ…`): só o issuer separa token de dev de token de prd. Qualquer validação de JWT do realm `ctbz` precisa checar `iss` por ambiente.
+- Como subir um MR do bots-api em dev: na pipeline do MR, `service-account-dev` e depois `helm-deploy-gke-dev` (manuais). O rollout leva ~1–2 min depois do job.
+- Evidências: `~/.local/share/bahcode/features/f1796840479512.doc/evidencias-dev-2026-12-09/`.
