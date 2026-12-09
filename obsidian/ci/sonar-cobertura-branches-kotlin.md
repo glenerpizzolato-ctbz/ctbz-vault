@@ -25,3 +25,7 @@ Nos repositórios Kotlin da CTBZ (ex: `microsservico-agrupamento-guias`), o qual
 - Trocar `x?.op1()?.op2()` + `takeIf` por `x.orEmpty().op1().op2()` e um `if (isEmpty()) throw`.
 - Quando o nulo já foi barrado antes, usar `!!` (o JaCoCo ≥ 0.8.x filtra o ramo do `!!`) com um comentário explicando, em vez de `?.let`.
 - Exemplo real: MR !95 do `microsservico-agrupamento-guias` (PRD-174790), de 81,3% para 100% de branches no código novo só com essas trocas.
+- `x in 1..14` vira duas condições (`x >= 1` e `x <= 14`); se o limite de baixo nunca é falso (ex: `dayOfMonth`), sobra um ramo inalcançável. Usar só a comparação que importa (`dayOfMonth <= 14`).
+- `map { it.trim() }.filter { it.isNotEmpty() }` conta os ramos das lambdas: preferir referência de função (`map(String::trim)`) e tirar o filtro se o vazio já é barrado em outro ponto.
+- Interceptor com `(handler as? HandlerMethod)?.… ?: return true`: o ramo "não é HandlerMethod" só cobre com um teste chamando `preHandle(..., Any())`.
+- Exemplo real 2: MR !107 do `microsservico-agrupamento-guias` (2026-12-09), gate em 88,1% → as três trocas acima.
