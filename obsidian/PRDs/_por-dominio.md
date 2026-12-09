@@ -11,11 +11,13 @@ tags:
 
 Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendimento`, `copilot`, `csat`, `impostos`, `monitoria-ia`, `notas-fiscais`, `notificacoes`, `plataforma`, `ultimate`.
 
-## atendimento — Zendesk, tickets, encerramento automático, filas, canais de atendimento, e-mail inbound (93)
+## atendimento — Zendesk, tickets, encerramento automático, filas, canais de atendimento, e-mail inbound (95)
 
 - [[PRD-181079]] — Avisos e Mensagens: status Em migração e Migrada pelo processo de migração · backlog · 2026QD3
 - [[PRD-180943]] — Avisos e Mensagens: consulta por ticket liberada para qualquer agente · backlog · 2026QD3
 - [[PRD-180941]] — Avisos e Mensagens: telemetria avisos_consultados · backlog · 2026QD3
+- [[PRD-180706]] — Exibir Pendências - Tela atendimento ZD · backlog · 2026QD3
+- [[PRD-180705]] — Pendências - API: Listar pendências (22) · backlog · 2026QD3
 - [[PRD-180583]] — Avisos e Mensagens: alcance com a base completa de clientes, histórico de regras e status inativo ao editar · backlog · 2026QD3
 - [[PRD-180493]] — Cliente não recebe e-mail do atendimento por cadastro duplicado no Zendesk (conversa paralela aberta pelo perfil do WhatsApp sem e-mail) · pronto · 2026QD3
 - [[PRD-180391]] — Avisos e Mensagens: ajustes visuais nas telas do cadastro · backlog · 2026QD3
@@ -245,8 +247,9 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 - [[PRD-116380]] — Tela piscando no app copilot na zendesk · pronto · 2025QD2
 - [[PRD-115953]] — Incluir usuários para utilizar o app do concierge (copilot) · pronto · 2025QD2
 
-## csat — Pesquisas CSAT, transbordo e contenção (20)
+## csat — Pesquisas CSAT, transbordo e contenção (21)
 
+- [[PRD-182047]] — Opt-out SURVEY dos CNPJs da antiga blocklist do CSAT · pronto · 2026QD3
 - [[PRD-178071]] — [ACR] Cliente com opt-out de pesquisa segue exposto a NPS/CSAT - opt-out cadastrado só para parte dos pares telefone + CNPJ - SHOWCALLERS PRODUCOES LTDA · pronto · 2026QD3
 - [[PRD-177601]] — Falha na Integração Jira-Zendesk: Interrupção do Gatilho de Pesquisa de Satisfação em Casos com Transbordo Marcado como Sim · pronto · 2026QD3
 - [[PRD-169149]] — [CSAT Transbordo] Diminuir cache no fechamento de ticket-off · pronto · 2026QD3
@@ -433,8 +436,9 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 - [[PRD-99472]] — Nova etapa descrição NF Ext · pronto · 2024QD3
 - [[PRD-90265]] — NF Ext · pronto · 2024QD3
 
-## notificacoes — WhatsApp ativo, templates, Meta Flows, e-mails, opt-out (99)
+## notificacoes — WhatsApp ativo, templates, Meta Flows, e-mails, opt-out (100)
 
+- [[PRD-182047]] — Opt-out SURVEY dos CNPJs da antiga blocklist do CSAT · pronto · 2026QD3
 - [[PRD-178821]] — Holerites: alertas da function-email-holerites e fim do e-mail em dobro · backlog · 2026QD3
 - [[PRD-178571]] — Migrar o e-mail de holerite do Mandrill para o email-service · backlog · 2026QD3
 - [[PRD-178071]] — [ACR] Cliente com opt-out de pesquisa segue exposto a NPS/CSAT - opt-out cadastrado só para parte dos pares telefone + CNPJ - SHOWCALLERS PRODUCOES LTDA · pronto · 2026QD3
@@ -535,8 +539,10 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 - [[PRD-88592]] — Ajustes Wpp Ativo · pronto · 2024QD2
 - [[PRD-80587]] — Holerites · pronto · 2024QD2
 
-## plataforma — Débitos técnicos, migrações, infra, SSO, CNPJ alfanumérico, admins internos (66)
+## plataforma — Débitos técnicos, migrações, infra, SSO, CNPJ alfanumérico, admins internos (68)
 
+- [[PRD-181635]] — Monitoramento do atendimento-canais-admin de prd no Uptime Kuma via Kong · pronto · 2026QD3
+- [[PRD-181542]] — Aumento de memória do atendimento-canais-admin em prd (Cloud Run 1Gi) · pronto · 2026QD3
 - [[PRD-174617]] — Node2Shell (CVE-2026-111497) - corrigir imagens Node e libbrotli dos Cloud Runs · backlog · 2026QD3
 - [[PRD-169220]] — [Avisos MR] Criar agendamento para chamar rota que notifica MRs ainda não revisados · pronto · 2026QD3
 - [[PRD-169219]] — [Avisos MR] Criar rota para notificar MRs ainda não revisados · pronto · 2026QD3
@@ -608,8 +614,10 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 
 - [[PRD-175691]] — experts-service: rotas /view aceitam JWT sem verificar a assinatura (autoria da auditoria forjável) · backlog · 2026QD3
 
-## ultimate — Ultimate/URA/bots de WhatsApp, menus, autenticação no chat (70)
+## ultimate — Ultimate/URA/bots de WhatsApp, menus, autenticação no chat (72)
 
+- [[PRD-181978]] — [Ultimate] Id Empresa Auth: Básico com ramo COMERCIO não passa pela validação do Jira de abertura (recebia "número não cadastrado") · pronto · 2026QD3
+- [[PRD-181977]] — Cliente Básico ativo sem Jira de abertura recebe "número não cadastrado" no WhatsApp (regra nova no Id Empresa Auth do bot main) · pronto · 2026QD3
 - [[PRD-176242]] — Atribuição Indevida de Chats Operacionais para a Caixa de Ouvidoria Chat BP · arquivado · 2026QD3
 - [[PRD-176094]] — Atribuição Indevida de Chats Operacionais para a Caixa de Ouvidoria Chat BP · pronto · 2026QD3
 - [[PRD-175483]] — [Monitoramento Ouvidoria] Subir em produção a identificação de quem entra sem empresa nem processo de abertura · backlog · 2026QD3

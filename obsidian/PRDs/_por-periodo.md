@@ -11,11 +11,18 @@ tags:
 
 Períodos em quadrimestres: QD1 = jan–abr, QD2 = mai–ago, QD3 = set–dez. A data de referência é a data de pronto (ou fim, início, teste; sem nenhuma, a criação do card no Jira). O mês (`AAAAMM`) fica na propriedade `mes` de cada nota.
 
-## 2026QD3 (84)
+## 2026QD3 (91)
 
+- [[PRD-182047]] — Opt-out SURVEY dos CNPJs da antiga blocklist do CSAT · pronto · 2026QD3
+- [[PRD-181978]] — [Ultimate] Id Empresa Auth: Básico com ramo COMERCIO não passa pela validação do Jira de abertura (recebia "número não cadastrado") · pronto · 2026QD3
+- [[PRD-181977]] — Cliente Básico ativo sem Jira de abertura recebe "número não cadastrado" no WhatsApp (regra nova no Id Empresa Auth do bot main) · pronto · 2026QD3
+- [[PRD-181635]] — Monitoramento do atendimento-canais-admin de prd no Uptime Kuma via Kong · pronto · 2026QD3
+- [[PRD-181542]] — Aumento de memória do atendimento-canais-admin em prd (Cloud Run 1Gi) · pronto · 2026QD3
 - [[PRD-181079]] — Avisos e Mensagens: status Em migração e Migrada pelo processo de migração · backlog · 2026QD3
 - [[PRD-180943]] — Avisos e Mensagens: consulta por ticket liberada para qualquer agente · backlog · 2026QD3
 - [[PRD-180941]] — Avisos e Mensagens: telemetria avisos_consultados · backlog · 2026QD3
+- [[PRD-180706]] — Exibir Pendências - Tela atendimento ZD · backlog · 2026QD3
+- [[PRD-180705]] — Pendências - API: Listar pendências (22) · backlog · 2026QD3
 - [[PRD-180583]] — Avisos e Mensagens: alcance com a base completa de clientes, histórico de regras e status inativo ao editar · backlog · 2026QD3
 - [[PRD-180493]] — Cliente não recebe e-mail do atendimento por cadastro duplicado no Zendesk (conversa paralela aberta pelo perfil do WhatsApp sem e-mail) · pronto · 2026QD3
 - [[PRD-180391]] — Avisos e Mensagens: ajustes visuais nas telas do cadastro · backlog · 2026QD3
