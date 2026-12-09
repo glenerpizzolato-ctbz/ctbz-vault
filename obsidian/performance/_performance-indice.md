@@ -46,8 +46,12 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Segurança
 
+- [[2026-12-09-bola-consultas-agrupamento-guias|microsservico-agrupamento-guias: consultas por empresa restritas ao chamador (Farol P2, BOLA)]] — 2026QD3, impacto medio
+- [[2026-12-09-bots-api-jwt-sem-assinatura|bots-api: JWT forjado aceito nas rotas /bff (Farol P2 crítico)]] — 2026QD3, impacto alto
+- [[2026-12-08-experts-alertas-rotas-anonimas-tokens|experts-alertas: rotas anônimas e erro 500 vazando tokens do Google Chat (Farol P1)]] — 2026QD3, impacto medio
 - [[2026-12-04-token-servidor-log-crm-web-dev|Token server-to-server do crm-web em texto puro no log de dev]] — 2026QD3, impacto medio
 - [[2026-11-27-rotas-pubsub-abertas-agrupamento|Rotas /pubsub abertas no microsservico-agrupamento-guias (Farol P0)]] — 2026QD3, impacto alto
+- [[2026-12-08-webhook-gitlab-fail-closed|webhook-gitlab: /webhook fail-closed e três achados do Farol (P1, P2, P3)]] — 2026QD3, impacto médio
 - [[2026-11-26-segredo-jwt-zendesk-apps|Riscos no segredo do JWT dos apps Zendesk (dev = prd, vazamento no log do deploy)]] — 2026QD3, impacto alto
 - [[2026-11-13-permissoes-auditoria-email|Permissões por operação e auditoria na área de e-mail do admin]] — 2026QD3, impacto medio
 - [[2026-11-06-autoria-auditoria-troca-assessor|Gap de integridade na auditoria de troca de assessor (experts-service)]] — 2026QD3, impacto alto
@@ -114,6 +118,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Incidentes
 
+- [[2026-12-09-regressao-bot-basico-sem-jira|Regressão no bot main: Básico sem Jira de abertura recebendo 'número não cadastrado' (PRC-156728)]] — 2026QD3, impacto alto
 - [[2026-12-07-queda-canais-admin-429|Queda do atendimento-canais-admin em prd (429) diagnosticada e recuperada em ~17 min]] — 2026QD3, impacto alto
 - [[2026-11-10-concorrencia-consumer-guias|Correção do atraso nas notificações de guias após rajada de 63 mil mensagens (experts-service)]] — 2026QD3, impacto medio
 - [[2026-11-09-retentativa-validacao-email|E-mails perdidos no restart do Cloud SQL: causa raiz e retentativa na validação do email-service]] — 2026QD3, impacto alto
