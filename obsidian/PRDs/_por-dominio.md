@@ -281,7 +281,7 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 ## impostos — Guias de imposto, agrupamento de guias, diagnóstico/explicação de impostos (93)
 
 - [[PRD-182055]] — [Segurança P3][microsservico-agrupamento-guias] POST /notificacao recebe a entidade ControleNotificacao direto (mass assignment) · backlog · 2026QD3
-- [[PRD-182054]] — [Segurança P2][microsservico-agrupamento-guias] Consultas de diagnóstico, agrupamento e guias sem verificar o dono do recurso (BOLA) · backlog · 2026QD3
+- [[PRD-182054]] — [Segurança P2][microsservico-agrupamento-guias] Consultas de diagnóstico, agrupamento e guias sem verificar o dono do recurso (BOLA) · arquivado · 2026QD3
 - [[PRD-182020]] — [Segurança P2][microsservico-agrupamento-guias] Jobs, envios em lote e exclusão de guias sem autorização de função (BFLA) · backlog · 2026QD3
 - [[PRD-180167]] — Segurança: restringir o Pub/Sub da SA do microsservico-agrupamento-guias aos tópicos e subscriptions que ele usa · pronto · 2026QD3
 - [[PRD-179714]] — Segurança P0: remover as rotas /pubsub do microsservico-agrupamento-guias que publicam em qualquer tópico sem autenticação · backlog · 2026QD3
