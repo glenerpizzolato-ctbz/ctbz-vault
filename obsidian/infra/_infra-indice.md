@@ -41,6 +41,7 @@ Campos: **repos** = repositórios em `~/repositories` cujo código cita o nome e
 
 ## Guias
 
+- [[kong-prd-logs-formato]] — logs de acesso do Kong de prd: texto sem consumer até 24/11/2026, JSON com consumer desde 25/11; como consultar os dois
 - [[uptime-kuma-monitorar-servico]] — cadastrar serviço no Uptime Kuma: healthz pelo Kong com consumer `uptime-kuma-to-<serviço>` (padrão do experts-service)
 - [[deploy-saude-pos-deploy|Deploys e saúde pós-deploy]] — achar os deploys pela API do GitLab, ler no log do job onde foram parar (Cloud Run, Terraform, GKE) e verificar a saúde pelo Cloud Monitoring sem VPN; conferir a versão da imagem (ex: Node da base) que subiu, sem VPN
 - [[cloud-run-gen2-container-threat-detection|Cloud Run: Container Threat Detection exige gen2]] — deploy falha com INVALID_ARGUMENT em serviço gen1; trocar EXECUTION_ENVIRONMENT para gen2 (mín. 1 CPU / 512Mi)
