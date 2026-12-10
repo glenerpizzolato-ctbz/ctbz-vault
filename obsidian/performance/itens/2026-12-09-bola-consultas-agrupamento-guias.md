@@ -28,6 +28,7 @@ O Farol apontou BOLA/IDOR (A01/CWE-639): o diagnóstico de aumento de imposto e 
 ## Resultado
 
 - Das 5 credenciais do Kong que consultavam qualquer empresa, cada rota passa a aceitar só a 1 que a usa; uma rota de exposição removida; 1166 testes passando. A base serve também para o achado de BFLA do mesmo serviço.
+- 2026-12-10: revisão dos consumidores antes de liberar o MR achou o fluxo de retorno do ativo do dia 15 (Ultimate → bots-api por `externalId`, 1808 chamadas em 4 dias) que a correção quebraria; a busca foi mantida sem perder a correção, e a armadilha do formato de log do Kong ficou documentada em `infra/kong-prd-logs-formato`.
 
 ## Evidências
 
