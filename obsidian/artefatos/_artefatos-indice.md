@@ -44,6 +44,10 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 - [[optout-survey-blocklist-csat|Blocklist do CSAT → opt-out SURVEY]] — antes (blocklist por CNPJ) x depois (opt-out SURVEY por endereço), caso a caso dos 5 CNPJs e o plano de requisições ao contato-service (PRD-168944)
 - [[prc-156728-basico-sem-jira-abertura|Básico sem Jira de abertura → número não cadastrado]] — BPMN do bot main: regra de 30/11 no Id Empresa Auth desvia Básico sem Jira de abertura para OTP; antes e depois, evidências por hora e correção proposta (PRC-156728)
 
+## Impostos / agrupamento de guias
+
+- [[fluxo-microsservico-agrupamento-guias|Fluxo do agrupamento de guias]] — fluxo completo do microsservico-agrupamento-guias: gatilho do dia 15 (3 lotes do faturamento-worker), seleção de guias e parcelas, PDF, alterações, status com números de prod, diagnóstico, crons e roteamento da notificação, callbacks, retry, rotas e armadilhas
+
 ## Holerite / Experts
 
 - [[fluxo-holerite-email|Fluxo do Holerite por E-mail]] — BPMN do envio de hoje (function → html-to-pdf → Mandrill) x proposta (function → html-to-pdf → email-service/HubSpot), com pré-requisitos e riscos

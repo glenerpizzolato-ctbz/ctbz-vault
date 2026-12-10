@@ -149,4 +149,5 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Liderança
 
+- [[2026-12-10-doc-fluxo-agrupamento-guias|Documentação do fluxo completo do agrupamento de guias]] — 2026QD3, impacto medio
 - [[2026-11-04-vault-conhecimento-time|Base de conhecimento do time no vault, com skills corporativas]] — 2026QD3, impacto medio

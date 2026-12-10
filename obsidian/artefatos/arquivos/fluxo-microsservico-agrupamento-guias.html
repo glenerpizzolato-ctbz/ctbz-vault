@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxo do agrupamento de guias</title>
+<meta name="claude:search" content="Referência técnica do fluxo completo do microsserviço de agrupamento de guias de impostos: quem pede o agrupamento no dia 15, como o grupo e o PDF são gerados, as regras de guias e parcelas, os status, o diagnóstico de aumento de imposto, as crons de notificação por e-mail e WhatsApp e os callbacks. Página de documentação com diagrama de fluxo, calendário das crons e tabelas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: reference doc for engineers who investigate and change the service
+   IDEA a medicine box label: the page cut into flat coloured rectangles, each holding one part of the flow
+   PICTURE the route of a guia from the cron on day 15 to the callback, drawn as a 4-column flow
+   COLOUR white, emerald #00a86b block, pale pink #ffd6e0 block, black; night #04140d
+   TYPE Schibsted Grotesk 800 for titles + Schibsted Grotesk text
+   LAYOUT title and conclusion on a full-width emerald band, flow diagram under it, then sections as bands */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#e9f4ee);--mut:light-dark(#4b5551,#9fb5aa);--em:light-dark(#00a86b,#0f6b48);--emi:light-dark(#fff,#eafff5);--pk:light-dark(#ffd6e0,#3a1d26);--line:light-dark(#d9e2dd,#1f3a2e);--card:light-dark(#f4faf7,#0a2117);--acc:light-dark(#c2185b,#ff8fb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--em);color:var(--emi)}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px}
+p{max-width:72ch;margin:0 0 12px}
+.lead{font-size:18px;max-width:80ch}
+.meta{font-size:14px;opacity:.9}
+.hero a{color:inherit}
+code{font-size:.9em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.hero code{background:rgba(0,0,0,.18);border-color:transparent;color:inherit}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--card);outline:2px solid var(--em)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.figwrap{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.figwrap svg{display:block;width:100%;min-width:880px;height:auto;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;max-width:90ch}
+.pink{background:var(--pk)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 32px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.pink .box{background:var(--bg)}
+ul,ol{padding-left:20px;margin:0 0 12px}
+li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--em);margin-top:6px}
+.bar.err{background:var(--acc)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--em) 18%,transparent)}
+.bad{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.wait{background:var(--pk)}
+.cal{display:grid;grid-template-columns:minmax(150px,230px) repeat(24,minmax(22px,1fr));font-size:13px;min-width:760px}
+.cal div{border-bottom:1px solid var(--line);padding:6px 2px;text-align:center}
+.cal .lab{text-align:left;padding-right:10px}
+.cal .hh{color:var(--mut)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--em)}
+.dot.g{background:var(--acc)}
+.dot.p{background:transparent;border:2px dashed var(--mut)}
+.warn li{margin:8px 0}
+.small{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none;max-width:45%}}
+@media(prefers-reduced-motion:no-preference){.tok{animation:run 9s linear infinite}}
+@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>Agrupamento de guias: do cron do dia 15 ao callback da notificação</h1>
+<p class="lead">No dia 15, às 00:00, o monolito pede um agrupamento por empresa para a competência anterior. O <code>microsservico-agrupamento-guias</code> junta as guias e parcelas elegíveis num único PDF com senha e, dos dias 15 a 19, as crons do Cloud Scheduler notificam por e-mail e WhatsApp quem ficou em <code>SUCESSO_AGRUPAMENTO</code>. Depois do agrupamento, cada mudança de guia ou parcela pode reprocessar o grupo ou travá-lo num status de erro.</p>
+<p class="meta">Retrato do código da <code>master</code> em 10/12/2026 (commit <code>7e5f0089</code>), com os números de prod da competência 10/2026 (grupos criados em 15/11). Os gatilhos foram conferidos no <code>plataforma-faturamento-worker</code> (GitLab), no <code>plataforma-app-config</code> e no Cloud Scheduler de <code>atendimento-canais-prd</code>.</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+<a href="#fluxo">Fluxo</a><a href="#calendario">Calendário</a><a href="#geracao">Geração</a><a href="#selecao">Seleção</a><a href="#efetivacao">Efetivação e PDF</a><a href="#alteracoes">Alterações</a><a href="#status">Status</a><a href="#diagnostico">Diagnóstico</a><a href="#notificacao">Notificação</a><a href="#callbacks">Callbacks</a><a href="#resiliencia">Retry</a><a href="#infra">Infra e rotas</a><a href="#armadilhas">Armadilhas</a>
+</nav>
+
+<section class="band" id="fluxo">
+<div class="wrap">
+<h2>O caminho de uma guia até o cliente</h2>
+<figure style="margin:0">
+<div class="figwrap">
+<svg viewBox="0 0 1200 600" role="img" aria-label="Fluxo: cron do dia 15 aciona o faturamento-worker, que publica no tópico agrupar-guias-empresa; o microsserviço gera o grupo e o PDF no Storage; eventos de guia e parcela atualizam os controles e o status do grupo; o Cloud Scheduler dispara as notificações, que saem pelo email-service e pelo atendimento-zendesk e voltam por callback.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#00a86b"/></marker>
+</defs>
+<g font-family="Schibsted Grotesk,system-ui,sans-serif" font-size="13" fill="currentColor">
+<text x="20" y="20" font-weight="600" opacity=".65">Origem</text>
+<text x="300" y="20" font-weight="600" opacity=".65">Entrada</text>
+<text x="590" y="20" font-weight="600" opacity=".65">microsservico-agrupamento-guias</text>
+<text x="930" y="20" font-weight="600" opacity=".65">Saída</text>
+<rect x="575" y="34" width="300" height="556" rx="12" fill="#00a86b" fill-opacity=".09" stroke="#00a86b" stroke-opacity=".5"/>
+<g stroke="currentColor" stroke-opacity=".55" fill="none">
+<rect x="20" y="40" width="240" height="64" rx="8"/><rect x="20" y="132" width="240" height="78" rx="8"/><rect x="20" y="262" width="240" height="64" rx="8"/><rect x="20" y="372" width="240" height="64" rx="8"/><rect x="20" y="482" width="240" height="64" rx="8"/>
+</g>
+<text x="34" y="66" font-weight="600">Cron do App Engine</text><text x="34" y="86" opacity=".75">dia 15, 00:00 (3 entradas)</text>
+<text x="34" y="156" font-weight="600">plataforma-faturamento-worker</text><text x="34" y="176" opacity=".75">lotes Exp SN, Exp LP e BP LP</text><text x="34" y="196" opacity=".75">1 task por empresa ativa</text>
+<text x="34" y="288" font-weight="600">Sistema de guias</text><text x="34" y="308" opacity=".75">evento a cada mudança</text>
+<text x="34" y="398" font-weight="600">Sistema de parcelamento</text><text x="34" y="418" opacity=".75">evento de parcela</text>
+<text x="34" y="508" font-weight="600">Cloud Scheduler</text><text x="34" y="528" opacity=".75">dias 15 a 19, OIDC</text>
+<g fill="#ffd6e0" stroke="#c2185b" stroke-opacity=".5">
+<rect x="300" y="150" width="240" height="42" rx="21"/><rect x="300" y="273" width="240" height="42" rx="21"/><rect x="300" y="383" width="240" height="42" rx="21"/><rect x="300" y="493" width="240" height="42" rx="21"/>
+</g>
+<g fill="#0b0b0b">
+<text x="420" y="176" text-anchor="middle">agrupar-guias-empresa</text>
+<text x="420" y="299" text-anchor="middle">processar-guia-imposto</text>
+<text x="420" y="409" text-anchor="middle">processar-parcela</text>
+<text x="420" y="519" text-anchor="middle">POST /notificacao/envia-lote</text>
+</g>
+<g stroke="currentColor" stroke-opacity=".55" fill="var(--bg)">
+<rect x="595" y="128" width="260" height="96" rx="8"/><rect x="595" y="258" width="260" height="178" rx="8"/><rect x="595" y="470" width="260" height="96" rx="8"/>
+</g>
+<text x="611" y="152" font-weight="600">Agrupar por empresa</text><text x="611" y="172" opacity=".8">grupo_guia + item_grupo_guia</text><text x="611" y="192" opacity=".8">efetiva status e gera o PDF</text><text x="611" y="212" opacity=".8">retry: agrupar-guias-retry (3x)</text>
+<text x="611" y="282" font-weight="600">Controles</text><text x="611" y="302" opacity=".8">controle_guias / controle_parcelas</text><text x="611" y="322" opacity=".8">upsert com relógio lógico (clock)</text><text x="611" y="350" font-weight="600">Analisa alteração</text><text x="611" y="370" opacity=".8">reprocessa o grupo ou muda</text><text x="611" y="390" opacity=".8">o status para um erro de operação</text><text x="611" y="418" opacity=".8">diagnóstico de aumento (Simples)</text>
+<text x="611" y="494" font-weight="600">Notificar</text><text x="611" y="514" opacity=".8">notifies-email / notifies-wpp</text><text x="611" y="534" opacity=".8">controle_notificacao</text><text x="611" y="554" opacity=".8">roteia Exp SN, Exp LP, BP LP</text>
+<g stroke="currentColor" stroke-opacity=".55" fill="none">
+<rect x="930" y="128" width="250" height="64" rx="8"/><rect x="930" y="440" width="250" height="64" rx="8"/><rect x="930" y="524" width="250" height="64" rx="8"/>
+</g>
+<text x="944" y="154" font-weight="600">Cloud Storage</text><text x="944" y="174" opacity=".75">bucket contabilizei-guias</text>
+<text x="944" y="466" font-weight="600">email-service</text><text x="944" y="486" opacity=".75">file-upload + send-email</text>
+<text x="944" y="550" font-weight="600">atendimento-zendesk</text><text x="944" y="570" opacity=".75">WhatsApp ativo</text>
+<g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+<path d="M140 104V128"/>
+<path d="M260 171H296"/>
+<path d="M540 171H591"/>
+<path d="M260 294H296"/><path d="M540 294H591"/>
+<path d="M260 404H296"/><path d="M540 404H591"/>
+<path d="M260 514H296"/><path d="M540 514H591"/>
+<path d="M855 160H926"/>
+<path d="M855 500H900V472H926"/>
+<path d="M855 530H900V556H926"/>
+</g>
+<g stroke="#00a86b" stroke-width="2" fill="none" marker-end="url(#ar2)">
+<path d="M725 258V228"/>
+<path d="M930 452H840V466" stroke-dasharray="5 4"/>
+</g>
+<text x="733" y="248" fill="#00a86b" font-weight="600">reprocessa</text>
+<text x="864" y="148" opacity=".75">grava PDF</text>
+<text x="868" y="446" fill="#00a86b" font-weight="600" font-size="12">callbacks</text>
+<text x="150" y="122" opacity=".75">HTTP</text>
+<circle r="5" fill="#c2185b" class="tok" style="offset-path:path('M140 104V171H591V176H855V160H926')"/>
+</g>
+</svg>
+</div>
+<figcaption>Três entradas alimentam o serviço: o pedido de agrupamento (uma vez por mês), os eventos de guia e parcela (o tempo todo) e as rotas de lote chamadas pelo Cloud Scheduler. Os callbacks do email-service e do atendimento-zendesk voltam para atualizar o <code>controle_notificacao</code>.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band pink" id="calendario">
+<div class="wrap">
+<h2>O mês gira em torno dos dias 15 a 19</h2>
+<p>Horário de São Paulo. O agrupamento roda só no dia 15; as crons de notificação rodam nos dias 15, 16, 17, 18 e 19, e o reprocessamento de erros, de 16 a 19. Todas as crons de notificação estão <span class="tag ok">ENABLED</span> em prd (conferido em 10/12/2026), inclusive as do BP LP, que já estiveram pausadas.</p>
+<div class="scroll box"><div class="cal" id="cal"></div></div>
+<p class="small" style="margin-top:10px"><span class="dot"></span> notificação &nbsp; <span class="dot g"></span> geração e reprocessamento &nbsp; <span class="dot p"></span> job pausado, sem agenda real (só roda forçado). O WhatsApp sábado ou domingo fica retido até segunda 9h pelo <code>debounceToBusinessHour</code>; por isso a validade do ativo é de 3 dias (4320 min).</p>
+</div>
+</section>
+
+<section class="band" id="geracao">
+<div class="wrap">
+<h2>Quem pede o agrupamento: três lotes do monolito</h2>
+<div class="cols">
+<div>
+<p>O cron do App Engine (<code>plataforma-app-config</code>, <code>prod/cron.yaml</code>) chama três servlets do <code>plataforma-faturamento-worker</code> no dia 15 às 00:00. Cada servlet enfileira uma tarefa paginada sobre as empresas <strong>ativas</strong> do regime, e o processor do lote decide quem entra:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cron (URL)</th><th>Query</th><th>Quem entra</th></tr></thead>
+<tbody>
+<tr><td><code>/fiscal/cron/experts/empacotamento-guia</code></td><td>ativas no Simples</td><td>plano <code>EXPERT_ESSENCIAL</code> ou <code>EXPERT_PRO</code></td></tr>
+<tr><td><code>/fiscal/cron/experts-lp/empacotamento-guia</code></td><td>ativas no Lucro Presumido</td><td>Experts</td></tr>
+<tr><td><code>/fiscal/cron/lucro-presumido-bp/empacotamento-guia</code></td><td>ativas no Lucro Presumido</td><td>todos os não Experts (BP)</td></tr>
+</tbody></table></div>
+<p class="small">Existe a rota <code>busca-empresas-simples-agrupamento-guia-lote</code> (BP no Simples), mas nenhum cron a chama: BP no Simples não tem agrupamento hoje, e prod confirma (nenhum grupo BP + Simples em 10/2026).</p>
+</div>
+<div>
+<p>Para cada empresa, a task <code>POST /rest/worker/agrupamento-guia/envia-empresa-ms-agrupamento-guia/{idEmpresa}</code> publica no tópico <code>agrupar-guias-empresa</code> (projeto <code>contabilizei-impostos</code>):</p>
+<div class="box"><ul>
+<li><code>idEmpresa</code>, <code>cnpj</code>, <code>ano</code>, <code>mes</code> (competência = mês anterior)</li>
+<li><code>responsavel</code> e <code>email</code>: do responsável da empresa</li>
+<li><code>telefone</code>: telefone principal da empresa (COMERCIAL, senão CELULAR, senão o primeiro)</li>
+<li><code>regimeTributario</code> e <code>planoPagamentoEmpresa</code>: definem o público da notificação</li>
+</ul></div>
+<p style="margin-top:12px">A mesma rota com <code>/periodoApuracao/{AAAAMM}</code> reenvia uma empresa manualmente. O serviço também aceita o DTO direto em <code>POST /agrupamento-guias</code>.</p>
+</div>
+</div>
+<h3>O que o serviço faz com o pedido</h3>
+<ol>
+<li><strong>Competência:</strong> só agrupa se <code>ano/mes</code> for a competência atual (mês anterior ao corrente); senão responde "Fora da competência" e não grava nada.</li>
+<li><strong>Grupo já existe</strong> para empresa e competência: se estiver em <code>ERRO_SISTEMA</code>, <code>ERRO_GERACAO_PDF_AGRUPAMENTO</code> ou <code>AGRUPAMENTO_SEM_GUIA</code>, é reprocessado (apaga os itens, volta a <code>PROCESSANDO</code>, refaz itens e PDF). Em qualquer outro status, lança <code>AgrupamentoJaExisteException</code> e o pedido é ignorado.</li>
+<li><strong>Grupo novo:</strong> cria o <code>grupo_guia</code> com <code>contato</code> (jsonb nome/e-mail/telefone), regime e plano; cria um <code>item_grupo_guia</code> por documento elegível; efetiva o status; grava o histórico em <code>historico_processamento_grupo_guia</code>.</li>
+<li><strong>Erro inesperado:</strong> o grupo vai para <code>ERRO_SISTEMA</code> e a mensagem vai para <code>ms-agrupamento-guias.p2p.agrupar-guias-retry</code>, até 3 tentativas.</li>
+</ol>
+</div>
+</section>
+
+<section class="band pink" id="selecao">
+<div class="wrap">
+<h2>O que entra no grupo: guias da competência e parcelas do mês seguinte</h2>
+<div class="cols">
+<div class="box">
+<h3 style="margin-top:0">Guias (<code>controle_guias</code>)</h3>
+<ul>
+<li>Da empresa, na competência do grupo, menos as de INSS 13º.</li>
+<li>Em novembro, entram também as guias de INSS 13º da competência de dezembro (<code>INSS_SIMPLES_13</code>, <code>INSS_PRESUMIDO_13</code>, <code>IRRF_13</code>…).</li>
+<li>Fora: status <code>CANCELADA</code> e impostos fora da lista abaixo.</li>
+<li><strong>ISS</strong> (<code>ISS</code>, <code>ISS_FIXO</code>, <code>RETENCAO_FONTE_ISS</code>, <code>ISSQN</code>): só se vencer no dia 20 ou depois do mês seguinte à competência.</li>
+<li><strong>FGTS</strong> entra a partir da competência 03/2024.</li>
+</ul>
+<p class="small">Impostos agrupáveis (<code>ImpostoPermiteAgrupamento</code>): SIMPLES, INSS e variantes (DES, EMPRESA, PRO_LABORE, SIMPLES, PRESUMIDO, 13º), DARF_INSS, IRRF e variantes, CSRF, PIS, COFINS, IRPJ (16, 32, COMPL), CSLL, DARF_UNIFICADO, FGTS, FGTS_CONSIGNADO e os ISS.</p>
+</div>
+<div class="box">
+<h3 style="margin-top:0">Parcelas (<code>controle_parcelas</code>)</h3>
+<ul>
+<li>Ligadas pela flag <code>agrupamento.parcelas.enabled</code>: <code>true</code> no <code>application.yml</code> desde 12/11/2026 (PRD-167515). O padrão da classe é <code>false</code>.</li>
+<li>Período da parcela = mês seguinte à competência do grupo (o mês do vencimento).</li>
+<li>Fora: <code>CANCELADO</code> e <code>CANCELADO_REGISTRADO</code>.</li>
+<li>Vencimento no dia 20 ou depois daquele mês.</li>
+</ul>
+<p class="small">Prod tem 3.691 itens de parcela em grupos. O total de parcelas não vem no evento: <code>nr_prestacao</code> pode vir como <code>22</code> ou <code>001/060</code>.</p>
+</div>
+</div>
+<h3>Como cada status do documento é lido</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Leitura</th><th>Status de guia</th><th>Status de parcela</th></tr></thead>
+<tbody>
+<tr><td><span class="tag ok">PDF gerado</span></td><td><code>PENDENTE</code>, <code>VENCIDA</code>, <code>VERIFICANDO_PAGAMENTO</code>, <code>REGISTRADO</code>, <code>PAGAMENTO_AGENDADO</code>, <code>PARCELADA</code>, <code>REGISTRADO_PARCELADO</code></td><td><code>PENDENTE</code>, <code>REGISTRADO</code>, <code>VENCIDA</code>, <code>VERIFICANDO_PAGAMENTO</code>, <code>PAGAMENTO_AGENDANDO</code></td></tr>
+<tr><td><span class="tag">Avulsa</span></td><td><code>EMISSAO_PENDENTE</code>, <code>EMISSAO_FUTURA</code>, <code>EMISSAO_FUTURA_GERADA</code> (emissão adiada, ex: guia abaixo de R$ 10; fica fora do PDF)</td><td>nunca</td></tr>
+<tr><td><span class="tag bad">Erro</span></td><td><code>FALHA_UPLOAD</code>, <code>ERRO_PROCESSAR_GUIA</code></td><td><code>ERRO_PROCESSAR_PARCELA</code></td></tr>
+<tr><td><span class="tag ok">Pago pelo cliente</span></td><td><code>REGISTRADO</code>, <code>PAGAMENTO_AGENDADO</code>, <code>PARCELADA</code>, <code>REGISTRADO_PARCELADO</code></td><td><code>REGISTRADO</code>, <code>PAGAMENTO_AGENDANDO</code></td></tr>
+<tr><td><span class="tag wait">Aguardando</span></td><td>qualquer outro (ex: <code>AGUARDANDO_EMISSAO</code>, <code>PROCESSANDO_GUIA</code>, <code>AGUARDANDO_RECALCULO</code>)</td><td><code>AGUARDANDO_EMISSAO</code>, <code>AGUARDANDO_RECALCULO</code></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="efetivacao">
+<div class="wrap">
+<h2>Efetivação: o status do grupo sai da soma dos documentos</h2>
+<div class="cols">
+<div>
+<ol>
+<li>Nenhum documento elegível → <code>AGRUPAMENTO_SEM_GUIA</code>.</li>
+<li>Algum documento em erro → <code>GUIAS_COM_ERRO</code>.</li>
+<li>Todos com PDF gerado ou avulsos:
+<ul><li>todos avulsos → <code>SUCESSO_AGRUPAMENTO_SEM_ARQUIVO_GUIA_AVULSA</code> (sem PDF);</li>
+<li>senão, junta os PDFs dos não avulsos → <code>SUCESSO_AGRUPAMENTO</code> com <code>path</code>, ou <code>ERRO_GERACAO_PDF_AGRUPAMENTO</code> se falhar.</li></ul></li>
+<li>Qualquer outro caso (algum ainda sem PDF) → <code>GUIAS_AGUARDANDO_GERACAO</code>.</li>
+</ol>
+</div>
+<div class="box">
+<h3 style="margin-top:0">O PDF do grupo</h3>
+<ul>
+<li>Lê cada PDF no bucket do documento (<code>bucket-name</code> + <code>idArquivo</code>) e junta com PDFBox.</li>
+<li>Protege com senha de 128 bits, só leitura: a senha são os <strong>5 primeiros dígitos do CNPJ</strong>.</li>
+<li>Grava em <code>contabilizei-guias</code> (projeto <code>contabilizeiapp</code>), no caminho <code>&lt;cnpj&gt;/&lt;ano&gt;/&lt;mes&gt;/IMPOSTO-GUIAS-&lt;AAAAMM&gt;-&lt;timestamp&gt;</code>.</li>
+<li>O e-mail anexa esse arquivo (<code>grupo_guia.path</code>), não os PDFs originais.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band pink" id="alteracoes">
+<div class="wrap">
+<h2>Depois do agrupamento, cada evento de guia ou parcela pode mexer no grupo</h2>
+<div class="cols">
+<div>
+<p><strong>Guia:</strong> o tópico <code>processar-guia-imposto</code> (projeto <code>fintech-228118</code>) chega com os atributos <code>sistema-origem</code>, <code>bucket-name</code>, <code>cnpj</code>, <code>clock</code> e <code>deleted</code>. O controle é um upsert por <code>idGuia</code>, e a atualização só vale se o <code>clock</code> for mais novo que o gravado. <code>deleted=true</code> marca a guia como <code>CANCELADA</code>, analisa e apaga o controle.</p>
+<p><strong>Parcela:</strong> o tópico <code>processar-parcela</code> (projeto <code>contabilizei-impostos</code>) exige <code>tipo-guia=PARCELA</code> e segue a mesma lógica por <code>idParcela</code>. Com a flag desligada, a parcela é gravada, mas não mexe em grupo.</p>
+<p><strong>Só há impacto</strong> quando o documento é da competência atual (INSS 13º: dezembro, e só em dezembro), ainda não venceu e é agrupável (parcela: período do mês corrente, vencimento a partir do dia 20). O grupo afetado é o da empresa na competência (INSS 13º vai no de novembro, parcela no do mês anterior).</p>
+</div>
+<div class="box">
+<h3 style="margin-top:0">O que acontece com o grupo</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Situação</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>Grupo em <code>AGRUPAMENTO_SEM_GUIA</code></td><td>nada (só um novo pedido de agrupamento o reprocessa)</td></tr>
+<tr><td>Grupo em <code>GUIAS_COM_ERRO</code>, <code>GUIAS_AGUARDANDO_GERACAO</code>, <code>ERRO_GERACAO_PDF_AGRUPAMENTO</code> ou <code>ERRO_SISTEMA</code></td><td>reprocessa: refaz itens, status e PDF</td></tr>
+<tr><td>Grupo já num erro de operação</td><td><code>ERRO_GUIA_ALTERADA_RECORRENTE</code> / <code>ERRO_PARCELA_ALTERADA_RECORRENTE</code></td></tr>
+<tr><td>Documento sem PDF passou a ter PDF</td><td><code>ERRO_NOVA_GUIA</code> / <code>ERRO_NOVA_PARCELA</code></td></tr>
+<tr><td>Documento com PDF mudou de status (fora pagamento)</td><td><code>ERRO_GUIA_ALTERADA</code> / <code>ERRO_PARCELA_ALTERADA</code></td></tr>
+<tr><td>Pago, ou agendado que voltou a <code>PENDENTE</code></td><td>nada (só grava o histórico)</td></tr>
+<tr><td>Mesmo status, outro arquivo (<code>idArquivo</code>)</td><td><code>ERRO_GUIA_ARQUIVO_ALTERADO</code> / <code>ERRO_PARCELA_ARQUIVO_ALTERADO</code></td></tr>
+</tbody></table></div>
+</div>
+</div>
+<p>Os erros de operação são finais: nenhuma cron os reprocessa e o grupo sai da notificação, que só olha <code>SUCESSO_AGRUPAMENTO</code>. A mesma mensagem de guia também pode gerar um diagnóstico de aumento de imposto (ver abaixo).</p>
+</div>
+</section>
+
+<section class="band" id="status">
+<div class="wrap">
+<h2>Status do grupo em prod: 72% chegaram a <code>SUCESSO_AGRUPAMENTO</code> em 10/2026</h2>
+<p>31.493 grupos na competência 10/2026: 27.428 de Experts (23.239 no Simples e 4.189 no LP) e 4.065 do BP LP. Contagem lida em 10/12/2026 em <code>prd_atendimento_canais_ms_agrupamento_guias</code> (o status reflete o fim do mês, depois das alterações).</p>
+<div class="scroll"><table class="stack" id="st">
+<thead><tr><th>Status</th><th>Quando</th><th>Depois</th><th class="n">Grupos 10/2026</th></tr></thead>
+<tbody></tbody></table></div>
+</div>
+</section>
+
+<section class="band pink" id="diagnostico">
+<div class="wrap">
+<h2>Diagnóstico de aumento de imposto: nasce na guia do Simples, troca o template</h2>
+<div class="cols">
+<div>
+<p>Ao processar uma guia <code>SIMPLES</code> <code>PENDENTE</code> da competência atual, o serviço compara com a última guia SIMPLES não cancelada da competência anterior. Se o valor subiu entre <strong>10% e 200%</strong>, consulta a empresa no back-worker e só segue se ela está <code>ATIVO</code>, no Simples, sem folha (<code>FOLHA</code> ou <code>FOLHA_PROLABORE</code>) e sem sócio com duplo vínculo.</p>
+<p>Roda os diagnósticos nesta ordem, com a memória de cálculo do impostos-worker, e grava o primeiro positivo em <code>diagnostico_aumento_imposto</code>: desenquadramento do fator R, mudança de faixa do Simples, proporção de faturamento interno/externo, proporção de anexos e aumento de faturamento.</p>
+</div>
+<div class="box">
+<h3 style="margin-top:0">Só um motivo notifica</h3>
+<p><code>MotivosDiagnosticoNotificacao</code> habilita apenas <code>AUMENTO_FATURAMENTO</code>, para Experts e BP. Os outros seis motivos são gravados, mas Experts recebe o template padrão e o BP não recebe nada.</p>
+<ul>
+<li><strong>Experts:</strong> o diagnóstico da competência (por CNPJ e guia) troca o template do e-mail (<code>diag-fatur-v2</code>) e do WhatsApp (<code>exp_guias_diag_fatur_01</code>).</li>
+<li><strong>BP:</strong> fluxo separado. <code>POST /notificacao/diagnostico/envia-lote/bp</code> pega diagnósticos de planos não Experts com guia da competência e CNPJ sem notificação no mês (um por CNPJ, até 500) e manda o WhatsApp <code>bp_diag_fatur_02</code>. O job do Scheduler fica pausado e só roda forçado.</li>
+<li>O bot do WhatsApp consulta <code>GET /notificacao/diagnostico?cnpj=…</code> para responder ao retorno do ativo.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="notificacao">
+<div class="wrap">
+<h2>Notificação: cron por público, tópico único por canal</h2>
+<div class="cols">
+<div>
+<ol>
+<li>A cron chama <code>POST /notificacao/envia-lote/grupo-guia/{exp-sn|exp-lp|bp-lp}/{EMAIL|WHATSAPP}</code> com o ID token OIDC de <code>sa-atendimento-canais-prd</code>.</li>
+<li>A rota busca os grupos da competência atual em <code>SUCESSO_AGRUPAMENTO</code> <strong>sem nenhum</strong> <code>controle_notificacao</code> do canal (em qualquer status) e publica <code>{id, tipo}</code> em <code>ms-agrupamento-guias.p2p.notifies-email</code> ou <code>notifies-wpp</code>.</li>
+<li>O consumer confere de novo competência, status, se tem item e se não há SUCESSO do canal; valida o contato (falta de dado vira <code>DADOS_INCOMPLETO</code> e o grupo sai das próximas buscas); cria o controle <code>AGUARDANDO_NOTIFICACAO</code>.</li>
+<li>Roteia pelo grupo: <code>pertenceBpLp()</code> (LP + plano BP) → BP LP; <code>pertenceExpLp()</code> (LP + fora do BP) → Experts LP; senão Experts SN.</li>
+</ol>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Rota</th><th>Regime</th><th>Plano</th></tr></thead>
+<tbody>
+<tr><td><code>exp-sn</code></td><td>nulo ou diferente de LP</td><td><code>EXPERT_ESSENCIAL</code>, <code>EXPERT_PRO</code></td></tr>
+<tr><td><code>exp-lp</code></td><td><code>LUCRO_PRESUMIDO</code></td><td><code>EXPERT_ESSENCIAL</code>, <code>EXPERT_PRO</code></td></tr>
+<tr><td><code>bp-lp/EMAIL</code></td><td><code>LUCRO_PRESUMIDO</code></td><td><code>BASICO</code>, <code>AVANCADO</code>, <code>PREMIUM</code>, <code>MULTIBENEFICIOS</code></td></tr>
+<tr><td><code>bp-lp/WHATSAPP</code></td><td><code>LUCRO_PRESUMIDO</code></td><td>sem <code>BASICO</code></td></tr>
+</tbody></table>
+<p class="small" style="margin-top:8px">Plano nulo (legado) e <code>SUCESSO_AGRUPAMENTO_SEM_ARQUIVO_GUIA_AVULSA</code> não entram em nenhuma busca.</p></div>
+</div>
+<h3>O que sai por canal</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Público</th><th>E-mail (template prd)</th><th>WhatsApp</th></tr></thead>
+<tbody>
+<tr><td>Experts SN</td><td><code>exp-email-agrupamento-guias-default-v5</code>; com diagnóstico, <code>diag-fatur-v2</code> (sem lista de guias)</td><td><code>experts_empacotamento_guias_impostosb</code> ou <code>exp_guias_diag_fatur_01</code>; fila <code>Assessores/Hubs [WHATSAPP]</code></td></tr>
+<tr><td>Experts LP</td><td><code>exp-empacotamento-lp2</code>, sem diagnóstico</td><td>o mesmo service de Experts</td></tr>
+<tr><td>BP LP</td><td><code>bpm-empacotamento-lp3</code>, remetente <code>atendimento@</code></td><td><code>bpm_empacotamento_guias_impostos</code>; fila <code>AIDA Geral [WhatsApp] [BP]</code></td></tr>
+</tbody></table></div>
+<div class="cols" style="margin-top:16px">
+<div class="box"><h3 style="margin-top:0">E-mail</h3><p>Publica o PDF do grupo em <code>email-service.p2p.file-upload</code> e o envio em <code>email-service.p2p.send-email</code>, com <code>optoutPurpose=TAX</code> e o CNPJ. A variável <code>nomeGuia</code> lista todas as guias e parcelas do PDF, uma por linha com <code>&lt;br&gt;</code> (ex: <code>DAS SIMPLES</code>, <code>Parcelamento PGFN DAS - parcela 22</code>). Grupo só com avulsas falha com "Campo nomeGuia obrigatorio". Remetente de Experts: <code>atendimento.experts@</code>.</p></div>
+<div class="box"><h3 style="margin-top:0">WhatsApp</h3><p>Publica no <code>atendimento-zendesk.envio-whatsapp-ativo</code> (projeto <code>contabilizei-crm</code>) com destino <code>+55</code> + telefone do grupo, opt-out <code>TAX</code>, <code>debounceToBusinessHour</code>, validade de 4320 min, squad <code>squad-engenharia-canais</code> e os metadados das guias para o HubSpot (as parcelas ficam fora dos metadados). O contato precisa ter e-mail também.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band pink" id="callbacks">
+<div class="wrap">
+<h2>Callbacks fecham o controle; e-mail chega a 99,9% de sucesso, WhatsApp a 83%</h2>
+<div class="cols">
+<div class="scroll"><table class="stack">
+<thead><tr><th>Canal</th><th>Callback</th><th>Controle</th></tr></thead>
+<tbody>
+<tr><td>E-mail</td><td><code>SENT</code></td><td><span class="tag ok">SUCESSO</span></td></tr>
+<tr><td>E-mail</td><td><code>FAILED</code> (ou status desconhecido)</td><td><span class="tag bad">FALHA</span> <code>ERRO_CALLBACK_ENVIO_EMAIL</code></td></tr>
+<tr><td>E-mail</td><td><code>BLOCKED_OPTOUT</code></td><td><span class="tag">BLOQUEADA_OPTOUT</span></td></tr>
+<tr><td>WhatsApp</td><td><code>ENVIADA</code>, <code>ENTREGUE</code>, <code>RESPONDIDA</code></td><td><span class="tag ok">SUCESSO</span></td></tr>
+<tr><td>WhatsApp</td><td><code>ERRO</code></td><td><span class="tag bad">FALHA</span> <code>ERRO_CALLBACK_ENVIO_WHATSAPP</code></td></tr>
+<tr><td>WhatsApp</td><td><code>BLOQUEADA_OPTOUT</code></td><td><span class="tag">BLOQUEADA_OPTOUT</span></td></tr>
+</tbody></table>
+<p class="small" style="margin-top:8px">Subscriptions: <code>ms-agrupamento-guias.sub.send-email-callback</code> (tópico <code>email-service.p2p.send-email-callback</code>) e <code>ms-agrupamento-guias.sub.send-wpp-callback</code> (tópico <code>atendimento-zendesk.whatsapp-ativo-status</code>, projeto <code>contabilizei-crm</code>). O vínculo é o <code>external_id</code> do controle.</p></div>
+<div class="box">
+<h3 style="margin-top:0">Controles da competência 10/2026</h3>
+<div id="cn"></div>
+<p class="small">Nenhuma falha é reenviada: qualquer controle do canal tira o grupo das buscas, inclusive <code>FALHA</code> e <code>BLOQUEADA_OPTOUT</code>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="resiliencia">
+<div class="wrap">
+<h2>Retry e idempotência: toda mensagem leva ack, falhou está perdida</h2>
+<div class="cols">
+<ul>
+<li><strong>Deduplicação:</strong> todo consumer grava o <code>messageId</code> do Pub/Sub no Redis (<code>fastPutIfAbsent</code>); repetida é ignorada com warning.</li>
+<li><strong>Ack sempre:</strong> o <code>finally</code> dá ack mesmo com erro (e tira o <code>messageId</code> do Redis). O Pub/Sub nunca reentrega; o retry é só o que o código faz.</li>
+<li><strong>Agrupamento:</strong> erro publica no tópico de retry, até 3 tentativas; o grupo fica em <code>ERRO_SISTEMA</code>.</li>
+</ul>
+<ul>
+<li><strong>Cron de reprocessamento</strong> (dias 16 a 19, 02:30): reagrupa os grupos da competência em <code>ERRO_SISTEMA</code> e <code>ERRO_GERACAO_PDF_AGRUPAMENTO</code>, montando o pedido com o contato gravado.</li>
+<li><strong><code>GUIAS_AGUARDANDO_GERACAO</code> e <code>GUIAS_COM_ERRO</code></strong> não entram na cron: só saem quando chega um evento de guia ou parcela daquele grupo.</li>
+<li><strong>Notificação:</strong> as crons rodam 2 vezes por dia por 5 dias, mas só alcançam grupos ainda sem controle do canal.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band pink" id="infra">
+<div class="wrap">
+<h2>Onde cada peça roda e quem pode chamar</h2>
+<div class="cols">
+<div class="box">
+<h3 style="margin-top:0">Execução e dados</h3>
+<ul>
+<li>Kotlin 1.6 + Spring Boot 2.7, GKE <code>contabilizei-prod-01</code>, namespace <code>atendimento-canais-prd</code> (dev: <code>atendimento-canais-dev</code>).</li>
+<li>Postgres do atendimento: <code>prd_atendimento_canais_ms_agrupamento_guias</code> (só leitura). Tabelas: <code>grupo_guia</code>, <code>item_grupo_guia</code>, <code>controle_guias</code>, <code>controle_parcelas</code>, <code>controle_notificacao</code>, <code>historico_processamento_grupo_guia</code>, <code>diagnostico_aumento_imposto</code>.</li>
+<li>Redis (Redisson) para a deduplicação; tópicos e crons em <code>atendimento-canais-prd</code>, Terraform em <code>terraform/{dev,prd}</code>.</li>
+<li>BigQuery: CDC em <code>contabilizei-data…ms_agrupamento_guias_{raw,trusted}</code>.</li>
+</ul>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Rota</th><th>Proteção</th><th>Quem chama</th></tr></thead>
+<tbody>
+<tr><td><code>POST /notificacao/envia-lote/grupo-guia/…</code></td><td>Kong + OIDC do agendador</td><td>Cloud Scheduler</td></tr>
+<tr><td><code>POST /agrupamento-guias/reprocessa-erros</code></td><td>Kong + OIDC do agendador</td><td>Cloud Scheduler</td></tr>
+<tr><td><code>POST /notificacao/diagnostico/envia-lote/bp</code></td><td>Kong + OIDC do agendador</td><td>job pausado</td></tr>
+<tr><td><code>GET /agrupamento-guias/enviou-notificacao-agrupamento/{tipo}/idEmpresa/{id}</code></td><td>Kong</td><td>experts-service (decide a notificação avulsa)</td></tr>
+<tr><td><code>GET /notificacao/diagnostico</code></td><td>Kong</td><td>bot do WhatsApp</td></tr>
+<tr><td><code>POST /agrupamento-guias</code>, <code>POST /guia</code>, <code>POST /notificacao</code></td><td>Kong</td><td>manual</td></tr>
+</tbody></table>
+<p class="small" style="margin-top:8px">Rota sem <code>@SomenteAgendador</code> ou <code>@AcessoViaGateway</code> é negada com 403 (desde o !106, PRD-182020). Sem token do agendador: 401; outra conta: 403.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="armadilhas">
+<div class="wrap">
+<h2>Armadilhas que já custaram investigação</h2>
+<div class="cols warn">
+<ul>
+<li><strong>Contato congelado:</strong> nome, e-mail e telefone ficam no <code>grupo_guia.contato</code> na criação. Reprocessar não atualiza; trocar o telefone da empresa depois do dia 15 não muda o destino da competência.</li>
+<li><strong>Telefone fixo:</strong> se a empresa tem um <code>COMERCIAL</code> fixo, ele ganha do celular e o WhatsApp vai para o fixo.</li>
+<li><strong>Sem guia não volta sozinho:</strong> grupo em <code>AGRUPAMENTO_SEM_GUIA</code> ignora eventos de guia; só um novo pedido de agrupamento (rota do faturamento-worker com período) o refaz.</li>
+<li><strong>Guia nova depois do PDF</strong> trava o grupo em <code>ERRO_NOVA_GUIA</code>; se o cliente ainda não foi notificado, não será. A notificação avulsa do experts-service cobre parte disso.</li>
+</ul>
+<ul>
+<li><strong>Só avulsas:</strong> o grupo com só guia avulsa em <code>SUCESSO_AGRUPAMENTO</code> passa na elegibilidade, mas o e-mail falha por <code>nomeGuia</code>; o WhatsApp sai.</li>
+<li><strong>Qualquer controle tira da fila:</strong> para reenviar (ou repetir um teste), apague o <code>controle_notificacao</code> do canal.</li>
+<li><strong>E-mail em dev nunca chega</strong> (SMTP recusa o domínio); valide pelo log do <code>sendEmailDTO</code> e pelo <code>email_replications</code>.</li>
+<li><strong>Migração em curso:</strong> a notificação foi portada para o <code>agrupamento-guias-service</code> (Node), que ainda coexiste; feature nova aqui vira work-item lá.</li>
+</ul>
+</div>
+<p class="small">Investigação por cliente: skill <code>analyze-company-tax-notifications</code>. Testes de regressão em dev: skill <code>test-grouping-notifications</code>. Relatório do dia 15: skill <code>report-grouping-notifications</code>.</p>
+</div>
+</section>
+
+<footer class="band small">
+<div class="wrap">
+<p>Fontes: <code>microsservico-agrupamento-guias</code> (master <code>7e5f0089</code>, 10/12/2026), <code>plataforma-faturamento-worker</code> (GitLab, master), <code>plataforma-app-config</code> (<code>prod/cron.yaml</code>), Cloud Scheduler de <code>atendimento-canais-prd</code> e consultas só leitura no banco de prod. O <code>docs/architecture.drawio</code> do repositório está desatualizado em partes (crons do <code>impostos-scheduler</code>, Mandrill e Twilio, rotas antigas).</p>
+</div>
+</footer>
+
+<script>
+{
+const hrs=[...Array(24).keys()];
+const jobs=[
+{l:'Agrupamento (App Engine)',d:'dia 15',h:[0],c:'g'},
+{l:'Reprocessa erros',d:'16 a 19',h:[2.5],c:'g'},
+{l:'E-mail Exp SN',d:'15 a 19',h:[3,12]},
+{l:'E-mail BP LP',d:'15 a 19',h:[4,13]},
+{l:'E-mail Exp LP',d:'15 a 19',h:[5,14]},
+{l:'WhatsApp Exp SN e Exp LP',d:'15 a 19',h:[9,15]},
+{l:'WhatsApp BP LP',d:'15 a 19',h:[10]},
+{l:'Diagnóstico BP (pausado)',d:'manual',h:[],c:'p'}
+];
+const cal=document.getElementById('cal');
+let html='<div class="lab hh">Job</div>'+hrs.map(h=>'<div class="hh">'+h+'h</div>').join('');
+for(const j of jobs){
+html+='<div class="lab"><strong>'+j.l+'</strong><br><span class="small">'+j.d+(j.h.length?' · '+j.h.map(x=>Number.isInteger(x)?String(x).padStart(2,'0')+':00':'02:30').join(', '):'')+'</span></div>';
+html+=hrs.map(h=>'<div>'+(j.h.some(x=>Math.floor(x)===h)?'<span class="dot '+(j.c||'')+'"></span>':(j.c==='p'&&h===0?'<span class="dot p"></span>':''))+'</div>').join('');
+}
+cal.innerHTML=html;
+
+const st=[
+['SUCESSO_AGRUPAMENTO','PDF gerado com todos os documentos não avulsos','único status notificado',22591,0],
+['AGRUPAMENTO_SEM_GUIA','nenhum documento elegível','reprocessa só com novo pedido de agrupamento',5559,2],
+['ERRO_GUIA_ALTERADA_RECORRENTE','guia mudou de novo com o grupo já em erro de operação','final',2090,1],
+['ERRO_NOVA_GUIA','guia sem PDF passou a ter PDF depois do agrupamento','final',419,1],
+['GUIAS_COM_ERRO','algum documento em FALHA_UPLOAD ou ERRO_PROCESSAR_*','reprocessa no próximo evento do grupo',268,1],
+['ERRO_PARCELA_ALTERADA_RECORRENTE','parcela mudou com o grupo já em erro de operação','final',243,1],
+['ERRO_GERACAO_PDF_AGRUPAMENTO','falha ao juntar, proteger ou gravar o PDF','cron de reprocessamento (16 a 19)',165,1],
+['GUIAS_AGUARDANDO_GERACAO','algum documento ainda sem PDF','reprocessa no próximo evento do grupo',78,2],
+['ERRO_GUIA_ALTERADA','guia com PDF mudou de status (não pagamento)','final',38,1],
+['SUCESSO_AGRUPAMENTO_SEM_ARQUIVO_GUIA_AVULSA','todos os documentos são avulsos','sem PDF e sem notificação',21,2],
+['ERRO_NOVA_PARCELA','parcela sem PDF passou a ter PDF','final',18,1],
+['ERRO_PARCELA_ALTERADA','parcela com PDF mudou de status','final',3,1],
+['ERRO_GUIA_ARQUIVO_ALTERADO / ERRO_PARCELA_ARQUIVO_ALTERADO','mesmo status, outro arquivo','final',0,1],
+['ERRO_SISTEMA','exceção ao agrupar','retry (3x) e cron de reprocessamento',0,1],
+['PROCESSANDO','durante o reprocessamento','transitório',0,2]
+];
+const mx=Math.max(...st.map(s=>s[3]));
+const fmt=n=>n.toLocaleString('pt-BR');
+document.querySelector('#st tbody').innerHTML=st.map(s=>'<tr><td><code>'+s[0]+'</code></td><td>'+s[1]+'</td><td>'+s[2]+'</td><td class="n">'+fmt(s[3])+'<div class="bar'+(s[4]===1?' err':'')+'" style="width:'+Math.max(s[3]/mx*100,s[3]?1.5:0)+'%;margin-left:auto"></div></td></tr>').join('');
+
+const cn=[['E-mail',[['SUCESSO',25024,0],['DADOS_INCOMPLETO',11,1],['FALHA (ERRO_ENVIO_EMAIL)',1,1]]],['WhatsApp',[['SUCESSO',20528,0],['FALHA (ERRO_CALLBACK_ENVIO_WHATSAPP)',4142,1],['DADOS_INCOMPLETO',29,1],['AGUARDANDO_NOTIFICACAO',7,2]]]];
+document.getElementById('cn').innerHTML=cn.map(([c,rows])=>{const t=rows.reduce((a,r)=>a+r[1],0);return '<p style="margin:10px 0 4px"><strong>'+c+'</strong> <span class="small">'+fmt(t)+' controles</span></p>'+rows.map(r=>'<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:14px;margin:4px 0"><span>'+r[0]+'</span><span class="n" style="font-variant-numeric:tabular-nums">'+fmt(r[1])+' ('+(r[1]/t*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%)</span><div class="bar'+(r[2]===1?' err':'')+'" style="grid-column:1/-1;margin:0;width:'+Math.max(r[1]/t*100,.8)+'%"></div></div>').join('')}).join('');
+}
+</script>
+</body>
+</html>

@@ -14,6 +14,9 @@ caminho: ~/repositories/microsservico-agrupamento-guias
 
 Repositório em `~/repositories/microsservico-agrupamento-guias`. Notas sobre ele (como rodar localmente, como testar, como funciona cada fluxo, particularidades), uma linha por nota.
 
+- **Visão geral**: artefato [[fluxo-microsservico-agrupamento-guias|Fluxo do agrupamento de guias]] (https://claude.ai/artifact/6TkJ23hHb6AfkvDTbyPPHL) — o fluxo inteiro numa página, do cron do dia 15 ao callback; o `docs/architecture.drawio` do repo está desatualizado em partes
+- [[gatilho-agrupamento-e-sem-guia|Gatilho do agrupamento e grupos sem guia]] — 3 crons do App Engine no dia 15 00:00 (sem BP Simples) e por que `AGRUPAMENTO_SEM_GUIA` não volta com evento de guia
+
 - [[notificacao-agrupamento-experts-bp-lp|Notificação do agrupamento: Experts x BP LP]] — crons, tópicos compartilhados, roteamento por `pertenceBpLp()` e services comuns/específicos de e-mail e WhatsApp
 - [[PRD-174011 - Cliente não recebe notificação do agrupamento de guias|PRC: cliente não recebe notificação do agrupamento]] — como investigar por competência (grupo_guia, controle_notificacao, controle_guias) e por que `GUIAS_AGUARDANDO_GERACAO` nunca é retentado
 - [[notificacao-individual-guias-x-agrupamento|Convivência com a notificação individual do experts-service]] — `ERRO_NOVA_GUIA` sem renotificar, listas de impostos divergentes e dependência da rota `enviou-notificacao-agrupamento`
