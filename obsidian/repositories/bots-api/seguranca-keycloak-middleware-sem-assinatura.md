@@ -40,3 +40,9 @@ Achado do Farol `fd:092849ccdbd7…` (P2, score 2.8, severidade **crítica**, A0
 - `kc`, `entrar`, `kc-dev` e `entrar-dev` publicam **a mesma chave de assinatura** (kid `ah2CWxkJ…`): só o issuer separa token de dev de token de prd. Qualquer validação de JWT do realm `ctbz` precisa checar `iss` por ambiente.
 - Como subir um MR do bots-api em dev: na pipeline do MR, `service-account-dev` e depois `helm-deploy-gke-dev` (manuais). O rollout leva ~1–2 min depois do job.
 - Evidências: `~/.local/share/bahcode/features/f1796840479512.doc/evidencias-dev-2026-12-09/`.
+
+## Rodada 2 de testes (2026-12-10, `a3efdc8`)
+
+- Dev: forjados (`alg: none`, HS256, RS256 com `kid` real, inventado e sem `kid`) → 401; telas do admin → 200; logs em `WARNING` só com `code`/mensagem/stack, sem claims. Documentado na sub-task PRD-182137.
+- **Como testar o que não dá para provocar em dev** (Keycloak fora do ar, JWKS com duas chaves, token expirado com assinatura válida): harness local com o `KeycloakMiddleware` real + JWKS falso em `127.0.0.1` (`~/.local/share/bahcode/features/f1796840479512.doc/evidencias-dev-2026-12-10/harness-local.mts`). Rodar da raiz da worktree com `MODE=ok|two|500|hang npx tsx <arquivo>.mts <saida-tokens.json>`: o arquivo precisa ser `.mts` (o projeto é CJS e o `tsx` recusa top-level await em `.ts`) e ficar dentro do repo para o alias `src/*` resolver.
+- Armadilhas: o `jose` só busca o JWKS de novo com `kid` desconhecido (cooldown 30 s) ou a cada 10 min, então trocar o modo do JWKS falso no meio não muda nada sem reiniciar; JWKS travado deixa cada request esperando 5 s (timeout padrão) antes do 503. Não usar `pkill -f <arquivo>` no mesmo comando que cita o arquivo (mata o próprio shell): matar pelo PID da porta (`ss -ltnp`).
