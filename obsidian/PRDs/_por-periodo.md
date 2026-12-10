@@ -11,9 +11,12 @@ tags:
 
 Períodos em quadrimestres: QD1 = jan–abr, QD2 = mai–ago, QD3 = set–dez. A data de referência é a data de pronto (ou fim, início, teste; sem nenhuma, a criação do card no Jira). O mês (`AAAAMM`) fica na propriedade `mes` de cada nota.
 
-## 2026QD3 (91)
+## 2026QD3 (94)
 
+- [[PRD-182055]] — [Segurança P3][microsservico-agrupamento-guias] POST /notificacao recebe a entidade ControleNotificacao direto (mass assignment) · backlog · 2026QD3
+- [[PRD-182054]] — [Segurança P2][microsservico-agrupamento-guias] Consultas de diagnóstico, agrupamento e guias sem verificar o dono do recurso (BOLA) · backlog · 2026QD3
 - [[PRD-182047]] — Opt-out SURVEY dos CNPJs da antiga blocklist do CSAT · pronto · 2026QD3
+- [[PRD-182020]] — [Segurança P2][microsservico-agrupamento-guias] Jobs, envios em lote e exclusão de guias sem autorização de função (BFLA) · backlog · 2026QD3
 - [[PRD-181978]] — [Ultimate] Id Empresa Auth: Básico com ramo COMERCIO não passa pela validação do Jira de abertura (recebia "número não cadastrado") · pronto · 2026QD3
 - [[PRD-181977]] — Cliente Básico ativo sem Jira de abertura recebe "número não cadastrado" no WhatsApp (regra nova no Id Empresa Auth do bot main) · pronto · 2026QD3
 - [[PRD-181635]] — Monitoramento do atendimento-canais-admin de prd no Uptime Kuma via Kong · pronto · 2026QD3
