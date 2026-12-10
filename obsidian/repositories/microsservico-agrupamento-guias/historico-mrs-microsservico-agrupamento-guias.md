@@ -17,4 +17,4 @@ tags:
 - 2026-11-12: MR !103 `feat/troca-templates-email-agrupamento` — Draft: Troca templates de e-mail do agrupamento pelas versões novas
 - 2026-11-27: MR !105 `feat/PRD-179714` — Draft: PRD-179714 Remove rotas /pubsub sem autenticação
 - 2026-12-09: MR !106 `fix/bfla-rotas-jobs-lote` — Draft: fix(security): autorização do agendador nas rotas de job e lote e remoção das rotas legadas (BFLA)
-- 2026-12-09: MR !107 `fix/bola-consultas-diagnostico-guia` — Draft: fix(security): verificar o chamador nas consultas de diagnóstico e guias (BOLA) (aberto)
+- 2026-12-09: MR !107 `fix/bola-consultas-diagnostico-guia` — Draft: fix(security): verificar o chamador nas consultas de diagnóstico e guias (BOLA)

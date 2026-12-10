@@ -18,6 +18,7 @@ O que o `bots-api` consome e quem o consome (padrão em [[dependencias-entre-rep
 ### Repositórios internos
 
 - `contato-service`: `GET /api/v1/bsp-contacts` (resolver o contato pelo telefone) — por `src/clients/contato-service/contato-service.ts`
+- [[_microsservico-agrupamento-guias-indice|microsservico-agrupamento-guias]], via Kong (`AGRUPAMENTO_GUIAS_BASE_URL`, header `x-ctbz-api-gateway-token` com `DECK_BOTS_API_TO_MICROSSERVICO_AGRUPAMENTO_GUIAS`, consumer `bots-api-to-microsservico-agrupamento-guias`): `GET /notificacao/diagnostico?externalId|cnpj` — por `src/clients/ms-agrupamento-guias/ms-agrupamento-guias.ts`, atrás de `GET /ultimate-ai/v1/guias-impostos/diagnostico/text` (Ultimate). O serviço só aceita esse consumer na rota (allowlist, 403 para os demais) e ignora as flags de blackout/competência desde o MR !107.
 
 ### Libs internas
 
