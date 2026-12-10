@@ -17,3 +17,4 @@ Repositório em `~/repositories/webhook-gitlab`. Notas sobre ele (como rodar loc
 - [[historico-mrs-webhook-gitlab|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
 - [[dependencias-webhook-gitlab|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[seguranca-token-webhook|Token do webhook]] — validação do X-Gitlab-Token no /webhook e /reminder, secret em dev/prd e o achado fail-open do Farol (PRD-181366)
+- [[alerta-mr-autor-gitlab-duo|Alerta de MR com Autor: GitLab Duo]] — o GitLab reenvia o evento de ready em nome do Duo (desde 2026-12-04); causa, evidências e correção
