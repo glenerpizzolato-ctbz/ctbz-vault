@@ -1,6 +1,6 @@
 ---
 name: seguranca-indice
-description: "Índice de notas de segurança: CVEs reportadas pelo Wiz, como mapear o serviço afetado para o repositório e o padrão de correção"
+description: "Índice de notas de segurança: pentest, CVEs reportadas pelo Wiz, como mapear o serviço afetado para o repositório e o padrão de correção"
 metadata:
   type: reference
 tags:
@@ -13,3 +13,7 @@ tags:
 - [[zendesk-apps-segredo-jwt|Segredo do JWT dos apps Zendesk]] — como o segredo chega na instalação (variável do GitLab -> zcli apps:update) e no Kong (Secret Manager); riscos: igual em dev e prd, impresso no log do deploy, variáveis sem mask
 - [[vault-roleset-binding-por-recurso|Binding por recurso no vault-roleset]] — restringir a SA de runtime a tópicos/subscriptions do Pub/Sub é possível, mas exige ação manual do DevOps na SA do Vault a cada mudança
 - [[keycloak-validar-jwt-realm-ctbz|Validar JWT do Keycloak (realm ctbz)]] — JWKS + RS256 + aud + iss; o `iss` muda com o host do login (kc x entrar) e dev e prd assinam com a mesma chave
+
+## Pentest
+
+- [[_pentest-indice|Pentest]] — ferramentas de pentest e revisão de segurança (Strix, skill security-audit): instalação, uso com o Claude e cuidados de escopo
