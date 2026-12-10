@@ -18,8 +18,9 @@ sistemas:
 acr: "[[PRD-181977]]"
 ocorrencias:
   - PRC-156728
-qtd_ocorrencias: 1
-ultima_ocorrencia: 2026-12-03
+  - PRC-157262
+qtd_ocorrencias: 2
+ultima_ocorrencia: 2026-12-08
 conferido_em: 2026-12-09
 ---
 
@@ -59,6 +60,8 @@ Artefato com o BPMN: [[prc-156728-basico-sem-jira-abertura]].
 - Defeito [[PRD-181978]] concluído em 2026-12-09: reply `Id Empresa Auth v03` (`6b19ac5cb18424847d126fd7`) faz Básico com `ramosAtividade` contendo `COMERCIO` pular a validação do Jira de abertura e ir para o Journey router. **Básico só de serviço e sem Jira continua indo para Id Ativacao → OTP → "número não cadastrado"** (a regra de abertura em andamento não foi aplicada): se aparecer PRC assim, é o caso remanescente.
 - PRC-156728 fechado (`Solved`, devido, bug, Atendimento - WhatsApp) em 2026-12-09.
 - Para outros PRCs do mesmo problema: vincular à ACR PRD-181977 e responder depois do fix.
+- PRC-157262 (Básico serviço + comércio, aberto em 09/12 à noite): tentativas no bot em 08/12 16:23–16:27 BRT, antes do fix; a cliente tem `COMERCIO`, então o fix já a cobre. Chamado aberto depois do fix com tentativa antiga: conferir a data da tentativa no log do gateway antes de tratar como caso remanescente.
+- O telefone costuma estar só no print (e-mail da cliente à Ouvidoria): baixar o anexo (`downloadJiraIssueAttachment`) e ler a imagem. Os logs do gateway filtram bem por `httpRequest.requestUrl:"<cnpj>" AND httpRequest.requestUrl:"bots"` (o telefone aparece em `contagem/+55<tel>`).
 
 ## Campos da consulta CNPJ para a regra de Básico
 
