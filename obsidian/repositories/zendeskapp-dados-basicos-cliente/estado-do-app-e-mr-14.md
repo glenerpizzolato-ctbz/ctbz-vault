@@ -57,6 +57,9 @@ Levantado em 07/12/2026 para o [[PRD-180706]] (plano em [[plano-front-avisos-pen
 
 ## Deploy em dev: cada MR publica no mesmo app
 
-A pipeline de **todo MR** do repositório publica no app de dev (1024504, o do `zcli.apps.config.dev.json`), sem ambiente separado por branch. A última pipeline a rodar é a que fica no ar. Antes de testar no Zendesk de dev, confira no GitLab (`glab api "projects/:id/deployments?order_by=created_at&sort=desc&per_page=5"`) qual `ref`/`sha` foi o último publicado com `success`. Se não for o do MR que você quer testar, rode o deploy dele de novo. Em 07/12/2026, o `refs/merge-requests/21/head` (`1635481`) ficou no ar.
+A pipeline de **todo MR** do repositório publica no app de dev (1024504, o do `zcli.apps.config.dev.json`), sem ambiente separado por branch. A última pipeline a rodar é a que fica no ar. Antes de testar no Zendesk de dev, confira no GitLab (`glab api "projects/:id/deployments?order_by=created_at&sort=desc&per_page=5"`) qual `ref`/`sha` foi o último publicado com `success`. Se não for o do MR que você quer testar, rode o deploy dele de novo. Em 07/12/2026, o `refs/merge-requests/21/head` (`1635481`) ficou no ar. Em 10/12/2026, `83c9852` (contagem do título).
+
+- **O `deploy-dev` é manual** na pipeline do MR: depois da pipeline verde, é preciso dar play no job (`glab api -X POST projects/:id/jobs/<id>/play`).
+- **Tickets de dev para homologar Avisos e Pendências** (SandBoxZD `contabilizei1637606740`): 17384 (3 pendências, Minucioso e Complexidade preenchidos), 2251 (5 pendências; em 10/12/2026 a rota de mensagens para o cliente falhava sempre nele), 2594 ("Nada registrado").
 
 - **Cache depois do deploy:** a aba do ticket que já estava aberta pode continuar com o bundle antigo, e o botão de recarregar do app (↻) não resolve. Para pegar a versão nova, é preciso recarregar a página do ticket (navegar de novo para a URL). Visto em 08/12/2026: o destaque da busca só apareceu depois disso.
