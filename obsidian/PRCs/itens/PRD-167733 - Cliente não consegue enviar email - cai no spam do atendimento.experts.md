@@ -61,6 +61,8 @@ ultima_ocorrencia: 2026-12-01
 
 > [!tip] Variações vistas no PRC-154406 (CC Iglesias, nov/2026)
 > O remetente pode enviar por um serviço como a Brevo (SPF/DKIM/DMARC ok, aceito pelo Google com 250) e a resposta a um ticket pode ir direto para `support+id…@contabilizei.zendesk.com` em vez de `atendimento.experts@`. Nesse caso a mensagem pode ficar nos *Suspended Tickets* do Zendesk, não no spam do Google: olhar os dois.
+> Desfecho em dez/2026: nada no spam nem depois de um novo envio do cliente (02/12), e a resposta direto para `support+id…@contabilizei.zendesk.com` (que não passa pelo Google) também sumiu, o que aponta para os *Suspended Tickets* / lista de bloqueios do Zendesk. Os tickets do cliente no banco (`prd_crm_atendimento_zendesk`, tabela `tickets`) eram todos via Formulário web. Quando o resgate não acha nada, ir direto aos *Suspended Tickets* e, para o Google, ao Email Log Search do admin.
+> Em 10/12 rodamos nós mesmos o formulário para os dois remetentes (nada no spam, com o envio de 02/12 dentro dos 30 dias) e conferimos os usuários pela API do Zendesk com a sessão do navegador (`/api/v2/users/search.json?query=<email>`, `/api/v2/users/<id>/identities.json`, `/api/v2/organizations/<id>/users.json`): todos ativos, não suspensos e na org certa, então não era usuário. A API de `suspended_tickets` volta **403** para a nossa conta: os suspensos só com admin do Zendesk.
 
 - Verificar a caixa de spam de `atendimento.experts@` na janela do envio.
 - Verificar os *suspended tickets* e a *blocklist* do Zendesk.
