@@ -36,3 +36,7 @@ Na competência 202610 de prd: 22.591 `SUCESSO_AGRUPAMENTO`, 5.559 `AGRUPAMENTO_
 O `AbstractConsomer` dá `ack` no `finally` mesmo quando o processamento falha: o Pub/Sub nunca reentrega. Só o agrupamento tem retry próprio (tópico `ms-agrupamento-guias.p2p.agrupar-guias-retry`, 3 tentativas); um evento de guia que falhar fica perdido até o próximo evento daquela guia.
 
 Visão geral: artefato [[fluxo-microsservico-agrupamento-guias]].
+
+## Testar o agrupamento em dev (desde o !109 não há rota REST)
+
+O `POST /agrupamento-guias` foi removido no !109 (PRD-182055). Para disparar um agrupamento em dev, publicar o `AgrupamentoGuiasDTO` no tópico do produtor: `gcloud pubsub topics publish agrupar-guias-empresa --project contabilizei-impostos-teste --message '{"idEmpresa":99000000000990,"cnpj":"99000000000990","ano":2026,"mes":11,"responsavel":"...","email":"...","telefone":"...","regimeTributario":"LUCRO_PRESUMIDO","planoPagamentoEmpresa":"BASICO"}'`. A subscription `ms-agrupamento-guias.sub.agrupar-guias` (atendimento-canais-dev) puxa a mensagem, e o `grupo_guia` aparece em segundos (empresa sem guias fica `AGRUPAMENTO_SEM_GUIA`). Testado em 2026-12-10.
