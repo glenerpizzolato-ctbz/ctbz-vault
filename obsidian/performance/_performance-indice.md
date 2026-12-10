@@ -47,6 +47,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 ### Segurança
 
 - [[2026-12-09-bola-consultas-agrupamento-guias|microsservico-agrupamento-guias: consultas por empresa restritas ao chamador (Farol P2, BOLA)]] — 2026QD3, impacto medio
+- [[2026-12-10-mass-assignment-rotas-mortas-agrupamento-guias|microsservico-agrupamento-guias: mass assignment resolvido removendo rotas sem consumidor (Farol P3)]] — 2026QD3, impacto medio
 - [[2026-12-09-bots-api-jwt-sem-assinatura|bots-api: JWT forjado aceito nas rotas /bff (Farol P2 crítico)]] — 2026QD3, impacto alto
 - [[2026-12-08-experts-alertas-rotas-anonimas-tokens|experts-alertas: rotas anônimas e erro 500 vazando tokens do Google Chat (Farol P1)]] — 2026QD3, impacto medio
 - [[2026-12-04-token-servidor-log-crm-web-dev|Token server-to-server do crm-web em texto puro no log de dev]] — 2026QD3, impacto medio
