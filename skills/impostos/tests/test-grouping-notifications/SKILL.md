@@ -17,15 +17,15 @@ R="python3 -I $HOME/ctbz-vault/skills/impostos/tests/test-grouping-notifications
 Toda notificação vai **só** para `glener.pizzolato@contabilizei.com.br` e o telefone `55996981032` (fixos no script, em `CONTATO_TESTE`). Nunca disparar para outro e-mail ou telefone. As rotas de lote alcançam todo grupo elegível da competência, então:
 
 - sempre rodar `$R checar` antes de disparar e mostrar o resultado;
-- o `$R disparar` refaz a checagem e cancela se houver qualquer destino fora do contato de teste; nunca contornar (nem chamar as rotas com curl por fora);
+- o `$R disparar` refaz a checagem e cancela se houver qualquer destino fora do contato de teste; nunca contornar (nem forçar os jobs do Scheduler por fora sem checar antes);
 - se aparecer registro alheio elegível, parar e avisar o usuário (ou isolar o registro com o aval dele), nunca seguir.
 
 ## Passos
 
 1. Ler o playbook. Conferir com o usuário que o pod de DEV está com a branch a testar.
-2. Pré-requisitos: proxy de dev do atendimento de pé (`sql_atendimento_dev`; regras de proxy do CLAUDE.md), `gcloud` autenticado e o token do api-gateway de dev numa variável (`DECK_BRUNO_EXPERTS_TO_MICROSSERVICO_AGRUPAMENTO_GUIAS_DEV` do `docs/bruno/.env` do repo; nunca exibir).
+2. Pré-requisitos: proxy de dev do atendimento de pé (`sql_atendimento_dev`; regras de proxy do CLAUDE.md) e `gcloud` autenticado com `cloudscheduler.admin` em `atendimento-canais-dev`. Desde o !106 (PRD-182020) as rotas de lote só aceitam `POST` com o ID token OIDC do agendador, então o `disparar` força os jobs do Cloud Scheduler (`gcloud scheduler jobs run`) em vez de chamar as rotas; o token do api-gateway não é mais usado.
 3. `$R limpar --aplicar`, `$R massa --aplicar` e `$R checar`.
-4. Anotar o início (`date -u +%FT%TZ`) e disparar: `$R disparar --token-env <VAR> --rotas email`, depois `--rotas whatsapp,diagnostico-bp` (só os canais pedidos). Esperar ~1 min.
+4. Anotar o início (`date -u +%FT%TZ`) e disparar: `$R disparar --rotas email,whatsapp,diagnostico-bp` (só os canais pedidos). O job do diagnóstico BP fica pausado e o Scheduler recusa `run` em job pausado; o script faz `resume` → `run` → `pause` sozinho. Esperar ~1 min.
 5. `$R verificar --desde <início>`: `OK` bate com o esperado, `BUG` é bug conhecido (citado no playbook), `FALHA` é regressão. Para cada `FALHA`, investigar no log do pod (`gcloud logging read … container_name="microsservico-agrupamento-guias"` em `contabilizei-dev-01`) antes de concluir: pode ser massa errada.
 6. Evidências: tabela do `verificar`, trechos de log e prints (HTML do template renderizado com as `variables` do `email_replications` de dev, via Chrome headless). Se o usuário pedir, comentar na sub-task de testes do card seguindo `obsidian/fluxo-de-trabalho/jira-anexar-imagens-comentario.md`: um comentário de resumo e um por cenário, com cada imagem inline logo abaixo do texto que a cita (nunca tudo como anexo no fim).
 7. `$R limpar --aplicar` ao terminar (salvo pedido de manter a massa).

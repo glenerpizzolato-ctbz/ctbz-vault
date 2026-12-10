@@ -327,24 +327,54 @@ def cmd_checar(a):
     print("\nok: todas as rotas só alcançam o contato de teste")
 
 
+# Job do Cloud Scheduler de cada rota (atendimento-canais-dev). Desde o !106 (PRD-182020) as rotas de lote
+# só aceitam POST com o ID token OIDC do agendador: o disparo é pelo job, que manda o token e a chave do Kong.
+JOBS = {
+    "exp-sn/EMAIL": "ms-agrupamento-guias-cron-notify-email-exp-sn",
+    "exp-lp/EMAIL": "ms-agrupamento-guias-cron-notify-email-exp-lp",
+    "bp-lp/EMAIL": "ms-agrupamento-guias-cron-notify-email-bp-lp",
+    "exp-sn/WHATSAPP": "ms-agrupamento-guias-cron-notify-wpp-exp-sn",
+    "exp-lp/WHATSAPP": "ms-agrupamento-guias-cron-notify-wpp-exp-lp",
+    "bp-lp/WHATSAPP": "ms-agrupamento-guias-cron-notify-wpp-bp-lp",
+    "diagnostico/envia-lote/bp": "ms-agrupamento-guias-cron-notify-diagnostico-bp",
+}
+SCHEDULER = ["--project", "atendimento-canais-dev", "--location", "us-central1"]
+
+
+def gcloud_scheduler(*args):
+    r = subprocess.run(["gcloud", "scheduler", "jobs", *args, *SCHEDULER], capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def roda_job(job):
+    """Força o job; se ele estiver pausado e o run for recusado, faz resume -> run -> pause."""
+    rc, out = gcloud_scheduler("run", job)
+    if rc == 0:
+        print(f"run      {job}")
+        return
+    print(f"run recusado em {job}: {out.splitlines()[-1] if out else rc}")
+    _, estado = gcloud_scheduler("describe", job, "--format=value(state)")
+    if estado.strip() != "PAUSED":
+        print(f"ERRO     {job} (estado {estado.strip()})")
+        return
+    gcloud_scheduler("resume", job)
+    try:
+        rc, out = gcloud_scheduler("run", job)
+        print(f"{'run' if rc == 0 else 'ERRO':8} {job} (resume -> run -> pause) {'' if rc == 0 else out}")
+    finally:
+        gcloud_scheduler("pause", job)
+
+
 def cmd_disparar(a):
-    token = os.environ.get(a.token_env)
-    if not token:
-        sys.exit(f"variável {a.token_env} vazia: exporte o token do api-gateway de dev (ver obsidian/apis/)")
     grupos = a.rotas.split(",")
     v = checar(a, [r for g in grupos for r in ROTAS[g]])
     if v:
         sys.exit(f"{len(v)} destino(s) fora do contato de teste ({CONTATO_TESTE['email']} / {CONTATO_TESTE['telefone']}): disparo CANCELADO.")
-    print("início:", dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"))
+    print("início:", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     for grupo in grupos:
         for r in ROTAS[grupo]:
-            u = f"{BASE_DEV}/notificacao/{r}" if r.startswith("diagnostico") else f"{BASE_DEV}/notificacao/envia-lote/grupo-guia/{r}"
-            req = urllib.request.Request(u, headers={"x-ctbz-api-gateway-token": token})
-            try:
-                with urllib.request.urlopen(req, timeout=120) as resp:
-                    print(resp.status, u, resp.read()[:300].decode(errors="replace"))
-            except Exception as e:
-                print("ERRO", u, e)
+            roda_job(JOBS[r])
+    print("conferir o resultado de cada job: gcloud scheduler jobs describe <job> ... --format='value(lastAttemptTime,status)'")
 
 
 def logs(desde, projeto):
@@ -465,7 +495,6 @@ def main():
     d = sp.add_parser("disparar")
     d.add_argument("--periodo", type=int, default=periodo_atual())
     d.add_argument("--service", default=SERVICE)
-    d.add_argument("--token-env", required=True)
     d.add_argument("--rotas", default="email,whatsapp,diagnostico-bp")
     d.set_defaults(f=cmd_disparar)
     v = sp.add_parser("verificar")

@@ -13,7 +13,7 @@ sistemas:
   - email-service
   - atendimento-zendesk
 skill: test-grouping-notifications
-atualizado_em: 2026-11-30
+atualizado_em: 2026-12-10
 ---
 
 # Testes de regressão das notificações do agrupamento
@@ -48,7 +48,7 @@ Conferido com `gcloud scheduler jobs list` em 2026-11-10 (o catálogo `infra/sch
 | `ms-agrupamento-guias-cron-notify-wpp-bp-lp` | `0 10 15-19 * *` | `bp-lp/WHATSAPP` | ativo | **PAUSED** |
 | `ms-agrupamento-guias-cron-reprocess-group` | `30 02 16-19 * *` | `agrupamento-guias/reprocessa-erros` | ativo | ativo |
 
-Rotas sob `/notificacao/envia-lote/grupo-guia/`. Não há cron para `diagnostico/envia-lote/bp` (disparo manual). A rota antiga `experts/{EMAIL,WHATSAPP}` (SN + LP juntos) ainda existe, só para a transição. Em DEV as crons rodam sozinhas nos dias 15 a 19: a massa de teste é alcançada por elas também (com a regra do contato, sem risco).
+Rotas sob `/notificacao/envia-lote/grupo-guia/`. **Desde o !106 (PRD-182020, 10/12/2026)** todas são `POST` e só aceitam o ID token OIDC do agendador (`sa-atendimento-canais-<env>`), então o disparo de teste é forçando o job (`gcloud scheduler jobs run <job> --project atendimento-canais-dev --location us-central1`), não chamando a rota. O `diagnostico/envia-lote/bp` ganhou o job **pausado** `ms-agrupamento-guias-cron-notify-diagnostico-bp` (agenda fictícia); o Scheduler recusa `run` em job pausado (`FAILED_PRECONDITION: Job.state must be ENABLED for RunJob`), então é `resume` → `run` → `pause` (o disparo sai mesmo com o `pause` logo em seguida, mas o job não registra `lastAttemptTime`). As rotas antigas `experts/*` foram removidas. Em DEV as crons rodam sozinhas nos dias 15 a 19: a massa de teste é alcançada por elas também (com a regra do contato, sem risco).
 
 ## Busca de elegibilidade (o que cada rota pega)
 
@@ -137,10 +137,8 @@ R=~/ctbz-vault/skills/impostos/tests/test-grouping-notifications/scripts/regress
 python3 -I $R limpar --aplicar                 # zera massa anterior
 python3 -I $R massa --aplicar                  # cria os grupos (competência atual)
 python3 -I $R checar                           # quem cada rota alcançaria; falha se houver contato fora do de teste
-export TK=...                                  # token do api-gateway de dev
 INICIO=$(date -u +%FT%TZ)
-python3 -I $R disparar --token-env TK --rotas email
-python3 -I $R disparar --token-env TK --rotas whatsapp,diagnostico-bp
+python3 -I $R disparar --rotas email,whatsapp,diagnostico-bp   # força os jobs do Scheduler (resume/run/pause no pausado)
 sleep 60
 python3 -I $R verificar --desde $INICIO        # OK / BUG / FALHA por cenário e canal; sai com 1 se houver FALHA
 python3 -I $R limpar --aplicar                 # ao terminar
@@ -158,6 +156,7 @@ Para disparar só uma rota sem alcançar os outros grupos (ex: reproduzir um cen
 
 ## Armadilhas
 
+- **POST sem corpo pelo Kong de dev volta 411** (`Length Required`, do load balancer, antes do Kong): no curl, mandar `-d ''`. O Cloud Scheduler já manda `Content-Length: 0`.
 - Rotas de lote alcançam tudo o que for elegível: sempre `checar` antes.
 - **Troca de template de e-mail:** o `verificar` compara o `templateId` do log com a constante `TPL` do `regressao.py` (8 primeiros caracteres do UUID de dev por público). Ao trocar um UUID no `application-dev.yml`, atualizar o `TPL` antes de rodar, senão todo e-mail daquele público sai como FALHA. Para validar uma troca de template (mudança só de `application-{dev,prod}.yml`), não precisa subir a branch no pod de dev: rodar local com os mesmos UUIDs no `application-local.yml` percorre o mesmo código, e com o envio apontado para prod o e-mail chega de verdade (receita em [[rodar-testes-localmente#Validar troca de template de e-mail (local)]]).
 - Qualquer `controle_notificacao` do tipo (até FALHA) tira o grupo da busca: para repetir, apagar o controle do grupo.
@@ -173,6 +172,7 @@ Para disparar só uma rota sem alcançar os outros grupos (ex: reproduzir um cen
 
 ## Histórico de execuções
 
+- **2026-12-10 (PRD-182020/PRD-182149, !106, autorização OIDC do agendador):** master `d3cbb382` no pod de dev (`5d4d67f95b-*`), disparo pelos 7 jobs do Scheduler (primeira vez sem chamar as rotas). 45 OK e 1 FALHA (SN-11 WhatsApp, armadilha conhecida). Cada job aparece no log como `[AUTORIZACAO] POST … autorizada para sa-atendimento-canais-dev@…`; o reprocessamento também. Pelo Kong sem token: 401 da aplicação com o motivo no log; GET 405; `experts/*` 404; `DELETE /guia` 405. Achado: o Scheduler não roda job pausado (ver *Crons*). Evidências na PRD-182149.
 - **2026-11-30 (IAM do Pub/Sub por recurso, vault-roleset !764/!765, sem Jira ainda):** master no pod de dev (`76f89764cf-*`, SA nova `vaultmicrosservicoa-1796052857`), todas as rotas, 22 grupos. 45 OK e 1 FALHA (SN-11 WhatsApp `DADOS_INCOMPLETO`, armadilha conhecida). Os 17 e-mails com `external_id` e callback, os 17 ativos no atendimento-zendesk de dev (3 `ENTREGUE`, os outros em `SOLICITADA` pela fila do telefone). Antes de rodar, o `TPL` do script estava com os UUIDs anteriores ao !103 e acusava FALHA em todo e-mail: atualizado. Evidência em [[validacao-iam-pubsub-por-recurso]].
 - **2026-11-12 (PRD-177099/PRD-177100, !103, troca dos templates de e-mail):** local (porta 3070) com banco de dev e envio no email-service de prd, sem deploy em dev ([[rodar-testes-localmente#Validar troca de template de e-mail (local)]]). Só SN-02, SN-04, SN-06, LP-03, BP-01 e BP-03 elegíveis (os outros grupos e o grupo 3 da empresa 5775972832378880, mais os grupos 1 e 71795 dela, em `PROCESSANDO`). Os 6 saíram `SENT` em prd com `default-v5`, `diag-fatur-v2`, `exp-empacotamento-lp2` e `bpm-empacotamento-lp3`, `nomeGuia` igual ao catálogo. O render foi conferido com o `html_content` de prd + as `variables` do `email_replications` de prd e Chrome headless. Observação: o `diag-fatur-v2` não lista as guias e repete o bloco "Atenção ao vencimento". Evidências na pasta `tests/w4x` da feature do BahCode.
 - **2026-11-11 (PRD-176856, !102, validade do WhatsApp em fim de semana):** só a rota WhatsApp. Os 16 ativos chegaram ao atendimento-zendesk com `validade_em_minutos = 4320`. Para simular o fim de semana, voltei o `criado_em` em 50h (`update mensagem_ativa set criado_em = criado_em - interval '50 hours'`, no dev) e consultei a rota do bot (`GET https://api-gateway-dev.contabilizei.com/zendesk/api/v1/bots/whatsapp/mensagem/ativa?telefoneCliente=5555996981032&fluxo=EXPERTS&cnpj=<cnpj>`, com headers `client_id`/`access_token` de `client_id_exp_dev`/`access_token_exp_dev` do `.env` de `~/repositories/experts-bruno/atendimento-zendesk`). Com 4320, o ativo foi reconhecido; com 1440, não; com 73h, também não. Numa resposta real, o ativo 2966 virou `RESPONDIDA`. Evidências na PRD-176859.
