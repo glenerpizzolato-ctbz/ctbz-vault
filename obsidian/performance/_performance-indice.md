@@ -119,6 +119,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Incidentes
 
+- [[2026-12-11-incidente-waf-crm-web-chatbots|Incidente de WAF no crm-web: diagnóstico e levantamento das 302 conversas travadas nos chatbots]] — 2026QD3, impacto alto
 - [[2026-12-09-regressao-bot-basico-sem-jira|Regressão no bot main: Básico sem Jira de abertura recebendo 'número não cadastrado' (PRC-156728)]] — 2026QD3, impacto alto
 - [[2026-12-07-queda-canais-admin-429|Queda do atendimento-canais-admin em prd (429) diagnosticada e recuperada em ~17 min]] — 2026QD3, impacto alto
 - [[2026-11-10-concorrencia-consumer-guias|Correção do atraso nas notificações de guias após rajada de 63 mil mensagens (experts-service)]] — 2026QD3, impacto medio
