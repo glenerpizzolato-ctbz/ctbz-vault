@@ -17,7 +17,7 @@ O que o `experts-admin` consome e quem o consome (padrão em [[dependencias-entr
 
 ### Repositórios internos
 
-_Nada confirmado ainda._
+- [[_bots-api-indice|bots-api]]: `/api/bots-api` → `/bff/shared/v1/business-hours/*` (schedule, days, status, overrides; JWT do Keycloak, escrita exige `horarios-atendimento*.editor`) — por `src/modules/BusinessHoursAdmin/services/businessHoursService.ts`
 
 ### Libs internas
 

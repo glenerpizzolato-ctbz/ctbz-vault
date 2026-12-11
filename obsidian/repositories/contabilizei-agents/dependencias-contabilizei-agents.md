@@ -17,7 +17,7 @@ O que o `contabilizei-agents` consome e quem o consome (padrão em [[dependencia
 
 ### Repositórios internos
 
-_Nada confirmado ainda._
+- [[_bots-api-indice|bots-api]]: `GET /shared/v1/business-hours/{flow}/status` via `api-gateway.ctbz.prd/bots-api` (apikey `contabilizei-agents-to-bots-api`) — por `app/clients/bots_api/__init__.py`
 
 ### Libs internas
 

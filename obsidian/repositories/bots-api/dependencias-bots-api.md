@@ -40,7 +40,8 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- `experts-admin`: `/api/bots-api` → `/bff/shared/v1/business-hours/*` (schedule, days, status, overrides; com JWT do Keycloak) — por `src/modules/BusinessHoursAdmin/services/businessHoursService.ts`
+- `contabilizei-agents`: `GET /shared/v1/business-hours/{flow}/status` via `api-gateway.ctbz.prd/bots-api` (apikey `contabilizei-agents-to-bots-api`) — por `app/clients/bots_api/__init__.py`
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 
