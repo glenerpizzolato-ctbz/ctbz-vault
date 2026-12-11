@@ -18,3 +18,5 @@ atualizado_em: 2026-10-15
 **Why:** padrão do time de canais; o prefixo da subscription é o consumidor (o catálogo de infra infere o "consumidor provável" por ele).
 
 **How to apply:** ao criar tópico/subscription em qualquer serviço, seguir esse formato; em serviço Node, ligar o sufixo `-local` por uma variável de ambiente (no `agrupamento-guias-service`: `IS_LOCAL=true` → `subscriptionPath`), e criar as subs `-local` no terraform de dev.
+
+**No atendimento-zendesk:** o helper `PubSubName` (`src/infra/google/pubsub/index.ts`) não segue o padrão: `getSubscriptionName` sempre acrescenta `-sub` e, na execução local (`NODE_ENV=development`; os pods rodam com `production`), põe `-local` também no **tópico**. Para recurso novo, montar o caminho direto com o `gcp.projectId` e o `-local` só na sub, como em `src/domain/whatsapp-ativo/templates/meta-removal/pubsub.constants.ts` (PRD-182441, 2026-12-11).
