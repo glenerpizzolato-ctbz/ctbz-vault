@@ -19,8 +19,9 @@ acr: "[[PRD-181977]]"
 ocorrencias:
   - PRC-156728
   - PRC-157262
-qtd_ocorrencias: 2
-ultima_ocorrencia: 2026-12-08
+  - PRC-157271
+qtd_ocorrencias: 3
+ultima_ocorrencia: 2026-12-09
 conferido_em: 2026-12-09
 ---
 
@@ -61,6 +62,7 @@ Artefato com o BPMN: [[prc-156728-basico-sem-jira-abertura]].
 - PRC-156728 fechado (`Solved`, devido, bug, Atendimento - WhatsApp) em 2026-12-09.
 - Para outros PRCs do mesmo problema: vincular à ACR PRD-181977 e responder depois do fix.
 - PRC-157262 (Básico serviço + comércio, aberto em 09/12 à noite): tentativas no bot em 08/12 16:23–16:27 BRT, antes do fix; a cliente tem `COMERCIO`, então o fix já a cobre. Chamado aberto depois do fix com tentativa antiga: conferir a data da tentativa no log do gateway antes de tratar como caso remanescente.
+- PRC-157271 (Básico serviço + comércio, aberto em 10/12): tentativas no bot de 04/12 a 09/12 11:19 BRT, todas antes do fix (v03 no ar às 17:01 BRT de 09/12); print de 07/12 13:07. Coberto pelo fix, mesmo tratamento do PRC-157262. Fechado `Solved` em 2026-12-11 (mesmos campos do PRC-157262: devido, bug, Subir código, ofensor `ultimate`).
 - O telefone costuma estar só no print (e-mail da cliente à Ouvidoria): baixar o anexo (`downloadJiraIssueAttachment`) e ler a imagem. Os logs do gateway filtram bem por `httpRequest.requestUrl:"<cnpj>" AND httpRequest.requestUrl:"bots"` (o telefone aparece em `contagem/+55<tel>`).
 
 ## Campos da consulta CNPJ para a regra de Básico
