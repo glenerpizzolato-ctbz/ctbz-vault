@@ -9,6 +9,7 @@ tags:
   - seguranca
   - autorizacao
 decidido_em: 2026-12-10
+atualizado_em: 2026-12-11
 ---
 
 # Permissão por consumer: no Kong, não no serviço
@@ -16,6 +17,17 @@ decidido_em: 2026-12-10
 **Regra:** o serviço expõe as rotas; o Kong gerencia as permissões. Qual consumer (sistema chamador) pode chamar qual rota fica no `kong-config`, nunca em código ou config do serviço.
 
 Decidido pelo usuário em 2026-12-10, depois de comparar três cenários (serviço, Kong, os dois) no achado BOLA do microsservico-agrupamento-guias: ter a mesma lista no serviço e no Kong foi considerado exagero (dupla manutenção, duas fontes da verdade). Comparativo em [[permissoes-consumer-agrupamento-guias]]; o MR que fazia a checagem no serviço (!107) foi revertido no !108.
+
+## Nunca um consumer totalmente liberado (2026-12-11)
+
+Reforço da regra depois do levantamento do bots-api ([[bots-api-kong-permissoes]]): uma rota catch-all `/<servico>` com todos os métodos e **um grupo comum a todos os consumers** equivale a não ter ACL. No bots-api, os 10 consumers tinham o grupo `bots-api` e só 18 de 120 combinações consumer × grupo de rotas eram usadas. A partir daqui:
+
+- Cada permissão é uma rota (paths + métodos) com grupo próprio (`<servico>-<permissao>`); leitura e escrita em grupos separados; rotas administrativas (configuração, cache, CRUD de painel) fora de consumer de máquina; rota sem uso fica sem rota no Kong (404).
+- Consumer de ferramenta (Bruno) só fora de prd.
+- Serviço que já tem catch-all: separar em duas fases (rotas específicas convivendo com a antiga, observar o log do Kong, remover a antiga).
+- A regra está também no `AGENTS.md` do `kong-config` (MR !717), nas instruções comuns de IA (dotfiles, seção "API gateway (Kong)") e no `AGENTS.md` do `gateway-kong` pessoal.
+
+**Comunicado ao time:** o usuário relatou na daily de 11/12/2026 (11:00) vários achados do Farol desse tipo (ex: `hasRole` fail-open e rota `/bots-api` sem restrição no bots-api): o Farol está certo **em parte**, ao pedir permissões mais restritas, mas a restrição de qual sistema chama qual rota é feita **no Kong, não no serviço** (o serviço só valida o usuário final, pelo JWT na `/bff`).
 
 ## Como aplicar
 
