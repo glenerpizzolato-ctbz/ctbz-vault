@@ -11,8 +11,10 @@ tags:
 
 Épicos ordenados pela demanda mais recente. Cada épico também tem sua própria nota em `epicos/`.
 
-## [[PRD-165450]] — [2026-QD3] CTS - Eng Canais (59)
+## [[PRD-165450]] — [2026-QD3] CTS - Eng Canais (61)
 
+- [[PRD-182418]] — [Segurança P3][bots-api] Restringe no Kong as permissões de cada consumer do bots-api · backlog · 2026QD3
+- [[PRD-182405]] — Alerta de opt-out ao criar template NPS/CSAT fora do projeto Pesquisa · backlog · 2026QD3
 - [[PRD-182055]] — [Segurança P3][microsservico-agrupamento-guias] POST /notificacao recebe a entidade ControleNotificacao direto (mass assignment) · backlog · 2026QD3
 - [[PRD-182054]] — [Segurança P2][microsservico-agrupamento-guias] Consultas de diagnóstico, agrupamento e guias sem verificar o dono do recurso (BOLA) · arquivado · 2026QD3
 - [[PRD-182047]] — Opt-out SURVEY dos CNPJs da antiga blocklist do CSAT · pronto · 2026QD3

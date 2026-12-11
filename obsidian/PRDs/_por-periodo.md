@@ -11,8 +11,10 @@ tags:
 
 Períodos em quadrimestres: QD1 = jan–abr, QD2 = mai–ago, QD3 = set–dez. A data de referência é a data de pronto (ou fim, início, teste; sem nenhuma, a criação do card no Jira). O mês (`AAAAMM`) fica na propriedade `mes` de cada nota.
 
-## 2026QD3 (94)
+## 2026QD3 (96)
 
+- [[PRD-182418]] — [Segurança P3][bots-api] Restringe no Kong as permissões de cada consumer do bots-api · backlog · 2026QD3
+- [[PRD-182405]] — Alerta de opt-out ao criar template NPS/CSAT fora do projeto Pesquisa · backlog · 2026QD3
 - [[PRD-182055]] — [Segurança P3][microsservico-agrupamento-guias] POST /notificacao recebe a entidade ControleNotificacao direto (mass assignment) · backlog · 2026QD3
 - [[PRD-182054]] — [Segurança P2][microsservico-agrupamento-guias] Consultas de diagnóstico, agrupamento e guias sem verificar o dono do recurso (BOLA) · arquivado · 2026QD3
 - [[PRD-182047]] — Opt-out SURVEY dos CNPJs da antiga blocklist do CSAT · pronto · 2026QD3

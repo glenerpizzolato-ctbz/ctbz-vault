@@ -11,8 +11,10 @@ tags:
 
 Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendimento`, `copilot`, `csat`, `impostos`, `monitoria-ia`, `notas-fiscais`, `notificacoes`, `plataforma`, `ultimate`.
 
-## atendimento — Zendesk, tickets, encerramento automático, filas, canais de atendimento, e-mail inbound (95)
+## atendimento — Zendesk, tickets, encerramento automático, filas, canais de atendimento, e-mail inbound (97)
 
+- [[PRD-182418]] — [Segurança P3][bots-api] Restringe no Kong as permissões de cada consumer do bots-api · backlog · 2026QD3
+- [[PRD-182405]] — Alerta de opt-out ao criar template NPS/CSAT fora do projeto Pesquisa · backlog · 2026QD3
 - [[PRD-181079]] — Avisos e Mensagens: status Em migração e Migrada pelo processo de migração · backlog · 2026QD3
 - [[PRD-180943]] — Avisos e Mensagens: consulta por ticket liberada para qualquer agente · backlog · 2026QD3
 - [[PRD-180941]] — Avisos e Mensagens: telemetria avisos_consultados · backlog · 2026QD3
