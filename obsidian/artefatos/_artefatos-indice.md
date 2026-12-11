@@ -56,3 +56,7 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 ## Infra e monitoramento
 
 - [[uptime-kuma-canais-admin|Uptime Kuma no canais-admin]] — Kuma → Kong (consumer key-auth no header) → Cloud Run; como funciona o consumer, o exemplo do CRM (health do próprio Kong) e as opções A-D (PRD-181635)
+
+## Segurança
+
+- [[bots-api-kong-permissoes|Kong do bots-api: permissões por consumidor]] — matriz dos 10 consumers × grupos de rotas com uso real (log do Kong de prd) e decK proposto com uma rota/grupo ACL por permissão

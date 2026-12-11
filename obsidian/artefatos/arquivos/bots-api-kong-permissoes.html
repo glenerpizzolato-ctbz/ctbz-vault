@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kong do bots-api: permissões por consumidor</title>
+<meta name="claude:search" content="Mapa das rotas do bots-api no Kong e das permissões de cada consumidor (apikey + ACL). Uma matriz compara o que cada consumidor pode chamar hoje com o que de fato usa, e uma proposta de decK separa as rotas por grupo de permissão para cada um acessar só o que precisa. Inclui plano de rollout em fases e o YAML para copiar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical reference for the team, finding first
+   IDEA a weekly leader page: headline finding, ruled panels, one big matrix
+   PICTURE consumer × permission-group matrix: today everything open, cells marked by real use
+   COLOUR white, ink #121212, red #e3120b for "open without use", slate #2e6f8e for "used", pale #e3ecf0 panels
+   TYPE Source Serif 4 600 display + Inter
+   LAYOUT red tab, headline full width, key figures row, matrix full width; phone: matrix scrolls in its box */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9fb0bb);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#6fb3d3);--pale:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#d5dde2,#2a3a44);--redbg:light-dark(#fde7e6,#3a1b1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;margin-bottom:14px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);max-width:24ch}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:10px}
+.lede{font-size:17px;max-width:70ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:3px solid var(--ink);margin-top:24px}
+.figs div{padding:12px 14px 10px 0;border-right:1px solid var(--rule)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(28px,3.4vw,40px);line-height:1;font-weight:700}
+.figs span{font-size:14px;color:var(--mute)}
+.figs .r b{color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:6px 0 12px;color:var(--mute)}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{font-weight:600;border-bottom:2px solid var(--ink);font-size:13px}
+.mx{min-width:980px}
+.mx td,.mx th{text-align:center}
+.mx td:first-child,.mx th:first-child{text-align:left;white-space:nowrap}
+.mx th.blk{background:var(--redbg)}
+.c{font-size:12.5px;line-height:1.25;height:46px}
+.u{background:var(--slate);color:#fff;font-weight:600}
+.o{background:repeating-linear-gradient(135deg,var(--redbg) 0 6px,transparent 6px 12px);color:var(--red)}
+.w{background:#f2b705;color:#121212;font-weight:600}
+.k{background:var(--pale);color:var(--ink)}
+.n{white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.panel{background:var(--pale);padding:18px 20px;border-top:3px solid var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.st{background:var(--bg);border:1px solid var(--rule);padding:10px 12px;font-size:14px}
+.st b{display:block;font-size:14.5px}
+.st.bad{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--pale);padding:16px;font-size:13px;line-height:1.45;max-height:560px;overflow:auto;margin:0}
+.copy{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-bottom:10px}
+.copy:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+ol li,ul li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-top:22px}
+.nav a{color:var(--slate);text-decoration:none;font-weight:600}
+@media(max-width:820px){.two,.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;flex:none;max-width:45%}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<span class="tab">Segurança · bots-api</span>
+<h1>No Kong, os 10 consumidores do bots-api podem chamar qualquer rota; cada um usa no máximo 4 grupos</h1>
+<p class="lede">A rota S2S <code>/bots-api</code> tem um único grupo de ACL (<code>bots-api</code>) dado a todos os consumidores, com todos os métodos. A proposta abaixo separa as rotas em 8 grupos de permissão e dá a cada consumidor só os grupos que ele usa de fato (log do Kong de prd + código). Nenhuma mudança no bots-api e nenhuma na rota <code>/bff</code>.</p>
+<div class="figs">
+<div><b>10</b><span>consumidores com apikey em prd</span></div>
+<div><b>60</b><span>rotas S2S liberadas a todos (59 + healthz)</span></div>
+<div><b>18</b><span>de 120 combinações consumidor × grupo são usadas</span></div>
+<div class="r"><b>102</b><span>combinações liberadas sem uso, que a proposta fecha</span></div>
+</div>
+<nav class="nav"><a href="#matriz">Matriz</a><a href="#hoje">Kong hoje</a><a href="#consumidores">Uso por consumidor</a><a href="#ideal">Ideal</a><a href="#rollout">Como mudar</a><a href="#yaml">decK</a></nav>
+</div></header>
+
+<section class="band" id="matriz" style="padding-top:0"><div class="wrap">
+<h2>Quem pode chamar o quê, e quem chama de fato</h2>
+<div class="legend">
+<span><i class="sw u"></i>Usa (volume médio por dia no log)</span>
+<span><i class="sw k"></i>Precisa, pelo código, sem chamada no log</span>
+<span><i class="sw w"></i>Usa, mas não deveria (uso manual)</span>
+<span><i class="sw o"></i>Liberado hoje sem uso: fechar</span>
+</div>
+<div class="scroll"><table class="mx" id="mx"></table></div>
+<p class="note">Colunas em vermelho: grupos que, no ideal, não ficam com nenhum consumidor de máquina (só pela <code>/bff</code>, com JWT, ou fechados). Hoje todas as células estão liberadas.</p>
+</div></section>
+
+<section class="band" id="hoje" style="background:var(--pale)"><div class="wrap">
+<h2>Kong hoje: duas rotas, uma delas aberta a todos os consumidores</h2>
+<div class="flow">
+<div class="st"><b>Hosts</b><code>api.contabilizei.com.br</code> (internet) e <code>api-gateway.ctbz.prd</code> (interno)</div>
+<div class="st"><b>bots-api.bff.route</b><code>/bots-api/bff</code>, todos os métodos, <b style="display:inline">sem plugin</b>: o bots-api valida o JWT do Keycloak (MR !166)</div>
+<div class="st bad"><b>bots-api.route</b><code>/bots-api</code>, GET a DELETE. <code>key-auth</code> (<code>x-ctbz-api-gateway-token</code>) + <code>acl allow: [bots-api]</code>, grupo que todos os 10 têm</div>
+<div class="st"><b>Service</b><code>path-prefix /bots-api</code> → <code>bots-api.atendimento-canais-prd.svc.cluster.local:80</code></div>
+</div>
+<p class="note">Fonte: <code>kong-config/prd/atendimento-canais/bots-api/bots-api.yml</code> em <code>origin/master</code> (<code>4860de6</code>). Dev é igual, com <code>api-dev.contabilizei.com.br</code> e sem o <code>uptime-kuma</code>.</p>
+</div></section>
+
+<section class="band" id="consumidores"><div class="wrap">
+<h2>Uso real de cada consumidor</h2>
+<p class="note">Log do Kong de prd (namespace <code>kong</code>, campo <code>consumer</code>). O log disponível começa em 25/11; para os consumidores de muito volume a amostra cobre os dias mais recentes, e as rotas raras foram buscadas à parte nos 16 dias.</p>
+<div class="scroll"><table class="stack" id="uso"><thead><tr><th>Consumidor</th><th>Chamadas (método e rota)</th><th class="num">Volume</th><th>Janela</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="ideal" style="background:var(--pale)"><div class="wrap">
+<h2>Ideal: uma rota por grupo de permissão, cada consumidor só com os seus grupos</h2>
+<div class="scroll"><table class="stack" id="rotas"><thead><tr><th>Rota no Kong</th><th>Métodos</th><th>Paths</th><th>Grupo ACL</th><th>Consumidores</th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:28px;font-size:22px">Sem rota S2S (404 no Kong)</h2>
+<ul>
+<li>Gravação de horários (<code>POST .../business-hours/schedule</code>, <code>POST/DELETE .../overrides</code>) e CRUD de avisos (<code>/ultimate-ai/v1/warning-messages</code>): só o experts-admin grava, e pela <code>/bff</code>.</li>
+<li><code>/infra/v1/cache/:key</code>: lê e grava qualquer chave do Redis. As 6 chamadas foram manuais (kill switch do alerta barrado-whatsapp, 01/12) com a chave do atendimento-zendesk; o README do alerta já manda fazer pelo Redis.</li>
+<li>Sem chamada de nenhum consumidor: <code>groups-flags</code>, flags v1, <code>zendesk/tickets</code>, <code>notas-fiscais/listar</code>, <code>datetime/now</code>, <code>ultimate-ai/v1/telefone</code>, <code>empresa/:cnpj/assessor</code>, <code>PUT/DELETE impersonate</code>, <code>survey-csat/template</code>. Se alguma voltar a ser usada, ganha rota e grupo próprios.</li>
+<li><code>bruno-experts-to-bots-api</code>: 0 chamadas em prd. Remover o consumer em prd; em dev, dar só os grupos de leitura.</li>
+</ul>
+</div></section>
+
+<section class="band" id="rollout"><div class="wrap two">
+<div>
+<h2>Como mudar sem derrubar ninguém</h2>
+<ol>
+<li><b>Dev primeiro.</b> Aplicar as rotas novas e os grupos no <code>dev/</code> e conferir no log do Kong (<code>upstream_uri</code>) que o <code>path-prefix</code> continua tirando o <code>/bots-api</code> nas rotas com regex, como já acontece no <code>cia-backend</code>.</li>
+<li><b>Prd, fase 1.</b> Criar as 8 rotas com seus grupos e manter a <code>bots-api.route</code> atual: as rotas novas são mais específicas (prefixo mais longo ou <code>regex_priority: 10</code>), então ganham; o que não casar cai na antiga.</li>
+<li><b>Observar 1 a 2 semanas.</b> Buscar no log do Kong chamadas fora dos paths mapeados (ou com 403): é o que ainda depende da rota antiga.</li>
+<li><b>Prd, fase 2.</b> Remover a <code>bots-api.route</code> e o grupo <code>bots-api</code> dos consumidores, e o <code>bruno-experts</code> de prd.</li>
+</ol>
+</div>
+<div class="panel">
+<h2 style="font-size:22px">Pontos de atenção</h2>
+<ul>
+<li>A Ultimate e o Pub/Sub têm volume alto: a amostra cobre 2 e 4 dias; as rotas raras deles foram buscadas nos 16 dias. Um fluxo mais raro que isso só aparece na fase 1.</li>
+<li><code>atendimento-zendesk</code>: o código chama <code>GET /shared/v1/empresa/list-cnaes-nbs/:cnpj</code>, sem chamada no log. Mantido por segurança.</li>
+<li>A rota <code>/bff</code> continua sem plugin no Kong; quem protege é o JWT validado no bots-api.</li>
+<li>Uma rota nova no bots-api passa a exigir mudança no Kong para algum consumidor alcançá-la. É o preço do modelo.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="yaml" style="background:var(--pale)"><div class="wrap">
+<h2>decK proposto (prd)</h2>
+<p class="note">Trecho de <code>services[bots-api]</code> e <code>consumers</code>. A <code>bots-api.bff.route</code>, o <code>path-prefix</code> e o upstream ficam como estão; as credenciais (<code>keyauth_credentials</code>) continuam as atuais. Na fase 1, manter também a <code>bots-api.route</code> e o grupo <code>bots-api</code>.</p>
+<button class="copy" id="cp" type="button">Copiar YAML</button>
+<pre id="y">    routes:
+      # bots-api.bff.route: sem mudança (JWT validado no serviço)
+
+      # S2S: uma rota por grupo de permissão, cada uma com key-auth + acl próprios
+      - name: bots-api.healthz.route
+        hosts:
+          - api.contabilizei.com.br
+          - api-gateway.ctbz.prd
+        paths:
+          - &#x27;~/bots-api/healthz$&#x27;
+        methods:
+          - GET
+          - HEAD
+        protocols:
+          - http
+          - https
+        https_redirect_status_code: 426
+        regex_priority: 10
+        path_handling: v0
+        preserve_host: false
+        request_buffering: false
+        response_buffering: false
+        tags:
+          - bots-api
+        plugins:
+          - name: key-auth
+            config:
+              key_names:
+                - x-ctbz-api-gateway-token
+              hide_credentials: false
+              run_on_preflight: true
+            tags:
+              - bots-api
+          - name: acl
+            config:
+              hide_groups_header: true
+              allow:
+                - bots-api-health
+            tags:
+              - bots-api
+
+      - name: bots-api.ultimate-bot.route
+        hosts:
+          - api.contabilizei.com.br
+          - api-gateway.ctbz.prd
+        paths:
+          - &#x27;~/bots-api/ultimate-ai/v1/impersonate$&#x27;
+          - &#x27;~/bots-api/ultimate-ai/v1/warning-messages/check-warning-message$&#x27;
+          - &#x27;~/bots-api/ultimate-ai/v1/notas-fiscais/elegibilidade/[^/]+$&#x27;
+          - &#x27;~/bots-api/ultimate-ai/v1/notas-fiscais/flows/[^/]+$&#x27;
+          - &#x27;~/bots-api/ultimate-ai/v1/notas-fiscais/warmup/async$&#x27;
+          - &#x27;~/bots-api/ultimate-ai/v1/guias-impostos/diagnostico/text$&#x27;
+          - &#x27;~/bots-api/ultimate-ai/v1/csat/fup/send-attachments$&#x27;
+        methods:
+          - GET
+          - POST
+        protocols:
+          - http
+          - https
+        https_redirect_status_code: 426
+        regex_priority: 10
+        path_handling: v0
+        preserve_host: false
+        request_buffering: false
+        response_buffering: false
+        tags:
+          - bots-api
+        plugins:
+          - name: key-auth
+            config:
+              key_names:
+                - x-ctbz-api-gateway-token
+              hide_credentials: false
+              run_on_preflight: true
+            tags:
+              - bots-api
+          - name: acl
+            config:
+              hide_groups_header: true
+              allow:
+                - bots-api-ultimate-bot
+            tags:
+              - bots-api
+
+      - name: bots-api.warmup.route
+        hosts:
+          - api.contabilizei.com.br
+          - api-gateway.ctbz.prd
+        paths:
+          - &#x27;~/bots-api/ultimate-ai/v1/warmup$&#x27;
+          - &#x27;~/bots-api/ultimate-ai/v1/notas-fiscais/warmup/sync$&#x27;
+        methods:
+          - GET
+          - POST
+        protocols:
+          - http
+          - https
+        https_redirect_status_code: 426
+        regex_priority: 10
+        path_handling: v0
+        preserve_host: false
+        request_buffering: false
+        response_buffering: false
+        tags:
+          - bots-api
+        plugins:
+          - name: key-auth
+            config:
+              key_names:
+                - x-ctbz-api-gateway-token
+              hide_credentials: false
+              run_on_preflight: true
+            tags:
+              - bots-api
+          - name: acl
+            config:
+              hide_groups_header: true
+              allow:
+                - bots-api-warmup
+            tags:
+              - bots-api
+
+      - name: bots-api.horarios-leitura.route
+        hosts:
+          - api.contabilizei.com.br
+          - api-gateway.ctbz.prd
+        paths:
+          - /bots-api/shared/v1/business-hours
+        methods:
+          - GET
+        protocols:
+          - http
+          - https
+        https_redirect_status_code: 426
+        regex_priority: 0
+        path_handling: v0
+        preserve_host: false
+        request_buffering: false
+        response_buffering: false
+        tags:
+          - bots-api
+        plugins:
+          - name: key-auth
+            config:
+              key_names:
+                - x-ctbz-api-gateway-token
+              hide_credentials: false
+              run_on_preflight: true
+            tags:
+              - bots-api
+          - name: acl
+            config:
+              hide_groups_header: true
+              allow:
+                - bots-api-horarios-leitura
+            tags:
+              - bots-api
+
+      - name: bots-api.empresa-leitura.route
+        hosts:
+          - api.contabilizei.com.br
+          - api-gateway.ctbz.prd
+        paths:
+          - /bots-api/shared/v1/empresa
+        methods:
+          - GET
+        protocols:
+          - http
+          - https
+        https_redirect_status_code: 426
+        regex_priority: 0
+        path_handling: v0
+        preserve_host: false
+        request_buffering: false
+        response_buffering: false
+        tags:
+          - bots-api
+        plugins:
+          - name: key-auth
+            config:
+              key_names:
+                - x-ctbz-api-gateway-token
+              hide_credentials: false
+              run_on_preflight: true
+            tags:
+              - bots-api
+          - name: acl
+            config:
+              hide_groups_header: true
+              allow:
+                - bots-api-empresa-leitura
+            tags:
+              - bots-api
+
+      - name: bots-api.flags-leitura.route
+        hosts:
+          - api.contabilizei.com.br
+          - api-gateway.ctbz.prd
+        paths:
+          - /bots-api/shared/v2/flags-empresas
+        methods:
+          - GET
+        protocols:
+          - http
+          - https
+        https_redirect_status_code: 426
+        regex_priority: 0
+        path_handling: v0
+        preserve_host: false
+        request_buffering: false
+        response_buffering: false
+        tags:
+          - bots-api
+        plugins:
+          - name: key-auth
+            config:
+              key_names:
+                - x-ctbz-api-gateway-token
+              hide_credentials: false
+              run_on_preflight: true
+            tags:
+              - bots-api
+          - name: acl
+            config:
+              hide_groups_header: true
+              allow:
+                - bots-api-flags-leitura
+            tags:
+              - bots-api
+
+      - name: bots-api.flags-escrita.route
+        hosts:
+          - api.contabilizei.com.br
+          - api-gateway.ctbz.prd
+        paths:
+          - /bots-api/shared/v2/flags-empresas
+        methods:
+          - POST
+          - DELETE
+        protocols:
+          - http
+          - https
+        https_redirect_status_code: 426
+        regex_priority: 0
+        path_handling: v0
+        preserve_host: false
+        request_buffering: false
+        response_buffering: false
+        tags:
+          - bots-api
+        plugins:
+          - name: key-auth
+            config:
+              key_names:
+                - x-ctbz-api-gateway-token
+              hide_credentials: false
+              run_on_preflight: true
+            tags:
+              - bots-api
+          - name: acl
+            config:
+              hide_groups_header: true
+              allow:
+                - bots-api-flags-escrita
+            tags:
+              - bots-api
+
+      - name: bots-api.csat.route
+        hosts:
+          - api.contabilizei.com.br
+          - api-gateway.ctbz.prd
+        paths:
+          - &#x27;~/bots-api/shared/v1/survey-csat(/[^/]+(/dismiss)?)?$&#x27;
+        methods:
+          - POST
+          - PATCH
+        protocols:
+          - http
+          - https
+        https_redirect_status_code: 426
+        regex_priority: 10
+        path_handling: v0
+        preserve_host: false
+        request_buffering: false
+        response_buffering: false
+        tags:
+          - bots-api
+        plugins:
+          - name: key-auth
+            config:
+              key_names:
+                - x-ctbz-api-gateway-token
+              hide_credentials: false
+              run_on_preflight: true
+            tags:
+              - bots-api
+          - name: acl
+            config:
+              hide_groups_header: true
+              allow:
+                - bots-api-csat
+            tags:
+              - bots-api
+
+consumers:
+  - username: ultimate-ai-to-bots-api
+    acls:
+      - group: bots-api-ultimate-bot
+      - group: bots-api-horarios-leitura
+      - group: bots-api-flags-leitura
+      - group: bots-api-csat
+    keyauth_credentials:
+      - key: ${{ env &quot;DECK_...&quot; }}   # manter a credencial atual
+    tags:
+      - bots-api
+
+  - username: pubsub-atend-canais-to-bots-api
+    acls:
+      - group: bots-api-warmup
+      - group: bots-api-horarios-leitura
+      - group: bots-api-empresa-leitura
+    keyauth_credentials:
+      - key: ${{ env &quot;DECK_...&quot; }}   # manter a credencial atual
+    tags:
+      - bots-api
+
+  - username: uptime-kuma-to-bots-api
+    acls:
+      - group: bots-api-health
+    keyauth_credentials:
+      - key: ${{ env &quot;DECK_...&quot; }}   # manter a credencial atual
+    tags:
+      - bots-api
+
+  - username: atendimento-zendesk-to-bots-api
+    acls:
+      - group: bots-api-empresa-leitura
+    keyauth_credentials:
+      - key: ${{ env &quot;DECK_...&quot; }}   # manter a credencial atual
+    tags:
+      - bots-api
+
+  - username: contabilizei-agents-to-bots-api
+    acls:
+      - group: bots-api-empresa-leitura
+      - group: bots-api-flags-leitura
+      - group: bots-api-horarios-leitura
+    keyauth_credentials:
+      - key: ${{ env &quot;DECK_...&quot; }}   # manter a credencial atual
+    tags:
+      - bots-api
+
+  - username: atendimento-canais-admin-to-bots-api
+    acls:
+      - group: bots-api-empresa-leitura
+      - group: bots-api-flags-leitura
+      - group: bots-api-flags-escrita
+    keyauth_credentials:
+      - key: ${{ env &quot;DECK_...&quot; }}   # manter a credencial atual
+    tags:
+      - bots-api
+
+  - username: aida-back-to-bots-api
+    acls:
+      - group: bots-api-horarios-leitura
+    keyauth_credentials:
+      - key: ${{ env &quot;DECK_...&quot; }}   # manter a credencial atual
+    tags:
+      - bots-api
+
+  - username: experts-nfs-to-bots-api
+    acls:
+      - group: bots-api-empresa-leitura
+    keyauth_credentials:
+      - key: ${{ env &quot;DECK_...&quot; }}   # manter a credencial atual
+    tags:
+      - bots-api
+
+  - username: survey-service-to-bots-api
+    acls:
+      - group: bots-api-horarios-leitura
+    keyauth_credentials:
+      - key: ${{ env &quot;DECK_...&quot; }}   # manter a credencial atual
+    tags:
+      - bots-api
+
+  # bruno-experts-to-bots-api: remover em prd (0 chamadas em 16 dias); manter só em dev</pre>
+<p class="note">Fontes: kong-config <code>4860de6</code> (11/12/2026), bots-api <code>master</code> <code>54fff17</code>, log do Kong de prd de 25/11 a 11/12/2026 e código de experts-admin, contabilizei-agents, atendimento-canais-admin, atendimento-zendesk, aida-back, experts-nfs e survey-service.</p>
+</div></section>
+<script>
+{
+const G=[["health","Saúde"],["bot","Bot Ultimate"],["warm","Warmup"],["hl","Horários leitura"],["emp","Empresa leitura"],["fl","Flags leitura"],["fe","Flags escrita"],["csat","CSAT"],["hw","Horários escrita",1],["av","Avisos (CRUD)",1],["cache","Cache infra",1],["out","Demais rotas",1]];
+const C=[
+["ultimate-ai",{bot:["u","6,6 mil/dia"],hl:["u","3,6 mil/dia"],fl:["u","5,1 mil/dia"],csat:["u","1,4 mil/dia"]}],
+["pubsub-atend-canais",{warm:["u","7,0 mil/dia"],hl:["u","1,0 mil/dia"],emp:["u","21/dia"]}],
+["contabilizei-agents",{emp:["u","3,1 mil/dia"],fl:["u","1,9 mil/dia"],hl:["u","30/dia"]}],
+["atendimento-canais-admin",{emp:["u","614/dia"],fl:["u","5/dia"],fe:["u","3/dia"]}],
+["uptime-kuma",{health:["u","922/dia"]}],
+["survey-service",{hl:["u","445/dia"]}],
+["experts-nfs",{emp:["u","78/dia"]}],
+["aida-back",{hl:["u","52/dia"]}],
+["atendimento-zendesk",{emp:["k","no código"],cache:["w","6 manuais"]}],
+["bruno-experts",{}]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mx=document.getElementById("mx");
+mx.innerHTML="<thead><tr><th>Consumidor</th>"+G.map(g=>`<th${g[2]?' class="blk"':''}>${esc(g[1])}</th>`).join("")+"</tr></thead><tbody>"+
+C.map(([n,m])=>`<tr><td><b>${esc(n)}</b></td>`+G.map(g=>{const v=m[g[0]];return v?`<td class="c ${v[0]}">${esc(v[1])}</td>`:`<td class="c o">aberto</td>`}).join("")+"</tr>").join("")+"</tbody>";
+const U=[
+["ultimate-ai","GET flags v2 :cnpj · GET impersonate · GET business-hours/:flow/status · GET check-warning-message · POST/PATCH survey-csat · GET notas-fiscais elegibilidade e warmup/async · POST csat/fup/send-attachments · GET guias-impostos/diagnostico/text · GET notas-fiscais/flows","30 mil","1,8 dia (raras: 16 dias)"],
+["pubsub-atend-canais","POST ultimate-ai/v1/warmup · GET notas-fiscais/warmup/sync · GET business-hours/:flow/status · GET empresa/:cnpj","30 mil","3,7 dias (empresa: 16 dias)"],
+["contabilizei-agents","GET empresa/:cnpj · GET flags v2 :cnpj · GET business-hours/:flow/status","15 mil","3 dias"],
+["atendimento-canais-admin","GET empresa/:cnpj · GET flags v2 (:cnpj, by-flag, export) · POST/DELETE flags v2 bulk e :cnpj/:flag","10,3 mil","16 dias"],
+["uptime-kuma","GET /healthz","15,2 mil","16 dias"],
+["survey-service","GET business-hours/:flow/agenda (host interno)","7,3 mil","16 dias"],
+["experts-nfs","GET empresa/:cnpj","1.292","16 dias"],
+["aida-back","GET business-hours/:flow/days/:weekday · GET business-hours/overrides/:flow","855","16 dias"],
+["atendimento-zendesk","GET/POST/DELETE infra/v1/cache/barrado-whatsapp:off (manual, 01/12) · código: GET empresa/list-cnaes-nbs/:cnpj","6","16 dias"],
+["bruno-experts","nenhuma","0","16 dias"]];
+document.querySelector("#uso tbody").innerHTML=U.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="num">${esc(r[2])}</td><td class="n">${esc(r[3])}</td></tr>`).join("");
+const R=[
+["bots-api.healthz.route","GET, HEAD","~/bots-api/healthz$","bots-api-health","uptime-kuma"],
+["bots-api.ultimate-bot.route","GET, POST","impersonate, check-warning-message, notas-fiscais/elegibilidade/*, notas-fiscais/flows/*, notas-fiscais/warmup/async, guias-impostos/diagnostico/text, csat/fup/send-attachments (regex exatos)","bots-api-ultimate-bot","ultimate-ai"],
+["bots-api.warmup.route","GET, POST","~/bots-api/ultimate-ai/v1/warmup$, ~…/notas-fiscais/warmup/sync$","bots-api-warmup","pubsub-atend-canais"],
+["bots-api.horarios-leitura.route","GET","/bots-api/shared/v1/business-hours","bots-api-horarios-leitura","ultimate-ai, pubsub-atend-canais, contabilizei-agents, aida-back, survey-service"],
+["bots-api.empresa-leitura.route","GET","/bots-api/shared/v1/empresa","bots-api-empresa-leitura","atendimento-canais-admin, contabilizei-agents, experts-nfs, pubsub-atend-canais, atendimento-zendesk"],
+["bots-api.flags-leitura.route","GET","/bots-api/shared/v2/flags-empresas","bots-api-flags-leitura","ultimate-ai, contabilizei-agents, atendimento-canais-admin"],
+["bots-api.flags-escrita.route","POST, DELETE","/bots-api/shared/v2/flags-empresas","bots-api-flags-escrita","atendimento-canais-admin"],
+["bots-api.csat.route","POST, PATCH","~/bots-api/shared/v1/survey-csat(/[^/]+(/dismiss)?)?$","bots-api-csat","ultimate-ai"]];
+document.querySelector("#rotas tbody").innerHTML=R.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td class="n">${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td><code>${esc(r[3])}</code></td><td>${esc(r[4])}</td></tr>`).join("");
+for(const t of document.querySelectorAll(".stack"))for(const tr of t.tBodies[0].rows)[...tr.cells].forEach((c,i)=>c.dataset.l=t.tHead.rows[0].cells[i].textContent);
+const b=document.getElementById("cp");
+b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("y").textContent);b.textContent="Copiado"}catch(e){b.textContent="Selecione o texto e copie"}setTimeout(()=>b.textContent="Copiar YAML",2200)});
+}
+</script></body></html>
