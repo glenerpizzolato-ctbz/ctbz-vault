@@ -27,7 +27,7 @@ _Nada confirmado ainda._
 
 ### Infra GCP
 
-_Nada confirmado ainda._
+- Pub/Sub `atendimento-zendesk.p2p.whatsapp-template-inativado` (publica, ao inativar template) e sub `atendimento-zendesk.sub.remover-template-meta` (consome no worker-whatsapp-ativo; sem DLQ: depois de 1 h loga erro, alerta no Google Chat e dá ack), no `contabilizei-crm(-dev)`, criados à mão (comandos na PRD-182446) — `src/domain/whatsapp-ativo/templates/meta-removal/` (PRD-182441)
 
 ### Bancos e dados
 
@@ -35,6 +35,7 @@ _Nada confirmado ainda._
 
 ### Terceiros
 
+- Meta Graph API: `DELETE /{waba_id}/message_templates?hsm_id=&name=` (WABA `200488796490155`, token `APP_SERVICES_META_JWT_TOKEN`) — `src/infra/clients/meta/templates/meta-templates.service.ts`; upload resumable `/{appId}/uploads` — `src/infra/clients/meta/uploads/`
 - Zendesk: `api/v2/tickets/:id`, `api/v2/users/:id/group_memberships`, `api/v2/group_memberships` (todas as associações, alcance do Avisos e Mensagens), `api/v2/groups`, `api/v2/users` — `src/infra/clients/zendesk/`
 
 ## Consumido por

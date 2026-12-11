@@ -45,3 +45,27 @@ Token de prd (`APP_SERVICES_META_JWT_TOKEN` de prd, usuário de sistema `atnd_ze
 - DELETE repetido → `400` code 100, subcode `2593002` "Message template not found": tratar como sucesso idempotente.
 - **Armadilha**: `me/assigned_whatsapp_business_accounts` e `me/businesses` vêm vazios mesmo com acesso; não usar para validar. Testar direto com `GET /{waba_id}/message_templates`.
 - O ID da WABA não está no código do atendimento-zendesk; foi achado em outros repositórios. As WABAs `2822220831483505` e `759180866579504` (citadas em outros repos) não são acessíveis por esse token.
+
+## Dev e prd na mesma WABA (descoberto em 2026-12-11)
+
+Os templates de **dev** (app Sunshine `648338400217fa020b39ea31`) também estão na WABA de prd `200488796490155`: `GET /200488796490155/message_templates?name=zero_pendencia` com o token de prd devolve o template de dev. Em prd, os templates de todas as integrações (CORE, EXPERTS, ATIVACAO_MIGRACAO, AVISOS, SURVEY, OUVIDORIA…) estão nessa WABA. Consequências: um ID de WABA só (`APP_SERVICES_META_WABA_ID`, padrão `200488796490155`) e **remover sempre por `hsm_id`**, nunca só pelo nome, para dev não apagar template de prd. Implementação no PRD-182439 (!317, !318, !319).
+
+## Correção: o banco de dev tem os mesmos ids do de prd (descoberto em 2026-12-11)
+
+Remover por `hsm_id` **não** basta para proteger prd. O banco de dev (`dev_crm_atendimento_zendesk`) é quase uma cópia do de prd: **5.868 dos 6.269 templates têm o mesmo id** nos dois, e 4.298 deles estão ativos em prd e na Meta. O worker de dev consegue remover na Meta (os testes e2e da PRD-182439 removeram por ele). Por isso, inativar em dev um template com id compartilhado, sem `dont_remove_in_meta=true`, **apaga o template de prd**.
+
+- Até 2026-12-11 isso não tinha acontecido: o worker de dev só removeu `zz_e2e_prd182439_*`.
+- Em dev, inativar sempre com `dont_remove_in_meta=true` até existir uma trava. Opções de trava: desligar a remoção em dev, ou só remover o que não existe em prd.
+- Retrato de 2026-12-11, com 4.831 templates na Meta:
+  - 401 templates só de dev, 72 deles na Meta (limpeza na [[PRD-182498]]).
+  - 68 templates na Meta sem nenhum banco (limpeza na [[PRD-182499]]).
+  - 13 templates ativos em dev já foram removidos da Meta pela limpeza de prd. Em dev, `is_deleted_in_meta` continua `false`, então um envio com eles vai falhar.
+
+## Uso de um template (template_analytics)
+
+`GET /v25.0/{waba}/template_analytics?start=<unix>&end=<unix>&granularity=DAILY&template_ids=[...]&metric_types=["SENT","DELIVERED","READ"]`, com o token de prd.
+
+- No máximo 10 ids por chamada.
+- `start` precisa estar dentro dos últimos 90 dias (usar 89; 90 exatos dá 400, subcode `4182005`).
+- O dado vem com cerca de 1 dia de atraso.
+- Antes de confiar em zeros, consultar um template sabidamente usado como controle (ex: `csat_retorna_atendimento_0` teve 128 mil envios em 89 dias).
