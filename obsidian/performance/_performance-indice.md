@@ -94,6 +94,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Entregas
 
+- [[2026-12-11-remocao-templates-inativos-meta|Templates de WhatsApp inativados removidos da Meta (limite de 6.000 da WABA)]] — 2026QD3, impacto alto
 - [[2026-12-07-api-pendencias-cliente|API de pendências do cliente por ticket (Painel do Assessor + Central de Rotinas)]] — 2026QD3, impacto alto
 - [[2026-11-30-telas-avisos-e-mensagens|Telas do Cadastro de Avisos e Mensagens: conformidade com o design system e E2E]] — 2026QD3, impacto alto
 - [[2026-11-27-api-avisos-e-mensagens|API do Cadastro de Avisos e Mensagens (motor de regras, consulta por ticket e alcance)]] — 2026QD3, impacto alto
