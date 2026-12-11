@@ -13,6 +13,7 @@ Como o time trabalha no dia a dia: transições e tipos de card no Jira, evidên
 
 - [[rotina-deploy-separada|Rotina separada para o deploy]] — fechar o card da feature e abrir uma Rotina só para o deploy em prd (mesmo épico, status To-do), para não ocupar cycle time
 - [[jira-transicoes-passo-a-passo|Transições do Jira uma por vez]] — em todos os cards, mudar o status transição por transição pelo workflow (ex: To-do → Started → Finished), com os ids conhecidos; sub-task de código é do tipo Desenvolvimento, a chamada de rotina é sempre Subtarefa (e como converter)
+- [[jira-trocar-tipo-do-card]] — trocar o tipo do card PRD pelo MCP (campo "Tipo de item") e a automação que reatribui ao SVC - Bolt
 - [[jira-anexar-imagens-comentario|Evidências de teste no Jira]] — um comentário por cenário (mais o resumo), imagem inline logo abaixo do texto que a cita (nunca tudo como anexo no fim); upload pelo MCP da Atlassian (uploadAttachmentToJiraIssue + curl) e nó media-single no HTML; gerar PNG de evidência em texto
 - [[commit-push-automatico|Commit e push automáticos]] — em branch de trabalho ou com MR aberto, terminar o pedido já commitando, dando push e atualizando o MR, sem perguntar
 - [[gitlab-work-item-status|Status de work-item no GitLab]] — To do / In progress / Done é o widget STATUS via GraphQL (`workItemUpdate` com `statusWidget`), não label
