@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limpeza de templates da Meta</title>
+<meta name="claude:search" content="Resumo de uma página sobre a limpeza dos templates de WhatsApp inativos na conta da Meta: o problema do limite de templates, as frentes da solução, a arquitetura com tópico e subscription do Pub/Sub, a regra de reativação e os números antes e depois da remoção. Parece um painel técnico simples, com faixas de resumo e barras de comparação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#1f2327);--ink:light-dark(#101214,#eef1f3);--mute:light-dark(#4a535b,#9aa4ad);--line:light-dark(#b9c2ca,#323940);--red:#e8251a;--ok:light-dark(#1d6b46,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:32px 20px 64px}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+p{max-width:70ch;margin:0 0 12px}
+.lead{color:var(--mute);font-size:17px;margin-top:14px}
+section{background:var(--panel);border-radius:14px;padding:24px;margin-top:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.big{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(56px,9vw,104px);font-weight:700;line-height:1;color:var(--red)}
+.big small{display:block;font:500 15px/1.4 Inter,sans-serif;color:var(--mute);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:18px}
+.kpi b{display:block;font:700 32px/1.1 "Inter Tight",sans-serif}
+.kpi span{color:var(--mute);font-size:14px}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--ink)}
+.bar.after i{background:var(--red)}
+.bar.lim i{background:transparent;border:2px dashed var(--mute)}
+.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 6px;font:600 18px/1.25 "Inter Tight",sans-serif}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--panel);margin-bottom:8px}
+.tag.next{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.skip{border-left:4px solid var(--red);padding:10px 14px;background:var(--bg);border-radius:6px}
+.block{border-left:4px solid var(--ok);padding:10px 14px;background:var(--bg);border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.bpmn{margin:0}.bpmn svg{display:block;width:100%;min-width:900px;height:auto;color:var(--ink)}
+.bpmn .lane{fill:var(--panel)}.bpmn .lane.alt{fill:var(--bg)}
+.bpmn .t{fill:var(--panel);stroke:currentColor;stroke-width:1.4}
+.bpmn .topic{stroke:#e8251a;stroke-width:2.5}.bpmn .sub{stroke-width:2}
+.bpmn figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:90ch}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:6.5em minmax(0,1fr) 4em}section{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div>
+    <h1>Removemos 440 templates inativos da Meta e abrimos folga no limite da WABA</h1>
+    <p class="lead">PRD-182468 · WABA de prd <code>200488796490155</code> · execução em 11/12/2026, em lotes, pelo consumer do <code>worker-whatsapp-ativo</code>.</p>
+  </div>
+  <div class="big" id="heroNum">−440<small>templates removidos, de 5.271 para <span id="heroAfter">4.831</span></small></div>
+</header>
+
+<section id="problema">
+  <h2>1. Problema</h2>
+  <p>A Meta aceita no máximo <b>6.000 templates</b> por WABA, e a de prd estava com <b>5.271</b>, ou 88% do limite. Dev e prd dividem essa mesma conta.</p>
+  <p>Inativar um template no nosso banco não o tirava da Meta. Os inativos continuavam ocupando vaga: eram <b>663</b> inativos no banco, dos quais <b>440</b> ainda existiam na Meta. Ao chegar no limite, ninguém consegue criar template novo.</p>
+</section>
+
+<section id="solucao">
+  <h2>2. Solução, em frentes</h2>
+  <div class="cols">
+    <div class="card"><span class="tag">Feito</span><h3>Remover ao inativar</h3><p>Ao inativar um template, o sistema também o remove na Meta, de forma automática e assíncrona (PRD-182439).</p></div>
+    <div class="card"><span class="tag">Feito</span><h3>Limpar o estoque de inativos</h3><p>Publicar o evento de remoção dos 440 inativos que ainda estavam na Meta, com backup antes (PRD-182468).</p></div>
+    <div class="card"><span class="tag next">Próxima frente</span><h3>Pouco utilizados</h3><p>Levantar os templates ativos com pouco ou nenhum envio, validar com os squads donos, inativá-los e removê-los pelo mesmo fluxo.</p></div>
+  </div>
+</section>
+
+<section id="arquitetura">
+  <h2>3. Arquitetura</h2>
+  <figure class="bpmn">
+  <div class="scroll">
+  <svg viewBox="0 0 1200 620" role="img" aria-label="Fluxo BPMN: a inativação publica um evento no tópico atendimento-zendesk.p2p.whatsapp-template-inativado, a subscription atendimento-zendesk.sub.remover-template-meta entrega ao worker-whatsapp-ativo, que remove o template na Meta por hsm_id e marca is_deleted_in_meta; com dont_remove_in_meta=true nada é publicado.">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+      <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8251a"/></marker>
+    </defs>
+    <g font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="currentColor">
+      <!-- raias -->
+      <rect class="lane" x="0" y="0" width="1200" height="110"/>
+      <rect class="lane alt" x="0" y="110" width="1200" height="140"/>
+      <rect class="lane" x="0" y="250" width="1200" height="120"/>
+      <rect class="lane alt" x="0" y="370" width="1200" height="160"/>
+      <rect class="lane" x="0" y="530" width="1200" height="90"/>
+      <g stroke="currentColor" stroke-opacity=".35"><line x1="0" y1="110" x2="1200" y2="110"/><line x1="0" y1="250" x2="1200" y2="250"/><line x1="0" y1="370" x2="1200" y2="370"/><line x1="0" y1="530" x2="1200" y2="530"/><line x1="140" y1="0" x2="140" y2="620"/></g>
+      <g font-weight="600" font-size="13">
+        <text x="12" y="50">Origem</text><text x="12" y="68" font-weight="400" font-size="11.5" opacity=".7">quem inativa</text>
+        <text x="12" y="172">atendimento-</text><text x="12" y="188">zendesk (API)</text>
+        <text x="12" y="305">Pub/Sub</text><text x="12" y="322" font-weight="400" font-size="11.5" opacity=".7">contabilizei-crm</text>
+        <text x="12" y="442">worker-</text><text x="12" y="458">whatsapp-ativo</text>
+        <text x="12" y="572">Meta</text><text x="12" y="589" font-weight="400" font-size="11.5" opacity=".7">Graph API</text>
+      </g>
+
+      <!-- origem -->
+      <circle cx="166" cy="55" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="178" y1="55" x2="198" y2="55" stroke="currentColor" marker-end="url(#ah)"/>
+      <rect class="t" x="200" y="32" width="150" height="46" rx="8"/>
+      <text x="275" y="51" text-anchor="middle" font-weight="600">Agente inativa</text>
+      <text x="275" y="68" text-anchor="middle" font-size="11.5">PATCH …/disable</text>
+
+      <circle cx="636" cy="55" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="648" y1="55" x2="668" y2="55" stroke="currentColor" marker-end="url(#ah)"/>
+      <rect class="t" x="670" y="32" width="150" height="46" rx="8" stroke-dasharray="5 4"/>
+      <text x="745" y="51" text-anchor="middle" font-weight="600">Rotina de limpeza</text>
+      <text x="745" y="68" text-anchor="middle" font-size="11.5">PRD-182468 (gcloud)</text>
+
+      <!-- api -->
+      <line x1="275" y1="78" x2="275" y2="138" stroke="currentColor" marker-end="url(#ah)"/>
+      <rect class="t" x="200" y="140" width="150" height="50" rx="8"/>
+      <text x="275" y="161" text-anchor="middle" font-weight="600">ativo = false</text>
+      <text x="275" y="178" text-anchor="middle" font-size="11.5">+ auditoria</text>
+      <line x1="350" y1="165" x2="364" y2="165" stroke="currentColor" marker-end="url(#ah)"/>
+      <polygon class="t" points="390,141 414,165 390,189 366,165"/>
+      <text x="390" y="170" text-anchor="middle" font-weight="700" font-size="15">×</text>
+      <text x="390" y="130" text-anchor="middle" font-size="11.5" font-weight="600">dont_remove_in_meta?</text>
+      <line x1="414" y1="165" x2="448" y2="165" stroke="currentColor" marker-end="url(#ah)"/>
+      <text x="420" y="158" font-size="11">não</text>
+      <rect class="t" x="450" y="140" width="160" height="50" rx="8"/>
+      <text x="530" y="161" text-anchor="middle" font-weight="600">Publica evento</text>
+      <text x="530" y="178" text-anchor="middle" font-size="11.5">{ id, name, publishedAt }</text>
+      <polyline points="390,189 390,228 426,228" fill="none" stroke="#e8251a" marker-end="url(#ahr)"/>
+      <text x="396" y="214" font-size="11" fill="#e8251a">sim</text>
+      <circle cx="438" cy="228" r="10" fill="none" stroke="#e8251a" stroke-width="3.5"/>
+      <text x="454" y="232" font-size="12" fill="#e8251a" font-weight="600">fica na Meta</text>
+
+      <!-- pubsub -->
+      <line x1="595" y1="190" x2="595" y2="283" stroke="currentColor" marker-end="url(#ah)"/>
+      <text x="602" y="245" font-size="11.5">publica</text>
+      <line x1="745" y1="78" x2="745" y2="283" stroke="currentColor" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+      <text x="752" y="210" font-size="11.5">publica em lotes</text>
+      <rect class="t topic" x="420" y="285" width="370" height="52" rx="26"/>
+      <text x="605" y="304" text-anchor="middle" font-size="11" opacity=".75">TÓPICO</text>
+      <text x="605" y="324" text-anchor="middle" font-weight="700">atendimento-zendesk.p2p.whatsapp-template-inativado</text>
+      <line x1="790" y1="311" x2="848" y2="311" stroke="currentColor" marker-end="url(#ah)"/>
+      <text x="796" y="303" font-size="11">entrega</text>
+      <rect class="t sub" x="850" y="285" width="330" height="52" rx="8"/>
+      <text x="1015" y="304" text-anchor="middle" font-size="11" opacity=".75">SUBSCRIPTION (PULL) · lê do tópico</text>
+      <text x="1015" y="324" text-anchor="middle" font-weight="700">atendimento-zendesk.sub.remover-template-meta</text>
+
+      <!-- worker -->
+      <line x1="1105" y1="337" x2="1105" y2="408" stroke="currentColor" marker-end="url(#ah)"/>
+      <text x="1112" y="385" font-size="11.5">pull (até 5)</text>
+      <rect class="t" x="1040" y="410" width="140" height="50" rx="8"/>
+      <text x="1110" y="431" text-anchor="middle" font-weight="600">Consome evento</text>
+      <text x="1110" y="448" text-anchor="middle" font-size="11.5">busca no banco</text>
+      <line x1="1040" y1="435" x2="986" y2="435" stroke="currentColor" marker-end="url(#ah)"/>
+      <polygon class="t" points="960,411 984,435 960,459 936,435"/>
+      <text x="960" y="440" text-anchor="middle" font-weight="700" font-size="15">×</text>
+      <text x="960" y="400" text-anchor="middle" font-size="11.5" font-weight="600">reativado ou já removido?</text>
+      <polyline points="960,459 960,486" fill="none" stroke="currentColor" marker-end="url(#ah)"/>
+      <text x="966" y="476" font-size="11">sim</text>
+      <circle cx="960" cy="498" r="10" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      <text x="976" y="502" font-size="12">ignora (ack)</text>
+      <line x1="936" y1="435" x2="822" y2="435" stroke="currentColor" marker-end="url(#ah)"/>
+      <text x="900" y="428" font-size="11">não</text>
+      <rect class="t" x="680" y="410" width="140" height="50" rx="8"/>
+      <text x="750" y="431" text-anchor="middle" font-weight="600">Remove na Meta</text>
+      <text x="750" y="448" text-anchor="middle" font-size="11.5">por hsm_id</text>
+      <circle cx="694" cy="460" r="8" class="t" stroke="#e8251a"/>
+      <text x="694" y="464" text-anchor="middle" font-size="10" fill="#e8251a" font-weight="700">!</text>
+      <line x1="686" y1="466" x2="472" y2="496" stroke="#e8251a" stroke-dasharray="4 3"/>
+      <text x="160" y="494" font-size="11.5" fill="#e8251a" font-weight="600">erro → nack e nova tentativa (10s–600s)</text>
+      <text x="160" y="512" font-size="11.5" fill="#e8251a">depois de 1h → "Tentativas esgotadas" + alerta</text>
+      <rect class="t" x="440" y="410" width="160" height="50" rx="8"/>
+      <text x="520" y="431" text-anchor="middle" font-weight="600">is_deleted_in_meta</text>
+      <text x="520" y="448" text-anchor="middle" font-size="11.5">= true</text>
+      <line x1="440" y1="435" x2="402" y2="435" stroke="currentColor" marker-end="url(#ah)"/>
+      <circle cx="390" cy="435" r="10" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      <text x="390" y="462" text-anchor="middle" font-size="11.5">fim</text>
+
+      <!-- meta -->
+      <line x1="750" y1="460" x2="750" y2="548" stroke="currentColor" marker-end="url(#ah)"/>
+      <text x="757" y="510" font-size="11.5">DELETE ?hsm_id&amp;name</text>
+      <rect class="t" x="680" y="550" width="140" height="48" rx="8"/>
+      <text x="750" y="570" text-anchor="middle" font-weight="600">Apaga da WABA</text>
+      <text x="750" y="587" text-anchor="middle" font-size="11.5">200488796490155</text>
+      <polyline points="680,574 520,574 520,462" fill="none" stroke="currentColor" marker-end="url(#ah)"/>
+      <text x="528" y="566" font-size="11.5">200 ou "not found" = ok</text>
+    </g>
+  </svg>
+  </div>
+  <figcaption>A remoção é assíncrona: quem inativa só publica no tópico, e o worker, lendo da subscription, apaga na Meta pelo <code>hsm_id</code> (dev e prd dividem a WABA). Com <code>dont_remove_in_meta=true</code> no <code>/disable</code>, nada é publicado e o template continua na Meta.</figcaption>
+  </figure>
+</section>
+
+<section id="ativar">
+  <h2>4. Ativar depende de o template não ter sido removido na Meta</h2>
+  <div class="block"><p>O <code>PATCH …/whatsapp-templates/enable</code> recusa com <b>400</b> o template que tem <code>is_deleted_in_meta = true</code>: <i>"template X foi removido da Meta e não pode ser ativado; crie um novo template"</i>.</p><p>Remover na Meta não tem volta. Para usar de novo, é preciso criar um template novo, que passa outra vez pela aprovação da Meta. Para isso, guardamos o backup com os <code>components</code> completos dos 440 removidos (anexo no card).</p></div>
+</section>
+
+<section id="resultado">
+  <h2>5. Resultado da execução</h2>
+  <div class="bars" id="bars"></div>
+  <div class="kpis" id="kpis"></div>
+  <table class="stack">
+    <thead><tr><th>Status na Meta</th><th class="n">Antes</th><th class="n">Removidos</th><th class="n">Depois</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <p class="note" id="nota"></p>
+</section>
+
+</main>
+<script>
+{
+const R={antes:5271,depois:4831,limite:6000,removidos:440,falhas:0,
+ status:[["APPROVED",5185,388,4797],["REJECTED",83,51,32],["PENDING",3,1,2]]};
+const fmt=n=>n.toLocaleString('pt-BR');
+const bars=[["Antes",R.antes,""],["Depois",R.depois,"after"],["Limite Meta",R.limite,"lim"]];
+document.getElementById('bars').innerHTML=bars.map(([l,v,c])=>`<div class="bar ${c}"><span>${l}</span><i style="width:${v/R.limite*100}%"></i><em>${fmt(v)}</em></div>`).join('');
+const k=[[fmt(R.removidos),"removidos na Meta e marcados no banco"],[fmt(R.falhas),"falhas no consumer"],[fmt(R.limite-R.antes)+" → "+fmt(R.limite-R.depois),"vagas livres até o limite"],[Math.round(R.depois/R.limite*100)+"%","do limite em uso (antes "+Math.round(R.antes/R.limite*100)+"%)"]];
+document.getElementById('kpis').innerHTML=k.map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+document.getElementById('tb').innerHTML=R.status.map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${fmt(r[2])}</td><td class="n">${fmt(r[3])}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="n"><b>${fmt(R.antes)}</b></td><td class="n"><b>${fmt(R.removidos)}</b></td><td class="n"><b>${fmt(R.depois)}</b></td></tr>`;
+document.getElementById('nota').textContent="Contagem direta na Graph API antes e depois. Outros 223 inativos do banco já não estavam na Meta. Execução em 11 lotes (1, 10, 20 e 50 por vez), com verificação na Meta, no banco e nos logs a cada lote.";
+}
+</script>
+</body>
+</html>

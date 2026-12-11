@@ -19,3 +19,5 @@ Conteúdo transversal sobre o ativo: envio e validação no `atendimento-zendesk
 - [[whatsapp-ativo-telefone-internacional]] — telefone internacional no ativo
 - [[teste-evento-hubspot-whatsapp-ativo]] — teste do evento HubSpot do ativo
 - [[mapa-whatsapp-ativo|Mapa do WhatsApp Ativo]] — artefato visual: Projeto do template x Atendimento do envio e como o Atendimento preenche cada campo (número, categoria, fila, resposta, opt-out)
+- `backups/2026-12-11-templates-inativos-PRD-182468.json` — backup (components completos) dos 440 templates inativos de prd que a [[PRD-182468]] remove da Meta
+- [[limpeza-templates-meta|Limpeza de templates da Meta]] — artefato: limpeza dos inativos (PRD-182468), arquitetura tópico/sub, flag `dont_remove_in_meta` e resultado 5.271 → 4.831

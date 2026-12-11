@@ -26,6 +26,7 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 ## WhatsApp ativo
 
 - [[mapa-whatsapp-ativo|Mapa do WhatsApp Ativo]] — Projeto do template (squad) x Atendimento do envio (integracao): quais templates aparecem, como cada campo do envio é preenchido, número de saída, resposta e opt-out, com simulador
+- [[limpeza-templates-meta]] — limpeza dos templates inativos da Meta em prd (PRD-182468): problema, arquitetura, flag `dont_remove_in_meta`, regra de ativação e resultado 5.271 → 4.831
 
 ## Avisos e Mensagens
 
