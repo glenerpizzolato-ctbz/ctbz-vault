@@ -1,6 +1,6 @@
 ---
 name: chave-meta-graph-api
-description: Secrets da Meta usadas pelo atendimento-zendesk; a chave da Sunshine remove template na Meta (DELETE por nome, validado em dev), o token da Graph API de dev não tem WABA atribuída Decisão: usar a Graph API direto; passo a passo para atribuir a WABA ao usuário de sistema.
+description: Secrets da Meta (erro 5258004 = app arquivado, não token revogado) usadas pelo atendimento-zendesk; a chave da Sunshine remove template na Meta (DELETE por nome, validado em dev), o token da Graph API de dev não tem WABA atribuída Decisão: usar a Graph API direto; passo a passo para atribuir a WABA ao usuário de sistema.
 metadata:
   type: reference
 tags: [atendimento-zendesk, meta, whatsapp, templates]
@@ -69,3 +69,22 @@ Remover por `hsm_id` **não** basta para proteger prd. O banco de dev (`dev_crm_
 - `start` precisa estar dentro dos últimos 90 dias (usar 89; 90 exatos dá 400, subcode `4182005`).
 - O dado vem com cerca de 1 dia de atraso.
 - Antes de confiar em zeros, consultar um template sabidamente usado como controle (ex: `csat_retorna_atendimento_0` teve 128 mil envios em 89 dias).
+
+## App do token desativado (2026-12-14)
+
+A listagem `GET /v25.0/200488796490155/message_templates` com o `TESTE_META_API_KEY` passou a voltar `400` code 200, subcode `5258004`: "API access deactivated. To reactivate, go to the My Apps page to unarchive it". O app dono do token foi arquivado; desarquivar em developers.facebook.com → My Apps (precisa de admin do app). Bloqueou a recontagem da [[PRD-182498]]. Antes de qualquer remoção, conferir se o token do worker (`APP_SERVICES_META_JWT_TOKEN`) é do mesmo app. Rotina de remoção virou a skill `clean-meta-templates`.
+
+**Atualização (2026-12-14, 12:34 UTC):** o token Meta do `atz-worker-whatsapp-ativo-dev` também é do app desativado. A remoção pelo tópico falha com o mesmo `5258004`, e o consumer dá nack e reentrega sem backoff (cerca de 2 por segundo). Para parar, usar `gcloud pubsub subscriptions seek atendimento-zendesk.sub.remover-template-meta --project contabilizei-crm-dev --time=<agora>`. Não testado em prd: se o token de prd for do mesmo app, toda inativação em prd vai falhar a remoção na Meta e ficar em loop até `Tentativas esgotadas` (1h).
+
+**Revalidação (2026-12-14, 13:46 UTC): token não está revogado, o app está arquivado.** O erro `code 200 / subcode 5258004` ("API access deactivated… unarchive it") é de **app arquivado** em developers.facebook.com → My Apps, e não de token revogado. Token revogado ou expirado daria `code 190` (`OAuthException`, subcodes 458/460/463). Por isso o Business Manager mostra o token como válido. O app arquivado bloqueia até o `debug_token` e o `/me` (testados com o `TESTE_META_API_KEY`).
+- Em prd o worker falhou de 12:44 a 13:39 UTC (114 erros, todos `5258004`). Os 5 `pos_*` continuam `ativo = false` e `is_deleted_in_meta = false`. Ao todo, 229 inativos em prd estão nesse estado (a maioria é anterior à queda).
+- **Correção:** a criação de template **com header de mídia** (IMAGE/VIDEO/DOCUMENT) **também** depende desse token. O `CreateTemplateMediaHeaderService` faz o upload resumível em `MetaUploadsApiService` (`/{appId}/uploads`, com `APP_SERVICES_META_JWT_TOKEN` no `meta/client.ts`) para gerar o `header_handle`. Com o app arquivado, essa criação falha. Só a criação sem mídia (pela Sunshine) segue normal. Não houve criação com mídia em prd nos últimos 30 dias (sem log de `header_handle gerado`), então a falha ainda não apareceu nos logs.
+- Para reativar: um admin do app desarquiva em My Apps (app de dev: `437613517305740`; o ID do app de prd não foi registrado). Depois, testar com um `GET /200488796490155/message_templates?limit=1` e republicar a remoção dos inativos.
+
+- **App desarquivado (2026-12-14, cerca de 13:50 UTC):** a listagem e o `debug_token` voltaram `200`. O token é válido, sem expiração, `SYSTEM_USER` do app `437613517305740` (Conversions-API-Contabilizei), o mesmo app de dev. Em prd o worker removeu `pos_r4a` às 13:50:33 numa nova tentativa. `pos_f2b`, `pos_f4b`, `pos_r3a`, `pos_r3b` e `cad_f5b` já tinham sido descartados (`Tentativas esgotadas`) e seguem `APPROVED` na Meta com `is_deleted_in_meta = false`: é preciso republicar `{ id, name, publishedAt }` no tópico de `contabilizei-crm`.
+
+## Template "sem banco" pode ser a versão viva de um ativo (2026-12-14)
+
+Na recontagem da [[PRD-182499]], 6 dos 68 templates sem id em nenhum banco têm nome e idioma de um template **ativo em prd** cujo id não está mais na Meta (ex: `experts_aniversario_cliente`). Como o envio é por nome + idioma, o "órfão" é o que a Meta usa de fato. Antes de remover órfãos, cruzar também por nome, não só por id; e nunca remover pela Sunshine (DELETE por nome) quando o nome existe no banco.
+
+**Confirmado em prd (2026-12-14, 12:44 UTC):** o worker de prd também falha com `5258004`. Cinco templates foram inativados pelo `/disable` em prd entre 12:44 e 12:53 UTC (`pos_f2b`, `pos_f4b`, `pos_r3a`, `pos_r3b`, `pos_r4a`, squad de pós-venda). O consumer tenta de novo a cada 15 a 20 s e desiste depois de 1h (`Tentativas esgotadas`). Eles ficam `ativo = false` e `is_deleted_in_meta = false`, ocupando vaga na Meta. Envio e criação de template não são afetados, porque passam pela Sunshine (um template foi criado e aprovado em prd na mesma manhã). Depois que o app for reativado, republicar `{ id, name, publishedAt }` desses ids no tópico de `contabilizei-crm`. A queda aconteceu entre 2026-12-11 19:25 UTC (última remoção com sucesso) e 2026-12-14 12:05 UTC.
