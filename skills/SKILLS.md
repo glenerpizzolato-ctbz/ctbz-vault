@@ -22,6 +22,7 @@ Ao criar uma skill nova:
 - [GitLab](gitlab/_gitlab-indice.md) — abrir MR, tratar comentários de revisão e corrigir pipeline
 - [Impostos](impostos/_impostos-indice.md) — regressão e relatório (dia 15) das notificações do agrupamento de guias e investigação por CNPJ de notificações não recebidas, e regressão do e-mail de holerite (experts-functions)
 - [Jira](jira/_jira-indice.md) — sincronização das PRDs do vault com o Jira
+- [Kong](kong/_kong-indice.md) — regressão das permissões por consumer de um serviço no API gateway (sondas por rota e tráfego real no log do Kong)
 - [Repositórios](repositorios/_repositorios-indice.md) — dependências de cada repositório (o que consome e quem o consome) no vault
 - [WhatsApp](whatsapp/_whatsapp-indice.md) — remoção segura de templates na WABA da Meta (dev e prd dividem a WABA), com backup e validação
 - [Zendesk](zendesk/_zendesk-indice.md) — analisar o CSAT Transbordo de tickets, buscar grupo por id/nome, fechar tickets de teste e mapear conversas afetadas por erros da Ultimate
