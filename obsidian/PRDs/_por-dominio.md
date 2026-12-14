@@ -13,8 +13,8 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 
 ## atendimento — Zendesk, tickets, encerramento automático, filas, canais de atendimento, e-mail inbound (101)
 
-- [[PRD-182499]] — Remover da Meta os 68 templates de WhatsApp sem uso criados direto na Meta · backlog · 2026QD3
-- [[PRD-182498]] — Remover da Meta os 72 templates de WhatsApp que existem só no banco de dev · backlog · 2026QD3
+- [[PRD-182499]] — Remover da Meta os 68 templates de WhatsApp sem uso criados direto na Meta · pronto · 2026QD3
+- [[PRD-182498]] — Remover da Meta os 72 templates de WhatsApp que existem só no banco de dev · pronto · 2026QD3
 - [[PRD-182468]] — Remover da Meta os templates de WhatsApp inativos em produção · pronto · 2026QD3
 - [[PRD-182439]] — Remover na Meta os templates de WhatsApp inativados · backlog · 2026QD3
 - [[PRD-182418]] — [Segurança P3][bots-api] Restringe no Kong as permissões de cada consumer do bots-api · backlog · 2026QD3
