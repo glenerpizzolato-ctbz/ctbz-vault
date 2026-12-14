@@ -26,7 +26,9 @@ O job `test` da pipeline exige cobertura global de **100% em branches** (além d
 
 ## Worktree com `node_modules` próprio e incompleto (02/12/2026)
 
-Worktrees criadas pelo BahCode já vêm com `node_modules` copiado, mas ele pode estar desatualizado (ex: sem o `pg`, e os testes do painel-assessor falham com "Cannot find module 'pg'"). O `pnpm` global (11.x) recusa instalar sem TTY (`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`) e não lê o lockfile 9.0; usar a versão do Dockerfile: `CI=true npx -y pnpm@9.15.9 install --frozen-lockfile` (~15 s).
+Worktrees criadas pelo BahCode já vêm com `node_modules` copiado, mas ele pode estar desatualizado (ex: sem o `pg`, e os testes do painel-assessor falham com "Cannot find module 'pg'"). O `pnpm` global (11.x) recusa instalar sem TTY (`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`) e não lê o lockfile 9.0; usar a versão do Dockerfile: `CI=true npx -y pnpm@9.15.9 install --frozen-lockfile` (~15 s). Com o pnpm global e `--no-frozen-lockfile`, ele reescreve o `pnpm-lock.yaml` e cria um `pnpm-workspace.yaml`: descartar os dois antes de commitar.
+
+O Prisma client copiado também pode estar velho (sem colunas novas do `schema.prisma`, ex: `isDeletedInMeta`), e o `tsc` acusa `Property 'X' does not exist`: rodar `npx prisma generate` na worktree (14/12/2026).
 
 ## Suíte inteira com o `.env` local: ~20 specs falham sem relação com a mudança (07/12/2026)
 
