@@ -25,6 +25,8 @@ Os 10 consumers do bots-api no Kong tinham acesso a todas as rotas S2S (grupo ú
 - Criei a skill `test-kong-consumer-permissions`, que serve a qualquer serviço do kong-config. Ela roda sondas por rota (401/403/serviço) e cruza o tráfego real de cada consumer no log do Kong com o YAML, mostrando o que seria negado antes de aplicar em prd.
 - Achei que a coleção Bruno do bots-api usa a chave do `contabilizei-agents` (dev e prd) no lugar da do bruno-experts, e que o deploy de prd do merge não tinha sido aplicado (job manual).
 
+- Ao preparar a evidência para o Farol, percebi que a Fase 1 sozinha não fechava o achado `fd:b509c3ad…`, porque a catch-all ainda liberava as escritas de horários para qualquer consumer. Em vez de registrar a evidência e pedir `Resolvido`, abri a Fase 2: card PRD-182731 e MR !738, que remove a catch-all, o grupo `bots-api` e o bruno-experts de prd.
+
 ## Resultado
 
 - Dev: 29 de 29 sondas OK. Os 11 bloqueios do Kong batem com os 11 previstos pelo YAML.
@@ -33,5 +35,5 @@ Os 10 consumers do bots-api no Kong tinham acesso a todas as rotas S2S (grupo ú
 ## Evidências
 
 - Jira: PRD-182418, comentário de evidência na sub-task PRD-182424
-- MR: https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/718
+- MR: https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/718 (Fase 1) · https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/738 (Fase 2, [[PRD-182731]])
 - [[bots-api-kong-permissoes]] · [[testar-permissoes-por-consumer]]
