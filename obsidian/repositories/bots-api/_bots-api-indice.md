@@ -15,7 +15,7 @@ caminho: ~/repositories/bots-api
 - [[corujao-fila-noturna-experts]] — quando o reroute (`re-route-ticket.usecase.ts`) manda o ticket direto para o Corujão ou volta para o grupo de origem
 - [[alerta-barrado-whatsapp]] — origem e regras do alerta "Possível cliente com acesso barrado indevidamente no WhatsApp" (módulo barrado-whatsapp, Inatividade [Shared] closed + tag de CNPJ + resposta de plano sem WhatsApp)
 - [[seguranca-keycloak-middleware-sem-assinatura]] — achado do Farol: o `KeycloakMiddleware` (rotas `/bff`) usa `jwt.decode` sem validar assinatura; o que afeta e como corrigir (e o achado irmão do `hasRole` fail-open)
-- [[bots-api-kong-permissoes]] — artefato: mapa do Kong (rotas e consumers), uso real por consumidor e decK proposto para restringir por grupo
+- [[bots-api-kong-permissoes]] — artefato: mapa do Kong (rotas e consumers), uso real por consumidor e decK proposto para restringir por grupo. Regressão: [[testar-permissoes-por-consumer]]; o `.env` do `docs/bruno` tem a chave do `contabilizei-agents` (dev e prd) nas variáveis `DECK_BRUNO_EXPERTS_TO_BOTS_API_*`
 - [[docker-build-local]] — `docker build` local (o `.npmrc` do repo não tem token; o 401 aparece como `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`) e onde roda em prod (GKE; o Cloud Run está parado)
 Repositório em `~/repositories/bots-api`. Notas sobre ele (como rodar localmente, como testar, como funciona cada fluxo, particularidades), uma linha por nota.
 
