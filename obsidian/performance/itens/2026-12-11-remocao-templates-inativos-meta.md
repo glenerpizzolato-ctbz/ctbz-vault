@@ -33,9 +33,11 @@ A WABA de prd ("Contabilizei - Zendesk Prod") tem limite de 6.000 templates e j�
 
 **Limpeza do estoque em prd (PRD-182468, 2026-12-11)**: antes, cruzei a lista da Meta com o banco de prd e salvei o backup dos `components` dos 440 inativos que ainda estavam lá (anexado no card). Depois publiquei os eventos de remoção em 11 lotes, verificando cada lote na Meta, no banco e nos logs do worker. Resultado: a WABA caiu de **5.271 para 4.831 templates** (de 88% para 80% do limite de 6.000, com 1.169 vagas livres em vez de 729), em cerca de 20 minutos, com **0 falhas** e sem nenhum template de dev afetado (remoção por `hsm_id`). Também encontrei 949 templates ativos no banco que não existem mais na Meta.
 
+**Templates só de dev (PRD-182498, 2026-12-14):** recontei os 72 templates que só existiam no banco de dev e confirmei que nenhum foi usado em prd (seis tabelas do banco de prd). Fiz o backup e, na primeira tentativa de remoção, descobri que o app da Meta dos tokens de dev e prd tinha sido arquivado (erro `5258004`). Isso já estava quebrando a remoção na Meta ao inativar templates em prd: 5 templates `pos_*` ficaram pendentes no mesmo dia. Cortei o loop de reentrega do consumer de dev e removi os 72 pela Sunshine, com uma trava contra ids e nomes de prd: **73 removidos (72 + 1 língua extra), 0 falhas**, validados com um segundo DELETE (72 × not found). A rotina virou a skill `clean-meta-templates`.
+
 ## Evidências
 
 - Jira: [[PRD-182439]] (sub-tasks PRD-182440, PRD-182441, PRD-182443, PRD-182444)
 - MRs: atendimento-zendesk !317, !318, !319
-- Notas: [[chave-meta-graph-api]]
+- Notas: [[chave-meta-graph-api]], [[PRD-182498]]
 - Limpeza: [[PRD-182468]] (backup e comentário no card), artefato [[limpeza-templates-meta]] (https://claude.ai/artifact/S8g7cF3myspU7PYyDad14U)
