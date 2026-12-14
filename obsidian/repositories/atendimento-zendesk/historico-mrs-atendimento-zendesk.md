@@ -43,3 +43,4 @@ tags:
 - 2026-12-08: MR !309 `fix/PRD-180706-aba-atendente-logado` — Draft: PRD-180706 aba Para o atendente pelo atendente logado
 - 2026-12-11: MR !317 `feat/PRD-182440` — Draft: PRD-182439 (1/3) campo is_deleted_in_meta nos templates
 - 2026-12-11: MR !318 `feat/PRD-182441` — Draft: PRD-182439 (2/3) remover na Meta o template inativado (aberto)
+- 2026-12-14: MR !321 `feat/list-templates-is-deleted-in-meta` — Devolve isDeletedInMeta na listagem de templates
