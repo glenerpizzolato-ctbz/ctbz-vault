@@ -1,0 +1,38 @@
+{
+  "waba": "200488796490155",
+  "motivo": "mesmo nome de test_componentes_ricos_2 (DELETE por nome remove as duas linguas); fora dos bancos de dev e prd",
+  "templates": [
+    {
+      "name": "test_componentes_ricos_2",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Teste de cabeçalho!"
+        },
+        {
+          "type": "BODY",
+          "text": "teste de body {{1}}"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Teste botão REPLY"
+            },
+            {
+              "type": "URL",
+              "text": "Teste botão URL",
+              "url": "https://www.contabilizei.com.br/clientes/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "1476532670890711"
+    }
+  ]
+}

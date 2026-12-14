@@ -1,0 +1,2320 @@
+{
+  "waba": "200488796490155",
+  "scope": "dev-only",
+  "gerado_em": "2026-12-14T12:26:33.762753+00:00",
+  "total": 72,
+  "templates": [
+    {
+      "name": "bp_diag_faixa_nac_01",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, {{1}}!\n\nNos últimos 12 meses, seu faturamento acumulado de prestação de serviços no Brasil subiu para R$ {{2}}. Com isso, sua empresa avançou de faixa para o cálculo do imposto do Simples Nacional daqui pra frente.",
+          "example": {
+            "body_text": [
+              [
+                "Teste",
+                "3.000,00"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Ver impostos",
+              "url": "https://app.contabilizei.com.br/painel-de-controle/#/impostos"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "UTILITY",
+      "id": "1211354214406899"
+    },
+    {
+      "name": "bp_diag_fator_r_teste",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, {{1}}! O valor do seu imposto (DAS) deste mês mudou por causa da regra do _Fator R_  (a relação entre sua folha de pagamento e seu faturamento).\n\nPara ter o desconto do Anexo III, a soma do seu Pró-labore e Folha nos últimos 12 meses precisa representar pelo menos 28% do seu faturamento no mesmo período.\n\n- Seu Pró-labore acumulado (últimos 12 meses): R$ {{2}}\n- Seu Faturamento acumulado (últimos 12 meses): R$ {{3}}\n\nSua proporção atual: {{4}}% (Abaixo da meta de 28%)\n\nComo a meta não foi atingida, a tributação deste mês foi calculada no Anexo V.",
+          "example": {
+            "body_text": [
+              [
+                "Teste",
+                "3.000,00",
+                "4.000,00",
+                "30"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Ver impostos",
+              "url": "https://app.contabilizei.com.br/painel-de-controle/#/impostos"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "UTILITY",
+      "id": "927147660230435"
+    },
+    {
+      "name": "bp_nps_migracao",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "O processo de troca de contador foi concluído. Agora somos oficialmente os responsáveis pela contabilidade da sua empresa. Para melhorarmos sua experiência conosco, você poderia por gentileza responder a pergunta abaixo?��\n\n\n\n*De 0 a 10, quanto você recomendaria a Contabilizei a um amigo(a) ou colega?*\n\n\n\nSua contribuição nos ajuda a melhorar nosso atendimento!��\n\n*Dica:* Responda apenas com o número."
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "UTILITY",
+      "id": "1149280569393194"
+    },
+    {
+      "name": "exp_brasil_copa_1",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Vai Brasil!"
+        },
+        {
+          "type": "BODY",
+          "text": "Bom dia {{1}}! Podemos combinar um horario para reuniao?",
+          "example": {
+            "body_text": [
+              [
+                "Lucas"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Se quiser deixar de receber esses anuncios, diga PARE."
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Bora"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Hexa"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Eu quero"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Vamos"
+            },
+            {
+              "type": "URL",
+              "text": "VIsitar Contabilizei",
+              "url": "https://contabilizei.com.br/"
+            },
+            {
+              "type": "URL",
+              "text": "Assistir o jogo",
+              "url": "https://youtube.com/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1046461334721692"
+    },
+    {
+      "name": "exp_csat_pesquisa_retorno_atnd",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Seu problema foi resolvido com este atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Sim"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Não"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Parcial"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "3477522395729503"
+    },
+    {
+      "name": "experts_csat_pesquisa_teste4",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Escolha abaixo, sua opinião é muito importante para nós! 😊"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Não gostei"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Gostei"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1870975463637383"
+    },
+    {
+      "name": "experts_empacotamento_guias_impostos",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, você tem 1 ou mais novas guias de impostos disponíveis.\nEnviamos para o seu e-mail um PDF para pagamento.\nLembre-se que o arquivo é protegido por senha, que são os cinco primeiros dígitos do CNPJ da sua empresa\nGostaria de receber também por aqui?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Sim, quero receber"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1340585200710981"
+    },
+    {
+      "name": "nome_qualquer_demonstracao",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Bom dia {{1}}! Nós podemos conversar sobre seu processo?",
+          "example": {
+            "body_text": [
+              [
+                "Lucas"
+              ]
+            ]
+          }
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1918267262194328"
+    },
+    {
+      "name": "poc_custom_header_img",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "IMAGE",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/431506494_1721637605237488_8144900394572593207_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=idgHPiP36MQQ7kNvwF0ujVO&_nc_oc=AdpzY92bRVzxCFgecGi-BeDf5V0WcBBgOo7vBvT2QmXMf0VGOaIU8g_zDobyvo89zIE&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=a5OSENB6bJ8CL0xJrO8lZw&_nc_tpa=Q5bMBQK8Enb65lQHh8XlCH6lsDIzG09hGAsm3teJG0uvYkE9-hmPZNPMenSVEjWQMFw2z1kDcXNiuXkPJg&oh=01_Q5Aa6QGjAizcf-DiFV9HXChO3DS5fl_5-_lBZyam_uC9Th7p3g&oe=6B47632D"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "PoC template utilitario customizado, com header do tipo imagem."
+        },
+        {
+          "type": "FOOTER",
+          "text": "Este é um rodapé sem variaveis"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Primeiro custom"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Segundo custom"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Preconfigured Response"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Outro custom"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1721637598570822"
+    },
+    {
+      "name": "test_componentes_ricos_1",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "opcionalll"
+        },
+        {
+          "type": "BODY",
+          "text": "Teste de mensagem"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Teste botão Quick"
+            },
+            {
+              "type": "URL",
+              "text": "Teste botão URL",
+              "url": "https://www.google.com/search?sca_esv=50d2a87678068abc&sxsrf=ANbL-n7NDdlXuHAGOJz-Wda2EI5o8ZcacQ:1781207413701&udm=2&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKpaEWjvZ2Py1XXV8d8KvlI3o6iwGk6Iv1tRbZIBNIVs-6UIUc6UR6SuJFZzmDZDaBC3Pec_t3EPqltMLrjbDu6NRdGCchc8R0RD5hwwp-ZYrcssoK-srMZKz1eT83Swkdjg-FErc93lGBiMffirgg6PkqWNmQ2vk69Kn_VPT1ZsdUf8r0qWzixx222-41jr6fkhT8GIQ&q=churrasco&sa=X&ved=2ahUKEwjL8qfZ-v-UAxXRq5UCHUBtPNwQtKgLegQIGBAB&biw=1920&bih=911&dpr=1#sv=CAMSVhoyKhBlLWJLYms0T0wyTWtoWi1NMg5iS2JrNE9MMk1raFotTToOc1U1U0FXbElNc1c1d00gBCocCgZtb3NhaWMSEGUtYktiazRPTDJNa2haLU0YADABGAcg1b6WpQ9KCBABGAEgASgB"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1028479969638247"
+    },
+    {
+      "name": "test_componentes_ricos_10",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Testando Header"
+        },
+        {
+          "type": "BODY",
+          "text": "Estamos trabalhando na sua solicitação e ela ainda está em andamento, em algumas horas finalizamos {{1}}, {{2}}.\n\nQueremos saber: até aqui, como está sua experiência com o nosso atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo certo"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "1521825879411477"
+    },
+    {
+      "name": "test_componentes_ricos_11",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Testando Header"
+        },
+        {
+          "type": "BODY",
+          "text": "Esse é um teste de TI e precisa ser aprovado {{1}}. Agradecemos seu contato fulano {{2}}, uma boa copa do mundo e que o Brasil seja campeão!"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo certo"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "991780810323865"
+    },
+    {
+      "name": "test_componentes_ricos_12",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Chegou suas guias de impostos!"
+        },
+        {
+          "type": "BODY",
+          "text": "{{1}}, tudo bem?. Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Até logo {{2}}"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Saber mais",
+              "url": "https://www.contabilizei.com.br/clientes/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "2554278078308090"
+    },
+    {
+      "name": "test_componentes_ricos_13",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Chegou suas guias de impostos!"
+        },
+        {
+          "type": "BODY",
+          "text": "{{1}}, tudo bem?. Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Até logo {{2}}."
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "ver mais"
+            },
+            {
+              "type": "URL",
+              "text": "preciso de ajuda",
+              "url": "https://www.contabilizei.com.br/clientes/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "2418984495249172"
+    },
+    {
+      "name": "test_componentes_ricos_14",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Suas guias chegaram!"
+        },
+        {
+          "type": "BODY",
+          "text": "Oii {{1}}, a guia {{2}} chegou e está disponível, você quer ver ela agora?",
+          "example": {
+            "body_text": [
+              [
+                "João",
+                "DARF"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Sim"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Atendimento"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "996147533153570"
+    },
+    {
+      "name": "test_componentes_ricos_15",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Sua guia de Imposto chegou!"
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? A sua guia {{2}} chegou e está disponível.\nDeseja receber?",
+          "example": {
+            "body_text": [
+              [
+                "João",
+                "DARF"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "teste"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "960837176957260"
+    },
+    {
+      "name": "test_componentes_ricos_16",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Sua guia de imposto chegou"
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Sua guia {{2}} chegou e está disponível.\n\nDeseja ver?",
+          "example": {
+            "body_text": [
+              [
+                "João",
+                "DARF"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Sim"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "UTILITY",
+      "id": "1818029692492821"
+    },
+    {
+      "name": "test_componentes_ricos_17",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Suas guias chegaram!"
+        },
+        {
+          "type": "BODY",
+          "text": "Olá, suas guias chegaram, voce pode acompanhar a guia {{1}} por aqui.\n\nSeu assesor {{2}} irá validar para vc.",
+          "example": {
+            "body_text": [
+              [
+                "DARF",
+                "fulano"
+              ]
+            ]
+          }
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1720246472351353"
+    },
+    {
+      "name": "test_componentes_ricos_2",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "teste aleatório"
+        },
+        {
+          "type": "BODY",
+          "text": "Igor e Geninho são demaiss"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "testinho"
+            }
+          ]
+        }
+      ],
+      "language": "en_US",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "928562280197174"
+    },
+    {
+      "name": "test_componentes_ricos_3",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "teste cabeçalho"
+        },
+        {
+          "type": "BODY",
+          "text": "Oláa com var {{1}}"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "oi"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "1037472318704605"
+    },
+    {
+      "name": "test_componentes_ricos_4",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "teste cabeçalho"
+        },
+        {
+          "type": "BODY",
+          "text": "Oláa com var {{1}}"
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "2076706057062099"
+    },
+    {
+      "name": "test_componentes_ricos_5",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Estamos trabalhando na sua solicitação e ela ainda está em andamento, em algumas horas finalizamos {{1}}, {{2}}.\n\nQueremos saber: até aqui, como está sua experiência com o nosso atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo certo"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "2572148389866633"
+    },
+    {
+      "name": "test_componentes_ricos_6",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Testando Header"
+        },
+        {
+          "type": "BODY",
+          "text": "Estamos trabalhando na sua solicitação e ela ainda está em andamento, em algumas horas finalizamos {{1}}, {{2}}.\n\nQueremos saber: até aqui, como está sua experiência com o nosso atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo certo"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "1514558570410763"
+    },
+    {
+      "name": "test_componentes_ricos_7",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "testando cabeçalho"
+        },
+        {
+          "type": "BODY",
+          "text": "Oiii {{1}}, como vai?\n\nteste de texto grande para poder botar mais de uma var. Até logo {{2}}."
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "oi"
+            },
+            {
+              "type": "URL",
+              "text": "teste",
+              "url": "https://www.contabilizei.com.br/clientes/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "4454723634771350"
+    },
+    {
+      "name": "test_componentes_ricos_8",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Testando Header"
+        },
+        {
+          "type": "BODY",
+          "text": "Estamos trabalhando na sua solicitação e ela ainda está em andamento, em algumas horas finalizamos {{1}}, {{2}}.\n\nQueremos saber: até aqui, como está sua experiência com o nosso atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo certo"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "1763695898326537"
+    },
+    {
+      "name": "test_componentes_ricos_9",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Testando Header"
+        },
+        {
+          "type": "BODY",
+          "text": "Estamos trabalhando na sua solicitação e ela ainda está em andamento, em algumas horas finalizamos {{1}}, {{2}}.\n\nQueremos saber: até aqui, como está sua experiência com o nosso atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo certo"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "2368034707357220"
+    },
+    {
+      "name": "test_componentes_ricos_header_text",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Chegou suas guias de impostos!"
+        },
+        {
+          "type": "BODY",
+          "text": "{{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}."
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "1360188972649835"
+    },
+    {
+      "name": "test_corretora_01",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, {{1}}! Tudo bem?\n\n\n\nQueremos oferecer um suporte ainda mais ágil e eficaz para você. Por isso, estamos em fase de testes do nosso novo canal no Whatsapp e sua contribuição será muito importante.\n\n\n\n Pedimos que acesse o link https://wa.me/554141010021 e envie uma mensagem pra gente. \n\n\n\nAproveite para navegar no menu e, se tiver alguma dúvida ou dificuldade, entre em contato conosco via e-mail ou plataforma.\n\n\n\nAgradecemos o seu apoio.\n\n\n\nConte sempre com a gente,\n\n\n\nEquipe Contabilizei",
+          "example": {
+            "body_text": [
+              [
+                "Paulo"
+              ]
+            ]
+          }
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1416843576175075"
+    },
+    {
+      "name": "test_criacao_template",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "teste"
+        },
+        {
+          "type": "BODY",
+          "text": "teste"
+        },
+        {
+          "type": "FOOTER",
+          "text": "ola"
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "2152939021921566"
+    },
+    {
+      "name": "test_criacao_template_2",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "teste"
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "2894711857562960"
+    },
+    {
+      "name": "test_criacao_template_3",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "teste"
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1019512080864430"
+    },
+    {
+      "name": "test_doc_header",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "DOCUMENT",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/661604869_1774169693597338_5322439158203522511_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=Rpyt61Ll6oAQ7kNvwFEHZjr&_nc_oc=Adrp65r-WYiZwIeKrocwg-vDXgJbqi46uwEZUuXVM4D8JZj-RKH1imQIQ1n0b2ivbl0&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=5LbCnzCZT2Vwgm1-nP7XcQ&_nc_tpa=Q5bMBQJlL6liqKDbh5RxD2S1xfg3z5YXHqULmGkUTtT6IJKkwk_qEaZ01E-3vahmGg-VbSv1_hO4lja7pg&oh=01_Q5Aa6QGDLDSIbdiq7N4i4Ek1EM_jy63FvTqRmn4dTScsZOqIDw&oe=6B474830"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá, esse é um template de teste de header de documento"
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1774169690264005"
+    },
+    {
+      "name": "test_doc_header_1",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "DOCUMENT",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/594150671_2349758035553455_948522992208997309_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=OAB_87vEiBgQ7kNvwGIIodl&_nc_oc=AdoK2dU-1dvokoCGx466YFBfhc1bJgB1Uwbssr8Lo0jDVp8gvnapj9tVNGuSmc_BmQY&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=5LbCnzCZT2Vwgm1-nP7XcQ&_nc_tpa=Q5bMBQLkqXBmYG9JAEWBZGTCLwYchHtBdO43EpcJ2AA-yRKIR70P-leksJzN9cAJfwGseF4-gjYO238yCw&oh=01_Q5Aa6QFJZKOuRfwZkIi9Wn6nwtM8vpGmpUekQDcv1mmJ4tAlhg&oe=6B474891"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá, esse é um template de teste de header de documento"
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "2349758028886789"
+    },
+    {
+      "name": "test_header_document_1",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "DOCUMENT",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/673269971_1786615365656293_8579949938082125832_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=s5-oHtcBqeAQ7kNvwEXMLcz&_nc_oc=Adpb1LoDlLtQ_nJpqSZhqD9Ho7kbBqqbiHif2JwXdXqR-4fGsMJB4mYp-0LtHf6GqdA&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQKKEO7eGSmFjxwjXYGeFppLarTmGVm5uu0fK1v3JRS_VwhaMvDrp6tGlScQnldkyWS1EU_tsSK1lg&oh=01_Q5Aa6QFs-HM7yUUtzQOFFnr7agbjTqKsKaa5llAXmID2tcdnKw&oe=6B476A4A"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1786615362322960"
+    },
+    {
+      "name": "test_header_document_2",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "DOCUMENT",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/695741796_1427701422451694_5267551687998679116_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=5BXwL3E_xmYQ7kNvwFdf3Wf&_nc_oc=AdoeuFM_trCb4CDOMMeXQp7CrPewkDYeJBGpy2gFltnTCWjmtZvhVWPQIcstdeMZI-M&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQI6Jn-iAdF-DK2PkVQlPVtoD8Ngdl67vaudOwmfBA6I99QI1HgF-hAltrHf4kPOm4reQk08_Q13aQ&oh=01_Q5Aa6QH_bI_UmbJaOoUzeqrSz5sqv8-ZgTRU7WYTfKadgGCwnA&oe=6B474BFB"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1427701419118361"
+    },
+    {
+      "name": "test_header_img_1",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "IMAGE",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/621183410_1522465882941699_886142595231926894_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=GFF1hKNQZx0Q7kNvwFLW_cr&_nc_oc=AdqhYJlzf7s8xoyIq9RTiFMDIP_GVfkD2h62Nqo2fgZOJqkKI_Ys-JZ0PoJ3tJ--MoU&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQLk2zA1gCHcqdEX0avyQPDG95kIXLsNRHAjyDmkINcvJDQOBVymC8i6FuoKD9UcrX5WpmZ5mhN5WQ&oh=01_Q5Aa6QGAGhxqySbyZhxObzZz4jIb7SmhCkxlpjZ-5Ger3MVF-w&oe=6B474074"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1522465872941700"
+    },
+    {
+      "name": "test_header_txt_with_var",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Ola {{1}}, Chegou suas guias de impostos!",
+          "example": {
+            "header_text": [
+              "Maria"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1995566267802199"
+    },
+    {
+      "name": "test_header_txt_with_variable",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Chegou suas guias de impostos {{nome_guia}}!"
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "1004335395666754"
+    },
+    {
+      "name": "test_header_video_1",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "VIDEO",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/644796172_4886672931559350_8061937275324506530_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=MlQfMi3qhfgQ7kNvwGr8Kqg&_nc_oc=AdpjNlTeWC3U8H0ihA5_uRNWrTPNFLWTUE3LpzbA3Vs_xLIp_EYcHYIRUY0T2gGtXu0&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQJYEAhnSGWQJ_XrvKOYsaPEJPdVvdlpm3w0sNttCQXMGHxJc0Y2gOXAEWpQ6hW1saa7G-XW13i9dw&oh=01_Q5Aa6QEzYmramcKo6Wgs0KMdDKv4m1DcgEWceINzoOlUfZ2L7A&oe=6B475204"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "4886672924892684"
+    },
+    {
+      "name": "test_header_with_variable_1",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Ola {{1}}, Chegou suas guias de impostos!",
+          "example": {
+            "header_text": [
+              "Maria"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "4305214013072169"
+    },
+    {
+      "name": "test_header_with_variable_2",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Ola, Chegou suas guias de impostos!"
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "911332901495809"
+    },
+    {
+      "name": "test_header_with_variable_3",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Olá {{1}}, suas guias estão aqui!",
+          "example": {
+            "header_text": [
+              "Glener"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "ola {{1}}, mande um \"oi\" para receber suas guias",
+          "example": {
+            "body_text": [
+              [
+                "teste"
+              ]
+            ]
+          }
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1053529640642374"
+    },
+    {
+      "name": "test_img_header",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "IMAGE",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/723526719_1568283108340484_2794336957301141193_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=Wnom2bona-kQ7kNvwHF9uRE&_nc_oc=AdrVRUMBpIsk3R5sWaZqlkXz4fSgSFqdUD8B5AagFN71MdyKLxEeu9i6rJAvxOxY0dg&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=5LbCnzCZT2Vwgm1-nP7XcQ&_nc_tpa=Q5bMBQJDM587AOpcq9pnb2tagnNqJTF_RbEzXbnoidXKGlIA4C3E9PXy9R64aq3HQcvdzYNPfpuXcpZgeg&oh=01_Q5Aa6QGDPC1yrfuqQnLFs1kvMdGTgwwPMoB91_E2RPlVrKS52Q&oe=6B4763F1"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá, esse é um teste de template com o Header de imagem."
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1568283105007151"
+    },
+    {
+      "name": "test_img_header_2",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "IMAGE",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/686131505_1081313734431566_2103147473880964407_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=xRRUVhnaHRAQ7kNvwEgLrXt&_nc_oc=Adr83UeSa866YwyDaYlgOlnYWBed47f_51eVqIFHNJpAuEFoSMTYwjWX3qwdu3F--uc&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=5LbCnzCZT2Vwgm1-nP7XcQ&_nc_tpa=Q5bMBQKo5A-KwSfSvKdqJ6FS690ivrREnIPmxuw4g2dTn3dPzEBvpbSt8XdXhwYoOMH1sQp__IICmJ9sBA&oh=01_Q5Aa6QFjVpeNwTPsBz9MpRlIwwkJ9HEcoJYxjuXrRaZSghxvLQ&oe=6B47556B"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá, esse é um teste de template com o Header de imagem."
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1081313724431567"
+    },
+    {
+      "name": "test_media_header_1",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "IMAGE",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/772879397_1065727096110161_8962478573995828395_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=t3ijOxW3xj0Q7kNvwFNqqrX&_nc_oc=AdqCgBbl9U3XU4Re71bm3GMs_EmOcfGi72b_-Bl-gjFLPL-jjK7tvQ9HF3iab9t68-I&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=5LbCnzCZT2Vwgm1-nP7XcQ&_nc_tpa=Q5bMBQJNg-8OnCuWVywWoPc_ZxG3EjUq01jGdLh3Qv33hNUNxqwPWsc2oSoxR1ketMY9P3znnVr5LTDOzg&oh=01_Q5Aa6QGGyqUIFX8P_tcPLnu6T5fKxpqCQt2lGzyBJVJ2rSLhuQ&oe=6B473CD5"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1065727089443495"
+    },
+    {
+      "name": "test_media_header_2",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "VIDEO",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/667344819_899393846574580_2204993495801664083_n.mp4?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=j2CPEH2vgqIQ7kNvwGMePN3&_nc_oc=AdrM55r5uPwF8r5wvuTra4i9_fcFHXB_LUFYh1LSocBzspxUDb5cUk_nwSjx7927dP4&_nc_zt=28&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=5LbCnzCZT2Vwgm1-nP7XcQ&_nc_tpa=Q5bMBQIjOwvTTQlX5ITB-4xRxVS9bpdNmkPHDCV0ilEM7b0aqz1Kh-l97fLfS63h_hcueKHPZYkU6HLZWg&oh=01_Q5Aa6QHGwJPdPElOpE3kh2iNlcxed2ltugGfrCE-GKWIRFtzpA&oe=6B4755EF"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "899393833241248"
+    },
+    {
+      "name": "test_media_header_3",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "DOCUMENT",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/720570580_1085826893877732_5867637577332887656_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=rEvTUbBANVIQ7kNvwG_6vr6&_nc_oc=AdoO6eEHGi44qb3A-HivX-la2U5bBbIPgeNtZDv90up5D2LyJniI5g8EyJvn7a_VdiM&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=5LbCnzCZT2Vwgm1-nP7XcQ&_nc_tpa=Q5bMBQIWCJbhptxm9P4TO_jX7YN-iAAumcf8DqVRfAF8WeXNN3znol9LWDd7d5N2CkEW93U8XVHeav-Emw&oh=01_Q5Aa6QGtpOAzHTYuXNnFju1DfHHg0_IrJrTujjCJmgBZSIRAWQ&oe=6B474E93"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1085826890544399"
+    },
+    {
+      "name": "test_media_header_4",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "988713220867937"
+    },
+    {
+      "name": "test_templates_rico_header_text_2",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Chegou suas guias de impostos!"
+        },
+        {
+          "type": "BODY",
+          "text": "{{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "REJECTED",
+      "category": "MARKETING",
+      "id": "27913797104892431"
+    },
+    {
+      "name": "test_templates_rico_header_text_3",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Chegou suas guias de impostos!"
+        },
+        {
+          "type": "BODY",
+          "text": "Olá {{1}}, tudo bem? Agora voce pode ver suas guias de impostos agrupadas por aqui, basta responder em ver mais. Ate logo {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "Contabilizei"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Mensagem enviada pela Contabilizei"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ver mais"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            },
+            {
+              "type": "URL",
+              "text": "Abrir link",
+              "url": "https://www.contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "865002769538714"
+    },
+    {
+      "name": "test_txt_header",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Ola {{1}}, chegou suas guias!",
+          "example": {
+            "header_text": [
+              "Maria"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá esse é um teste de header txt com var"
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1627872372182204"
+    },
+    {
+      "name": "test_video_header",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "VIDEO",
+          "example": {
+            "header_handle": [
+              "https://scontent.whatsapp.net/v/t61.29466-34/643618620_2238105407034792_6719859731795491844_n.mp4?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=Fn9qBjzPI64Q7kNvwH4RGg_&_nc_oc=AdpF0lTPUV5nfCaXvYQj3Id05E110mdnV0YZ4JyRMi1Ad3MMhVdEGiuF1m7QNU90Ffk&_nc_zt=28&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=5LbCnzCZT2Vwgm1-nP7XcQ&_nc_tpa=Q5bMBQKmoNQjOzAGHugJmZNPFV7XUS-4uT4SLlwB7fb8AuoLUNzqXlqrqj975KriGPMJI-B-J6rwNu-Gqg&oh=01_Q5Aa6QFV6WtWtxnhTqsEI-l6D8hyRRCdS6J546J0w1coAAQhlg&oe=6B4755B9"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Olá, esse é um teste de template com header de vídeo."
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "2238105400368126"
+    },
+    {
+      "name": "teste_erros_cad_ouvidoria",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, {{1}}!\n\n\n\nEsta é uma mensagem teste para cadastro de Ouvidoria",
+          "example": {
+            "body_text": [
+              [
+                "Paulo"
+              ]
+            ]
+          }
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "3999472443633907"
+    },
+    {
+      "name": "teste_experts_csat_3",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Escolha abaixo, sua opinião é muito importante para nós!  😊"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Não gostei"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Gostei"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1214089643552714"
+    },
+    {
+      "name": "teste_guia_bp",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, {{1}}! Essa mensagem é um teste para ver se o botão com link funciona corretamente!",
+          "example": {
+            "body_text": [
+              [
+                "Teste"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Ver impostos",
+              "url": "https://app.contabilizei.com.br/painel-de-controle/#/impostos"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "2370130433450980"
+    },
+    {
+      "name": "teste_guia_bp_2",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Isso é um teste!"
+        },
+        {
+          "type": "BODY",
+          "text": "Olá, {{1}}! Essa mensagem é um teste para ver se o botão com link funciona corretamente!",
+          "example": {
+            "body_text": [
+              [
+                "Teste"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Ver impostos",
+              "url": "https://app.contabilizei.com.br/painel-de-controle/#/impostos"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "922709017143408"
+    },
+    {
+      "name": "teste_guia_bp_3",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Isso é um teste!"
+        },
+        {
+          "type": "BODY",
+          "text": "Olá, {{1}}!\n\nIdentificamos que o seu faturamento aumentou de R$ {{2}} para R$ {{3}} neste mês, um aumento de {{4}}%. Esse crescimento é ótimo!\n\nLembre-se que o aumento do faturamento sempre é acompanhado do aumento de impostos para sua empresa.\n\nVocê pode acompanhar o histórico dos seus impostos na plataforma Contabilizei.\nConte sempre com a gente.",
+          "example": {
+            "body_text": [
+              [
+                "Teste",
+                "3.000,00",
+                "4.000,00",
+                "30"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Ver impostos",
+              "url": "https://app.contabilizei.com.br/painel-de-controle/#/impostos"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1450812213161924"
+    },
+    {
+      "name": "teste_guia_bp_4",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, isso é um teste de template com texto simples!"
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "2054529008441740"
+    },
+    {
+      "name": "teste_guia_bp_5",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, {{1}}!\n\nIdentificamos que o seu faturamento aumentou de R$ {{2}} para R$ {{3}} neste mês, um aumento de {{4}}%. Esse crescimento é ótimo!\n\nLembre-se que o aumento do faturamento sempre é acompanhado do aumento de impostos para sua empresa.\n\nVocê pode acompanhar o histórico dos seus impostos na plataforma Contabilizei.\nConte sempre com a gente.",
+          "example": {
+            "body_text": [
+              [
+                "Teste",
+                "3.000,00",
+                "4.000,00",
+                "30"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Ver impostos",
+              "url": "https://app.contabilizei.com.br/painel-de-controle/#/impostos"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "806870159129453"
+    },
+    {
+      "name": "teste_guia_diagnostico",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, {{1}}! Sua empresa faturou mais neste mês! Com esse crescimento, houve um ajuste no valor do seu imposto (DAS).\n\nDeseja receber as guias e o detalhamento do cálculo?",
+          "example": {
+            "body_text": [
+              [
+                "Teste"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Sim, quero receber"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Não, obrigado"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "2546893802410962"
+    },
+    {
+      "name": "teste_header_txt",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Sejam bem vindo!"
+        },
+        {
+          "type": "BODY",
+          "text": "Nós estamos aqui para te ajudar com sua empresa desde o início!"
+        },
+        {
+          "type": "FOOTER",
+          "text": "Se quiser deixar de receber mensagens assim, digite SAIR."
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Obrigado"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "SAIR"
+            },
+            {
+              "type": "URL",
+              "text": "Site Contabilizei",
+              "url": "https://contabilizei.com.br/"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1016829341287826"
+    },
+    {
+      "name": "teste_header_txt_var",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Olá {{1}}",
+          "example": {
+            "header_text": [
+              "Igor"
+            ]
+          }
+        },
+        {
+          "type": "BODY",
+          "text": "Estamos felizes por te receber! Se precisar de algo, basta nos acionar!"
+        },
+        {
+          "type": "FOOTER",
+          "text": "Se quiser deixar de receber avisos de marketing, digite SAIR"
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "2048295952437479"
+    },
+    {
+      "name": "teste_nf_ia_01",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "*O Contador Inteligente conseguiu te ajudar com a sua solicitação?*\n\nSeja emitindo ou tirando uma dúvida de nota fiscal. 😊"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Sim"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Não"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "653044674457983"
+    },
+    {
+      "name": "teste_sem_componente",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "."
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "27937253865931240"
+    },
+    {
+      "name": "teste_template_a_excluir",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Este é um teste a ser desconsiderado."
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "2763143530737766"
+    },
+    {
+      "name": "teste_ti_3",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "teste"
+        },
+        {
+          "type": "BODY",
+          "text": "ola sem vars"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "oi"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "990051867260892"
+    },
+    {
+      "name": "teste_workflows_1",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Olá, isso é um teste"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Button 1"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Button 2"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1055687626873985"
+    },
+    {
+      "name": "whats_csat_retornar_atnd_02",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Seu problema foi resolvido com este atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Sim"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Não"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero atendimento"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1514861387091986"
+    },
+    {
+      "name": "whats_csat_transbordo_estourado",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Estamos trabalhando na sua solicitação e ela ainda está em andamento, em algumas horas finalizamos.\n\nQueremos saber: até aqui, como estáa sua experiência com o nosso atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo claro"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Falar com o assessor"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1318133553590149"
+    },
+    {
+      "name": "whats_csat_transbordo_estourado_v2",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Estamos trabalhando na sua solicitação e ela ainda está em andamento, em algumas horas finalizamos.\n\nQueremos saber: até aqui, como estáa sua experiência com o nosso atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo claro"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Falar com o assessor"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1474509067548346"
+    },
+    {
+      "name": "whats_csat_transbordo_estourado_v3",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Estamos trabalhando na sua solicitação e ela ainda está em andamento, em algumas horas finalizamos.\n\nQueremos saber: até aqui, como está sua experiência com o nosso atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo claro"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Falar com o assessor"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1311940970881250"
+    },
+    {
+      "name": "whats_csat_transbordo_estourado_v4",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Estamos trabalhando na sua solicitação e ela ainda está em andamento, em algumas horas finalizamos.\n\nQueremos saber: até aqui, como está sua experiência com o nosso atendimento?"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Está tudo claro"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Falar com o assessor"
+            }
+          ]
+        }
+      ],
+      "language": "pt_BR",
+      "status": "APPROVED",
+      "category": "MARKETING",
+      "id": "1001133059235191"
+    }
+  ]
+}

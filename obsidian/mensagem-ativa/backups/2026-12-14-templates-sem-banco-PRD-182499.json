@@ -1,0 +1,1627 @@
+{
+ "waba_id": "200488796490155",
+ "fonte": "Sunshine messageTemplates (integração Main de dev, mesma WABA)",
+ "gerado_em": "2026-12-14",
+ "total": 68,
+ "templates": [
+  {
+   "name": "anexo_cnaes_aviso",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}\n\nPor meio de uma auditoria interna, identificamos que as suas notas fiscais recentes foram emitidas no Anexo V. E notamos que, em meses anteriores, você utilizava o Anexo III.\n\nSe a emissão no Anexo V estiver correta, não é necessário realizar nenhuma ação.\n\nEntre em contato conosco se a emissão no Anexo V foi um engano. Afinal, isso pode ter gerado uma variação no seu imposto.",
+     "example": {
+      "body_text": [
+       [
+        "cliente"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "2407553776414822"
+  },
+  {
+   "name": "atv_mi_ativado_sem_cd",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}} . Tudo bem?\n\nIdentificamos que o seu processo foi ativado sem o envio do certificado digital. Esse arquivo é essencial para garantir o funcionamento completo da sua empresa, principalmente para:\n-Emissão de notas fiscais;\n\n-Entrega das declarações mensais obrigatórias\n\nReforçamos que o envio desse documento é imprescindível para darmos continuidade às obrigações da sua empresa.\n\nVocê tem até a primeira semana do mês para nos encaminhar o certificado digital. Caso não recebamos o arquivo dentro desse prazo, o seu processo será encaminhado para cancelamento, sem direito a reembolso.\n\nSe precisar de apoio para gerar ou localizar o certificado, estamos à disposição!\n\nAtenciosamente,",
+     "example": {
+      "body_text": [
+       [
+        "José"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "712737101193654"
+  },
+  {
+   "name": "bpm_crm565_procuracao_ok",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. \n\n*Precisamos da sua ação urgente até 29/01 para evitar multas no seu CNPJ.*\n\nAinda não conseguimos acessar o governo para liberar seu *DARF* (imposto mensal) e enviar sua *DCTFWEB* (declaração de débitos da empresa) porque a procuração não foi habilitada. Isso gera a multa *MAED* (por atraso na entrega) direto no seu CNPJ. \n\nSe já regularizou, por favor desconsidere essa mensagem. \n\n*Acesse o guia e regularize agora para evitar juros e multas:*",
+     "example": {
+      "body_text": [
+       [
+        "Luana"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1185271563361965"
+  },
+  {
+   "name": "bpm_crm565_procuracao_ok",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. \n\n*Precisamos da sua ação urgente até 29/01 para evitar multas no seu CNPJ.*\n\nAinda não conseguimos acessar o governo para liberar seu *DARF* (imposto mensal) e enviar sua *DCTFWEB* (declaração de débitos da empresa) porque a procuração não foi habilitada. Isso gera a multa *MAED* (por atraso na entrega) direto no seu CNPJ. \n\nSe já regularizou, por favor desconsidere essa mensagem. \n\n*Acesse o guia e regularize agora para evitar juros e multas:*",
+     "example": {
+      "body_text": [
+       [
+        "Luana"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "URL",
+       "text": "Habilitar Procuração",
+       "url": "https://suporte.contabilizei.com.br/hc/pt-br/signin?return_to=https%3A%2F%2Fsuporte.contabilizei.com.br%2Fhc%2Fpt-br%2Farticles%2F360012056980-Como-criar-uma-procura%25C3%25A7%25C3%25A3o-eletr%25C3%25B4nica-para-a-Contabilizei"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1327825329103140"
+  },
+  {
+   "name": "bpm_ir26_crm847",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. \nA temporada do Imposto de Renda 2026 começou e queremos facilitar a sua organização. Seu Informe de Rendimentos (com todos os lucros e pró-labore de 2025) já está prontinho na plataforma para você baixar. \n\nEsse documento é o caminho mais seguro para você preencher sua declaração sem erros e evitar a malha fina. \n\nConfira os prazos da declaração: \n*Início da entrega:* 23 de março \n*Prazo final:* 29 de maio \n\n*Vale lembrar:* a Contabilizei cuida da contabilidade da sua empresa (PJ). Já a Declaração de Pessoa Física (IRPF) deve ser feita por você ou com o apoio de um especialista. \n\nA Receita Federal tem regras específicas sobre quem é obrigado a declarar. Não deixe para a última hora: o atraso gera uma multa mínima de R$165,74. \n\nCaso já tenha feito sua declaração, clique no link abaixo e preencha o formulário.",
+     "example": {
+      "body_text": [
+       [
+        "Luana"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1763619351272313"
+  },
+  {
+   "name": "bpm_regularizacao_convite_pro_labore",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}! Seu pró-labore está ativo, mesmo sem faturamento na empresa.\n\nQueremos garantir que você não esteja pagando impostos desnecessários.\n\nEmbora manter o pró-labore garanta benefícios do INSS, desativá-lo temporariamente pode evitar impostos.\n\nPreparamos uma reunião com especialistas onde explicamos tudo sobre o Pró-labore.\n\nSe já decidiu, responda *\"DESATIVAR\"* que cuidamos disso. Ou *“MANTER”* que seu pró-labore se manterá como está.\n\nAgende aqui:",
+     "example": {
+      "body_text": [
+       [
+        "Cliente"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "788030440714379"
+  },
+  {
+   "name": "canais_request_contact_info_v2",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Para continuar recebendo atualizações sobre sua empresa por este canal, é necessário confirmar seu contato. Toque no botão abaixo para confirmar."
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "REQUEST_CONTACT_INFO",
+       "text": "Compartilhar informações de contato"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1577276490810375"
+  },
+  {
+   "name": "corretora_ps_contatobultibeneficios",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "OI {{1}} ! Tudo bem ? Sou {{2}}, do time de benefícios da Contabilizei, e gostaria de esclarecer suas duvidas, sobre a TotalPass, podemos continuar a conversa?",
+     "example": {
+      "body_text": [
+       [
+        "JOAO",
+        "LETÍCIA"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1392942575302977"
+  },
+  {
+   "name": "crm1013_anexov_avisos",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}\n\nPor meio de uma auditoria interna, identificamos que as suas notas fiscais recentes foram emitidas no Anexo V. E notamos que, em meses anteriores, você utilizava o Anexo III.\n\nSe a emissão no Anexo V estiver correta, não é necessário realizar nenhuma ação.\n\nEntre em contato conosco se a emissão no Anexo V foi um engano. Afinal, isso pode ter gerado uma variação no seu imposto.",
+     "example": {
+      "body_text": [
+       [
+        "cliente"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "2489273151526280"
+  },
+  {
+   "name": "crm1013_anexovavisos",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}\n\nPor meio de uma auditoria interna, identificamos que as suas notas fiscais recentes foram emitidas no Anexo V. E notamos que, em meses anteriores, você utilizava o Anexo III.\n\nSe a emissão no Anexo V estiver correta, não é necessário realizar nenhuma ação.\n\nEntre em contato conosco se a emissão no Anexo V foi um engano. Afinal, isso pode ter gerado uma variação no seu imposto.",
+     "example": {
+      "body_text": [
+       [
+        "cliente"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "999945782591764"
+  },
+  {
+   "name": "crm1013_aviso",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}\n\nPor meio de uma auditoria interna, identificamos que as suas notas fiscais recentes foram emitidas no Anexo V. E notamos que, em meses anteriores, você utilizava o Anexo III.\n\nSe a emissão no Anexo V estiver correta, não é necessário realizar nenhuma ação.\n\nEntre em contato conosco se a emissão no Anexo V foi um engano. Afinal, isso pode ter gerado uma variação no seu imposto.",
+     "example": {
+      "body_text": [
+       [
+        "cliente"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1623934575602380"
+  },
+  {
+   "name": "crm1013_avisos",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}\n\n\n\nPor meio de uma auditoria interna, identificamos que as suas notas fiscais recentes foram emitidas no Anexo V. E notamos que, em meses anteriores, você utilizava o Anexo III.\n\n\n\nSe a emissão no Anexo V estiver correta, não é necessário realizar nenhuma ação.\n\n\n\nEntre em contato conosco se a emissão no Anexo V foi um engano. Afinal, isso pode ter gerado uma variação no seu imposto.",
+     "example": {
+      "body_text": [
+       [
+        "Cliente"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "2022995014917578"
+  },
+  {
+   "name": "crm1017_basico_extratos_ofx",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. Notamos uma inconsistência na última importação do seu extrato bancário (formato OFX), o que impediu a atualização das suas informações na plataforma.\n\nPara resolver isso agora mesmo, você pode enviar o arquivo do seu extrato em formato PDF diretamente aqui por esta conversa. Nossa tecnologia consegue processar esse documento com mais segurança, evitando os erros que costumam ocorrer no formato anterior.\n\nAssim que você enviar, nós cuidamos de todo o resto para manter sua contabilidade em dia.",
+     "example": {
+      "body_text": [
+       [
+        "cliente"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Enviar extrato PDF agora"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1348459467143125"
+  },
+  {
+   "name": "crm_782_notas_xml_",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}.\n\nA mudança para o emissor nacional de notas fiscais impactou nossa importação automática. \nSe você emitiu notas em fevereiro, pedimos que envie os arquivos XML para *comerciofisico@contabilizei.com.br* até o dia *05/03*.\n\n*Como colocar minhas notas em uma pasta .zip?*\n\n*1.* Selecione todas as suas notas já no formato .XML;\n*2.* Clique no botão direito do mouse;\n*3.* Selecione a opção \"Compactar para arquivo ZIP\";\n*4.* Pronto! Uma pasta ZIP será criada.\n\nIsso garante o fechamento contábil de sua empresa até o dia 15/03. Caso não tenha emitido notas ou já tenha enviado, basta desconsiderar esta mensagem.\n\nConte sempre com a gente,\n*Equipe Contabilizei.*",
+     "example": {
+      "body_text": [
+       [
+        "Nome"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1244758414292994"
+  },
+  {
+   "name": "csa_orientar_cliente_contratacao",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "*Olá, {{1}}!*\n\nPara solicitar uma alteração no contrato da empresa, pedimos por gentileza que acesse a plataforma da Contabilizei pelo link abaixo, onde você irá selecionar as alterações que deseja e anexar alguns documentos que vamos precisar. É bem simples e prático.  :) \n\nClique aqui: https://app.contabilizei.com.br/sistema/#/servicos-disponiveis?categorias=ALTERACAO\n\nCom as informações preenchidas, voltaremos a falar com você para darmos início às mudanças. \n\nQualquer dúvida estamos à disposição. \n\nAbraços,\n\nEquipe Contabilizei",
+     "example": {
+      "body_text": [
+       [
+        "Leandro"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "644123065347869"
+  },
+  {
+   "name": "csat_experts_resolucao_0",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá! Finalizamos seu atendimento.\nSeu problema foi resolvido?"
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Sim"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Não"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Parcial"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "2472260143295506"
+  },
+  {
+   "name": "exp_assinatura_ev_cwb_semdata_repiques",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}\n\nAinda não recebemos a confirmação da sua assinatura para a atualização do seu escritório virtual.\n\nComo o endereço anterior será desativado em breve, precisamos concluir esse processo para que sua empresa continue regularizada e sem riscos de pendências na Junta Comercial.\n\nO passo a passo é simples e não leva mais de 2 minutos:\n\nAcesse o link de assinatura: {{2}}\n\nEntre com sua conta Gov.br e assine.\n\nResponda a esta mensagem confirmando que terminou.\n\nA Contabilizei fará todo o processo para você e sem custos adicionais.\n\nConte sempre com a gente,\n\nEquipe Contabilizei",
+     "example": {
+      "body_text": [
+       [
+        "cliente",
+        "link"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "4376861022529723"
+  },
+  {
+   "name": "exp_assinatura_ev_cwb_semdata_repiques_",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}\n\nAinda não recebemos a confirmação da sua assinatura para a atualização do seu escritório virtual.\n\nComo o endereço anterior será desativado em breve, precisamos concluir esse processo para que sua empresa continue regularizada e sem riscos de pendências na Junta Comercial.\n\nO passo a passo é simples e não leva mais de 2 minutos:\n\nAcesse o link de assinatura: {{2}}\n\nEntre com sua conta Gov.br e assine.\n\nResponda a esta mensagem confirmando que terminou.\n\nA Contabilizei fará todo o processo para você e sem custos adicionais.\n\nConte sempre com a gente,\n\nEquipe Contabilizei",
+     "example": {
+      "body_text": [
+       [
+        "cliente",
+        "link"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "26444029758534497"
+  },
+  {
+   "name": "exp_folha_170426",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}! Tudo bem? \n\n\nDemos início ao cálculo da folha de pagamento de *04/2026*, que será processada entre *29/04 a 02/05*. \nPara evitar retrabalho e garantir que tudo seja calculado corretamente, peço que você *somente responda se houver alguma nova informação desde o seu último envio*, como:\n\n-Admissões ou rescisões recentes \n\n-Afastamentos, horas extras ou retornos de afastamentos \n\n-Comissões, descontos ou outros proventos variáveis \n\n-Contratação de Crédito ao Trabalhador \n\n\n\n*Prazo para envio (somente se houver novidades): 01/05*\n\n\n\nSe você já enviou tudo e não houve nenhuma alteração, por favor, não responda esta mensagem.",
+     "example": {
+      "body_text": [
+       [
+        "Mayra"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "2288888994970385"
+  },
+  {
+   "name": "exp_folha_18_03",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}! Tudo bem?\n\nDemos início ao cálculo da folha de pagamento de 03/2026, que será processada entre 19/03 a 24/03.\n\nPara evitar retrabalho e garantir que tudo seja calculado corretamente, peço que você somente responda se houver alguma nova informação desde o seu último envio, como:\n\n- Admissões ou rescisões recentes\n\n- Afastamentos, horas extras ou retornos de afastamentos\n\n- Comissões, descontos ou outros proventos variáveis\n\n- Contratação de Crédito ao Trabalhador\n\nPrazo para envio (somente se houver novidades): 23/04\n\nSe você já enviou tudo e não houve nenhuma alteração, por favor, não responda esta mensagem.\n\nAs datas de fechamento seguem seu histórico. Caso prefira outro período, é só me avisar para ajustarmos.",
+     "example": {
+      "body_text": [
+       [
+        "Nome"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1083007260695490"
+  },
+  {
+   "name": "exp_visarj_2026_crm929v2",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. O prazo para renovar sua Licença Sanitária (VISA RJ) *termina em 30/04.* Evite multas e garanta que sua empresa continue funcionando com segurança. A isenção depende das atividades da sua empresa. \n\n*Para confirmar se você está isento ou se precisa pagar a taxa, basta acessar o portal oficial.* O sistema fará a leitura automática do seu CN|PJ: se for baixo risco, ele emite a dispensa; se for obrigatório, ele gera o boleto para pagamento.\n\nEscolha como deseja seguir:\n\n*Fazer por conta própria:* acesse o Portal Carioca com seu Certificado Digital para verificar a isenção ou emitir a guia. \n\n*Contratar este serviço adicional:* basta acessar “serviços adicionais” &gt; “Renovação de Alvará” em nossa plataforma. \n\nSe você já é isento ou já pagou, pode desconsiderar esta mensagem.",
+     "example": {
+      "body_text": [
+       [
+        "Mayra"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1409603134167531"
+  },
+  {
+   "name": "experts_aniversario_cliente",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "{{1}}, passando para desejar parabéns pelo seu dia. Espero que este aniversário seja um novo recomeço, cheio de realizações. Conte sempre comigo na sua jornada no Experts!",
+     "example": {
+      "body_text": [
+       [
+        "Joao Victor"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "957540949442767"
+  },
+  {
+   "name": "experts_aniversario_empresa",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "{{1}}, percebi que hoje é aniversário da sua empresa. Que venham muitos mais anos de vitórias e conquistas em todos os aspectos!\n\nContinuaremos trabalhando juntos aqui no Experts para que o seu negócio continue crescendo e alcance o sucesso que merece.",
+     "example": {
+      "body_text": [
+       [
+        "Sabrina"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "769814828472400"
+  },
+  {
+   "name": "experts_csat_pesquisa_nf_ia_01",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "*Contador Inteligente conseguiu te ajudar com a sua solicitação?*\n\nSeja emitindo ou tirando uma dúvida de nota fiscal. 😊"
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Sim"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Não"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "726557103438171"
+  },
+  {
+   "name": "experts_fluxonfmassiva_nfprontas_comerro_2",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "O seu relatório com as notas fiscais já está disponível. Você pode acessar o documento por aqui: {{1}}\n\nO link fica ativo por *7 dias*, mas se precisar acessar depois desse prazo, estamos sempre à disposição para te enviar de novo.\n\nAh, *se você notar que alguma nota fiscal não foi emitida*, fique tranquilo! Já estamos acompanhando isso de perto e entraremos em contato com você por aqui, em breve.",
+     "example": {
+      "body_text": [
+       [
+        "https://experts.contabilizei.com.br/nfs/EHC4MT"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1767429431065110"
+  },
+  {
+   "name": "experts_modulotributario_fimdodia",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Oi, {{1}}! Tudo bem?\n\n\n\n*Verifiquei que ainda não realizou a assinatura para finalizar a opção do regime tributário da sua empresa.*\n\n\n\nSem isso, o CNPJ ainda não consegue ser ativado. Por isso enviamos as instruções para seu e-mail.\n\n\n\nEstaremos à disposição para retomar o atendimento amanhã a partir das 09h00.\n\n\n\nSeu retorno é muito importante.\n\n\n\nConte com a gente!\n\n\n\n_*Caso já tenha realizado a assinatura, favor desconsiderar a mensagem*_",
+     "example": {
+      "body_text": [
+       [
+        "João"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "33435464149431466"
+  },
+  {
+   "name": "experts_nf_antecipar",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Oi, {{1}}. Tudo bem? Passando para avisar que caso tenha pressa com as emissões das suas Notas Fiscais deste mês, posso já antecipar e agilizar isso para você,  é só me enviar os dados.\n\nOu, se preferir, você também pode emitir diretamente aqui pelo nosso WhatsApp a qualquer hora de segunda a sexta e a nota é devolvida na mesma conversa, assim que estiver pronta.",
+     "example": {
+      "body_text": [
+       [
+        "Sabrina"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "480207227758958"
+  },
+  {
+   "name": "experts_variacao_faturamento",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "{{1}}, tudo bem? Faz algum tempo que não conversamos e percebi que seu faturamento teve uma variação significativa nos últimos meses. Como está a sua empresa? Algo em que eu possa te ajudar?",
+     "example": {
+      "body_text": [
+       [
+        "Joao"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "788251566400052"
+  },
+  {
+   "name": "follow_up_transbordo_atendimento_1",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá! Sua solicitação foi finalizada e enviamos os detalhes por e-mail. Deseja receber por aqui também?"
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Sim, receber aqui"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Não, tudo certo"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Preciso de ajuda"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1635807784064711"
+  },
+  {
+   "name": "fup_cadastro_boanoite",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Como vai? {{1}},\n\n\nEstamos chegando no fim do expediente e ainda temos pendências no seu cadastro. Sem seu retorno, não conseguiremos evoluir com a abertura da sua empresa!\n\n\n\nSeu processo encontra-se parado.\n\nConte conosco em casos de dúvidas\nAbraços",
+     "example": {
+      "body_text": [
+       [
+        "Nome"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1064406992551441"
+  },
+  {
+   "name": "fup_cadastro_feriado",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá {{1}}!\n\nEstamos dando andamento à abertura da sua empresa, mas identificamos pendências que precisam ser resolvidas para seguir com a solicitação do CNPJ.\n\n\n\nCom a proximidade do feriado prolongado, os órgãos públicos ficarão indisponíveis, o que pode impactar o prazo de emissão do seu CNPJ em até 10 dias.\n\n\n\nPodemos priorizar seu processo para minimizar esse impacto, mas precisamos do seu retorno ainda hoje para resolver as pendências",
+     "example": {
+      "body_text": [
+       [
+        "Nome"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1197209725759096"
+  },
+  {
+   "name": "header_text_var_body_fixed",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Suas guias estão prontas, {{1}}!",
+     "example": {
+      "header_text": [
+       "Maria"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Ótima notícia! Concluí o cadastro das guias que solicitou-nos! Qualquer coisa, só chamar-nos!"
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "3387999971371932"
+  },
+  {
+   "name": "multibeneficios_escolha_beneficios_d1_v02",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}\n\nO seu plano Multibenefícios já está ativo e agora só falta a parte boa: escolher como você quer cuidar da sua saúde e do seu tempo.\n\nEm “Escolher meus benefícios”, selecione 2 opções para ativarmos para você:\n\n*1. Total Pass:* academias e estúdios em todo o país\n*2. Psicólogo e Nutricionista (Conexa ou StarBem): *consultas  online\n*3. Pronto Atendimento (Conexa ou StarBem):* pronto atendimento digital médico.\n*4. Seguro de Vida Porto Seguro:* proteção em casos de imprevistos.\n*5. Plano Odontológico MetLife:* cuidados com a saúde bucal.\n\n*Lembrando:* se não recebermos sua escolha em até 30 dias, faremos a ativação automática do Total Pass e Psicólogo + Nutricionista (StarBem) para você não ficar sem cobertura.",
+     "example": {
+      "body_text": [
+       [
+        "Nome"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "26136467296005664"
+  },
+  {
+   "name": "multibeneficios_escolha_beneficios_d1_v3",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}\n\nO seu plano Multibenefícios já está ativo e agora só falta a parte boa: escolher como você quer cuidar da sua saúde e do seu tempo.\n\nEm “Escolher meus benefícios”, selecione 2 opções para ativarmos para você:\n\n*1. Total Pass: *academias e estúdios em todo o país\n\n*2. Psicólogo e Nutricionista (Conexa ou StarBem):* consultas  online\n\n*3. Pronto Atendimento (Conexa ou StarBem):* pronto atendimento digital médico.\n\n*4. Seguro de Vida Porto Seguro:* proteção em casos de imprevistos.\n\n*5. Plano Odontológico MetLife:* cuidados com a saúde bucal.\n\n*Lembrando:* se não recebermos sua escolha em até 30 dias, faremos a ativação automática do Total Pass e Psicólogo + Nutricionista (StarBem) para você não ficar sem cobertura.",
+     "example": {
+      "body_text": [
+       [
+        "Nome"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1591391852150889"
+  },
+  {
+   "name": "notificacao_cobranca_week_2711_v1",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Contabilizei Wee"
+    },
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. Preparamos uma condição para você regularizar sua empresa: {{2}}% em uma de suas mensalidades em aberto.\n\nImportante: esta condição é válida para pagamentos feitos hoje, 27/11.\n\nFale com nosso time para regularizar sua conta ainda hoje.",
+     "example": {
+      "body_text": [
+       [
+        "Nome",
+        "40"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Falar com time Contabilizei"
+      }
+     ]
+    }
+   ],
+   "language": "en",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "2131113054432303"
+  },
+  {
+   "name": "notificacao_expert_mensalidade_2711_v1",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. Aqui é {{2}}, da sua assessoria na Contabilizei.\n\nLiberei uma condição para você regularizar as mensalidades: {{3}}% para pagamento até 27/11.\n\nAssim, sua contabilidade continua ativa e você evita a suspensão da plataforma e dos nossos serviços.\n\nNo plano Experts, você conta com a gente para cuidar do seu CNPJ com mais segurança, inclusive agora.\n\nEsse é o link da sua fatura com desconto: {{4}}\n\nSe tiver qualquer dúvida, me responde aqui que eu te ajudo.",
+     "example": {
+      "body_text": [
+       [
+        "Cliente",
+        "Assessor",
+        "40",
+        "link"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Se já pagou, pode desconsiderar."
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "2281133702617578"
+  },
+  {
+   "name": "notificacao_inativos_manutencao_nov_v3",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Regularização da sua conta"
+    },
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. Preparamos uma condição para você regularizar sua empresa: {{2}}% em uma mensalidade.\n\nFale com nosso time para reativar sua conta.",
+     "example": {
+      "body_text": [
+       [
+        "Cliente",
+        "X"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Se já pagou, desconsidere esta mensagem."
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Falar com time Contabilizei"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1699983558385510"
+  },
+  {
+   "name": "notificacao_reativacao_fatura_2711_v1",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Pagamento da reativação pendente"
+    },
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. Ainda não identificamos o pagamento do boleto de reativação que você pediu. \n\nPara concluir a reativação, acesse a fatura abaixo e faça o pagamento. Assim que o pagamento for identificado, a gente segue com a reativação da sua conta.\n\nAcesse o link abaixo para conferir a fatura:\n\n{{2}}\n\nSe você já pagou, pode desconsiderar esta mensagem.",
+     "example": {
+      "body_text": [
+       [
+        "Cliente",
+        "Link Fatura"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "2171538033750513"
+  },
+  {
+   "name": "notificacao_regularizacao_mensalidade_2611_v2",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Contabilizei Week"
+    },
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. Preparamos uma condição para você regularizar sua empresa: {{2}}% em uma de suas mensalidades em aberto.\n\nImportante: esta condição é válida para pagamentos feitos hoje, 26/11.\n\nFale com nosso time para regularizar sua conta ainda hoje.",
+     "example": {
+      "body_text": [
+       [
+        "Nome",
+        "X"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Falar com time Contabilizei"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1462014726080737"
+  },
+  {
+   "name": "notificacao_regularizacao_mensalidade_pre_ultimo_v1",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Contabilizei Week acabando"
+    },
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. Identificamos que sua mensalidade está atrasada. Liberamos uma condição para você regularizar: {{2}}% em uma de suas mensalidades em aberto. Condição válida apenas hoje. \n\nFale com nosso time pelo botão abaixo para regularizar sua conta.",
+     "example": {
+      "body_text": [
+       [
+        "Nome",
+        "40"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Falar com a Contabilizei"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "2105099733507127"
+  },
+  {
+   "name": "optin_aceite_termo_totalpass_pendente",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Oi, {{1}}, tudo bem? 😊\n\n\n\nAqui é {{2}}, da equipe de Benefícios da Contabilizei.\n\n\n\nVi que você já concluiu o acesso ao app da TotalPass, porém ainda falta finalizar o aceite do Termo de acesso para liberar totalmente seus benefícios.\n\n\n\nPara concluir, é só seguir o passo abaixo:\n\n\n\n1️⃣ Acessar o link e aceitar o Termo utilizando o e-mail cadastrado na Contabilizei:\n\n{{3}}\n\n\n\nEsse passo é importante para que você consiga aproveitar 100% dos benefícios do seu plano. 💙\n\n\n\nSe tiver qualquer dúvida ou precisar de ajuda durante o processo, é só me chamar por aqui que te ajudo 😊",
+     "example": {
+      "body_text": [
+       [
+        "João",
+        "Letícia",
+        "https://e.contabilizei.com.br/pt/aceite-termos-mb-v1?email="
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1327726075687622"
+  },
+  {
+   "name": "relatorio_geral_visao_cliente1",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "DOCUMENT",
+     "example": {
+      "header_handle": [
+       "https://scontent.whatsapp.net/v/t61.29466-34/628164042_1337887478275132_8956055031763999471_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=-Pnj8JyOHC0Q7kNvwGmiP7P&_nc_oc=AdpKvZxdv8Au1saLZzhMBxpIncNwOHn1fjRKt-S3tLBezzYL733Y7S0rILEaNzmWVQE&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQI83xrEqdV5-hleVZn7zongqd-a4wKOHulVZJlMdr2crOZmY7tn_uvikjQMx4fbUPV8aLu_BwC0tw&oh=01_Q5Aa6QF00yuyxmW6AuU2zmTkKvJM_CgUjPhaoPAFXI-HlfFfgw&oe=6B474639"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. Preparamos uma novidade exclusiva: o novo relatório contábil em versão beta. O relatório possui informações consideradas até 20/04. Nele, você encontra a saúde contábil do seu negócio e o histórico de faturamento de forma simplificada.\n\nSeu feedback nos ajuda a evoluir. Conta pra gente: {{2}}.",
+     "example": {
+      "body_text": [
+       [
+        "Cliente",
+        "www.formulario.com.br"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1337887474941799"
+  },
+  {
+   "name": "relatorio_geral_visao_cliente1_v1",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "DOCUMENT",
+     "example": {
+      "header_handle": [
+       "https://scontent.whatsapp.net/v/t61.29466-34/573235727_1760013365173849_5670405361678620374_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=CiOUSrh7yNgQ7kNvwGlv0gO&_nc_oc=AdpddOmMWGTSqq1LDIfxD5ncOXVmkObL2HxGaVfg_M7AkhkIDNsDqCMzMDIAJ0rZkBg&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQLuECu7AVCgo7TnRgztEeko7KHyg0xtFwlcjT6Jym2VN6kgpma8RicYeESBTuOcLqocIEUtxjOvbw&oh=01_Q5Aa6QERJCbWIqQ_bHR0KAiZ1DPa0nk3eMLa_h2OjcxLg-u75g&oe=6B4746B8"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. Preparamos uma novidade exclusiva: o novo relatório contábil em versão beta. O relatório possui informações consideradas até 20/04. Nele, você encontra a saúde contábil do seu negócio e o histórico de faturamento de forma simplificada.\n\nSeu feedback nos ajuda a evoluir. Conta pra gente: {{2}}.",
+     "example": {
+      "body_text": [
+       [
+        "Cliente",
+        "www.formulario.com.br"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1760013361840516"
+  },
+  {
+   "name": "rhcliente168499",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá Gabriela tudo bem?\n\nSou Raabe, Analista de folha da Contabilizei.\n\nEstou validando a admissão do(a) funcionário(a) com jornada de 125 horas mensais e vi que o salário foi cadastrado como R$ 760,00. Gostaria de alinhar um ponto sobre este valor.\n\nConsiderando que o salário de referência para a jornada completa (220h) é de R$ 1.546,28, o valor proporcional correto para 125 horas é de R$ 878,57.\n\n\n\nPara mantermos a equipara salarial e a conformidade, precisamos fazer esse ajuste. Podemos alterar o salário para R$ 878,57? ou realizar o ajuste da jornada para 108 horas mensais , que estaria dentro do Salario de R$ 760,00.\n\nAguardo seu retorno para Liberar a Admissão. Obrigado!"
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "638872435186103"
+  },
+  {
+   "name": "template_descontinuidade_ampla",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá {{1}}, \n\nEntro em contato para comunicar que o seu plano de saúde da operadora AMPLA terá alterações, motivadas pela descontinuidade da relação comercial entre ela e a Qualicorp. Nosso compromisso é te apoiar de forma transparente e, como a sua rotina de saúde pode ser impactada, envio algumas informações e recomendações:\n\nNão busque atendimento médico sem entrar em contato diretamente com a unidade que deseja ser atendido e confirmar a cobertura do seu plano. O seu atendimento pode ser negado por decredenciamento.\n\nNão realize o pagamento de nenhum boleto diferente do que você já vem pagando, enviado pela Qualicorp.\n\nVocê pode receber propostas de troca de plano tanto da Qualicorp quanto de outra Administradora, com mesma rede ou rede diferente da sua atual \n\nNós não recomendamos que nenhuma proposta seja aceita sem consentimento e total compreensão da sua cobertura. Sugerimos que você entre em contato diretamente conosco através deste número. Para conversarmos, basta responder essa mensagem!",
+     "example": {
+      "body_text": [
+       [
+        "Maria"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "2007651699854902"
+  },
+  {
+   "name": "test_componentes_ricos_2",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Teste de cabeçalho!"
+    },
+    {
+     "type": "BODY",
+     "text": "teste de body {{1}}"
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Teste botão REPLY"
+      },
+      {
+       "type": "URL",
+       "text": "Teste botão URL",
+       "url": "https://www.contabilizei.com.br/clientes/"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "REJECTED",
+   "category": "MARKETING",
+   "id": "1476532670890711"
+  },
+  {
+   "name": "test_flow_analise",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "teste flow analise"
+    },
+    {
+     "type": "BODY",
+     "text": "teste flow analise"
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "FLOW",
+       "text": "Ver fluxo",
+       "flow_id": 1691588355402676,
+       "flow_action": "NAVIGATE",
+       "navigate_screen": "PESQUISA"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1996010541114780"
+  },
+  {
+   "name": "test_flow_mudar",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "teste flow mudar"
+    },
+    {
+     "type": "BODY",
+     "text": "teste flow mudar"
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "FLOW",
+       "text": "Ver fluxo",
+       "flow_id": 2893980877634215,
+       "flow_action": "NAVIGATE",
+       "navigate_screen": "CONCORDANCIA"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1833331580968903"
+  },
+  {
+   "name": "test_flow_v1",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Esse é um teste de componente flow"
+    },
+    {
+     "type": "BODY",
+     "text": "Olá, dê uma olhada na nossa nova pesquisa:"
+    },
+    {
+     "type": "FOOTER",
+     "text": "Direitos reservados a CTBZ"
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "FLOW",
+       "text": "Pesquisa",
+       "flow_id": 1272969503827761,
+       "flow_action": "NAVIGATE",
+       "navigate_screen": "SURVEY"
+      }
+     ]
+    }
+   ],
+   "language": "en",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1718112385735979"
+  },
+  {
+   "name": "test_header_txt_body_var_button_request_01",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá {{1}}, tudo bem? Para conseguirmos notificá-lo de informações importantes sobre sua empresa, precisamos que autorize-nos a saber seu contato aqui no Whatsapp, pode ser?",
+     "example": {
+      "body_text": [
+       [
+        "Maria"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "REQUEST_CONTACT_INFO",
+       "text": "Share Contact Info"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1717998906018387"
+  },
+  {
+   "name": "test_meta_ui_var2",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Teste de novo, com novas variaveis de texto. Nome cliente: {{1}}. Data pendencia: {{2}}.",
+     "example": {
+      "body_text": [
+       [
+        "Sabrina Lopes",
+        "27/03/2024"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "729378669034115"
+  },
+  {
+   "name": "test_meta_ui_var_body_named_params",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Bom dia {{1}}, podemos marcar uma reunião para podermos discutir sobre uma opção de regime tributário mais adequada para sua empresa?",
+     "example": {
+      "body_text": [
+       [
+        "Igor"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "5057565258414592"
+  },
+  {
+   "name": "test_otp_1",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Seu código de verificação é *{{1}}*.",
+     "add_security_recommendation": false,
+     "example": {
+      "body_text": [
+       [
+        "123456"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "URL",
+       "text": "Copiar código",
+       "url": "https://www.whatsapp.com/otp/code/?otp_type=COPY_CODE&code=otp{{1}}",
+       "example": [
+        "https://www.whatsapp.com/otp/code/?otp_type=COPY_CODE&code=otp123456"
+       ]
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Não pedi um código"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "AUTHENTICATION",
+   "id": "1659702521781512"
+  },
+  {
+   "name": "teste_imagem_crm_mika",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "IMAGE",
+     "example": {
+      "header_handle": [
+       "https://scontent.whatsapp.net/v/t61.29466-34/628526143_961984929534507_4356782150250725240_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=jZFBJXgQYasQ7kNvwGZvKVj&_nc_oc=Adq1XppzjRdxxEAonDKUbMYUndypVPamV2NceUeCPtQhuf2V99JdP8OZD_tqlPP5zDo&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQKHVzDAT3VbE-jFAkUDVesauXrnT5x5WTcvgBj7E8LhWcjjrqwdMEIPXQAL6WYuki-GnImr7IzufA&oh=01_Q5Aa6QFLzF6KOjIe73TWcnrymkbDyiGWVP-3Jr3EpMGYgOtZSw&oe=6B475424"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Oi {{1}}! Gostaríamos de apresentar os resultados da sua empresa neste mês!",
+     "example": {
+      "body_text": [
+       [
+        "Mariane"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "961984926201174"
+  },
+  {
+   "name": "teste_img01",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "IMAGE",
+     "example": {
+      "header_handle": [
+       "https://scontent.whatsapp.net/v/t61.29466-34/641786036_986496040955736_5285696041663881793_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=GsKaR4qz80oQ7kNvwEDobG4&_nc_oc=AdoOgGzxJGgKlAFHdkh2G0X5XSx1KhhIHeWqkUSmWN7IydR1DDD5-Z0NeC0CehEG9Ck&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQLDWJ4dUNN7wYPUYYxBq1lfcWynX6qug8WjYGRzsghjJqcd-RTGZqOuzF72ZKt-8ietnuTekrpOwA&oh=01_Q5Aa6QHF22e_w0Uge8gibVVXjqlbtU4kMhmllgMxNIbcNBCCOw&oe=6B4769CB"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Olá! Aqui está sua declaração de IRPJ."
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "986496037622403"
+  },
+  {
+   "name": "teste_ir26_03",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá. A temporada do *Imposto de Renda 2026* começou e queremos facilitar a sua organização. Seu Informe de Rendimentos (com todos os lucros e pró-labore de 2025) já está prontinho na plataforma para você baixar. \nEsse documento é o caminho mais seguro para você preencher sua declaração sem erros e evitar a malha fina. \n\nConfira os prazos da declaração: \n*Início da entrega:* 23 de março \n*Prazo final:* 29 de maio \n\n*Vale lembrar:* a Contabilizei cuida da contabilidade da sua empresa (PJ). Já a Declaração de Pessoa Física (IRPF) deve ser feita por você ou com o apoio de um especialista. A Receita Federal tem regras específicas sobre quem é obrigado a declarar. \n\nNão deixe para a última hora: o atraso gera uma multa mínima de R$165,74."
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "URL",
+       "text": "Conferir Informe",
+       "url": "https://app.contabilizei.com.br/painel-de-controle/#/socio/comprovante-rendimentos"
+      },
+      {
+       "type": "URL",
+       "text": "Já fiz minha declaração",
+       "url": "https://clientes.contabilizei.com.br/{{1}}",
+       "example": [
+        "https://clientes.contabilizei.com.br/declara%C3%A7%C3%A3ofeita?cnpj=012345678901234.&E-mail=mikael.cavalcanti%40contabilizei.com.br"
+       ]
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1275434321225613"
+  },
+  {
+   "name": "teste_ir_2026_01",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, {{1}}. A temporada do Imposto de Renda 2026 começou e queremos facilitar a sua organização. Seu Informe de Rendimentos (com todos os lucros e pró-labore de 2025) já está prontinho na plataforma para você baixar.\n\nEsse documento é o caminho mais seguro para você preencher sua declaração sem erros e evitar a malha fina. Confira os prazos da declaração:\n\n*Início da entrega:* 23 de março | *Prazo final:* 29 de maio \n\nVale lembrar: a Contabilizei cuida da contabilidade da sua empresa (PJ). Já a Declaração de Pessoa Física (IRPF) deve ser feita por você ou com o apoio de um especialista.\n\nA Receita Federal tem regras específicas sobre quem é obrigado a declarar. Não deixe para a última hora: o atraso gera uma multa mínima de R$165,74.\n\n\n\n{{2}}",
+     "example": {
+      "body_text": [
+       [
+        "Luana",
+        "dados-socios-ata?nome_socio_1=.&rr_cnpj_socios="
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "2005185193711874"
+  },
+  {
+   "name": "teste_location",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "LOCATION"
+    },
+    {
+     "type": "BODY",
+     "text": "Olá! Para nos visitar, basta seguir o endereço acima."
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "4513789078854689"
+  },
+  {
+   "name": "teste_location01",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "LOCATION"
+    },
+    {
+     "type": "BODY",
+     "text": "Olá! Para nos visitar, basta seguir o endereço acima."
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "2986816328189415"
+  },
+  {
+   "name": "teste_location_ui01",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "LOCATION"
+    },
+    {
+     "type": "BODY",
+     "text": "Visite-nos!"
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "828800233644828"
+  },
+  {
+   "name": "teste_pdf",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "DOCUMENT",
+     "example": {
+      "header_handle": [
+       "https://scontent.whatsapp.net/v/t61.29466-34/468567024_1861417217597385_6974779220983884793_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=WlbvHAD9SYMQ7kNvwGfrQ4m&_nc_oc=AdortmEJvIZxR2Gd2QhODqYl9QWsWehSndpiPzqsRMBaS616m4NCDyyVVclJtnqy7pg&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=a5OSENB6bJ8CL0xJrO8lZw&_nc_tpa=Q5bMBQKjFRsdD_nfNCrFw7vBplMsZIzaG2HAH1dXFEczyjHvXgwUe6Wj6ZOKRD_A_lg8eTdqzubCGc2DEA&oh=01_Q5Aa6QHjeddqrRApND2iF1wSTdT51DooVAFdhQ-3QQ5Ml5hNoQ&oe=6B473855"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Olá! Aqui está sua declaração de imposto de renda."
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "UTILITY",
+   "id": "1861417214264052"
+  },
+  {
+   "name": "teste_pdf2",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "DOCUMENT",
+     "example": {
+      "header_handle": [
+       "https://scontent.whatsapp.net/v/t61.29466-34/628662017_4464207823895408_7001553946645981809_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=WK1g5pyFGcIQ7kNvwFd2gXb&_nc_oc=AdrpkpjK4B3aif3kfYmzkWLfnNoiaQR5QQ-C6kxIGtaTLDln9zXzBTUTVAcFEzTut_4&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQJyuN2DrKXLDQaaz81Sgtt64M3tjZPdwbXRKslch4C2LI-11VKWq33X04aSoM_TnhYGABTktguuyg&oh=01_Q5Aa6QGw6pGbb4VnapI12ROs-MaANqGoL9j03iaEuqW9HSb4mw&oe=6B476765"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Olá! Aqui está sua declaração."
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "4464207820562075"
+  },
+  {
+   "name": "teste_pdf3",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "DOCUMENT",
+     "example": {
+      "header_handle": [
+       "https://scontent.whatsapp.net/v/t61.29466-34/695370331_2092755221679609_706397546049194550_n.pdf?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=7VoEhi_3_NEQ7kNvwH4sv4k&_nc_oc=AdrgGqQJNl6rEupocOy7imgEZMIlgIzSuexgJRonEJR1GPZNNLj3SC9d5aqp3p1TEBk&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQLtaqveI6yuetJfQQIuiml3rKHbWakeSzc42v91GRzBHqkJgXcW62DunWmsbZGPjPSOnQWqEL60AA&oh=01_Q5Aa6QFdGRYrlZuDzYkm7aK58WB5wI-7U_1JjPAdLXvgov6_LA&oe=6B47482B"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Olá! Aqui está sua declaração de IRPJ."
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "2092755218346276"
+  },
+  {
+   "name": "teste_var_inicio_frase",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Bom dia, {{1}}!\n\nGostaríamos de te telefonar. Quando podemos?",
+     "example": {
+      "body_text": [
+       [
+        "Murieli"
+       ]
+      ]
+     }
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1417854709294395"
+  },
+  {
+   "name": "teste_vid01",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "VIDEO",
+     "example": {
+      "header_handle": [
+       "https://scontent.whatsapp.net/v/t61.29466-34/691310679_4601737266726922_2902601228266094943_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=uCFgSLj3SvYQ7kNvwG_Z6_P&_nc_oc=AdrtPgVBKmQNWY3xjVq3rxJ4D4iEe2GrlQtELAoIiUiFwnrCUTtYmtziGe5AIXlRg2o&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQJAz9yl3cVKsEDLqo28uZgyDv171CN0KtjA8bixXBhSzwcfIo39uO42kH3Q_1n2Em6_GdOeGooS7A&oh=01_Q5Aa6QE-v4YnX8WsX_3z0H0oDbgB_WYUFwjazlM41qlqnYiesg&oe=6B476C5D"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Olá! Aqui está um tutorial de como emitir NFS."
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "4601737263393589"
+  },
+  {
+   "name": "teste_video",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "VIDEO",
+     "example": {
+      "header_handle": [
+       "https://scontent.whatsapp.net/v/t61.29466-34/665298092_2234752327267860_3385142114937701951_n.mp4?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=VuEL0AGB9_AQ7kNvwF24EfN&_nc_oc=Adr_lzeQhNn35oEcLctqi8TdzopD3VJ-PfdO63geKCILYKJDtGm75YSdHi6h7ZjhzOY&_nc_zt=28&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=xz-tI9SgI58W0Vf2ZvVxYw&_nc_tpa=Q5bMBQLYu3BdhyiBPGHdhQhkHe0BIQ0kDnCfIeq6J7w6LVqV_VZTB4epOnWz3WBvlqeAi-omD0J3aUokZA&oh=01_Q5Aa6QFVyA3Mckn1CeZ-zo2IykgxOUWyiMC_eN5o6US00YIxRQ&oe=6B473D2D"
+      ]
+     }
+    },
+    {
+     "type": "BODY",
+     "text": "Boa tarde! Segue o vídeo tutorial."
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "2234752323934527"
+  },
+  {
+   "name": "teste_workflow_survey",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Olá, este é um template teste"
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Button 1"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Button 2"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "1096833073024743"
+  },
+  {
+   "name": "whats_csat_retornar_atnd_03",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Seu problema foi resolvido com este atendimento?"
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Sim"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Não"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Quero atendimento"
+      }
+     ]
+    }
+   ],
+   "language": "pt_BR",
+   "status": "APPROVED",
+   "category": "MARKETING",
+   "id": "2890042351345321"
+  }
+ ]
+}
