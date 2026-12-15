@@ -19,3 +19,4 @@ Conferido em 2026-12-10 no achado `fd:0850b259…` (BOLA do microsservico-agrupa
 - Falso positivo e risco aceito "fecham sem mudar o código" (contam à parte de corrigido nos painéis). O status da IA (`Ainda presente`, `Resolvido`, `Aguardando varredura`) é separado do status manual; o painel tem filtro de divergência entre os dois.
 - O campo de justificativa é uma linha só (`input`): escrever num parágrafo. Para preencher pelo Claude in Chrome, trocar o select com o setter nativo + evento `change` e digitar a justificativa com `type` no input focado.
 - A árvore de acessibilidade do Claude in Chrome não enxerga o modal do achado: usar screenshot e, para ler opções, `javascript_tool` (só leitura).
+- Comentários não têm edição nem exclusão (conferido em 2026-12-15): para corrigir um, publicar outro começando por "Correção do comentário anterior".
