@@ -68,3 +68,9 @@ Os textos completos que o bot mandou saem do campo `textoUltimaMensagemAgenteOuB
 - Não foi permissão nem rota removida: no Kong, nenhuma chamada da Ultimate (`x_forwarded_for` com `195.181.174.*`, consumer `ultimate-ai-to-bots-api`) levou 401/403/404 sem upstream, e a catch-all `bots-api.route` ainda existe em prd.
 - O `404` do `GET /bots-api/ultimate-ai/v1/guias-impostos/diagnostico/text?externalId=` (vindo de `/agrupamento-guias/notificacao/diagnostico`) é **regra de negócio** (sem diagnóstico para a notificação): ~74% das chamadas em 15/12 e ~75% em 16/11. Esse 404 não gera fallback.
 - Como achar: as chamadas da Ultimate chegam com `user_agent=axios/1.18.0`. No gateway do atendimento, filtrar por `httpRequest.userAgent:"axios/1.18"` e agrupar por rota e latência na janela do pico de fallbacks.
+- Por rota de guias (integração inferida pelo minuto em que o fallback casou com a lentidão; o dashboard não foi aberto):
+  - `GET .../experts/guias-impostos/{id}/status`: p50 0,7 s, mas lenta às 12:02–12:06Z (upstream `crm-web.contabilizeiapp` lento no Kong) e às 13:56–13:57Z (`contabilizei-impostos-web` lento). Os fallbacks dessas janelas são das integrações `67d871dc…` e `69f23ff1…`.
+  - `POST .../autoatendimento/impostos/por-que-minha-guia-nao-esta-disponivel/enviar-guias`: p50 0,9 s. Teve dois 504 de 60 s e 5 chamadas lentas às 13:56–13:57Z, também pelo `contabilizei-impostos-web`. Os fallbacks são da integração `67488229…`.
+  - `diagnostico/text` (ativo): nenhuma chamada lenta nem 5xx. Só os 404 de negócio.
+  - O `673b8c73…` (o maior pico) **não** é de guias: casa só com o `dados-cliente/experts/cnpj`.
+  - Surto às 12:27:30–12:27:47Z (30 fallbacks em 17 s, integrações `6930302d…`, `6968ef81…` e `69710b82…`; o mesmo trio em 14/12 às 14:30Z) sem nenhuma chamada lenta ou com erro no gateway nem no Kong. Provavelmente falha do lado da Ultimate, sem a chamada chegar até nós.
