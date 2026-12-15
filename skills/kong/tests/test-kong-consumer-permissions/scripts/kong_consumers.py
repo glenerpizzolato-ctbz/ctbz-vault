@@ -6,7 +6,7 @@
 
 Uso:
   kong_consumers.py probe --env dev [--service bots-api] [--key-file F --key-var V] [--consumer C]
-  kong_consumers.py logs  --env prd [--service bots-api] [--since 2026-12-11T21:13:00Z] [--until ...]
+  kong_consumers.py logs  --env prd [--service bots-api] [--since 2026-12-11T21:13:00Z] [--until ...] [--writes-only] [--file YAML do MR]
 
 Lê o YAML do origin/master de ~/repositories/kong-config (ou --file). Nunca imprime chaves.
 Relatório em ~/Downloads/skills/test-kong-consumer-permissions/.
@@ -211,7 +211,8 @@ def norm(uri):
 def logs(a):
     routes, consumers, prefix = load_config(a.env, a.service, a.file)
     since = a.since or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M:%SZ')
-    entries = gcloud_logs(a.env, f'jsonPayload.uri:"{prefix}/"', since, a.until, a.limit)
+    flt = f'jsonPayload.uri:"{prefix}/"' + (' AND NOT jsonPayload.method=("GET" OR "HEAD" OR "OPTIONS")' if a.writes_only else '') + ''.join(f' AND NOT jsonPayload.uri:"{x}"' for x in a.exclude_uri)
+    entries = gcloud_logs(a.env, flt, since, a.until, a.limit)
     catch_all = next((r['name'] for r in routes for p in r['paths'] if p == prefix), None)
     stats = collections.defaultdict(lambda: collections.Counter())
     by_route = collections.defaultdict(collections.Counter)
@@ -241,7 +242,7 @@ def logs(a):
     truncated = len(entries) >= a.limit
     cols = ['2xx/3xx', '4xx-serviço', '5xx', 'kong-401', 'kong-403', 'kong-404', 'previsto-403']
     lines = [f'# Regressão pelo log do Kong: {a.service} em {a.env} ({now})', '',
-             f'- Janela: `{since}` a `{a.until or "agora"}` · {len(entries)} chamadas S2S' + (f' · **truncado no limite de {a.limit}**' if truncated else ''),
+             f'- Janela: `{since}` a `{a.until or "agora"}` · {len(entries)} chamadas S2S' + (' (só escritas)' if a.writes_only else '') + (f' · sem URIs com {", ".join(a.exclude_uri)}' if a.exclude_uri else '') + (f' · **truncado no limite de {a.limit}**' if truncated else ''),
              f'- Consumers no YAML: {len(consumers)} · com tráfego na janela: {len([c for c in stats if c in consumers])}',
              f'- **Bloqueios do Kong (401/403/404) em consumers conhecidos: {sum(problems.values())}**',
              f'- **Chamadas que o YAML do origin/master nega (previsto-403): {sum(predicted.values())}** (se o deploy já foi aplicado, devem ser iguais aos kong-403)',
@@ -296,6 +297,8 @@ if __name__ == '__main__':
     sub.choices['logs'].add_argument('--since', help='ISO UTC; padrão: últimas 24h')
     sub.choices['logs'].add_argument('--until')
     sub.choices['logs'].add_argument('--limit', type=int, default=50000)
+    sub.choices['logs'].add_argument('--writes-only', action='store_true', help='só POST/PUT/PATCH/DELETE: permite janela longa (escritas raras)')
+    sub.choices['logs'].add_argument('--exclude-uri', action='append', default=[], help='trecho de URI a ignorar (repetível), para tirar o tráfego de alto volume da janela longa')
     sub.add_parser('selftest')
     a = ap.parse_args()
     {'probe': probe, 'logs': logs, 'selftest': lambda _: selftest()}[a.cmd](a)

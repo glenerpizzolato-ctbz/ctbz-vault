@@ -13,6 +13,8 @@ S=~/ctbz-vault/skills/kong/tests/test-kong-consumer-permissions/scripts/kong_con
 python3 $S selftest                                   # roteamento simulado e geração das sondas
 python3 $S probe --env dev                            # sondas ativas
 python3 $S logs  --env prd --since <ISO do deploy>    # tráfego real de todos os consumers
+python3 $S logs  --env prd --file <YAML do MR> --since <ISO antigo> --writes-only --exclude-uri /warmup --exclude-uri /survey-csat
+                                                      # escritas raras na janela inteira de retenção, contra o YAML do MR
 ```
 
 Relatórios em `~/Downloads/skills/test-kong-consumer-permissions/<data>-<serviço>-<env>-{probe,logs}.md` (prontos para colar no Jira).
@@ -24,6 +26,9 @@ Relatórios em `~/Downloads/skills/test-kong-consumer-permissions/<data>-<servi�
    - Só leitura: GET/HEAD com chave chegam ao serviço; escrita com chave só é enviada quando o esperado é o 403 do Kong (não chega ao serviço) e **nunca em prd**. Sem chave e com chave inválida o Kong barra antes, então valem para todas as rotas.
    - "Chegou ao serviço" = resposta com `x-kong-upstream-latency`. O 404 do serviço (`Route GET:/... not found`) com o path já sem o prefixo também prova que o `path-prefix` funcionou.
 3. **`logs`** no ambiente: lê o log do Kong (projeto `contabilizei-<dev-01|prod-01>`, namespace `kong-dev`/`kong`) desde o deploy, simula a rota de cada chamada pelo YAML e monta por consumer: 2xx/3xx, 4xx e 5xx do serviço, 401/403/404 do Kong, **previsto-403** (o que o YAML do `origin/master` nega) e as chamadas que ainda caem na catch-all (viram 404 quando ela sair). Antes do deploy de prd, `previsto-403 = 0` diz que o YAML novo não quebra ninguém. Depois do deploy, `kong-403` tem que ser igual ao `previsto-403` e ficar em 0 para os consumers reais.
+   - **Antes do deploy de um MR**, passar o YAML da worktree com `--file` (senão o script lê o `origin/master`, que ainda não tem a mudança).
+   - **Escritas raras** (telas administrativas, kill switch): a janela de 24 h, e até a de dias, não pega. Rodar também com `--writes-only` desde o início da retenção, tirando com `--exclude-uri` as rotas de escrita de alto volume (no bots-api, `/warmup` do Pub/Sub e `/survey-csat` da Ultimate), senão o limite de 50 mil trunca a janela nas mais recentes.
+   - **Conferir o código dos consumers**: o log só mostra o que foi chamado na janela. Antes de remover uma catch-all, ler o `Consumido por` da nota `repositories/<serviço>/dependencias-<serviço>.md` e procurar no repositório de cada consumer as chamadas ao serviço (método e path), criando rota para toda escrita que existir no código, mesmo sem tráfego no log.
 4. **Evidência**: comentar na sub-task de testes do card os dois relatórios (resumo + tabelas) e o veredito.
 
 ## Credencial
@@ -37,4 +42,6 @@ Relatórios em `~/Downloads/skills/test-kong-consumer-permissions/<data>-<servi�
 - O Kong só manda `x-kong-route-matched` quando a chamada chega ao serviço, e o **de prd não manda nunca**: nos 401/403 do Kong a rota do relatório é a simulada. Um 403 com a chave de um consumer que tem o grupo da catch-all prova que a rota nova casou (a catch-all deixaria passar).
 - O log do Kong não traz o nome da rota, só `uri`, `method`, `status`, `upstream_status`, `upstream_uri` e `consumer`: bloqueio do Kong = `status` 401/403/404 sem `upstream_status`.
 - prd tem ~5 mil chamadas S2S por dia no bots-api (Ultimate e Pub/Sub): o `logs` de 3 dias leva ~2 min; o limite padrão é 50 mil (o relatório avisa quando trunca).
+- **Retenção do log do Kong**: em 2026-12-15, o log mais antigo do bots-api no Kong de prd era de 2026-11-25 (~20 dias). Um `--since` mais antigo não falha, só não traz nada antes disso: escrever no relatório a janela real, não a pedida.
+- **Caso real (PRD-182731, 2026-12-15)**: o `logs` com 14.144 chamadas não mostrou nenhuma dependência da catch-all do bots-api, mas o `aida-back` grava e remove exceções de horário (`POST /business-hours/overrides`, `DELETE .../overrides/:id`, tela do supervisor) e só foi achado na revisão do MR, pelo código. Nem o `--writes-only` desde 25/11 pegou essas chamadas: o código é a única fonte para uso raro.
 - A Azion barra User-Agent `Python-urllib` com 403 em HTML: o script manda `curl/8.5.0`.
