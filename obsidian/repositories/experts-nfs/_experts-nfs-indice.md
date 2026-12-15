@@ -16,4 +16,6 @@ Repositório em `~/repositories/experts-nfs`. Notas sobre ele (como rodar localm
 
 - [[build-e-validacao-local]] — instalar deps privadas, buildar a imagem e validar o Prisma em dev
 - [[historico-mrs-experts-nfs|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
+- [[concierge-experts-nfs]] — o que o experts-nfs faz pelo concierge: elegibilidade v3 (cache Redis 1 h, DELETE invalida; não olha plano nem procuração), rotas de NF usadas pelo app via proxy do BFF, emissão/cancelamento pelo zendesk-agents, vitest (3125 testes) e Bruno
 - [[dependencias-experts-nfs|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
