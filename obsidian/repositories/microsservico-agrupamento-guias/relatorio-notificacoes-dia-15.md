@@ -47,6 +47,11 @@ O relatório pode sair por público (`--publico exp|bp`), regime (`--regime simp
 - **Uma foto só por cartão de WhatsApp.** Enquanto o ativo envia, os callbacks mudam o `controle_notificacao` de `AGUARDANDO_NOTIFICACAO` para `SUCESSO`/`FALHA` em segundos. Montar o cartão juntando a consulta da matriz com a do cruzamento dava soma diferente dos elegíveis; agora o cartão sai de uma consulta só, e cada elegível cai numa categoria só (uma `FALHA` de callback é `ERRO` no ativo, não duas falhas). `FALHA` com motivo `DADOS_INCOMPLETO` conta como sem contato.
 - A busca no `mensagem_ativa` usa como início o primeiro `created_at` dos controles de WhatsApp da competência, porque testes manuais podem ter rodado dias antes do dia 15.
 
+## Armadilhas descobertas (2026-12-15)
+
+- **"Sem registro no ativo" logo depois da cron não é perda.** O agrupamento publica todos os controles em ~8 min (9h00–9h08), mas o atendimento-zendesk consome o Pub/Sub a ~500–600 mensagens/min e desacelera depois: às 09:51 ainda faltavam ~1,3 mil de ~23,4 mil. Só tratar como mensagem perdida se o número não cair numa foto 1–2 h depois.
+- **`statement timeout` (30 s) no `prd_crm_atendimento_zendesk` é frequente no dia 15** (consulta do `mensagem_ativa` sob carga dos envios): a mesma consulta leva ~3 s isolada. Repetir a geração até 3–4 vezes resolve.
+
 ## Quando rodar
 
 Ver a seção "Quando rodar" do `SKILL.md`: dia 15 ~10h30 e ~16h; se o dia 15 cair no fim de semana, no próximo dia útil ~11h e ~16h; fechamento no dia 19 depois das 16h.
@@ -64,6 +69,8 @@ Em 2026-11-16 o `agrupamento-guias-service` ainda não está em prod (sem tópic
 
 | Quando | Competência | Resultado | Artefato |
 | --- | --- | --- | --- |
+| 2026-12-15 09:51 | 202611 | Depois da cron de WhatsApp das 9h. WhatsApp: Exp SN 20,8% entregue (13,3 mil na fila do ativo, 801 falhas = 4,0%), Exp LP 30,0% (1,9 mil na fila, 254 falhas = 7,2%), BP LP aguardando a cron das 10h. Falhas quase todas da Meta (702 "healthy ecosystem engagement", 184 número inalcançável, 102 "part of an experiment"), mesmo padrão de 202610. O "precisa de ação" vem de 1.254 controles ainda sem registro no ativo: fila do Pub/Sub sendo consumida, não perda (ver armadilha de 2026-12-15). E-mail 99,8–99,9%. Precisou de 3 tentativas por `statement timeout`. | https://claude.ai/artifact/A33G2aXWnksdvW3D1KXfWU |
+| 2026-12-15 08:52 | 202611 | Foto antes das rodadas de WhatsApp (dia 15 útil, terça). E-mail: Exp SN 99,9% (8 a enviar às 12h, 11 sem contato), Exp LP 99,9% (3 às 14h, 1 falha de callback, 1 sem contato), BP LP 99,9% (1 às 13h). WhatsApp 0% nos 3 segmentos (24.992 elegíveis aguardando as crons de 9h/10h). 18 `SEM_ARQUIVO_GUIA_AVULSA` e 347 `GUIAS_AGUARDANDO_GERACAO`. As duas primeiras tentativas caíram em `statement timeout` (30 s) na consulta do `mensagem_ativa`; a terceira passou, a consulta isolada leva ~3 s (carga momentânea do banco). | https://claude.ai/artifact/A33G2aXWnksdvW3D1KXfWU |
 | 2026-11-16 09:09 | 202610 | Primeira execução publicada. E-mail: Exp SN 99,9% (2 a enviar na rodada das 12h), Exp LP 100% (1 sem contato), BP LP 100%. WhatsApp começando a sair às 9h depois do domingo: ~6,7% entregue, ~22,3 mil na fila do ativo, falhas de 1,2% a 1,7%, quase todas erro de entrega da Meta ("healthy ecosystem engagement" e número inalcançável, ver PRC `PRD-134632`). | https://claude.ai/artifact/8Hf8ipe1ZupmPm8nHhCPmy |
 | 2026-11-16 09:06 | 202609 (filtro BP LP · WhatsApp) | Teste dos filtros. Resultado final da competência 09: 1.470 de 1.739 entregues (84,5%) e **234 falhas** (13,5%, quase todas erro no ativo), bem acima dos Experts: vale investigar os erros do WhatsApp BP. | — |
 | 2026-11-16 09:00 | 202610 | Teste da skill (não publicado). Dia 15 caiu no domingo: e-mail ~100% nos 3 segmentos; WhatsApp ~24,2 mil em `PROCESSANDO` saindo a partir de segunda 9h; 22 `SEM_ARQUIVO_GUIA_AVULSA` e 560 `GUIAS_AGUARDANDO_GERACAO` fora da notificação. | — |
