@@ -29,7 +29,8 @@ Relatórios em `~/Downloads/skills/test-kong-consumer-permissions/<data>-<servi�
    - **Antes do deploy de um MR**, passar o YAML da worktree com `--file` (senão o script lê o `origin/master`, que ainda não tem a mudança).
    - **Escritas raras** (telas administrativas, kill switch): a janela de 24 h, e até a de dias, não pega. Rodar também com `--writes-only` desde o início da retenção, tirando com `--exclude-uri` as rotas de escrita de alto volume (no bots-api, `/warmup` do Pub/Sub e `/survey-csat` da Ultimate), senão o limite de 50 mil trunca a janela nas mais recentes.
    - **Conferir o código dos consumers**: o log só mostra o que foi chamado na janela. Antes de remover uma catch-all, ler o `Consumido por` da nota `repositories/<serviço>/dependencias-<serviço>.md` e procurar no repositório de cada consumer as chamadas ao serviço (método e path), criando rota para toda escrita que existir no código, mesmo sem tráfego no log.
-4. **Evidência**: comentar na sub-task de testes do card os dois relatórios (resumo + tabelas) e o veredito.
+4. **Matriz completa (bots-api)**: `python3 scripts/bots_api_matrix.py <env> <consumer dono da chave> <sha do merge>` pega todos os `method`/`url` do código do bots-api (sem `/bff`), simula cada um contra o YAML antes e depois do merge (mostra o que saiu da catch-all) e sonda ao vivo com e sem chave: sem rota → 404 do Kong, rota sem o grupo → 403, rota com o grupo → chega ao serviço (só GET; escrita nunca vai ao serviço, e em prd nada de escrita). Gera também a tabela consumer × rota. É a evidência de "rota geral removida" que o `probe` (uma sonda por rota) não dá.
+5. **Evidência**: comentar na sub-task de testes do card os dois relatórios (resumo + tabelas) e o veredito.
 
 ## Credencial
 
@@ -44,4 +45,5 @@ Relatórios em `~/Downloads/skills/test-kong-consumer-permissions/<data>-<servi�
 - prd tem ~5 mil chamadas S2S por dia no bots-api (Ultimate e Pub/Sub): o `logs` de 3 dias leva ~2 min; o limite padrão é 50 mil (o relatório avisa quando trunca).
 - **Retenção do log do Kong**: em 2026-12-15, o log mais antigo do bots-api no Kong de prd era de 2026-11-25 (~20 dias). Um `--since` mais antigo não falha, só não traz nada antes disso: escrever no relatório a janela real, não a pedida.
 - **Caso real (PRD-182731, 2026-12-15)**: o `logs` com 14.144 chamadas não mostrou nenhuma dependência da catch-all do bots-api, mas o `aida-back` grava e remove exceções de horário (`POST /business-hours/overrides`, `DELETE .../overrides/:id`, tela do supervisor) e só foi achado na revisão do MR, pelo código. Nem o `--writes-only` desde 25/11 pegou essas chamadas: o código é a única fonte para uso raro.
+- **Sem catch-all, path não mapeado não identifica a chave**: o Kong responde 404 antes da autenticação e o log não traz `consumer`. O `probe` descobre o dono da chave por uma rota com key-auth (até 2026-12-15 usava `/<prefixo>/__regressao__`, que só funcionava com a catch-all).
 - A Azion barra User-Agent `Python-urllib` com 403 em HTML: o script manda `curl/8.5.0`.

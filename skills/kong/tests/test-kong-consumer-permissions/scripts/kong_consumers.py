@@ -151,7 +151,9 @@ def probe(a):
             cases.append((r['name'], method, path, {header: key}, r['name'], 'com-chave'))
     consumer = a.consumer
     if key and not consumer:
-        consumer = whoami(a.env, f'https://{host}{prefix}/__regressao__', header, key)
+        # rota com key-auth: um path não mapeado dá 404 antes da autenticação e não deixa consumer no log
+        auth = next(c for c in cases if c[5] == 'com-chave' and c[1] in SAFE)
+        consumer = whoami(a.env, f'https://{host}{auth[2]}', header, key)
     groups = consumers.get(consumer, set())
     if key:
         cases.append(('(path não mapeado)', 'GET', prefix + '/__regressao__', {header: key}, None, 'nao-mapeado'))
