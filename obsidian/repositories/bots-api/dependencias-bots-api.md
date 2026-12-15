@@ -41,7 +41,12 @@ _Nada confirmado ainda._
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
 - `experts-admin`: `/api/bots-api` → `/bff/shared/v1/business-hours/*` (schedule, days, status, overrides; com JWT do Keycloak) — por `src/modules/BusinessHoursAdmin/services/businessHoursService.ts`
+- `canais-adk` (agente `concierge_experts`; `BOTS_API_URL`, header `x-ctbz-api-gateway-token` com `BOTS_API_KEY`): `GET /shared/v1/empresa/:cnpj` (plano → público Experts), `GET /shared/v1/business-hours/EXPERTS/status`, `GET /shared/v2/flags-empresas/:cnpj` (timeout 1,5 s; flag `allow_concierge_experts_cd` liga a skill de certificado digital) — por `src/infra/clients/bots-api/bots-api.client.ts` e `src/domain/feature-flags/cd-skill.switch.ts` ([[concierge-bots-api]])
+- [[_atendimento-zendesk-indice|atendimento-zendesk]]: `GET /shared/v1/empresa/list-cnaes-nbs/:cnpj`, atrás de `GET /api/v1/zendeskapps/concierge/actions/cnae-anexo-aliquota/:cnpj` (o zendeskapp-concierge atual não chama) — `APP_SERVICES_BOTS_API_URL`
 - `contabilizei-agents`: `GET /shared/v1/business-hours/{flow}/status` via `api-gateway.ctbz.prd/bots-api` (apikey `contabilizei-agents-to-bots-api`) — por `app/clients/bots_api/__init__.py`
+- `zendesk-agents`: cadastro da empresa (plano), `statusHorario('EXPERTS')` (`/shared/v1/business-hours/EXPERTS/status`) e warmup — por `src/infra/clients/bots-api.client.ts` (ver [[visao-geral-zendesk-agents]])
+- `aida-back`: `GET /shared/v1/business-hours/{flow}/days/{weekday}`, `GET /shared/v1/business-hours/overrides/{flow}`, `POST /shared/v1/business-hours/overrides` e `DELETE /shared/v1/business-hours/overrides/{id}` (tela de exceções de horário do supervisor), via `api.contabilizei.com.br/bots-api` com a apikey `aida-back-to-bots-api` (grupos `bots-api-horarios-leitura` e `bots-api-horarios-excecoes-escrita`, PRD-182731); fora de prd usa mock — por `contabilizeiai/clients/kong/bots_api_client.py`
+- `atendimento-canais-admin`: tela Flags de Empresas (`/bots/flags`) lê e grava `/shared/v2/flags-empresas/*` (`:cnpj`, `/bulk/:flag`, `/by-flag/:flag`), que libera `allow_concierge_experts` e `allow_concierge_experts_cd` (ver [[ecossistema-concierge]])
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 
