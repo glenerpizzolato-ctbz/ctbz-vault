@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do Concierge e Copilot</title>
+<meta name="claude:search" content="Mapa técnico do ecossistema Concierge e Copilot do atendimento: qual plano é atendido por qual sistema, qual copilot o assessor recebe, telas de gestão, repositórios e como conversam. Página de referência com diagrama de rotas em roxo e tabelas.">
+<meta name="description" content="Qual plano é atendido por qual sistema no ecossistema Concierge e Copilot, telas de gestão, repositórios e como conversam.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Long Document · genre: modern-minimal · theme: Ultraviolet (deal 2/3, seed mapa-cnico-interno-ecossistema-d936·2726c50f·2026-12-14·r0) · job: consult · draw: manual
+ * hero: Stage (head over the route map) · nav: edge-aligned wordmark and section links · footer: snapshot line · imagery: none, the route diagram is the picture · signature: the route map with the Experts path in violet · ultraviolet: lavender, night under dark
+ * axes: light/geometric-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: R, a reference doc carries tables by nature; kept to one table per section */
+/* waive 58: internal reference document, the user asked for every plan, system and screen on one page; fast mode */
+/* waive 23: the only accent fill at viewport scale is the unused photo-slot rule from base.css; no slots on this page */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(95% 0.02 300); --color-paper-2: oklch(92% 0.03 300); --color-paper-3: oklch(89% 0.035 300);
+  --color-ink: oklch(18% 0.02 300); --color-ink-2: oklch(28% 0.03 300); --color-muted: oklch(46% 0.05 300);
+  --color-rule: oklch(84% 0.04 300); --color-rule-2: oklch(70% 0.08 295);
+  --color-accent: oklch(50% 0.25 290); --color-accent-deep: oklch(43% 0.22 290); --color-accent-soft: oklch(86% 0.08 295);
+  --color-accent-ink: oklch(97% 0.01 300); --color-focus: oklch(50% 0.25 290);
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 16px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(18% 0.02 300 / 0.06);
+  --tracking-display: -0.03em; --display-weight: 500;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* photographs: tint accent con=10 */
+[data-slot]:has(> img) { isolation: isolate; background: color-mix(in oklab, var(--color-accent), white 82%); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+[data-slot] > img { z-index: 0; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; }
+[data-slot]:has(> img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: color-mix(in oklab, var(--color-accent), black 55%); mix-blend-mode: lighten; pointer-events: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark; --color-paper: oklch(14% 0.02 290); --color-paper-2: oklch(17.5% 0.025 290); --color-paper-3: oklch(21% 0.03 290); --color-ink: oklch(92% 0.04 300); --color-ink-2: oklch(80% 0.05 300); --color-muted: oklch(68% 0.06 300); --color-rule: oklch(28% 0.04 290); --color-rule-2: oklch(44% 0.07 292); --color-accent: oklch(68% 0.2 290); --color-accent-deep: oklch(48% 0.24 290); --color-accent-soft: oklch(36% 0.09 293); --color-focus: oklch(62% 0.22 290); --color-accent-ink: oklch(14% 0.02 290); } }
+:root[data-theme=dark] { color-scheme: dark; --color-paper: oklch(14% 0.02 290); --color-paper-2: oklch(17.5% 0.025 290); --color-paper-3: oklch(21% 0.03 290); --color-ink: oklch(92% 0.04 300); --color-ink-2: oklch(80% 0.05 300); --color-muted: oklch(68% 0.06 300); --color-rule: oklch(28% 0.04 290); --color-rule-2: oklch(44% 0.07 292); --color-accent: oklch(68% 0.2 290); --color-accent-deep: oklch(48% 0.24 290); --color-accent-soft: oklch(36% 0.09 293); --color-focus: oklch(62% 0.22 290); --color-accent-ink: oklch(14% 0.02 290); }
+:root { --gutter: 48px; --container: 1240px; }
+*{min-width:0}
+h1, h2, h3 { text-transform: lowercase; }
+header.top { border-bottom: var(--rule-hair) solid var(--color-rule); }
+header.top .container { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding-block: var(--space-md); flex-wrap: wrap; }
+.mark { font-family: var(--font-display); font-weight: 500; text-transform: lowercase; }
+nav.scroll { display: flex; gap: var(--space-md); overflow-x: auto; font-family: var(--font-display); font-size: var(--text-sm); text-transform: lowercase; }
+nav.scroll a { flex: none; text-decoration: none; color: var(--color-muted); padding-block: var(--space-xs); transition: color var(--dur-micro) var(--ease-out); }
+nav.scroll a:hover { color: var(--color-accent); }
+nav.scroll a:active { color: var(--color-accent-deep); }
+.hero { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-xl); }
+.hero .lead { color: var(--color-ink-2); max-width: 70ch; }
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--gap-columns); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-lg); }
+.answers h2 { margin-bottom: var(--space-xs); font-size: var(--text-title); line-height: 1.2; max-width: 40ch; }
+.answers p { color: var(--color-ink-2); font-size: var(--text-sm); }
+.answers .hot h2 { color: var(--color-accent); }
+figure { margin: 0; }
+.map { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-lg); overflow-x: auto; }
+.map svg { width: 100%; min-width: 760px; height: auto; color: var(--color-ink); font-family: var(--font-body); }
+.map .box { fill: var(--color-paper); stroke: var(--color-rule-2); stroke-width: 1.5; }
+.map .hotbox { fill: var(--color-accent-soft); stroke: var(--color-accent); stroke-width: 1.5; }
+.map .ln { stroke: currentColor; stroke-width: 1.4; fill: none; opacity: .55; }
+.map .hl { stroke: var(--color-accent); stroke-width: 2.2; fill: none; }
+.map text { fill: currentColor; font-size: 13px; }
+.map .t { font-family: var(--font-display); font-weight: 500; font-size: 14px; }
+.map .s { fill: var(--color-muted); font-size: 12px; }
+.map .lbl { fill: var(--color-muted); font-size: 11.5px; }
+figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); max-width: 90ch; }
+section.band { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+section.band > .container > h2 { margin-bottom: var(--space-sm); font-size: var(--text-2xl); max-width: 40ch; }
+section.band > .container > p.intro { color: var(--color-ink-2); margin-bottom: var(--space-lg); max-width: 75ch; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+th { text-align: left; font-family: var(--font-display); font-weight: 500; text-transform: lowercase; color: var(--color-muted); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); vertical-align: bottom; }
+td { padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
+td:first-child { font-family: var(--font-display); font-weight: 500; font-size: var(--text-md); }
+tr.hot td:first-child { color: var(--color-accent); }
+code { font-family: var(--font-outlier); font-size: 0.86em; background: var(--color-paper-2); padding: 0 var(--space-2xs); border-radius: 6px; overflow-wrap: anywhere; }
+.pill { display: inline-block; font-family: var(--font-display); font-size: var(--text-xs); text-transform: lowercase; border: 1.5px solid var(--color-rule-2); border-radius: var(--radius-pill); padding: var(--space-3xs) var(--space-sm); margin: var(--space-3xs) var(--space-2xs) var(--space-3xs) 0; white-space: nowrap; }
+.pill.on { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--gap-columns); }
+.three > div { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-lg); display: grid; gap: var(--space-xs); align-content: start; }
+.three .where { font-size: var(--text-sm); color: var(--color-muted); }
+ol.flow { margin: 0; padding-left: 1.4em; display: grid; gap: var(--space-sm); max-width: 95ch; }
+ol.flow li::marker { font-family: var(--font-display); color: var(--color-accent); }
+.note { border-left: 2px solid var(--color-accent); padding-left: var(--space-md); color: var(--color-ink-2); margin-top: var(--space-lg); max-width: 90ch; }
+footer { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+footer p { max-width: 75ch; }
+@media (max-width: 600px) { table { font-size: 13px; } .stack thead { display: none; } .stack tr { display: grid; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); } .stack td { display: flow-root; border: 0; padding: var(--space-2xs) 0; padding-inline-start: 8em; } .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--color-muted); font-family: var(--font-display); font-size: 12px; } .stack td:empty { display: none; } }
+</style></head><body>
+<header class="top"><div class="container"><span class="mark">concierge e copilot</span>
+<nav class="scroll" aria-label="seções"><a href="#planos">planos</a><a href="#concierge">os três concierge</a><a href="#sistemas">sistemas e repositórios</a><a href="#conversa">como conversam</a><a href="#telas">telas de gestão</a><a href="#flags">flags</a><a href="#testar">testar</a></nav></div></header>
+<main>
+<div class="container hero">
+<div>
+<h1>quem atende cada plano no whatsapp</h1>
+<p class="lead">Experts com a flag cai no Concierge Experts do canais-adk; BP, Básico e Multibenefícios ficam com a AIDA do aida-back. O copilot actions não olha o plano, só o atendente.</p>
+</div>
+<figure class="map">
+<svg viewBox="0 0 1120 490" role="img" aria-label="Caminho da mensagem: cliente no WhatsApp, Ultimate, grupo do Zendesk; Experts com a flag vai para zendesk-agents e canais-adk, BP vai para o aida-back; o assessor vê sugestões e ações no app do Zendesk pelo Firestore do CRM.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--color-accent)"/></marker>
+</defs>
+<polyline class="ln" points="170,228 198,228" marker-end="url(#a)"/>
+<polyline class="hl" points="370,228 390,228 390,68 408,68" marker-end="url(#h)"/>
+<polyline class="ln" points="370,228 408,228" marker-end="url(#a)"/>
+<polyline class="ln" points="390,228 390,358 408,358" marker-end="url(#a)"/>
+<polyline class="hl" points="630,68 668,68" marker-end="url(#h)"/>
+<polyline class="hl" points="850,68 888,68" marker-end="url(#h)"/>
+<polyline class="hl" points="995,96 995,118" marker-end="url(#h)"/>
+<polyline class="ln" points="630,228 668,228" marker-end="url(#a)"/>
+<polyline class="ln" points="850,228 888,228" marker-end="url(#a)"/>
+<polyline class="ln" points="850,212 870,212 870,86 888,86" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline class="ln" points="760,256 760,338 888,338" marker-end="url(#a)"/>
+<polyline class="ln" points="700,256 700,418" marker-end="url(#a)"/>
+<polyline class="ln" points="440,448 402,448" marker-end="url(#a)"/>
+<polyline class="ln" points="200,448 172,448" marker-end="url(#a)"/>
+<rect class="box" x="20" y="200" width="150" height="56" rx="12"/><text class="t" x="95" y="224" text-anchor="middle">cliente</text><text class="s" x="95" y="242" text-anchor="middle">WhatsApp</text>
+<rect class="box" x="200" y="200" width="170" height="56" rx="12"/><text class="t" x="285" y="224" text-anchor="middle">Ultimate (bot)</text><text class="s" x="285" y="242" text-anchor="middle">entrada de todos os planos</text>
+<rect class="hotbox" x="410" y="40" width="220" height="56" rx="12"/><text class="t" x="520" y="64" text-anchor="middle">grupo Concierge Experts</text><text class="s" x="520" y="82" text-anchor="middle">Experts + allow_concierge_experts</text>
+<rect class="box" x="410" y="200" width="220" height="56" rx="12"/><text class="t" x="520" y="224" text-anchor="middle">grupos AIDA [BP]</text><text class="s" x="520" y="242" text-anchor="middle">BP, Básico, Multibenefícios</text>
+<rect class="box" x="410" y="330" width="220" height="56" rx="12"/><text class="t" x="520" y="354" text-anchor="middle">menu Experts</text><text class="s" x="520" y="372" text-anchor="middle">sem a flag: NF IA, triagem, humano</text>
+<rect class="hotbox" x="670" y="40" width="180" height="56" rx="12"/><text class="t" x="760" y="64" text-anchor="middle">zendesk-agents</text><text class="s" x="760" y="82" text-anchor="middle">agente pelo grupo</text>
+<rect class="hotbox" x="890" y="40" width="210" height="56" rx="12"/><text class="t" x="995" y="64" text-anchor="middle">canais-adk</text><text class="s" x="995" y="82" text-anchor="middle">concierge_experts, copilot</text>
+<rect class="box" x="890" y="120" width="210" height="56" rx="12"/><text class="t" x="995" y="144" text-anchor="middle">bots-api, experts-nfs</text><text class="s" x="995" y="162" text-anchor="middle">canais-certificado-digital</text>
+<rect class="box" x="670" y="200" width="180" height="56" rx="12"/><text class="t" x="760" y="224" text-anchor="middle">aida-back</text><text class="s" x="760" y="242" text-anchor="middle">AIDA autopilot e copilot</text>
+<rect class="box" x="890" y="200" width="210" height="56" rx="12"/><text class="t" x="995" y="224" text-anchor="middle">contador-inteligente</text><text class="s" x="995" y="242" text-anchor="middle">estratégia ADK, ou Jarvis</text>
+<rect class="box" x="890" y="310" width="210" height="56" rx="12"/><text class="t" x="995" y="334" text-anchor="middle">atendimento-zendesk</text><text class="s" x="995" y="352" text-anchor="middle">único que grava no Zendesk</text>
+<rect class="box" x="20" y="420" width="150" height="56" rx="12"/><text class="t" x="95" y="444" text-anchor="middle">assessor</text><text class="s" x="95" y="462" text-anchor="middle">no ticket</text>
+<rect class="box" x="200" y="420" width="200" height="56" rx="12"/><text class="t" x="300" y="444" text-anchor="middle">zendeskapp-concierge</text><text class="s" x="300" y="462" text-anchor="middle">sugestões e ações</text>
+<rect class="box" x="440" y="420" width="300" height="56" rx="12"/><text class="t" x="590" y="444" text-anchor="middle">Firestore do CRM</text><text class="s" x="590" y="462" text-anchor="middle">concierge_sugestoes, copilot_actions</text>
+<text class="lbl" x="649" y="60" text-anchor="middle">Pub/Sub</text>
+<text class="lbl" x="869" y="60" text-anchor="middle">HTTP</text>
+<text class="lbl" x="649" y="220" text-anchor="middle">push</text>
+<text class="lbl" x="878" y="150" text-anchor="middle" transform="rotate(-90 878 150)">copilot Experts</text>
+<text class="lbl" x="706" y="400">sugestão</text>
+<text class="lbl" x="770" y="332">Pub/Sub</text>
+</svg>
+<figcaption>Em roxo, o caminho do Concierge Experts. O tracejado é o copilot do assessor Experts, que o aida-back pede ao canais-adk quando o ticket tem <code>canais_adk_mode</code>. O zendesk-agents grava as copilot actions no mesmo Firestore e também publica no atendimento-zendesk.</figcaption>
+</figure>
+<div class="answers">
+<div class="hot"><h2>BP roda o copilot do aida-back</h2><p>Básico, Padrão, Avançado e Multibenefícios: atendimento e copilot no aida-back (estratégia ADK via contador-inteligente ou Default/Jarvis). Nunca passam pelo canais-adk.</p></div>
+<div class="hot"><h2>Experts usa o canais-adk</h2><p>Com <code>allow_concierge_experts</code>, o cliente fala com o <code>concierge_experts</code>. O copilot do assessor Experts é o agente <code>copilot</code> do canais-adk, ligado pela flag <code>canais_adk_mode</code>.</p></div>
+<div><h2>Copilot actions vale para todos</h2><p>Liga por atendente, em <code>ai_flag.actions</code>, e roda o <code>copilot_actions_agent</code> do canais-adk, orquestrado pelo zendesk-agents.</p></div>
+</div>
+</div>
+
+<section class="band" id="planos"><div class="container">
+<h2>planos e funcionalidades</h2>
+<p class="intro">A Ultimate escolhe o grupo pelo plano e pelas flags da empresa; o zendesk-agents escolhe o agente pelo grupo; o aida-back escolhe a estratégia pelo plano e pelo modo do atendente.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>plano</th><th>quem atende o cliente</th><th>copilot do assessor</th><th>copilot actions</th><th>onde está a regra</th></tr></thead>
+<tbody>
+<tr class="hot"><td>Experts com <code>allow_concierge_experts</code></td><td>Ultimate autentica e pula o menu; grupo <code>Concierge Experts [EXPERTS]</code> (29190745372444) → <code>concierge_experts</code> no canais-adk: emitir, cancelar e PDF de NF, NF exterior, recálculo de guia, certificado digital (com <code>allow_concierge_experts_cd</code>), retorno de aviso de guias. Transbordo para Assessores/Hubs ou Corujão fora do horário</td><td><span class="pill on">canais-adk</span> agente <code>copilot</code> com <code>canais_adk_mode</code>; sem ela, Jarvis legado do aida-back</td><td>sim, por atendente</td><td>Ultimate <code>Wpp Exp | Menu Inic</code>; zendesk-agents <code>agents.mapping.ts</code>; aida-back <code>strategy_picker.py</code></td></tr>
+<tr><td>Experts sem a flag</td><td>Menu Experts da Ultimate: NF IA (agentes de NF), Triagem IA [Experts] (contabilizei-agents) ou grupo humano</td><td>igual à linha acima</td><td>sim, por atendente</td><td>notas <code>ultimate/menu-inic-experts-ramificacoes</code></td></tr>
+<tr><td>Experts em autopilot no aida-back</td><td>O aida-back transfere para humano; só a ativação de Experts segue para o ADK</td><td></td><td></td><td><code>concierge_service.py</code> (<code>pre_check_ticket</code>)</td></tr>
+<tr><td>BP: Básico, Padrão, Avançado</td><td>Grupo <code>AIDA Geral [WhatsApp] [BP]</code> → aida-back autopilot: estratégia ADK (contador-inteligente) ou Default (Jarvis). NF vai para <code>Nota Fiscal IA [BP]</code> (contabilizei-agents legado)</td><td><span class="pill">aida-back</span> ADK ou Default/Jarvis</td><td>sim, por atendente</td><td><code>strategy_picker.py</code>, <code>strategy_picker_adk.py</code></td></tr>
+<tr><td>Multibenefícios</td><td>Igual ao BP, sem desvio próprio</td><td><span class="pill">aida-back</span></td><td>sim, por atendente</td><td><code>strategy_picker_adk.py</code></td></tr>
+<tr><td>Básico sem WhatsApp</td><td>Recebe “Seu plano atual não possui atendimento via WhatsApp” e encerra</td><td></td><td></td><td>Ultimate <code>Journey router</code></td></tr>
+<tr><td>Premium</td><td>aida-back: Fortaleza e Joinville recebem o WhatsApp do contador e encerra; os demais seguem os gates do contador parceiro</td><td></td><td></td><td><code>validar_empresa_premium</code></td></tr>
+<tr><td>Contador Parceiro</td><td>ReRoute Ticket (IA); o Concierge bloqueia o plano</td><td></td><td></td><td>PRD-145020</td></tr>
+<tr><td>Atendente sem <code>ai_flag</code></td><td>Humano, sem IA: o aida-back ignora a mensagem</td><td>nenhum</td><td>não</td><td><code>is_valid_message_to_process</code></td></tr>
+</tbody></table></div>
+<p class="note">O app do Zendesk aparece em todo ticket e não esconde abas nem ações por plano; só a tag <code>plano:experts</code> muda a resposta de transferência. O Copibook (agente <code>copilot_consultor</code>) é liberado por atendente em <code>copilot_flags</code>.</p>
+</div></section>
+
+<section class="band" id="concierge"><div class="container">
+<h2>o nome concierge tem três sentidos</h2>
+<p class="intro">O “Concierge vindo da Ultimate” é o primeiro: o ticket que o bot derruba nos grupos AIDA e o pipeline do aida-back responde. Continua ativo e é o caminho principal do BP.</p>
+<div class="three">
+<div><h2>concierge da AIDA</h2><p>Pipeline de resposta do aida-back desde 2024 (épico PRD-82583): estratégias, Jarvis, envio automático, transferência. O nome ficou no código.</p><p class="where"><code>aida-back</code>, rotas <code>/auth/concierge/*</code></p></div>
+<div><h2>app assistente inteligente</h2><p>Barra lateral do ticket: sugestão do copilot, Central de Ações, Copibook e o vencimento da procuração e-CAC.</p><p class="where"><code>zendeskapp-concierge</code> e o BFF <code>atendimento-zendesk</code></p></div>
+<div><h2>concierge experts</h2><p>Triagem por IA no WhatsApp para Experts (épico PRD-117320, jun/2025), que substituiu o menu da Ultimate a partir de set/2026.</p><p class="where">agente <code>concierge_experts</code> no <code>canais-adk</code>, orquestrado pelo <code>zendesk-agents</code></p></div>
+</div>
+</div></section>
+
+<section class="band" id="sistemas"><div class="container">
+<h2>sistemas e repositórios</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>repositório</th><th>papel</th><th>onde roda</th></tr></thead>
+<tbody>
+<tr><td>ultimate-as-a-code</td><td>Configuração do bot da Ultimate: autentica, lê as flags da empresa e derruba o ticket num grupo</td><td>SaaS Ultimate</td></tr>
+<tr><td>bots-api</td><td>Flags por empresa (<code>flags_empresas_v2</code>), dados da empresa, horário de atendimento</td><td>GKE <code>atendimento-canais-*</code></td></tr>
+<tr class="hot"><td>zendesk-agents</td><td>Ouve os webhooks do Zendesk, escolhe o agente pelo grupo, aplica os envelopes de resposta; dono do copilot actions</td><td>GKE <code>crm-dev</code> e <code>crm-prd</code></td></tr>
+<tr class="hot"><td>canais-adk</td><td>Agentes Google ADK: <code>concierge_experts</code> com subagentes de NF, NF exterior e CD, <code>copilot</code>, <code>copilot_actions_agent</code>, <code>copilot_consultor</code>, <code>customer_summary</code>, NF v3 e massivo</td><td>Cloud Run <code>canais-adk-dev</code> e <code>-prd</code></td></tr>
+<tr><td>aida-back</td><td>AIDA do BP (autopilot e copilot), copilot Experts legado, envio automático; grava as sugestões no Firestore</td><td>Cloud Run nos projetos <code>aida-stg</code> e <code>aida-prd</code></td></tr>
+<tr><td>aida-front</td><td>Telas de supervisão: Controle Copilot, comunicações, horários, blocklist, simulador</td><td>admin</td></tr>
+<tr><td>zendeskapp-concierge</td><td>App do assessor na barra lateral do ticket</td><td>Zendesk (app 1036705 dev, 1036708 prd)</td></tr>
+<tr><td>atendimento-zendesk</td><td>BFF dos apps (<code>/zendeskapps/concierge/*</code>) e único serviço que grava no Zendesk</td><td>GKE <code>crm*</code></td></tr>
+<tr><td>experts-nfs</td><td>Elegibilidade (cache de 1 h), emitir, cancelar, PDF, recorrência, massivo; MCPs para o ADK</td><td>Cloud Run <code>contabilizei-experts-*</code></td></tr>
+<tr><td>canais-certificado-digital</td><td>Rotas <code>/v1/cd/*</code> para o subagente de CD, webview do cliente, fila expressa</td><td>Cloud Run <code>atendimento-canais-*</code></td></tr>
+<tr><td>atendimento-canais-admin</td><td>Painel do time: flags de empresas, liberações do copilot, experimentos de modelo, dashboards, chat de testes</td><td>Cloud Run, <code>admin.ctbz.com.br</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="conversa"><div class="container">
+<h2>como os sistemas conversam</h2>
+<ol class="flow">
+<li>O cliente escreve no WhatsApp; a Ultimate consulta o bots-api (flags <code>FLAGS_V2</code>, horário) e transfere o ticket para um grupo do Zendesk.</li>
+<li>Os webhooks do Zendesk vão para o Pub/Sub do CRM (<code>zendesk-webhooks-tickets</code>, <code>-conversations</code>, <code>-messages</code>, <code>-comments</code>).</li>
+<li>O zendesk-agents liga o grupo Concierge ao <code>concierge_experts</code> e chama o canais-adk: <code>POST /apps/{agente}/users/{cnpj}/sessions/{conversa}-{ticket}</code> e <code>POST /v2/agents/{agente}</code>, com ID token.</li>
+<li>O canais-adk consulta bots-api, experts-nfs (MCP e HTTP), canais-certificado-digital, experts-service e a memória do cliente no Firestore, e devolve envelopes <code>MESSAGE</code> e <code>ACTION</code>.</li>
+<li>O aida-back recebe as mensagens dos grupos AIDA por push e Cloud Task e só age se o responsável do ticket tiver <code>ai_flag</code> (autopilot ou copilot).</li>
+<li>Toda gravação no Zendesk sai pelos tópicos <code>atendimento-zendesk-enviar-mensagem-sunshine</code>, <code>-atualizar-ticket</code> e <code>-enviar-arquivo-ticket</code>, executados pelo atendimento-zendesk.</li>
+<li>Copilot: o aida-back grava a sugestão em <code>concierge_sugestoes</code> e o app escuta. Copilot actions: classificação NOTA FISCAL, dicionário ou botão manual → zendesk-agents → <code>copilot_actions_agent</code> → <code>copilot_actions</code> → o assessor aprova → BFF → <code>POST /copilot/actions</code> → experts-nfs ou recálculo de guia.</li>
+<li>Métricas: <code>contabilizei-agents.bcast.metrics</code> → BigQuery <code>ctbz_agents_metrics</code>.</li>
+</ol>
+</div></section>
+
+<section class="band" id="telas"><div class="container">
+<h2>onde gerenciar</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>tela</th><th>onde</th><th>o que gerencia</th></tr></thead>
+<tbody>
+<tr class="hot"><td>Flags de Empresas</td><td>admin <code>/bots/flags</code> → bots-api</td><td>Rollout do Concierge por CNPJ: <code>allow_concierge_experts</code> e <code>allow_concierge_experts_cd</code>. A de CD precisa ser gravada sem telefone, senão é ignorada</td></tr>
+<tr><td>Liberações do Copilot</td><td>admin <code>/copilot-flags</code> → zendesk-agents → Firestore <code>copilot_flags</code></td><td>Interruptores por atendente; hoje só o Copibook lê</td></tr>
+<tr><td>Experimentos de Modelo</td><td>admin <code>/bots/model-experiments</code> → canais-adk <code>/admin</code></td><td>Teste A/B de modelo do <code>concierge_experts</code>, <code>copilot</code> e <code>copilot_actions</code></td></tr>
+<tr><td>Controle Copilot</td><td>aida-front <code>/supervisor/copilot-control</code> → aida-back → <code>ai_flag</code></td><td>Autopilot, copilot, actions e resposta automática por atendente</td></tr>
+<tr><td>Comunicações, horários, blocklist</td><td>aida-front <code>/supervisor/*</code></td><td>Só o aida-back: os horários cobrem os flows AIDA e BANK, não o EXPERTS do Concierge</td></tr>
+<tr><td>Sem tela</td><td>código e variáveis do canais-adk (repo <code>pipeline</code>)</td><td>Prompts, <code>PLATFORM_ACTIONS_DISABLED</code>, <code>CANCEL_NF_*</code>, <code>CD_SKILL_*</code>, grupos de transbordo, horário da fila expressa de CD</td></tr>
+</tbody></table></div>
+<p class="note">São dois cadastros de liberação do copilot que não se sincronizam: <code>ai_flag</code> pelo aida-front e <code>copilot_flags</code> pelo admin.</p>
+</div></section>
+
+<section class="band" id="flags"><div class="container">
+<h2>flags que decidem o caminho</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>flag</th><th>onde</th><th>efeito</th></tr></thead>
+<tbody>
+<tr><td><code>allow_concierge_experts</code></td><td>bots-api, por empresa</td><td>Experts pula o menu da Ultimate e cai no Concierge</td></tr>
+<tr><td><code>allow_concierge_experts_cd</code></td><td>bots-api, por empresa</td><td>Libera o subagente de certificado digital (com <code>CD_SKILL_ENABLED</code>)</td></tr>
+<tr><td><code>canais_adk_mode</code></td><td>ConfigCat do aida-back, gravada por ticket</td><td>Copilot do assessor Experts no canais-adk em vez do Jarvis</td></tr>
+<tr><td><code>adk_mode</code> e afins</td><td>ConfigCat do aida-back</td><td>AIDA do BP pela estratégia ADK (contador-inteligente)</td></tr>
+<tr><td><code>ai_flag</code></td><td>Firestore <code>aida-jarvis</code>, por atendente</td><td>Autopilot ou copilot, <code>actions</code> e <code>resposta_automatica</code></td></tr>
+<tr><td><code>rollout_exp_remoc_menu</code></td><td>Ultimate</td><td>Remoção do menu para Experts</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="testar"><div class="container">
+<h2>rodar e testar</h2>
+<p class="intro">Suítes rodadas na master de 14/12/2026. A receita de cada repositório está no vault, em <code>concierge/rodar-e-testar-ecossistema-concierge</code>.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>repositório</th><th>resultado</th></tr></thead>
+<tbody>
+<tr><td>canais-adk</td><td>4.406 testes ok; <code>test:coverage</code> com 1 timeout instável; integração 16 de 18</td></tr>
+<tr><td>zendesk-agents</td><td>2.781 testes ok, cobertura 99,97%; integração 93 de 99 (spec defasado do debounce)</td></tr>
+<tr><td>aida-back</td><td>Módulo concierge: 3.131 ok, 4 skipped; ruff limpo</td></tr>
+<tr><td>zendeskapp-concierge</td><td>1.664 testes ok; lint e build ok</td></tr>
+<tr><td>atendimento-zendesk</td><td>Recorte do concierge: 132 ok</td></tr>
+<tr><td>experts-nfs</td><td>3.125 testes ok; typecheck ok</td></tr>
+<tr><td>bots-api</td><td>Recorte empresa, flags e horário: 347 ok</td></tr>
+<tr><td>canais-certificado-digital</td><td>747 testes ok; typecheck, lint e arquitetura ok</td></tr>
+</tbody></table></div>
+</div></section>
+</main>
+<footer><div class="container"><p>Retrato de 14/12/2026, conferido no código: canais-adk 75b6601, zendesk-agents 6322301, aida-back 04406c225, zendeskapp-concierge 0cec23e, atendimento-zendesk 8b73d268b, experts-nfs 4663a20b, bots-api 54fff17, canais-certificado-digital 948a1aa. Os valores das flags no ConfigCat e a quantidade de empresas com a flag em prd não foram conferidos.</p></div></footer>
+<script>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+</body></html>

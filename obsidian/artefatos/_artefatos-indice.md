@@ -23,6 +23,10 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 
 - [[atendimento-off-contabilizei|Atendimento OFF Contabilizei]] — guia visual narrado (recebido do time novo): caminho da mensagem Zendesk → IO → OFF → aida-back → atendimento-zendesk, filtros, espera, pública x privada, flags, tags, links e acessos
 
+## Concierge e Copilot
+
+- [[mapa-concierge-copilot|Mapa do Concierge e Copilot]] — qual plano é atendido por qual sistema (Concierge Experts no canais-adk x AIDA no aida-back), qual copilot o assessor recebe, repositórios, diagrama de como conversam, telas de gestão e flags
+
 ## WhatsApp ativo
 
 - [[mapa-whatsapp-ativo|Mapa do WhatsApp Ativo]] — Projeto do template (squad) x Atendimento do envio (integracao): quais templates aparecem, como cada campo do envio é preenchido, número de saída, resposta e opt-out, com simulador
