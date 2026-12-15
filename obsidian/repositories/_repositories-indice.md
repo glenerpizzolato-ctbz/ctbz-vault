@@ -28,6 +28,7 @@ Fora do mapeamento por decisão do usuário: `back-payments-service`, `back-emai
 - [[_back-games-on-the-schedule-indice|back-games-on-the-schedule]]
 - [[_bots-api-indice|bots-api]]
 - [[_canais-adk-indice|canais-adk]]
+- [[_canais-certificado-digital-indice|canais-certificado-digital]]
 - [[_cnpj-alfanumerico-indice|cnpj-alfanumerico]]
 - [[_contabilizei-abertura-indice|contabilizei-abertura]]
 - [[_contabilizei-abertura-BB-indice|contabilizei-abertura-BB]]
