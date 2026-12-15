@@ -23,7 +23,7 @@ Decidido pelo usuário em 2026-12-10, depois de comparar três cenários (servi�
 Reforço da regra depois do levantamento do bots-api ([[bots-api-kong-permissoes]]): uma rota catch-all `/<servico>` com todos os métodos e **um grupo comum a todos os consumers** equivale a não ter ACL. No bots-api, os 10 consumers tinham o grupo `bots-api` e só 18 de 120 combinações consumer × grupo de rotas eram usadas. A partir daqui:
 
 - Cada permissão é uma rota (paths + métodos) com grupo próprio (`<servico>-<permissao>`); leitura e escrita em grupos separados; rotas administrativas (configuração, cache, CRUD de painel) fora de consumer de máquina; rota sem uso fica sem rota no Kong (404).
-- Consumer de ferramenta (Bruno) só fora de prd. **Exceção no bots-api** (decisão do Glener, 2026-12-15, PRD-182731): o `bruno-experts-to-bots-api` existe em dev e prd e tem **sempre o grupo de todas as rotas com ACL**; toda rota nova do serviço ganha o grupo também nele. A apikey é restrita ao time de Engenharia Canais.
+- Consumer do Bruno (`bruno-<time>-to-<serviço>`, ex: `bruno-experts-to-bots-api`): existe em todos os ambientes, inclusive prd, e tem **sempre o grupo de todas as rotas com ACL** do serviço; toda rota nova ganha o grupo também nele. A apikey fica restrita ao time dono (decisão do Glener, 2026-12-15, PRD-182731). Outros consumers de ferramenta (testes automatizados etc.) só fora de prd.
 - Serviço que já tem catch-all: separar em duas fases (rotas específicas convivendo com a antiga, observar o log do Kong, remover a antiga).
 - A regra está também no `AGENTS.md` do `kong-config` (MR !717), nas instruções comuns de IA (dotfiles, seção "API gateway (Kong)") e no `AGENTS.md` do `gateway-kong` pessoal.
 
