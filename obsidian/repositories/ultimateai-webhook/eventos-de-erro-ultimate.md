@@ -59,3 +59,12 @@ O V1 ("Olá, sistema temporariamente indisponível. Por favor, tente novamente e
 - Ponteiro de inatividade desligado às 09:50 nos três bots de WhatsApp.
 
 Os textos completos que o bot mandou saem do campo `textoUltimaMensagemAgenteOuBot` das linhas `NotificarAgente*` do `atz-worker-webhooks-prd` (`gcloud logging read ... --project contabilizei-prod-01`). Incidente documentado no IP-4361 (ver [[processo-incidentes-ip]]).
+
+## Caso de referência: 2026-12-15 (dia 15, guias de imposto)
+
+`API Integration Fallback Scenario Triggered` no `wpp main` subiu de ~20/dia para 135. O evento traz `data.integrationId` (qual integração falhou), mas não a URL: o id não está em nenhum repo, então a integração foi descoberta correlacionando minuto a minuto com os logs das rotas.
+
+- O pico (65 eventos às 13:06–13:09Z, integração `673b8c73da41e7fc95e7a4bf`) bateu exatamente com o `GET .../dados-cliente/experts/cnpj/{cnpj}` do `atendimento-api-gateway-prd` (projeto `contabilizei-crm`) levando 10–58 s. A Ultimate desiste antes e cai no fallback, mesmo com o status final 200. A causa é a plataforma (`/contabilizeiapp/` no Kong): lenta a manhã toda, com o pior momento entre 13:02 e 13:11Z (400 a 500 chamadas/min acima de 5 s, máx. ~240 s), em pleno disparo das notificações de guias.
+- Não foi permissão nem rota removida: no Kong, nenhuma chamada da Ultimate (`x_forwarded_for` com `195.181.174.*`, consumer `ultimate-ai-to-bots-api`) levou 401/403/404 sem upstream, e a catch-all `bots-api.route` ainda existe em prd.
+- O `404` do `GET /bots-api/ultimate-ai/v1/guias-impostos/diagnostico/text?externalId=` (vindo de `/agrupamento-guias/notificacao/diagnostico`) é **regra de negócio** (sem diagnóstico para a notificação): ~74% das chamadas em 15/12 e ~75% em 16/11. Esse 404 não gera fallback.
+- Como achar: as chamadas da Ultimate chegam com `user_agent=axios/1.18.0`. No gateway do atendimento, filtrar por `httpRequest.userAgent:"axios/1.18"` e agrupar por rota e latência na janela do pico de fallbacks.
