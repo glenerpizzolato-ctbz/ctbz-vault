@@ -29,6 +29,7 @@ O contato barrado não abre ticket na hora: depois de 1h sem resposta o bot esca
 
 - Dedupe: `barrado-whatsapp:<ticketId>` no Redis por 24h (liberada se o envio ao Chat falhar).
 - Desligar sem deploy: `SET barrado-whatsapp:off 1` no Redis (`DEL` religa).
+  - Pelo Kong, só com a apikey do consumer `bruno-experts-to-bots-api` (coleção Bruno do bots-api, pasta `infra/cache`): `POST /bots-api/infra/v1/cache/barrado-whatsapp:off` com `{"value": 1}` desliga e `DELETE` religa. Desde o PRD-182731 (dez/2026), a apikey de outros consumers leva 403.
 - Log: `barradoWhatsappStep: 'alerted'`.
 - Não consulta Plataforma nem Abertura: quem recebe confere o caso pelas tags (plano da empresa, processo de abertura). Bom ponto de partida: skills `find-company-whatsapp-auth` / `analyze-activation-drop` e [[retorno-ativo-plano-sem-whatsapp]] (quando o bloqueio de plano é esperado).
 
