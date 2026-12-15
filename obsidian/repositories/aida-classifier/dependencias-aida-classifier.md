@@ -39,7 +39,7 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- `zendesk-agents` (copilot actions, gatilho `AIDA_CLASSIFICATION`): tópico `aida-classifier-classification-event`, atributo `category` (filtro `NOTA FISCAL` na sub `zendesk-agents.sub.v1.copilot-actions`), campos `ticket_id`, `conversation_id`, `question` — por `src/consumers/copilot/handle-classification-actions.consumer.ts` (ver [[copilot-actions]])
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

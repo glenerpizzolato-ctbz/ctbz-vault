@@ -39,7 +39,7 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- `canais-adk`: `POST /score` (Cloud Run IAM), no `automatic-sending-eval` do copilot — por `src/infra/clients/agent-eval/agent-eval.client.ts`
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

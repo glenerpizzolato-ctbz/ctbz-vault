@@ -17,7 +17,8 @@ O que o `aida-front` consome e quem o consome (padrão em [[dependencias-entre-r
 
 ### Repositórios internos
 
-_Nada confirmado ainda._
+- `aida-back`: `POST /supervisor/flag` (grava `ai_flag`: `tipo`, `supervisionado`, `resposta_automatica`, `actions`, `consultor`, `consultor_admin`, `active`) — por `src/page/supervisor/copilotControl/service.ts` ([[concierge-copilot-aida-front]])
+- `aida-back`: `POST /supervisor/simulate-chat/start`, `POST /supervisor/async/simulate-chat`, `GET /supervisor/simulate-chat/<request_id>` — por `src/page/supervisor/simulador/` ([[concierge-copilot-aida-front]])
 
 ### Libs internas
 
@@ -29,7 +30,7 @@ _Nada confirmado ainda._
 
 ### Bancos e dados
 
-_Nada confirmado ainda._
+- Firestore `aida-*`, coleção `ai_flag` (leitura direta pelo SDK) — por `src/page/supervisor/copilotControl/hooks/useCopilotFlags.ts` e `src/hooks/supervisor/useAiFlag.ts` ([[concierge-copilot-aida-front]])
 
 ### Terceiros
 

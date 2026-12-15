@@ -17,29 +17,33 @@ O que o `zendeskapp-concierge` consome e quem o consome (padrão em [[dependenci
 
 ### Repositórios internos
 
-_Nada confirmado ainda._
+- [[_atendimento-zendesk-indice|atendimento-zendesk]] (BFF, pelo Kong antigo `atendimento[-dev].ctbz.com.br`, service `backend-zendesk-apps-concierge`, `allow_paths /api/v1/zendeskapps/concierge/.*`): `POST …/zendeskapps/concierge/actions/{execute,create-session,events}`, `GET …/actions/{dados-experts/:cnpj,memoria/:cnpj,jornada-tributaria-completa/:cnpj,cindop/:cod/:nbs,recalculo-guia/{guias,datas,simulacao}}`, `ALL …/actions/experts-nfs/*` (proxy) e `…/zendeskapps/concierge/consultor/{mensagens,acesso,conversas/:ticketId}` — por `src/javascripts/services/concierge-actions.service.js` ([[concierge-atendimento-zendesk]])
+- `experts-nfs`, indireto pelo proxy do BFF: `GET /v3/empresa/:cnpj/elegibilidade`, `GET /v3/tomador/:cnpjEmissor`, `POST /v3/emissor/atividades/resumo-impostos`, `GET /v3/emissor/atividades/codigo-municipal/local-prestacao`, `GET /v3/emissor/lookup/{address/:cep,currency-quotation/:moeda/:date,paises,moedas}`, `GET /v3/emissor/cancelamento/:cnpj`, `GET /v3/notas-fiscais/plataforma/:cnpj[/:id]`, `POST /v1/notas-recorrentes/:cnpj` e `/v1/notas-recorrentes/notas-disponiveis/:cnpj` — por `src/javascripts/services/concierge-actions.service.js` ([[concierge-experts-nfs]])
+- `aida-back`, pelo Kong (service `backend-aida`, `allow_paths /concierge`): `POST /concierge/{copy-message,ticket-visualizado,reprocessar,transferir,cancelar-envio-automatico,pausar-envio-automatico,feedback}` — por `src/javascripts/services/concierge.service.js`
+- `atendimento-zendesk` (outros apps do BFF): `POST atendimento/zendesk/apps/fila-atendimento/api/v1/atendimento/zendesk/fila-atendimento/login` (token custom do Firebase) e `GET …/fila-atendimento/user`, `GET atendimento/zendesk/app/dados-cliente/metrics` — por `src/javascripts/services/dados-cliente.service.js`
 
 ### Libs internas
 
-_Nada confirmado ainda._
+_Nenhuma._
 
 ### Infra GCP
 
-_Nada confirmado ainda._
+- Firestore do `contabilizei-crm[-dev]` (Firebase): lê `concierge_sugestoes/{ticketId}` (gravado pelo aida-back), `copilot_actions` (`ticket_id ==`, gravado pelo zendesk-agents), `copilot_warnings`, `consultor_copybook/{mensagem_id}`; grava `FCMTokens/{assigneeId}` — por `src/javascripts/view/app-container.jsx`, `src/javascripts/modules/consultor/aguardarRespostaConsultor.js`, `src/javascripts/lib/firebase-client.js`
 
 ### Bancos e dados
 
-_Nada confirmado ainda._
+_Nenhum direto (telemetria chega ao BigQuery pelo BFF)._
 
 ### Terceiros
 
-_Nada confirmado ainda._
+- Zendesk ZAF SDK 2.0 (`client.request` com proxy seguro e JWT, `ticket.sendMessage`, `ticket.comment.appendText`) — `src/javascripts/lib/auth-rest-client.js`, `modules/conversa/respostaGerada/RespostaGeradaIA.jsx`
+- Firebase Auth/Firestore/Messaging — `src/javascripts/lib/firebase-client.js`
 
 ## Consumido por
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+_Ninguém: é a ponta (UI)._ Contratos que ele **lê** de outros e que quebram a tela se mudarem: o documento `copilot_actions` (campos `actions[].status/action/args/trigger`, `session_id`, `session_expires_at`, `session_cnpj`) do zendesk-agents e o envelope da elegibilidade v3 do experts-nfs (`data.status/motivo/hasEmissorExterior/data.{razaoSocial,possuiProcuracaoEcac,validadeProcuracaoEcac}`).
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

@@ -20,6 +20,11 @@ O que o `atendimento-zendesk` consome e quem o consome (padrão em [[dependencia
 - `plataforma-crm-web`: `GET /auth/atendimento/v2/bots/whatsapp/dados-cliente/basico-padrao` e `/experts` (dados da empresa), `GET /auth/atendimento/processo/telefone` (processo de abertura), `GET /auth/atendimento/v2/bots/core/dados-cliente/certificado/emissor`, `GET /auth/atendimento/v2/apps/gerenciamento-faqs/municipios`, `GET /auth/atendimento/{cnpj}/dados-cliente` (cadastro completo da empresa, usado pelo Avisos e Mensagens; o client só repassa os campos usados, em `dados-cliente-atendimento/`, inclusive o `statusProcessoMigracao` e o `tipoProcessoMigracao` do crm-web!33, lido desde o !296) — `src/infra/clients/plataforma-crm-web/` (ver [[fontes-dados-cliente]])
 - `relacionamento-service`: `GET /api/especificidades/{empresaId}` e `GET /api/minuciosos/{empresaId}`, dentro do cluster (`APP_SERVICES_RELACIONAMENTO_SERVICE_URL`), para a rota de especificidades por ticket do Dados do Cliente — `src/infra/clients/relacionamento-service/` (PRD-181297, !304/!305, em draft)
 - `plataforma-web` (contabilizeiapp): `GET /empresa/auth/getByCnpj` e `GET /nfse/rest/cnae-empresa/listar/{id}` — `src/infra/clients/plataforma-notas-worker/empresas`, `.../cnaes`
+- `zendesk-agents` (header `x-ctbz-api-gateway-token`, `APP_SERVICES_ZENDESK_AGENTS_URL`): `POST /copilot/actions` (executar/cancelar/lote de ações), `POST /copilot/actions/session`, `GET /copilot/actions/recalculo-guia/{guias,datas,simulacao}`, `POST /copilot/consultor/messages`, `GET /copilot/consultor/acesso?email=`, `GET /copilot/consultor/tickets/:id/conversas?email=` — por `src/infra/clients/zendesk-agents/zendesk-agents.client.ts`, atrás de `zendeskapps/concierge/{actions,consultor}` ([[concierge-atendimento-zendesk]])
+- [[_experts-nfs-indice|experts-nfs]] (Cloud Run `experts-nfs-${GCP_EXPERTS_CLOUD_RUN_ID}-uc.a.run.app`, ID token do Google): proxy aberto `ALL /zendeskapps/concierge/actions/experts-nfs/*` → qualquer rota (o app usa `v3/empresa/:cnpj/elegibilidade`, `v3/tomador`, `v3/emissor/{atividades,lookup,cancelamento}`, `v3/notas-fiscais/plataforma`, `v1/notas-recorrentes`), `GET /v3/emissor/atividades/jornada-tributaria/:cnpj`, `GET /v3/emissor/atividades/cindop/:cod/:nbs` — por `src/infra/clients/experts-nfs/experts-nfs.client.ts`; e `GET /v1/emissor/elegibilidade/:cnpj` no fluxo de NF do bot de WhatsApp — por `src/domain/bots/whatsapp/experts/fluxo-notafiscal/services/buscar-elegibilidade.service.ts`
+- `experts-service`: `GET /v1/empresa/:cnpj` (assessor, carteira, município do cabeçalho do concierge) — por `src/domain/zendeskapps/concierge/actions/` (`APP_SERVICES_EXPERTS_SERVICE_URL`)
+- `aida-memoria`: `GET /v1/memorias/CNPJ/:cnpj` (Bearer `APP_SERVICES_AIDA_MEMORIA_TOKEN`; 404/400 viram memória nula) — por `src/domain/zendeskapps/concierge/actions/` (`APP_SERVICES_AIDA_MEMORIA_URL`)
+- [[_bots-api-indice|bots-api]]: `GET /shared/v1/empresa/list-cnaes-nbs/:cnpj` atrás de `GET …/concierge/actions/cnae-anexo-aliquota/:cnpj` (sem uso no app atual) — `APP_SERVICES_BOTS_API_URL`
 
 ### Libs internas
 
@@ -28,6 +33,7 @@ _Nada confirmado ainda._
 ### Infra GCP
 
 - Pub/Sub `atendimento-zendesk.p2p.whatsapp-template-inativado` (publica, ao inativar template) e sub `atendimento-zendesk.sub.remover-template-meta` (consome no worker-whatsapp-ativo; sem DLQ: depois de 1 h loga erro, alerta no Google Chat e dá ack), no `contabilizei-crm(-dev)`, criados à mão (comandos na PRD-182446) — `src/domain/whatsapp-ativo/templates/meta-removal/` (PRD-182441)
+- Pub/Sub `zendeskapps-events-frontends` (publica, `contabilizei-crm[-dev]`): telemetria do zendeskapp-concierge (`app: 'copilot'`), que segue para o BigQuery `dw_atendimento_zendesk.zendeskapps_events_frontend` — `src/domain/zendeskapps/concierge/actions/` (rota `POST …/concierge/actions/events`)
 
 ### Bancos e dados
 
@@ -43,7 +49,11 @@ _Nada confirmado ainda._
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
 - `zendeskapp-warnings-and-messages`: API de avisos e mensagens (domínio novo, PRD-179389, em desenvolvimento), via proxy do ZAF com JWT — `src/lib/http/api-client.ts` do app
+- [[_zendeskapp-concierge-indice|zendeskapp-concierge]]: `/api/v1/zendeskapps/concierge/actions/{execute,create-session,events,dados-experts/:cnpj,memoria/:cnpj,jornada-tributaria-completa/:cnpj,cindop/:cod/:nbs,recalculo-guia/*,experts-nfs/*}` e `/api/v1/zendeskapps/concierge/consultor/{mensagens,acesso,conversas/:ticketId}` pelo Kong (service `backend-zendesk-apps-concierge`, JWT do ZAF); também `fila-atendimento/{login,user}` e `app/dados-cliente/metrics` — por `src/javascripts/services/concierge-actions.service.js` e `dados-cliente.service.js` do app
 - `zendeskapp-dados-basicos-cliente` (GitLab, app novo): `GET /api/v1/zendeskapps/hub-eficiencia/clientes/{cnpj}/resumo|credenciais|memoria|contas-bancarias?ticketId=`, `POST …/hub-eficiencia/eventos`, `GET …/hub-eficiencia/escopo` (MR !14); planejado no PRD-180706: `GET …/hub-eficiencia/tickets/{ticketId}/pendencias`, `GET …/hub-eficiencia/tickets/{ticketId}/especificidades` e `GET …/warnings-and-messages/tickets/{ticketId}/avisos` (com `inicioEm`/`criadoEm` por mensagem) — `src/app/services/dadosClienteApi.ts` do app
+- `canais-adk`: `GET /api/v1/bots/whatsapp/experts/atendimento/tempo-medio` e publica comandos em `atendimento-zendesk-atualizar-ticket` — por `src/infra/clients/atendimento-zendesk/atendimento-zendesk.client.ts` e `src/application/tools/zendesk/*.tool.ts`
+- `zendesk-agents`: publica em `atendimento-zendesk-enviar-mensagem-sunshine`, `-atualizar-ticket`, `-enviar-arquivo-ticket` e `-criar-ticket` e chama `/zendesk` pelo Kong — por `src/modules/messages/service/send-message-sunshine.service.ts`, `src/modules/tickets/service/update-ticket.mixin.ts`, `src/infra/clients/atendimento-zendesk.client.ts`
+- `aida-back`: publica em `atendimento-zendesk-enviar-mensagem-sunshine` e `atendimento-zendesk-atualizar-ticket` — por `contabilizeiai/services/zendesk/zendesk_message_service.py` e `zendesk_ticket_service.py`
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

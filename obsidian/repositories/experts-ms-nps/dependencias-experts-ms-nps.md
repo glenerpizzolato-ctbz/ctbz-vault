@@ -39,7 +39,7 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- `canais-adk` (agente `customer_summary`): `GET /v1/nps?cnpj` (404 = sem NPS) — por `src/infra/clients/ms-nps/ms-nps.client.ts`
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

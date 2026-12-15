@@ -15,31 +15,54 @@ O que o `canais-adk` consome e quem o consome (padrão em [[dependencias-entre-r
 
 ## Consome
 
+Conferido em `master` @ `75b6601` (2026-12-14). Visão do serviço em [[visao-geral-canais-adk]].
+
 ### Repositórios internos
 
-_Nada confirmado ainda._
+- `bots-api`: `GET /shared/v1/empresa/:cnpj` (empresa e `plano` no prefetch do Concierge, do copilot e do copilot actions), `GET /shared/v2/flags-empresas/:cnpj` (flag `allow_concierge_experts_cd`, só com `CD_SKILL_ENABLED`) e `GET /shared/v1/business-hours/:flow/status` (janela `EXPERTS`, `transferNotice`), header `x-ctbz-api-gateway-token` com `BOTS_API_KEY` (via `api(-dev).contabilizei.com.br/bots-api`) — por `src/infra/clients/bots-api/bots-api.client.ts` (prefetch em `src/application/hooks/concierge/before-agent.ts`)
+- `experts-nfs`: MCPs `/v3/mcp/nota-fiscal/plataforma`, `/v3/mcp/tomador`, `/v3/mcp/emissor/atividades`, `/v3/mcp/emissor` (`emitir`, `cancelamento-listar`, `cancelamento-solicitar`, `consulta-cnpj-receita-federal`, `consulta-cep`, `consulta-cotacao-moeda`), `/v3/mcp/emissor/atendimento` e `/v3/mcp/emissor/massivo`, com ID token do Google — por `src/domain/mcp/experts-nfs/` ([[agentes-canais-adk]])
+- `experts-nfs`: HTTP `GET /v3/empresa/:cnpj/elegibilidade` e `DELETE` (invalida o cache de 1h), `GET /v3/tomador/:cnpj/recently-used`, `GET /v3/notas-fiscais/plataforma/:cnpj[/last[/:documento]]`, `GET /v3/notas-fiscais/atendimento/origem/:origemId`, `GET /v3/notas-fiscais/atendimento/:cnpj/:id/documento`, `GET /v3/emissor/atividades/jornada-tributaria/:cnpj`, `GET /v3/emissor/lookup/moedas`, `GET /v3/emissor/lookup/currency-quotation/:moeda/:data` (e `POST /v1/emissor-whatsapp/emitir`, sem chamador) — por `src/infra/clients/experts-nfs/experts-nfs.client.ts`
+- `zendesk-agents`: MCP `POST /mcp/platform-actions` (tools `impostos_listar_guias`, `impostos_datas_para_recalculo`, `impostos_situacao_recalculo_guia`, `impostos_simular_recalculo_guia`, `impostos_solicitar_recalculo_guia`), pelo Kong com `x-ctbz-api-gateway-token` (consumer `canais-adk-to-zendesk-agents`), `session_id` e `cnpj` sempre sobrescritos pela sessão — por `src/domain/mcp/zendesk-agents/` e `src/infra/adk-services/session-scoped-mcp.toolset.ts`
+- `aida-back`: `GET /auth/functions/list` e `PUT /auth/functions/process/:functionName` (funções de negócio, 66 resolutivas bloqueadas), pelo Kong (`api-gateway.ctbz.*/aida-back`, consumer `canais-adk-to-aida-back`), token em `Authorization` sem `Bearer` — por `src/infra/clients/aida-back/aida-back.client.ts`
+- `canais-certificado-digital`: `GET /v1/cd/:cnpj/contexto`, `GET /v1/cd/:cnpj/biometria`, `GET /v1/cd/:cnpj/webview-link/:tokenId`, `POST /v1/cd/:cnpj/webview-link`, `POST /v1/cd/:cnpj/fila-expressa` (respostas envelopadas em `data`), ID token em `X-Serverless-Authorization` e HMAC `CONTABILIZEI <appId>:<assinatura>` em `Authorization` — por `src/infra/clients/certificado-digital/certificado-digital.client.ts`
+- `experts-service`: `GET /v1/survey-csat/history` (customer summary) e `POST /v1/feedback-hub` (reclamação, elogio, sugestão), `x-ctbz-api-gateway-token` (consumer `canais-adk-to-experts-service`) — por `src/infra/clients/experts-service/experts-service.client.ts`
+- `experts-ms-nps`: `GET /v1/nps?cnpj=` (último NPS; 404 = sem NPS), `x-ctbz-api-gateway-token` (consumer `canais-adk-to-experts-ms-nps`); o survey-service prevê assumir a URL com o mesmo contrato — por `src/infra/clients/ms-nps/ms-nps.client.ts`
+- `atendimento-zendesk`: `GET /api/v1/bots/whatsapp/experts/atendimento/tempo-medio` (tempo médio de resolução), `x-ctbz-api-gateway-token` — por `src/infra/clients/atendimento-zendesk/atendimento-zendesk.client.ts`
+- `atendimento-zendesk` (Pub/Sub): publica comandos de ticket (transferir, fechar, tags) em `atendimento-zendesk-atualizar-ticket` — por `src/application/tools/zendesk/transfer-to-human.tool.ts`, `close-ticket.tool.ts`, `src/application/tools/nota-fiscal/*`, `certificado-digital/tags.ts`, `hooks/concierge/retorno-ativo-guias-eventos.ts`
+- `agent-eval`: `POST /score` (nota 0-100 da resposta do copilot), Cloud Run IAM (`run.invoker`) — por `src/infra/clients/agent-eval/agent-eval.client.ts`
 
 ### Libs internas
 
-_Nada confirmado ainda._
+- `@contabilizei-private/zezu-core` (framework HTTP/DI), `@contabilizei-private/pino-logger` (logs), `@contabilizei-private/telemetry` (OTel, `telemetry.cjs`) — `package.json`, publicadas pelo `js-libraries` no Artifact Registry `contabilizei-tools-production`
 
 ### Infra GCP
 
-_Nada confirmado ainda._
+- Cloud Run `canais-adk-dev` (`atendimento-canais-dev`) e `canais-adk-prd` (`atendimento-canais-prd`), deploy pelo repositório `pipeline` (`custom/ctbz/experts/atendimento-canais/canais-adk*.yml`)
+- Pub/Sub: publica em `contabilizei-agents.bcast.metrics` (projeto `aida-stg`/`aida-prd`; subscription `contabilizei-agents.bcast.metrics.BQ` para o BigQuery e as do zendesk-agents) — por `src/infra/metrics/metric.ts`; publica em `atendimento-zendesk-atualizar-ticket` (projeto `contabilizei-crm-dev`/`contabilizei-crm`) — por `src/infra/pubsub/pubsub.client.ts`. Não assina nenhum tópico
+- GCS: `KNOWLEDGE_BOOK_BUCKET` (`ctbz-aida-knowledge-book-stg`/`-prd`) e `KNOWLEDGE_BOOK_PROCESSOS_BUCKET` (`ctbz-aida-knowledge-book-processos-*`), leitura — por `src/infra/clients/knowledge-book/knowledge-book.client.ts`; `ARTIFACTS_GCS_BUCKET` (`contabilizei-agents-artifacts-dev`/`-prd`), anexos dos turnos — por `GcsArtifactService` do ADK
 
 ### Bancos e dados
 
-_Nada confirmado ainda._
+- Postgres (Cloud SQL `atendimento-canais` do próprio projeto, `DATABASE_URL`): tabelas de sessão e eventos do ADK, `ticket_session` e o store de experimentos de modelo — por `src/infra/adk-services/` e `src/infra/model-experiments/`
+- Firestore `aida-memoria` (projeto `aida-stg`/`aida-prd`), coleção `memoria_entidade`, leitura por CNPJ — por `src/infra/clients/memoria-cliente/memoria-cliente.client.ts` (mesmo database que o canais-certificado-digital usa, em coleções separadas)
+- Firestore `aida-jarvis`, coleções `zendesk_controle_ticket` e `zendesk_message` (dados do aida-back), leitura para a saudação do copilot — por `src/infra/clients/aida/aida.client.ts`
+- BigQuery `contabilizei-data.contabilizei_agents_raw.ctbz_agents_metrics`: destino das métricas (via subscription); DDL em `migrations/bigquery/`
 
 ### Terceiros
 
-_Nada confirmado ainda._
+- Google Gemini pela Vertex AI (`@google/genai`, `@google/adk`): `gemini-3.7-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-3-flash-preview` no projeto `aida-stg`/`aida-prd`, location `global` — por `src/infra/llm/gemini-models.ts`
+- Certisign (indireto): link da fila expressa aberto como webview, hosts em `CD_FILA_WEBVIEW_HOSTS`
 
 ## Consumido por
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- `zendesk-agents`: `POST`/`DELETE /apps/:agent/users/:cnpj/sessions/<conversationId>-<ticketId>` (state inicial com `user_*`, `data_atual`, `system_transfer_group_id`, `concierge_template_ativo`, `sessao_aguarda_devolutiva`), `POST /v2/agents/:agent` multipart (`user_id`, `session_id`, `text`, `files`), `PUT .../nf-devolutiva/arquivo`, `DELETE .../nf-devolutiva/pendente`, e o formato dos envelopes de resposta e dos prefixos de `SYSTEM_MESSAGE`, para os agentes `concierge_experts`, `notas_fiscais_v3_nacional`, `notas_fiscais_v3_exterior`, `notas_fiscais_massivo_v1`, `copilot_actions_agent`, `customer_summary` e `copilot_consultor`, com ID token, timeout de 4 min — por `src/modules/contabilizei-agents/canais-adk.service.ts` e `base-agents.service.ts`; proxy transparente `/proxy/canais-adk/*` (sessões de teste `T…` e rotas `/admin/*`) — por `src/modules/proxy/canais-adk/`
+- `aida-back`: agente `copilot` — `GET`/`POST /apps/copilot/users/:cnpj/sessions/:sessionId`, `POST /v2/agents/copilot` multipart, `POST /apps/copilot/users/:cnpj/sessions/:sessionId/automatic-sending-eval` (lê `disparo_automatico === true`), ID token, timeout `(5, 210)` — por `contabilizeiai/clients/canais_adk_client.py` e `contabilizeiai/services/concierge/canais_agent_service.py` (escolha em `strategies/strategy_picker.py`, ver [[planos-e-roteamento-canais-adk]])
+- `atendimento-canais-admin`: sessões e `/admin/models`, `/admin/experiments`, `/admin/sessions` pelo proxy do zendesk-agents (`/api/proxy/zendesk-agents/proxy/canais-adk/...`) — por `src/routes/api/proxy/zendesk-agents.$.tsx`; lê os logs do Cloud Run `canais-adk-prd` (`CD_LOG_SERVICE`) no painel de CD e os eventos de métrica — por `src/env.ts`
+- `atendimento-zendesk` (indireto): aba Consultor do zendeskapp do concierge → zendesk-agents → `copilot_consultor` — por `src/domain/zendeskapps/concierge/consultor/zendeskapp-concierge-consultor.controller.ts`
+- `zendesk-agents` e BigQuery (Pub/Sub): consomem os eventos de `contabilizei-agents.bcast.metrics` (`zendesk-agents.sub.etl.agent-latency`, `zendesk-agents.sub.v1.agents-control.on-metrics`, `contabilizei-agents.bcast.metrics.BQ`) — payload `MetricPayload` de `src/infra/metrics/metric.ts`
+- `atendimento-zendesk` (Pub/Sub): executa os comandos de ticket que este publica em `atendimento-zendesk-atualizar-ticket`
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

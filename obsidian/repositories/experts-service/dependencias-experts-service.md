@@ -41,7 +41,8 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- `canais-adk`: `GET /v1/survey-csat/history`, `POST /v1/feedback-hub` — por `src/infra/clients/experts-service/experts-service.client.ts`
+- `atendimento-zendesk` (BFF do zendeskapp-concierge, rota `dados-experts`): `GET /v1/empresa/:cnpj` — ver [[concierge-atendimento-zendesk]]
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

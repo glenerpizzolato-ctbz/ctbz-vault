@@ -39,7 +39,10 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- [[_atendimento-zendesk-indice|atendimento-zendesk]] (BFF do concierge, ID token do Google direto no Cloud Run): proxy genérico `experts-nfs/*` (qualquer verbo e rota; o [[_zendeskapp-concierge-indice|zendeskapp-concierge]] usa `GET /v3/empresa/:cnpj/elegibilidade`, `GET /v3/tomador/:cnpjEmissor`, `POST /v3/emissor/atividades/resumo-impostos`, `GET /v3/emissor/atividades/codigo-municipal/local-prestacao`, `GET /v3/emissor/lookup/*`, `GET /v3/emissor/cancelamento/:cnpj`, `GET /v3/notas-fiscais/plataforma/:cnpj[/:id]`, `POST /v1/notas-recorrentes/:cnpj`, `POST /v1/notas-recorrentes/notas-disponiveis/:cnpj`; o app lê `data.status/motivo/hasEmissorExterior` e `data.data.{razaoSocial,possuiProcuracaoEcac,validadeProcuracaoEcac}` da elegibilidade), `GET /v3/emissor/atividades/jornada-tributaria/:cnpj`, `GET /v3/emissor/atividades/cindop/:cod/:nbs` — por `src/infra/clients/experts-nfs/experts-nfs.client.ts` do BFF ([[concierge-experts-nfs]])
+- `atendimento-zendesk` (bot de WhatsApp, fluxo de NF): `GET /v1/emissor/elegibilidade/:cnpj` — por `src/domain/bots/whatsapp/experts/fluxo-notafiscal/services/buscar-elegibilidade.service.ts`
+- `zendesk-agents` (execução das ações do copilot): `POST /v3/emissor/emitir`, `POST /v3/emissor/cancelar-nota` — por `src/infra/clients/experts-nfs.client.ts` (clone local de 2026-09, conferir no código atual)
+- `canais-adk` (agentes `concierge_experts` e subagentes de NF, NF v3, massivo; ID token): MCPs `/v3/mcp/{nota-fiscal/plataforma,tomador,emissor/atividades,emissor,emissor/atendimento,emissor/massivo}` e HTTP `GET`/`DELETE /v3/empresa/:cnpj/elegibilidade`, `/v3/tomador/:cnpj/recently-used`, `/v3/notas-fiscais/...`, `/v3/emissor/lookup/...` — por `src/domain/mcp/experts-nfs/` e `src/infra/clients/experts-nfs/experts-nfs.client.ts`
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 

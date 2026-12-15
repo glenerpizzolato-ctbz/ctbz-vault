@@ -39,7 +39,7 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- `aida-back` (exposto): rota Kong `contabilizei-aida-route` em `/atendimento/zendesk/apps/aida`, serviço `backend-aida`, usada pelo zendeskapp-concierge (`/concierge/*`) — ver [[concierge-e-copilot-aida-back]]
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 
