@@ -1,4 +1,4 @@
-"""Últimos tickets do requester de teste (21878313229212) no Zendesk prd, com grupo e tags. Uso: zd_tickets.py [n] [--since-id ID]"""
+"""Últimos tickets do requester de teste (REQUESTER_ID da skill clean-zendesk-test-tickets) no Zendesk prd, com grupo e tags. Uso: zd_tickets.py [n] [--since-id ID]"""
 import sys, json, pathlib
 sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/clean-zendesk-test-tickets/scripts"))
 import fechar_tickets as f
