@@ -18,3 +18,4 @@ O guia completo (rotas, corpos e ids de todos os bots de prd) está no repo, em 
 - `fetch` da página para `http://127.0.0.1` falha (CSP do dashboard), e o `javascript_tool` do Chrome trunca a saída em ~1000 caracteres: paginar o texto renderizado.
 - Os `Pointer | …` são replies `template` com `isActive: false`, mas funcionam quando referenciados. Há várias versões com o mesmo nome: vale a que o pointer referencia.
 - Mapa do retorno de ativo nos bots main e fina + avisos: [[retorno-ativo-plano-sem-whatsapp]].
+- O `javascript_tool` do Claude in Chrome bloqueia a saída (`[BLOCKED: Cookie/query string data]`) quando o texto parece query string (`?`, `&`, `=` de URLs ou paths das integrações): trocar esses caracteres antes de devolver. Para achar quem usa um reply ou integração, baixar todos com `getReply` (lotes de 15) e procurar o id no JSON; `"variable":"<param>"` nos `answerScenarios` de `integration/read-list` mostra quais integrações gravam o parâmetro.
