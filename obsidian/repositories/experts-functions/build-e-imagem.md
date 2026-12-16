@@ -57,3 +57,7 @@ metadata:
 - No merge do experts-functions!10 (pipeline 3108948569), o `deploy-prd` falhou duas vezes, às 14:56 e às 14:57 UTC, já no `terraform init`: `Failed to get existing workspaces … ctbz-terraform-state … oauth2: cannot fetch token: 400 … {"error":"invalid_grant","error_description":"Invalid JWT Signature."}`.
 - Causa: a chave da SA vem do Vault no job `service-account-prd` (`vault read $VAULT_PATH`, artefato `gcloud-api-key.json`), que rodou às 14:24. O `deploy-prd`, manual, só foi disparado 32 minutos depois. A chave dinâmica do Vault já tinha sido revogada (expira com o lease), e o retry do `deploy-prd` reaproveita o mesmo artefato vencido. O `deploy-dev`, 3 minutos depois da chave dele, passou.
 - Correção: dar **retry no `service-account-prd`** (gera uma chave nova) e logo em seguida rodar o `deploy-prd`. Se der `Invalid JWT Signature` nos primeiros segundos, é a propagação da chave nova: esperar 1 minuto e dar retry no `deploy-prd`.
+
+## Ingress (PRD-183049, conferido em 2026-12-16)
+
+- Todas as functions seguem com ingress `all` em prd e dev (o Terraform não declara `ingress`, então fica o default). Nenhum MR do repositório (até o !17) mexeu nisso: o card de segurança [PRD-183049](https://contabilizeicontabilidade.atlassian.net/browse/PRD-183049) (restringir à borda/Azion ou `internal`) continua em aberto. Em prd existe também a `function-zendesk-organizations-update`, que não está na lista do card.
