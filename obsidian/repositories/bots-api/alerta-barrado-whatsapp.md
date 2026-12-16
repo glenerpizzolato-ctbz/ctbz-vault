@@ -36,3 +36,19 @@ O contato barrado não abre ticket na hora: depois de 1h sem resposta o bot esca
 ## Efeito colateral da regra de ativação do Básico
 
 Desde 2026-11-30, o reply `Wpp Shared | Id Empresa Auth` manda para `Id Ativacao` todo Básico sem Jira de abertura finalizado, inclusive empresa ativa e migrada (`statusJira: null`). Esses clientes recebem "número não cadastrado" (não a mensagem de plano), então este alerta não os pega. Veja [[PRD-181977 - Cliente Básico ativo recebe número não cadastrado no WhatsApp (sem Jira de abertura finalizado)]].
+
+## Caso: empresa inativa com telefone internacional cai no "plano sem WhatsApp" (2026-12-15)
+
+Ticket `30708040` (CNPJ `60213941000135`, plano AVANCADO, status INATIVO, WhatsApp +54 Argentina, tag `sys_flag_international`). Em vez do fluxo de inativos, o cliente recebeu "Seu plano atual não possui atendimento via WhatsApp". Trilha pelos logs do load balancer:
+
+1. A `buscar-por-telefone` com o número real (`+549…`) volta 0 empresas, porque o cadastro da empresa guarda o número truncado como se fosse brasileiro (`54935181083`, DDD 54).
+2. O bot cai em `fluxos/experts/flags/tel-internacional/find` (tabela `flags_telefone_internacional`, ver [[PRD-172999 - Cadastro de telefone internacional]]), acha o CNPJ e segue pela consulta CNPJ (`crm-web …/dados-cliente/experts/cnpj/<cnpj>`), warmup e flags.
+3. **A `POST /autenticacao/basico-padrao`, que devolve `statusBot: EMPRESA_INATIVA` e leva ao fluxo de inativos, nunca é chamada nesse caminho.** Chamando a rota com o telefone no formato do cadastro (`+5554935181083`), ela devolve `EMPRESA_INATIVA` certinho.
+
+A `POST …/flags/tel-internacional/find` (atendimento-zendesk, `FlagTelefoneInternacionalService.find`, conferido em `origin/master` 979941840 em 2026-12-15) **não olha status de empresa**: normaliza o telefone com `libphonenumber-js` (E.164) e devolve todos os CNPJs da `flags_telefone_internacional` com aquele telefone (`{quantidade, listaCNPJs}`). A tabela só tem `cnpj`, `telefone` e datas, sem status nem plano, então empresa inativa entra na lista igual à ativa. Quem diz se está inativa é a consulta CNPJ ou a autenticação.
+
+Conclusão: o caminho do telefone internacional pula a checagem de inatividade e o roteador barra pelo plano. Falta conferir no dialogue builder de prd qual nó depois da consulta CNPJ manda para a mensagem de plano (precisa da sessão do dashboard, com aprovação).
+
+Mapa do caso (BR x internacional hoje x desejado, opções de correção): [[inativo-tel-internacional-plano-sem-whatsapp]].
+
+**Correção (2026-12-15, [[PRD-182915]]):** condição no final do `Id Empresa Auth` manda empresa inativa para o ponteiro `Cliente Inativo`. Detalhes e o caso de borda de 2+ inativas: [[inativos-telefone-internacional]].
