@@ -68,6 +68,7 @@ Senão, `glab mr create` com:
 ## 5. Depois de abrir
 
 - Mover no Jira (`transitionJiraIssue` pelo MCP do Atlassian) a sub-task do conjunto (a da task 1) e a de Desenvolvimento `[repo]` para *Pull Request*, só pelos status do fluxo (ignorar outros, como *Code Review*). Na corrente do BahCode, cada task a mais com `--subtask` tem a sua sub-task movida pelo próprio BahCode quando o MR dela abre (e concluída no merge); não mover a sub-task de uma task pelo MR de outra.
+- **Atrelar todo MR a uma task do BahCode**, sem perguntar, sempre que a sessão estiver num sub-terminal do BahCode (o contexto da feature chega pelo hook ou pelo pedido): conferir com `python3 -I ~/dotfiles/docs/ai/skills/ide-bahcode/scripts/bahcode.py show <feature>` se o MR já aparece numa task do sub-terminal (o da worktree conta como task 1). Se não aparecer, inclusive em MR avulso aberto depois (correção, achado de teste, outra branch), criar a task: `… bahcode.py task <feature> <ws> --mr <link> --branch <branch> [--subtask <KEY>] [--base <MR anterior>]`. Vale também quando o MR é aberto fora desta skill (`glab mr create` direto).
 - Responder com o link de cada MR na ordem da corrente (task 1 = MR 1 = menor número), a task e a branch alvo de cada um e o que foi movido no Jira.
 
 ## Revisores
