@@ -25,6 +25,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -180,12 +181,13 @@ def coletar(c, autor):
     inicios = [w["created_at"] for w in wpp if w["created_at"]]
     desde = min(inicios) if inicios else (dia_15(c) - dt.timedelta(days=2)).isoformat()
     desde = f"{str(desde)[:19]}+00" if inicios else desde  # controle_notificacao grava UTC sem fuso
+    # The ativo puts the phone number inside some errors ("telefone invalido:+55..."): mask it, no contact data in the outputs.
     ativos = psql_json(SVC_CRM, f"""
         with m as (select id, id_message_broker, template, retentativas, criado_em from mensagem_ativa
                    where autor = '{autor}' and criado_em >= '{desde}'),
              s as (select distinct on (st.id_mensagem) st.id_mensagem, st.status::text status, st.erro, st.created_at
                    from mensagem_ativa_status st join m on m.id = st.id_mensagem order by st.id_mensagem, st.created_at desc, st.id desc)
-        select m.id_message_broker, m.template, m.retentativas, coalesce(s.status,'PROCESSANDO') status, left(s.erro, 160) erro, s.created_at status_em
+        select m.id_message_broker, m.template, m.retentativas, coalesce(s.status,'PROCESSANDO') status, left(regexp_replace(s.erro, '\\+?[0-9]{8,}', '[telefone]', 'g'), 160) erro, s.created_at status_em
         from m left join s on s.id_mensagem = m.id""")
     por_broker = {a["id_message_broker"]: a for a in ativos}
     cruz = {}
@@ -284,6 +286,21 @@ def texto_resumo(rel):
     return "\n".join(linhas)
 
 
+# Meta error texts the ativo stores, by prefix -> label with the Meta code.
+ERROS_META = [
+    ("This message was not delivered to maintain healthy ecosystem", "Barrada para manter o ecossistema saudável (131049, limite de marketing)"),
+    ("Message failed to send because the user is unreachable", "Número não pode receber (131026: sem WhatsApp, inativo ou errado)"),
+    ("User's number is part of an experiment", "Número num teste de marketing da Meta (130472)"),
+    ("Unable to deliver the message. This recipient has chosen to stop", "Cliente bloqueou marketing da empresa (131050)"),
+    ("telefone invalido", "Telefone inválido no cadastro (validação do ativo)"),
+]
+
+
+def erro_ativo_rotulo(erro):
+    erro = re.sub(r"\+?\d{8,}", "[telefone]", erro or "(sem mensagem)")  # dados.json antigos ainda têm o telefone
+    return next((r for pre, r in ERROS_META if erro.startswith(pre)), erro)
+
+
 def gerar_html(rel):
     c, cel, d = rel["competencia"], rel["celulas"], rel["dados"]
     e = html.escape
@@ -373,11 +390,21 @@ def gerar_html(rel):
     timeline = f'<svg viewBox="0 0 {svg_w} {H}" width="{svg_w}" height="{H}" role="img" aria-label="Notificações criadas por hora"><line class="axis" x1="26" y1="{H - 20}" x2="{svg_w - 4}" y2="{H - 20}"/><text x="2" y="24">{fmt(mx)}</text>{"".join(bars)}</svg>'
 
     # Erros do WhatsApp ativo
-    errs = {}
+    errs, err_seg = {}, {}
     for w in d["whatsapp_ativo"]:
         if w["ativo"] == "ERRO":
-            errs[w["erro"] or "(sem mensagem)"] = errs.get(w["erro"] or "(sem mensagem)", 0) + w["n"]
-    err_rows = "".join(f'<tr><td>{e(k)}</td><td class="n">{fmt(n)}</td></tr>' for k, n in sorted(errs.items(), key=lambda kv: -kv[1])[:12]) or '<tr><td colspan="2" class="muted">Nenhum erro registrado no ativo.</td></tr>'
+            k = erro_ativo_rotulo(w["erro"])
+            errs.setdefault(k, {})[w["seg"]] = errs.get(k, {}).get(w["seg"], 0) + w["n"]
+            err_seg[w["seg"]] = err_seg.get(w["seg"], 0) + w["n"]
+    err_cols = [sg for sg in SEGMENTOS_TODOS if sg in err_seg]
+    err_head = "".join(f"<th>{e(SEGMENTOS_TODOS[sg])}</th>" for sg in err_cols)
+    err_rows = "".join(
+        f'<tr><td>{e(k)}</td>' + "".join(f'<td class="n">{fmt(v.get(sg, 0))} <span class="muted">({pct(v.get(sg, 0), err_seg[sg])})</span></td>' if v.get(sg) else '<td class="n muted">—</td>' for sg in err_cols) + "</tr>"
+        for k, v in sorted(errs.items(), key=lambda kv: -sum(kv[1].values()))[:12])
+    if err_rows:
+        err_rows += '<tr><td><b>Total</b></td>' + "".join(f'<td class="n"><b>{fmt(err_seg[sg])}</b></td>' for sg in err_cols) + "</tr>"
+    else:
+        err_head, err_rows = "<th>Qtd.</th>", '<tr><td colspan="2" class="muted">Nenhum erro registrado no ativo.</td></tr>'
     tpls = {}
     for w in d["whatsapp_ativo"]:
         if w["template"]:
@@ -471,7 +498,7 @@ footer {{ font-size:.8rem; color:var(--muted) }}
   </section>
   <div class="two">
     <section><h2>WhatsApp por template</h2><div class="scroll"><table><thead><tr><th>Template</th>{tpl_head}</tr></thead><tbody>{tpl_rows}</tbody></table></div></section>
-    <section><h2>Erros do WhatsApp ativo</h2><div class="scroll"><table><thead><tr><th>Erro</th><th>Qtd.</th></tr></thead><tbody>{err_rows}</tbody></table></div></section>
+    <section><h2>Erros do WhatsApp ativo</h2><div class="scroll"><table><thead><tr><th>Erro</th>{err_head}</tr></thead><tbody>{err_rows}</tbody></table></div><p class="muted">Percentual sobre as falhas do segmento. Os erros 131049, 130472 e 131050 só atingem template de categoria marketing.</p></section>
   </div>
   <div class="two">
     <section><h2>Falhas e contato incompleto</h2><div class="scroll"><table><thead><tr><th>Canal</th><th>Status</th><th>Motivo</th><th>Qtd.</th></tr></thead><tbody>{prob_rows}</tbody></table></div></section>
