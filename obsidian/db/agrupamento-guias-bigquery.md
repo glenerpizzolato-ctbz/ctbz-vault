@@ -50,3 +50,11 @@ Assim que houver acesso, conferir com `bq show --schema contabilizei-data:clouds
 - Legado: `SELECT table_id, TIMESTAMP_MILLIS(last_modified_time) FROM \`contabilizei-dataflow.dw_ms_agrupamento_guias.__TABLES__\``.
 - Dado real sem BigQuery: banco `prd_atendimento_canais_ms_agrupamento_guias` (proxy `sql_atendimento_prd`, 5443) ou a skill `report-grouping-notifications` ([[relatorio-notificacoes-dia-15]]). Em 15/11/2026 foram 24.706 e-mails e 24.371 WhatsApps.
 - A config antiga do sql2bq tinha a senha do usuário `ingestor` em texto no JSON, e ela continua no histórico do git.
+
+## Conferido em 16/12/2026 (acesso liberado)
+
+- A conta do Glener já lê a trusted. A carga do dia 16/12 terminou às ~03:27 UTC.
+- **O `grupo_guia` da trusted não tem `plano_pagamento_empresa` nem `regime_tributario`**: as colunas foram criadas no Postgres (migration `V1_23`) depois do início do stream e não entraram no CDC. Para segmentar (Exp SN/LP, BP LP), cruzar o CNPJ com `contabilizei-dataflow.saude_empresa.empresa` (snapshot mais recente até a competência). Diverge ~1% do Postgres (202611: Exp SN 19.578 x 19.752, Exp LP 3.508 x 3.505, BP LP 1.911 x 1.902).
+- Tipos reais na trusted: as datas (`created_at` etc.) já vêm como **TIMESTAMP** (não DATETIME), `periodo_apuracao` é NUMERIC e `contato` é JSON (chaves `email`, `nome`, `telefone`). A trusted é deduplicada (uma linha por `id`, coluna `__op` = `INSERT`/`UPDATE`).
+- O WhatsApp ativo do atendimento-zendesk está em `contabilizei-data.cloudsql_contabilizei_crm_atendimento_zendesk_atendimento_zendesk_trusted`: a `mensagem_ativa` virou `mensagem_ativa_atendimento_zendesk` e existe também `mensagem_ativa_status` (essas são atualizadas várias vezes ao dia). O legado `contabilizei-dataflow.dw_atendimento_zendesk.mensagem_ativa` segue sendo carregado.
+- Skill que usa tudo isso: `report-grouping-notifications-bq` (relatório do dia 15, rodado no dia 16).
