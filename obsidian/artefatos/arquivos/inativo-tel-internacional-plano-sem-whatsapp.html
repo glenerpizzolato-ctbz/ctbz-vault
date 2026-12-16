@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inativo com telefone internacional</title>
+<meta name="claude:search" content="Fluxogramas do bot de WhatsApp mostrando como um cliente de empresa inativa com telefone internacional passa a cair no fluxo de clientes inativos. Dois diagramas da esquerda para a direita, Id Empresa Auth e Cliente Inativo, cada um com botão Antes e Depois que destaca as decisões novas em laranja, mais a tabela de cenários de teste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1e21);--ink:light-dark(#111,#ececec);--mute:light-dark(#5b5e66,#9a9da5);--line:light-dark(#c9cbd0,#33353a);--fill:light-dark(#f3f4f6,#26282c);--acc:#ff4f00;--accf:light-dark(#fff1ea,#3a2216);--ok:light-dark(#1d6b3a,#6fd39a);--okf:light-dark(#e6f4ea,#16301f);--bad:light-dark(#b3261e,#ff8a80);--badf:light-dark(#fdecea,#3a1b1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+h1{font-weight:500;font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 14px;max-width:26ch}
+h2{font-weight:500;font-size:26px;line-height:1.15;margin:52px 0 6px}
+h3{font-size:18px;font-weight:600;margin:0 0 6px}
+p{max-width:72ch;margin:0 0 12px}
+.lede{font-size:18px;color:var(--mute)}.lede b{color:var(--ink);font-weight:600}
+code{font:14px/1.4 "Geist Mono",monospace;overflow-wrap:anywhere;background:var(--card);padding:1px 5px;border-radius:4px}
+figure{margin:16px 0 0;background:var(--card);border-radius:12px;padding:14px 16px 16px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.seg{display:inline-flex;background:var(--fill);border-radius:99px;padding:3px}
+.seg button{font:600 15px Geist,system-ui,sans-serif;color:var(--mute);background:none;border:0;border-radius:99px;padding:0 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ver{font:13px "Geist Mono",monospace;color:var(--mute)}
+.scroll{overflow-x:auto}
+svg.flow{display:block;width:100%;min-width:880px;height:auto;color:var(--ink);font-family:Geist,system-ui,sans-serif}
+svg.flow.antes [data-only=depois],svg.flow.depois [data-only=antes]{display:none}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:16px}
+.box{background:var(--card);border-radius:10px;padding:18px 20px}
+.box p,.box li{font-size:15px}.box ul{margin:0;padding-left:18px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td:first-child{font:500 14px "Geist Mono",monospace;white-space:nowrap}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-family:Geist,system-ui,sans-serif}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>Inativo com telefone internacional agora chega ao menu do motivo</h1>
+<p class="lede">Duas condições, no <b>Id Empresa Auth</b> e no <b>Cliente Inativo</b> do bot <code>[prod] ctbz wpp main</code>, mais o <code>motivoStatus</code> na consulta CNPJ. Antes, a empresa inativa encontrada pelo telefone internacional seguia para o Journey router e recebia “Seu plano atual não possui atendimento via WhatsApp”. Agora ela vai para o menu de inativos do motivo certo, sem que o CNPJ seja perguntado duas vezes.</p>
+
+<h2>Como cada telefone chega ao Cliente Inativo</h2>
+<p>O telefone BR sem empresa ativa chega sem <code>CNPJ</code> na sessão e segue o caminho de sempre. O internacional chega pelo Auth, já com <code>CNPJ</code>, <code>empresaInativa</code> e <code>motivoStatus</code>.</p>
+<figure>
+<div class="scroll"><svg class="flow depois" id="f0" role="img" aria-label="O telefone BR sem empresa ativa vai do Id Empresa Count ao Id Ativacao e, sem processo de abertura, ao Cliente Inativo sem CNPJ. O telefone internacional vai do Count v3 ao Id Empresa Auth e, se a empresa for inativa, ao Cliente Inativo com CNPJ."></svg></div>
+</figure>
+
+<h2>Id Empresa Auth</h2>
+<figure>
+<div class="bar"><div class="seg" data-for="f1"><button type="button" data-v="antes" aria-pressed="false">Antes</button><button type="button" data-v="depois" aria-pressed="true">Depois</button></div><span class="ver" data-for="f1"></span></div>
+<div class="scroll"><svg class="flow depois" id="f1" role="img" aria-label="Id Empresa Auth. Antes, depois de Warmup e Flags, tudo ia para o Journey router, onde a empresa inativa era barrada pelo plano. Depois, uma decisão empresaInativa manda a inativa para o Cliente Inativo e o resto para o Journey router."></svg></div>
+<figcaption>No dialogue builder, a mudança é no nó <code>COUNT_FLAGS_V2</code>: os dois ramos, que iam para o <code>Pointer | Journey router</code>, agora vão para a condição <code>empresaInativa is true</code>. A regra do Básico sem comércio junta quatro condições do reply (<code>categoriaPlano</code>, <code>ramosAtividade</code>, <code>jiraFinalizado</code>, <code>statusJira</code>).</figcaption>
+</figure>
+
+<h2>Cliente Inativo</h2>
+<figure>
+<div class="bar"><div class="seg" data-for="f2"><button type="button" data-v="antes" aria-pressed="false">Antes</button><button type="button" data-v="depois" aria-pressed="true">Depois</button></div><span class="ver" data-for="f2"></span></div>
+<div class="scroll"><svg class="flow depois" id="f2" role="img" aria-label="Cliente Inativo. Antes, todo cliente passava pela contagem de inativas pelo telefone, que pergunta o CNPJ quando há duas ou mais. Depois, quem chega com CNPJ na sessão e empresa inativa pula a contagem e vai direto ao horário e ao menu do motivo."></svg></div>
+<figcaption>O atalho só vale com <code>CNPJ</code> <b>e</b> <code>empresaInativa</code> verdadeiro. O Básico ativo sem Jira de abertura também chega com <code>CNPJ</code> (Auth → Id Ativacao → Cliente Inativo), mas com <code>empresaInativa</code> falso, e segue pela contagem até o OTP, como antes.</figcaption>
+</figure>
+<div class="legend">
+<span><i style="background:var(--fill)"></i>Integração (API)</span>
+<span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 15,8 8,15 1,8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Decisão</span>
+<span><i style="background:var(--accf);border-color:var(--acc)"></i>Novo nesta demanda</span>
+<span><i style="background:var(--okf);border-color:var(--ok);border-radius:99px"></i>Destino esperado</span>
+<span><i style="background:var(--badf);border-color:var(--bad);border-radius:99px"></i>Destino errado (antes)</span>
+</div>
+
+<h2>O que mais mudou</h2>
+<div class="grid">
+<div class="box"><h3>motivoStatus na consulta CNPJ</h3><p>A integração <code>[pltf-crm] GET | consulta CNPJ - Shared</code> passou a gravar <code>motivoStatus</code> (<code>data.data.empresaLogada.motivoStatus</code>). A rota já devolvia o campo. Sem ele, o atalho chegaria ao menu sem motivo e cairia no OTP. Essa mudança vale para todos (Auth e CSAT), mas só o Cliente Inativo lê o campo.</p></div>
+<div class="box"><h3>Por que a condição está no Auth</h3><p>O Count internacional (<code>flag tel internacional v3</code>) só devolve a contagem e os CNPJs. A tabela <code>flags_telefone_internacional</code> não tem status. Quem sabe se a empresa é inativa é a consulta CNPJ, que roda no Auth.</p></div>
+<div class="box"><h3>Ponteiros só para o telefone de teste</h3><p><code>Pointer | Id Empresa Auth</code> e <code>Pointer | Cliente Inativo</code> mandam só os telefones de teste para a v04 e a v06. Na virada, tirar a condição de telefone dos dois e manter a v03 e a v05 para rollback.</p></div>
+</div>
+
+<h2>Cenários de teste</h2>
+<table class="stack">
+<thead><tr><th>#</th><th>Cenário</th><th>Esperado</th></tr></thead>
+<tbody id="tests"></tbody>
+</table>
+<p class="small" style="margin-top:10px">Plano completo, com a preparação da massa e as bordas, na nota de testes do vault. O fluxo de inativos atende de segunda a sexta, das 9h às 18h: o C5 testa o horário fechado.</p>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SZ={r:[150,52],i:[150,52],d:[150,82],t:[150,44]};
+function lines(t,cx,cy,bold){const ls=t.split('\n');const h=15;return ls.map((l,k)=>`<text x="${cx}" y="${cy+(k-(ls.length-1)/2)*h+4}" text-anchor="middle" font-size="12.5" ${bold&&k===0?'font-weight="600"':''} fill="currentColor">${esc(l)}</text>`).join('')}
+function shape(n){const[w,h]=SZ[n.s];const x=n.x-w/2,y=n.y-h/2;let st='currentColor',fi='none',sw=1.3;
+if(n.k==='new'){st='var(--acc)';fi='var(--accf)';sw=2}else if(n.k==='ok'){st='var(--ok)';fi='var(--okf)';sw=1.8}else if(n.k==='bad'){st='var(--bad)';fi='var(--badf)';sw=1.8}else if(n.s==='i')fi='var(--fill)';
+const g=n.s==='d'?`<polygon points="${n.x},${y} ${n.x+w/2},${n.y} ${n.x},${y+h} ${x},${n.y}" fill="${fi}" stroke="${st}" stroke-width="${sw}"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${n.s==='t'?22:7}" fill="${fi}" stroke="${st}" stroke-width="${sw}"/>`;
+return `<g ${n.only?`data-only="${n.only}"`:''}>${g}${lines(n.t,n.x,n.y,n.s!=='d')}</g>`}
+function anchor(n,side){const[w,h]=SZ[n.s];return side==='r'?[n.x+w/2,n.y]:side==='l'?[n.x-w/2,n.y]:side==='t'?[n.x,n.y-h/2]:[n.x,n.y+h/2]}
+function edge(e,N,id){const col=e.k==='new'?'var(--acc)':e.k==='bad'?'var(--bad)':'currentColor';const m=e.k==='new'?'o':e.k==='bad'?'b':'a';
+const pts=e.p.map(p=>typeof p==='string'?anchor(N[p.split('.')[0]],p.split('.')[1]):p);
+const lab=e.l?`<text x="${e.lp[0]}" y="${e.lp[1]}" font-size="12" text-anchor="${e.la||'middle'}" fill="${e.k==='new'?'var(--acc)':e.k==='bad'?'var(--bad)':'var(--mute)'}" font-weight="${e.k?600:400}">${esc(e.l)}</text>`:'';
+return `<g ${e.only?`data-only="${e.only}"`:''}><path d="M${pts.map(p=>p.join(',')).join(' L')}" fill="none" stroke="${col}" stroke-width="${e.k?1.9:1.3}" marker-end="url(#${m}${id})"/>${lab}</g>`}
+function draw(id,W,H,N,E){const svg=document.getElementById(id);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const defs=['a','o','b'].map(m=>`<marker id="${m}${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${m==='o'?'#ff4f00':m==='b'?'var(--bad)':'currentColor'}"/></marker>`).join('');
+svg.innerHTML=`<defs>${defs}</defs>`+E.map(e=>edge(e,N,id)).join('')+Object.values(N).map(shape).join('')}
+
+draw('f0',1120,250,{
+ c:{s:'r',x:95,y:125,t:'Id Empresa Count\ntelefone do cliente'},
+ a:{s:'r',x:420,y:55,t:'Id Ativacao\nsem processo de abertura'},
+ u:{s:'r',x:420,y:195,t:'Id Empresa Auth\nconsulta CNPJ'},
+ ci:{s:'t',x:1000,y:125,t:'Cliente Inativo',k:'ok'},
+ x:{s:'t',x:720,y:55,t:'sem CNPJ na sessão'},
+ y:{s:'t',x:720,y:195,t:'com CNPJ + inativa',k:'new'}
+},[
+ {p:['c.r',[245,125],[245,55],'a.l'],l:'BR: nenhuma ativa',lp:[255,45],la:'start'},
+ {p:['c.r',[245,125],[245,195],'u.l'],l:'internacional (v3) ≥ 1',lp:[255,215],la:'start'},
+ {p:['a.r','x.l']},{p:['x.r',[860,55],[860,125],'ci.l']},
+ {p:['u.r','y.l'],k:'new',l:'empresaInativa',lp:[570,185]},{p:['y.r',[860,195],[860,125],'ci.l'],k:'new'}
+]);
+
+draw('f1',1180,430,{
+ s:{s:'t',x:80,y:215,t:'Entra no Auth'},
+ d1:{s:'d',x:240,y:215,t:'Retorno de\nativo/CSAT?'},
+ jr0:{s:'t',x:240,y:60,t:'Journey router'},
+ i1:{s:'i',x:410,y:215,t:'consulta CNPJ\ngrava CNPJ, empresaInativa,\nmotivoStatus'},
+ d2:{s:'d',x:580,y:215,t:'Básico sem comércio\ne sem Jira finalizado?'},
+ at:{s:'t',x:580,y:375,t:'Id Ativacao'},
+ i2:{s:'i',x:750,y:215,t:'Warmup + Flags'},
+ d3:{s:'d',x:920,y:215,t:'empresaInativa?',k:'new',only:'depois'},
+ ci:{s:'t',x:920,y:375,t:'Cliente Inativo',k:'ok',only:'depois'},
+ jr:{s:'t',x:1095,y:215,t:'Journey router'},
+ pl:{s:'t',x:1095,y:375,t:'“Plano sem WhatsApp”',k:'bad',only:'antes'}
+},[
+ {p:['s.r','d1.l']},
+ {p:['d1.t','jr0.b'],l:'sim',lp:[252,112],la:'start'},
+ {p:['d1.r','i1.l'],l:'não',lp:[332,207]},
+ {p:['i1.r','d2.l']},
+ {p:['d2.b','at.t'],l:'sim',lp:[592,320],la:'start'},
+ {p:['d2.r','i2.l'],l:'não',lp:[670,207]},
+ {p:['i2.r','d3.l'],k:'new',only:'depois'},
+ {p:['d3.b','ci.t'],k:'new',only:'depois',l:'sim',lp:[932,320],la:'start'},
+ {p:['d3.r','jr.l'],k:'new',only:'depois',l:'não',lp:[1000,207]},
+ {p:['i2.r','jr.l'],only:'antes',l:'todas as empresas',lp:[920,207]},
+ {p:['jr.b','pl.t'],k:'bad',only:'antes',l:'inativa: possuiAcessoBP… = false',lp:[1085,300],la:'end'}
+]);
+
+draw('f2',1200,470,{
+ s:{s:'t',x:80,y:240,t:'Entra no\nCliente Inativo'},
+ d1:{s:'d',x:240,y:240,t:'CNPJ na\nsessão?',k:'new',only:'depois'},
+ d2:{s:'d',x:240,y:100,t:'empresaInativa?',k:'new',only:'depois'},
+ i1:{s:'i',x:420,y:240,t:'count CNPJs inativos\npelo telefone\ngrava motivoStatus'},
+ d3:{s:'d',x:590,y:240,t:'Quantas\ninativas?'},
+ otp1:{s:'t',x:590,y:410,t:'OTP'},
+ ask:{s:'r',x:760,y:390,t:'pergunta o CNPJ\n+ autentica CNPJ'},
+ h:{s:'i',x:760,y:240,t:'business hours\nstatus'},
+ d4:{s:'d',x:930,y:240,t:'Aberto\nou NIGHT?'},
+ cl:{s:'t',x:930,y:410,t:'Horário/feriado + escala'},
+ d5:{s:'d',x:1100,y:240,t:'motivoStatus?'},
+ menu:{s:'t',x:1100,y:90,t:'Menu do motivo',k:'ok'},
+ otp2:{s:'t',x:1100,y:410,t:'OTP'}
+},[
+ {p:['s.r','i1.l'],only:'antes',l:'todos',lp:[250,230]},
+ {p:['s.r','d1.l'],k:'new',only:'depois'},
+ {p:['d1.r','i1.l'],k:'new',only:'depois',l:'não',lp:[332,232]},
+ {p:['d1.t','d2.b'],k:'new',only:'depois',l:'sim',lp:[252,178],la:'start'},
+ {p:['d2.r',[335,100],[335,190],[420,190],'i1.t'],k:'new',only:'depois',l:'não',lp:[345,92],la:'start'},
+ {p:['d2.t',[240,30],[760,30],'h.t'],k:'new',only:'depois',l:'sim: atalho, sem perguntar o CNPJ de novo',lp:[500,22]},
+ {p:['i1.r','d3.l']},
+ {p:['d3.b','otp1.t'],l:'0',lp:[602,350],la:'start'},
+ {p:['d3.r','h.l'],l:'1',lp:[678,232]},
+ {p:['d3.b',[590,330],[660,330],[660,390],'ask.l'],l:'2+',lp:[668,322],la:'start'},
+ {p:['ask.t','h.b']},
+ {p:['h.r','d4.l']},
+ {p:['d4.b','cl.t'],l:'não',lp:[942,350],la:'start'},
+ {p:['d4.r','d5.l'],l:'sim',lp:[1015,232]},
+ {p:['d5.t','menu.b'],l:'baixa · inadimplência · cancelamento',lp:[1090,165],la:'end'},
+ {p:['d5.b','otp2.t'],l:'vazio',lp:[1112,350],la:'start'}
+]);
+
+const ver={f1:{antes:'Id Empresa Auth v03 · …6fd7',depois:'Id Empresa Auth v04 · …0b8a'},f2:{antes:'Cliente Inativo v05 · …e499',depois:'Cliente Inativo v06 · …995b'}};
+function set(id,v){const svg=document.getElementById(id);svg.classList.remove('antes','depois');svg.classList.add(v);
+document.querySelectorAll(`.seg[data-for=${id}] button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+document.querySelector(`.ver[data-for=${id}]`).textContent=ver[id][v]}
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(s.dataset.for,b.dataset.v)}));
+set('f1','depois');set('f2','depois');
+
+const T=[
+['A1–A3','Internacional + 1 inativa (inadimplência, cancelamento, baixa)','Auth → Cliente Inativo pelo atalho → menu do motivo, sem perguntar o CNPJ'],
+['A4','Internacional + 2+ inativas, CNPJ válido','CNPJ perguntado uma vez, no Count → menu do motivo daquele CNPJ'],
+['A5','Internacional + 2+ inativas, CNPJ fora da lista','CNPJ não encontrado; após 3 tentativas → Id Ativacao'],
+['A6','Internacional + inativas de motivos diferentes','Menu do motivo do CNPJ informado'],
+['B1–B2','BR + 1 ou 2+ inativas','Sem CNPJ na sessão → contagem (pergunta o CNPJ se 2+) → menu do motivo'],
+['B3','Básico ativo sem Jira de abertura, sem processo','Chega com CNPJ, empresaInativa falso → contagem = 0 → OTP, a qualquer hora'],
+['B4–B6','Internacional ou BR com empresa ativa','Auth → Journey router, sem mudança'],
+['B11','BR: Básico ativo sem Jira + 1 inativa no telefone','Contagem = 1 → menu do motivo da inativa'],
+['B12','CNPJ na sessão + empresaInativa verdadeiro / falso','Verdadeiro → atalho; falso ou vazio → contagem'],
+['C4','Inativa sem motivo','OTP: conferir com número internacional'],
+['C5','Internacional inativo com horário fechado ou feriado','Mensagem de horário/feriado e escala, como o inativo BR'],
+['C6','Sessão que passou pelo CSAT','Só pega o atalho se a empresa do CSAT for inativa']
+];
+document.getElementById('tests').innerHTML=T.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+}
+</script>
+</body>
+</html>

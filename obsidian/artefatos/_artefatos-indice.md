@@ -65,3 +65,7 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 ## Segurança
 
 - [[bots-api-kong-permissoes|Kong do bots-api: permissões por consumidor]] — matriz dos 10 consumers × grupos de rotas com uso real (log do Kong de prd) e decK proposto com uma rota/grupo ACL por permissão
+
+## Bot de WhatsApp (Ultimate)
+
+- [[inativo-tel-internacional-plano-sem-whatsapp|Inativo com telefone internacional]] — por que empresa inativa com telefone internacional cai em "plano sem WhatsApp" no bot main (ramo tel-internacional/find pula a autenticação) e como deveria ir ao menu de inativos
