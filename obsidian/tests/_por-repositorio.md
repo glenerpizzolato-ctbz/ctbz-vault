@@ -19,6 +19,10 @@ Um roteiro aparece em todos os repositórios que ele envolve.
 
 - [[preparar-grupo-guia-agrupamento]] — rota `envia-empresa-ms-agrupamento-guia/{idEmpresa}` que publica em `agrupar-guias-empresa`
 
+## atendimento-canais-admin
+
+- [[sustentacao-numero-internacional-testes]] — PRD-182943: aba Sustentação, Caso 1 número internacional e auditoria com metadados · dev
+
 ## ctbz-vault
 
 - [[clean-zendesk-test-tickets]] — skill `~/ctbz-vault/skills/zendesk/ops/clean-zendesk-test-tickets`

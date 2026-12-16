@@ -15,6 +15,7 @@ Um roteiro pode aparecer em mais de um domínio.
 
 - [[clean-zendesk-test-tickets]] — fechar os tickets que os testes dos bots deixam abertos no Zendesk (skill `clean-zendesk-test-tickets`) · prd
 - [[clientes-inativos-cnpjs-teste]] — CNPJs inativos por motivo (baixa, inadimplência, cancelamento) e preparo do teste do fluxo de inativos no WhatsApp · dev, prd
+- [[sustentacao-numero-internacional-testes]] — PRD-182943: Caso 1 número internacional na aba Sustentação e auditoria com metadados · dev
 - [[destravar-atendimento-ultimate]] — conversa de WhatsApp presa numa sessão antiga do bot (`Sem assistência`): inatividade, pass/release control e delete da conversa no Sunshine · prd
 
 ## impostos — guias de imposto, agrupamento de guias, diagnóstico
