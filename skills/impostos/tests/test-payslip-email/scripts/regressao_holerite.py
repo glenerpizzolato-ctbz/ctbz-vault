@@ -22,7 +22,7 @@ Subcommands:
 Only the test contact gets an email (CONTATO_TESTE, fixed): the folhas are synthetic, with the fake CNPJ
 00000000000191, and dev SMTP rejects with 421 anyway.
 
-Output: ~/Downloads/skills/test-payslip-email/<run>/report.md (+ the vault E2E artifacts for "feliz").
+Output: ~/Downloads/tests/test-payslip-email/<run>/report.md (+ the vault E2E artifacts for "feliz").
 Exit code 1 when any check fails.
 """
 
@@ -280,7 +280,7 @@ def main() -> int:
     p_prd = sub.add_parser('prd')
     p_prd.add_argument('--desde', required=True, help='ISO UTC, e.g. the deploy time 2026-12-01T14:55:00Z')
     for p in (p_config, p_dev, p_prd):
-        p.add_argument('--out', default=os.path.expanduser('~/Downloads/skills/test-payslip-email'))
+        p.add_argument('--out', default=os.path.expanduser('~/Downloads/tests/test-payslip-email'))
     args = parser.parse_args()
 
     run_id = datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')

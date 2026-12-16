@@ -17,7 +17,7 @@ python3 $S logs  --env prd --file <YAML do MR> --since <ISO antigo> --writes-onl
                                                       # escritas raras na janela inteira de retenção, contra o YAML do MR
 ```
 
-Relatórios em `~/Downloads/skills/test-kong-consumer-permissions/<data>-<serviço>-<env>-{probe,logs}.md` (prontos para colar no Jira).
+Relatórios em `~/Downloads/tests/test-kong-consumer-permissions/<data>-<serviço>-<env>-{probe,logs}.md` (prontos para colar no Jira).
 
 ## Passos
 

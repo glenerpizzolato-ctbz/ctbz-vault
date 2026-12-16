@@ -9,13 +9,13 @@ Uso:
   kong_consumers.py logs  --env prd [--service bots-api] [--since 2026-12-11T21:13:00Z] [--until ...] [--writes-only] [--file YAML do MR]
 
 Lê o YAML do origin/master de ~/repositories/kong-config (ou --file). Nunca imprime chaves.
-Relatório em ~/Downloads/skills/test-kong-consumer-permissions/.
+Relatório em ~/Downloads/tests/test-kong-consumer-permissions/.
 """
 import argparse, collections, datetime as dt, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 import yaml
 
 REPO = os.path.expanduser('~/repositories/kong-config')
-OUT = os.path.expanduser('~/Downloads/skills/test-kong-consumer-permissions')
+OUT = os.path.expanduser('~/Downloads/tests/test-kong-consumer-permissions')
 GCP = {'dev': ('contabilizei-dev-01', 'kong-dev'), 'prd': ('contabilizei-prod-01', 'kong')}
 KEY_HEADER_DEFAULT = 'x-ctbz-api-gateway-token'
 SAFE = ('GET', 'HEAD')

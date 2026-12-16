@@ -53,11 +53,11 @@ Ajuste de Fluxo é um hub: dele se vai a EM_ANALISE, PENDENCIA, Aguardando Proto
 4. **Pedir ao Glener**: perguntar se há CSAT pendente na conversa (ele encerra; o Claude nunca responde CSAT) e pedir que envie `Oi` ao bot com o relógio no **segundo :30**, para cair fora do rollout da IA de Ativação Experts (`ultimate/rollout-ia-ativacao.md`). Aguardar o "enviei". Se o bot disser "Seu atendimento anterior já foi finalizado…", pedir novo envio no próximo :30.
 5. **Conferir**: `python3 scripts/zd_tickets.py 3 --since-id <baseline>` e comparar grupo e tags com a tabela. Atribuído à IA ("Contador Inteligente", `escalated_to_ai`) = caiu no rollout: repetir no :30.
 6. **Fechar sem CSAT**: `python3 scripts/zd_fechar_sem_csat.py <ticketId>` (confere o requester e grava `sys_csat_survey_sent` + `sys_csat_response_exp` antes do `closed`).
-7. **Evidência**: pedir o GIF ao Glener; se a lista de conversas aparecer, `python3 scripts/crop_gif.py <raw.gif> ~/Downloads/<final>.gif` e **conferir a folha `.sheet.png`** antes de subir. Comentar no card de teste: `uploadAttachmentToJiraIssue` (fase 1) → `curl` → `addOrEditJiraIssueComment` com `contentFormat: html` e `inlineFileId`, com status, grupo esperado, grupo obtido, ticket e OK/FALHOU.
+7. **Evidência**: pedir o GIF ao Glener; se a lista de conversas aparecer, `python3 scripts/crop_gif.py <raw.gif> ~/Downloads/tests/test-activation-n1-routing/<AAAA-MM-DD>/<final>.gif` e **conferir a folha `.sheet.png`** antes de subir. Comentar no card de teste: `uploadAttachmentToJiraIssue` (fase 1) → `curl` → `addOrEditJiraIssueComment` com `contentFormat: html` e `inlineFileId`, com status, grupo esperado, grupo obtido, ticket e OK/FALHOU.
 
 ## Fechamento
 
-- Relatório em `~/Downloads/roteamento-n1-ativacao-<AAAA-MM-DD>.md`: tabela cenário → status → grupo esperado → grupo obtido → ticket → OK/FALHOU/não testado (com motivo).
+- Relatório em `~/Downloads/tests/test-activation-n1-routing/<AAAA-MM-DD>/relatorio.md`: tabela cenário → status → grupo esperado → grupo obtido → ticket → OK/FALHOU/não testado (com motivo).
 - Rodar `clean-zendesk-test-tickets` (`list`) para garantir que não sobrou ticket aberto.
 - Perguntar ao Glener se tira o telefone dele dos processos (voltar ao fictício `12985858585` nos quatro lugares: `empresa.socios[*].telefone`, `socioLogin.telefone`, `atributos.soci__telefone` e `[SOCI] Telefone` `customfield_19133`) e se volta o plano para `AVANCADO`.
 - Registrar o resultado e qualquer armadilha nova em `ultimate/testes-roteamento-n1-ativacao.md`.

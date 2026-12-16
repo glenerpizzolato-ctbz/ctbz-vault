@@ -37,7 +37,7 @@ R="python3 -I $HOME/ctbz-vault/skills/impostos/tests/test-payslip-email/scripts/
 3. `$R config --env dev` e `$R config --env prd`.
 4. Em dev: `$R dev` (caso feliz; `dlq` quando o pedido cobrir falha permanente). A rajada (D3) **derruba o html-to-pdf de dev** (abaixo): só rodar com o aval do usuário e avisando o time, nunca por padrão. Cada `FALHA` deve ser investigada nos logs do `function-email-holerites` e do `function-html-to-pdf` da janela antes de concluir, porque dev tem limitações próprias (abaixo).
 5. Em prd: `$R prd --desde <deploy>`. Sem tráfego desde o deploy, o P1 não prova nada: dizer isso e repetir depois da próxima liberação de folha.
-6. Evidências: os `report.md` de cada execução ficam em `~/Downloads/skills/test-payslip-email/<cmd>-<run>/`, junto com os PDFs, o `email.html` e o `email.png` do D1. Se o usuário pedir, documentar no Jira: a sub-task de testes do card (tipo `Qualidade e Testes`, Envolvimento `Testes -> E2E`, regras do CLAUDE.md), com uma tabela por caso, os achados e os links.
+6. Evidências: os `report.md` de cada execução ficam em `~/Downloads/tests/test-payslip-email/<cmd>-<run>/`, junto com os PDFs, o `email.html` e o `email.png` do D1. Se o usuário pedir, documentar no Jira: a sub-task de testes do card (tipo `Qualidade e Testes`, Envolvimento `Testes -> E2E`, regras do CLAUDE.md), com uma tabela por caso, os achados e os links.
 7. Registrar a execução em "Execuções" de `e2e-holerite-dev.md` no vault.
 
 ## Limitações de dev (não são regressão)
