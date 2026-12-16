@@ -37,6 +37,7 @@ Um roteiro aparece em todos os repositórios que ele envolve.
 
 ## ultimate-ia
 
+- [[inativos-telefone-internacional-testes]] — PRD-182915: inativo com telefone internacional (1 e 2+ empresas), regressões do fluxo de inativos BR, Básico sem Jira e ativas, bordas do atalho CNPJ no Cliente Inativo v06 · prd
 - [[clientes-inativos-cnpjs-teste]] — CNPJs inativos por motivo para testar o fluxo de clientes inativos (fluxo na Ultimate)
 
 ## experts-bruno
