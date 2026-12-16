@@ -95,6 +95,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Entregas
 
+- [[2026-12-16-sustentacao-casos-numero-internacional|Sustentação guiada no admin: número internacional com auditoria imutável]] — 2026QD3, impacto medio
 - [[2026-12-14-aviso-procuracao-concierge-e2e|Aviso de procuração a vencer no Concierge: entrega validada E2E em dev e correção de confiabilidade]] — 2026QD3, impacto alto
 - [[2026-12-11-remocao-templates-inativos-meta|Templates de WhatsApp inativados removidos da Meta (limite de 6.000 da WABA)]] — 2026QD3, impacto alto
 - [[2026-12-07-api-pendencias-cliente|API de pendências do cliente por ticket (Painel do Assessor + Central de Rotinas)]] — 2026QD3, impacto alto
@@ -145,6 +146,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Qualidade
 
+- [[2026-12-15-inativo-telefone-internacional-e2e|Inativo com telefone internacional: correção validada e2e em prd e bug de loop no Count achado]] — 2026QD3, impacto medio
 - [[2026-11-26-e2e-critico-canais-fale-conosco|E2E crítico do Canais de volta à regressão (75% → 100% dos críticos ALTA em stg)]] — 2026QD3, impacto medio
 - [[2026-11-25-alertas-e-duplicatas-holerite|Fim do holerite em dobro e alertas do envio de holerite por e-mail]] — 2026QD3, impacto alto
 - [[2026-11-13-iss-agrupamento-casos-de-borda|ISS no agrupamento: casos de borda por município e ordem de deploy]] — 2026QD3, impacto alto
