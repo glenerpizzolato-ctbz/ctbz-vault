@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 BASE_URL = "https://contabilizei.zendesk.com"
-REQUESTER_ID = 21878313229212
+REQUESTER_ID = 32618963409436
 ENV_FILE = Path.home() / "repositories/experts-bruno/zendesk-api/.env"
 FINAL_STATUSES = {"solved", "closed"}
 BATCH_SIZE = 100

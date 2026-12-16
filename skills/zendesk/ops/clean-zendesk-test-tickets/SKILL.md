@@ -1,13 +1,13 @@
 ---
 name: clean-zendesk-test-tickets
-description: Fecha (status closed) os tickets abertos no Zendesk de produção que foram abertos pelo usuário de teste do Glener (end-user 21878313229212, o telefone usado para testar os bots de WhatsApp/Ultimate). Use quando o usuário pedir para fechar/finalizar/limpar os atendimentos ou tickets de teste dele em prd. Só atua nesse requester; nunca em tickets de outros usuários.
+description: Fecha (status closed) os tickets abertos no Zendesk de produção que foram abertos pelo usuário de teste do Glener (end-user 32618963409436, o telefone usado para testar os bots de WhatsApp/Ultimate). Use quando o usuário pedir para fechar/finalizar/limpar os atendimentos ou tickets de teste dele em prd. Só atua nesse requester; nunca em tickets de outros usuários.
 ---
 
 # Fechar os tickets de teste no Zendesk (prd)
 
 Os testes dos bots de WhatsApp em produção (Ultimate, clientes inativos etc.) abrem tickets reais no Zendesk em nome do usuário de teste do Glener, que ficam abertos nas filas dos times. Esta skill lista os tickets desse usuário que não estão `solved`/`closed` e os fecha.
 
-- **Requester fixo:** `21878313229212` (end-user "Glener", tickets em https://contabilizei.zendesk.com/agent/users/21878313229212/requested_tickets). O script não aceita outro usuário e confere o `requester_id` de cada ticket antes de fechar. Se o usuário pedir para fechar tickets de outra pessoa, recusar e explicar que a skill é só para os tickets de teste dele.
+- **Requester fixo:** `32618963409436` (end-user "Glener", tickets em https://contabilizei.zendesk.com/agent/users/32618963409436/requested_tickets). O script não aceita outro usuário e confere o `requester_id` de cada ticket antes de fechar. Se o usuário pedir para fechar tickets de outra pessoa, recusar e explicar que a skill é só para os tickets de teste dele.
 - **Credenciais:** `user_email` e `personal_user_token_prod` do `.env` da coleção Bruno `~/repositories/experts-bruno/zendesk-api` (a mesma auth basic `email/token` da coleção). Nunca exibir os valores. Se faltar o `.env`, pedir para o usuário criá-lo a partir do Bitwarden.
 - **Rotas (as mesmas da coleção):** `GET /api/v2/users/{id}/tickets/requested` (paginado) e `PUT /api/v2/tickets/update_many.json` com `status: closed` (assíncrono, o script acompanha o `job_status`).
 
