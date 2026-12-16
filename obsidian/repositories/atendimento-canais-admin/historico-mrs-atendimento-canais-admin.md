@@ -20,3 +20,4 @@ tags:
 - 2026-11-23: MR !215 `feat/PRD-178509` — Draft: PRD-178509 Dashboard de e-mail (3/3): permissão própria e Notificações aninhada nos acessos
 - 2026-12-07: MR !259 `fix/queda-429-healthz-alertas` — Draft: fix: healthz sem JWT e alertas de queda do admin em prd (429)
 - 2026-12-08: MR !260 `fix/PRD-181542-remove-alertas-monitoring` — PRD-181542 remove alertas de queda do Cloud Monitoring em prd
+- 2026-12-16: MR !286 `fix/scroll-horizontal-auditoria` — Draft: Tira o scroll horizontal da tabela da auditoria
