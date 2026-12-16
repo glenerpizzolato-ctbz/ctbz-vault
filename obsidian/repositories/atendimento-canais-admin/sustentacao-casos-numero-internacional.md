@@ -19,8 +19,8 @@ Desde o PRD-182943 (branch `feat/PRD-182943`) o menu tem duas seções: **Susten
 
 - Front: `src/routes/sustentacao/casos/` (início e `numero-internacional`). A seção Sustentação tem um item só, então o menu a mostra como link direto (sem dropdown).
 - Servidor: `src/server/domains/sustentacao-casos/` (`numero-internacional.analise.ts` com as regras, `sustentacao-casos.http.ts`, `sustentacao-casos.audit.ts`, `pais-do-telefone.ts`).
-- API: `POST /api/sustentacao/casos/numero-internacional.analise` (leitura), `POST /api/sustentacao/casos/numero-internacional` (aplicar, chave de edição).
-- Chaves: `sustentacao.casos` (leitura, menu) e `sustentacao.casos.editar` (aplicar). Nasceram com `groups`/`emails` vazios no `access-config.json`: sem concessão, só master entra.
+- API: `POST /api/sustentacao/casos/numero-internacional.analise` (leitura), `POST /api/sustentacao/casos/numero-internacional` (aplicar). As duas aceitam a chave da Sustentação inteira ou a do caso.
+- Chaves (desde 2026-12-16, MRs !283/!284): **uma por funcionalidade, sem separar abrir de aplicar**, por decisão do Glener (leitura × edição ficou granular demais, desvio consciente da ADR-002). `sustentacao.casos` libera a Sustentação inteira (todos os casos, inclusive os futuros); `sustentacao.casos.numero-internacional` libera só esse caso, inteiro. Caso novo ganha a sua chave em `src/lib/auth/sustentacao-casos.ts` (`CASOS_SUSTENTACAO`); rota, `POLITICAS_API`, handler e UI aceitam a global ou a do caso (`chavesDoCaso`), e o item do menu usa `qualquer` para aparecer a quem tem só a chave de um caso. `sustentacao.casos.editar` foi removida (ninguém tinha concessão em dev/prd, conferido no Firestore `canais-admin`). Sem concessão, só master entra.
 - Tutorial: componente compartilhado `src/components/Tutorial.tsx` (o mesmo da Comunicação pós-incidente, extraído), com chave no localStorage por etapa.
 
 ## Regras da análise (ordem)
