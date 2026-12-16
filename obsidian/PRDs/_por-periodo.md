@@ -11,8 +11,10 @@ tags:
 
 Períodos em quadrimestres: QD1 = jan–abr, QD2 = mai–ago, QD3 = set–dez. A data de referência é a data de pronto (ou fim, início, teste; sem nenhuma, a criação do card no Jira). O mês (`AAAAMM`) fica na propriedade `mes` de cada nota.
 
-## 2026QD3 (102)
+## 2026QD3 (104)
 
+- [[PRD-183208]] — Acelerar a pipeline do atendimento-canais-admin · backlog · 2026QD3
+- [[PRD-183207]] — CRUD de telefone internacional na Sustentação (Interno) do atendimento-canais-admin · backlog · 2026QD3
 - [[PRD-182915]] — [Ultimate] Inativo com telefone internacional cai em "plano sem WhatsApp" em vez do fluxo de inativos · backlog · 2026QD3
 - [[PRD-182731]] — [Segurança P3] Remove do Kong a rota catch-all do bots-api (Fase 2 das permissões por consumer) · backlog · 2026QD3
 - [[PRD-182499]] — Remover da Meta os 68 templates de WhatsApp sem uso criados direto na Meta · pronto · 2026QD3

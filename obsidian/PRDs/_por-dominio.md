@@ -11,8 +11,9 @@ tags:
 
 Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendimento`, `copilot`, `csat`, `impostos`, `monitoria-ia`, `notas-fiscais`, `notificacoes`, `plataforma`, `ultimate`.
 
-## atendimento — Zendesk, tickets, encerramento automático, filas, canais de atendimento, e-mail inbound (102)
+## atendimento — Zendesk, tickets, encerramento automático, filas, canais de atendimento, e-mail inbound (103)
 
+- [[PRD-183207]] — CRUD de telefone internacional na Sustentação (Interno) do atendimento-canais-admin · backlog · 2026QD3
 - [[PRD-182731]] — [Segurança P3] Remove do Kong a rota catch-all do bots-api (Fase 2 das permissões por consumer) · backlog · 2026QD3
 - [[PRD-182499]] — Remover da Meta os 68 templates de WhatsApp sem uso criados direto na Meta · pronto · 2026QD3
 - [[PRD-182498]] — Remover da Meta os 72 templates de WhatsApp que existem só no banco de dev · pronto · 2026QD3
@@ -549,8 +550,9 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 - [[PRD-88592]] — Ajustes Wpp Ativo · pronto · 2024QD2
 - [[PRD-80587]] — Holerites · pronto · 2024QD2
 
-## plataforma — Débitos técnicos, migrações, infra, SSO, CNPJ alfanumérico, admins internos (68)
+## plataforma — Débitos técnicos, migrações, infra, SSO, CNPJ alfanumérico, admins internos (69)
 
+- [[PRD-183208]] — Acelerar a pipeline do atendimento-canais-admin · backlog · 2026QD3
 - [[PRD-181635]] — Monitoramento do atendimento-canais-admin de prd no Uptime Kuma via Kong · pronto · 2026QD3
 - [[PRD-181542]] — Aumento de memória do atendimento-canais-admin em prd (Cloud Run 1Gi) · pronto · 2026QD3
 - [[PRD-174617]] — Node2Shell (CVE-2026-111497) - corrigir imagens Node e libbrotli dos Cloud Runs · backlog · 2026QD3
