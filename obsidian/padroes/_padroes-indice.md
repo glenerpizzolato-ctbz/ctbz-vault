@@ -25,3 +25,5 @@ Convenções que valem para qualquer serviço, uma nota por padrão.
 - [[validar-grafia-do-que-o-usuario-manda]] — conferir a grafia do que o usuário manda (principalmente entre aspas e crases) e avisar antes de usar; regra nas instruções comuns dos agentes
 - [[organizacao-downloads|Organização do ~/Downloads]] — arquivos gerados pelos agentes vão para uma pasta principal em inglês (`artifacts/`, `tests/`, `skills/`, `analyses/`, `reports/`), nunca soltos na raiz
 - [[timeout-de-client-no-codigo|Timeout de client no código]] — timeout de client HTTP é constante no client, não env var no configmap (que leva só URL e credencial)
+- [[documentar-teste-a-teste|Documentar teste a teste]] — numa rodada de testes, executar um cenário, documentar (Jira + vault) e só então seguir para o próximo; nunca documentar tudo no fim
+- [[mapa-de-testes-enxuto|Mapa de testes enxuto]] — o mapa de testes cobre o que mudou e alguns casos de regressão representativos; o resto vira extra, no fim da lista
