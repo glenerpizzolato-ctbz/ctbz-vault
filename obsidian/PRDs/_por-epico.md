@@ -11,8 +11,9 @@ tags:
 
 Épicos ordenados pela demanda mais recente. Cada épico também tem sua própria nota em `epicos/`.
 
-## [[PRD-165450]] — [2026-QD3] CTS - Eng Canais (66)
+## [[PRD-165450]] — [2026-QD3] CTS - Eng Canais (67)
 
+- [[PRD-182915]] — [Ultimate] Inativo com telefone internacional cai em "plano sem WhatsApp" em vez do fluxo de inativos · backlog · 2026QD3
 - [[PRD-182731]] — [Segurança P3] Remove do Kong a rota catch-all do bots-api (Fase 2 das permissões por consumer) · backlog · 2026QD3
 - [[PRD-182499]] — Remover da Meta os 68 templates de WhatsApp sem uso criados direto na Meta · pronto · 2026QD3
 - [[PRD-182498]] — Remover da Meta os 72 templates de WhatsApp que existem só no banco de dev · pronto · 2026QD3

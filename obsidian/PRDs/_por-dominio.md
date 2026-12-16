@@ -624,8 +624,9 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 
 - [[PRD-175691]] — experts-service: rotas /view aceitam JWT sem verificar a assinatura (autoria da auditoria forjável) · backlog · 2026QD3
 
-## ultimate — Ultimate/URA/bots de WhatsApp, menus, autenticação no chat (72)
+## ultimate — Ultimate/URA/bots de WhatsApp, menus, autenticação no chat (73)
 
+- [[PRD-182915]] — [Ultimate] Inativo com telefone internacional cai em "plano sem WhatsApp" em vez do fluxo de inativos · backlog · 2026QD3
 - [[PRD-181978]] — [Ultimate] Id Empresa Auth: Básico com ramo COMERCIO não passa pela validação do Jira de abertura (recebia "número não cadastrado") · pronto · 2026QD3
 - [[PRD-181977]] — Cliente Básico ativo sem Jira de abertura recebe "número não cadastrado" no WhatsApp (regra nova no Id Empresa Auth do bot main) · pronto · 2026QD3
 - [[PRD-176242]] — Atribuição Indevida de Chats Operacionais para a Caixa de Ouvidoria Chat BP · arquivado · 2026QD3
