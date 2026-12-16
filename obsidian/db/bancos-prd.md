@@ -1,6 +1,6 @@
 ---
 name: bancos-prd
-description: "Bancos de dados de produção da CTBZ mapeados no DBeaver: instância Cloud SQL, porta do proxy e database; acesso SOMENTE LEITURA"
+description: "Bancos de dados de produção da CTBZ mapeados no DBeaver: instância Cloud SQL, porta do proxy e database; leitura pelos prd_*, escrita aprovada pelos prd_*_rw"
 metadata:
   type: reference
 tags:
@@ -13,9 +13,9 @@ atualizado_em: 2026-10-09
 
 Como conectar: [[como-conectar]].
 
-**SOMENTE LEITURA.** Só consultas (SELECT). Nunca executar INSERT, UPDATE, DELETE, DDL ou qualquer ação que altere dados em prod. Os serviços `prd_*` abrem com `default_transaction_read_only=on`, e nunca se deve desligar isso (`SET transaction_read_only`, `BEGIN READ WRITE`).
+**Leitura pelos `prd_*`, escrita só pelos `prd_*_rw` e só com aprovação do Glener** (regra completa no `CLAUDE.md`, seção "Bancos de dados", desde 2026-12-15): os `prd_*` abrem com `default_transaction_read_only=on`; os `prd_*_rw` são a mesma conexão sem a trava. Toda escrita em prod vai em transação explícita (`BEGIN` → operação → conferência → `COMMIT`/`ROLLBACK`, `psql -v ON_ERROR_STOP=1`), é mostrada antes com 🧾 query, 📝 o que faz, 🔢 quantos afetados e 🎯 serviço, e é validada depois com um `SELECT`.
 
-Os serviços são gerados pelo usuário com `! ~/dotfiles/ctbz/dbeaver-to-pgservice PRD`. Situação testada em 2026-10-09 (só SELECT; todas as sessões abriram com `transaction_read_only=on`).
+Os serviços são gerados pelo usuário com `! ~/dotfiles/ctbz/dbeaver-to-pgservice PRD`. Situação testada em 2026-10-09 (só SELECT; todas as sessões abriram com `transaction_read_only=on`). Desde 2026-12-15 o script gera também o `prd_*_rw` de cada conexão.
 
 Diferente de dev, em prod há usuário IAM do usuário em algumas instâncias (CRM, `contato_service`).
 

@@ -32,7 +32,7 @@ Apesar de os proxies usarem `--auto-iam-authn`, **não existe usuário IAM do us
 
 O script `~/dotfiles/ctbz/dbeaver-to-pgservice [DEV|PRD]` decifra as credenciais do DBeaver e gera:
 
-- `~/.pg_service.conf` — um bloco por conexão (host, porta, database, usuário). Todos com `statement_timeout=30000`; os de **PRD** também com `default_transaction_read_only=on`, então qualquer escrita em prod é recusada pelo próprio banco.
+- `~/.pg_service.conf` — um bloco por conexão (host, porta, database, usuário). Todos com `statement_timeout=30000`; os de **PRD** saem em dois: `prd_<nome>` com `default_transaction_read_only=on` (escrita recusada pelo banco) e `prd_<nome>_rw` sem a trava, só para escrita aprovada.
 - `~/.pgpass` — só as senhas, `chmod 600`.
 
 O script deve ser rodado **pelo usuário**, uma vez por ambiente (`! ~/dotfiles/ctbz/dbeaver-to-pgservice DEV` e `! ~/dotfiles/ctbz/dbeaver-to-pgservice PRD`): o modo automático do Claude Code bloqueia o agente de decifrar credenciais. Rodar de novo só quando senha ou conexão mudar no DBeaver; ele troca apenas o bloco `# >>> dbeaver-<env>` do ambiente e preserva o resto dos arquivos. Conexões `[DEPRECATED]` são ignoradas.
@@ -53,7 +53,7 @@ psql -w service=dev_experts_experts_service -Atc "..."   # saída crua, sem cabe
 ## Regras para o agente
 
 - **Dev**: liberado para ler e escrever (SELECT, INSERT, UPDATE, DELETE, DDL), sempre via `service=dev_*`. Antes de escrita em massa ou DDL destrutivo, conferir o alcance (ex: `count(*)` com o mesmo `where`).
-- **Prod: SOMENTE LEITURA.** Só SELECT/consultas via `service=prd_*`. Nunca executar INSERT, UPDATE, DELETE, DDL, `SET transaction_read_only`/`BEGIN READ WRITE` ou qualquer comando que altere dados ou estrutura, mesmo que seja pedido: se uma correção em prod for necessária, montar o SQL e entregar para o usuário executar pelo fluxo dele.
+- **Prod:** **Leitura pelos `prd_*`, escrita só pelos `prd_*_rw` e só com aprovação do Glener** (regra completa no `CLAUDE.md`, seção "Bancos de dados", desde 2026-12-15): os `prd_*` abrem com `default_transaction_read_only=on`; os `prd_*_rw` são a mesma conexão sem a trava. Toda escrita em prod vai em transação explícita (`BEGIN` → operação → conferência → `COMMIT`/`ROLLBACK`, `psql -v ON_ERROR_STOP=1`), é mostrada antes com 🧾 query, 📝 o que faz, 🔢 quantos afetados e 🎯 serviço, e é validada depois com um `SELECT`.
 - Issue: dev (`ticketing_dev`) e prod (`ticketing`) ficam na mesma instância; conferir o serviço antes de escrever.
 - **Proxy**: se não estiver de pé, o agente sobe só o necessário e derruba ao terminar: `zsh -ic '_sql_proxy_start_alias sql_<dominio>_<dev|prd>'` → esperar a porta (`ss -ltn | grep :<porta>`) → consultar → `zsh -ic '_sql_proxy_kill_alias sql_<dominio>_<dev|prd>'`. Proxies que já estavam de pé ficam como estão.
 - Nunca ler `~/.pgpass`, `credentials-config.json` ou exibir senhas.
