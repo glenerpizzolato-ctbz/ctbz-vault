@@ -622,8 +622,9 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 - [[PRD-90721]] — Corrigir ativo não sendo enviado · pronto · 2024QD2
 - [[PRD-88592]] — Ajustes Wpp Ativo · pronto · 2024QD2
 
-## seguranca (1)
+## seguranca (2)
 
+- [[PRD-183550]] — Ingress restante das experts-functions (pendente de SecOps) · backlog · 2026QD3
 - [[PRD-175691]] — experts-service: rotas /view aceitam JWT sem verificar a assinatura (autoria da auditoria forjável) · backlog · 2026QD3
 
 ## ultimate — Ultimate/URA/bots de WhatsApp, menus, autenticação no chat (73)
