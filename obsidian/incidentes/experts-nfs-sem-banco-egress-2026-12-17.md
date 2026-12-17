@@ -101,7 +101,7 @@ Na janela da revisão `00233-mqm` (14:39:13 → 14:56:48) foram **29.812 requisi
 
 | Chamada | Falhas | Quem |
 | --- | --- | --- |
-| `POST /v3/emissor/emitir` | 17 chamadas, 13 empresas | Copilot/`zendesk-agents` (11 chamadas, 7 tickets) e AIDA (6 chamadas, 6 atendimentos) |
+| `POST /v3/emissor/emitir` | 20 chamadas, 16 tickets | Copilot/`zendesk-agents` (11 chamadas, 7 tickets), AIDA (6 chamadas, 6 tickets) e IA do WhatsApp `WHATSAPP_IA_V3` (3 chamadas, 3 tickets, sem user-agent; achada depois, no cruzamento por `origemId`) |
 | `POST /v3/emissor/cancelar-nota` | 3 chamadas, 1 nota | AIDA |
 | `POST /v3/lotes-massivos` | 4 chamadas, 1 empresa | atendimento-canais-admin |
 | `GET /v1/download/invoice/:id` | 6 (404) | Download do PDF da invoice, entre 14:59 e 15:00, pela ordem do rollback |
@@ -112,18 +112,9 @@ O holerite, o email-sender e o experts-clientes-emails (experts-functions!18, in
 
 ## Situação de cada item afetado
 
-### Já resolvido ou sem perda
+### Eventos assíncronos
 
-- ✅ **Eventos assíncronos**:
-  - Callback, notify WhatsApp e acknowledge: reprocessados.
-  - Desfecho de cancelamento e espelho de ticket: sem perda.
-- ✅ **AIDA, emissões**: segundo o Leandro Cechinel, no chat do time, foram 6 atendimentos impactados (falhas entre 14:40 e 14:50). 5 foram transferidos para emissão manual e 1 segue em atendimento com a nota pendente. Às 15:00 a IA já emitia normalmente.
-- ✅ **Recorrência do admin**: era uma leitura, nada se perdeu.
-- ✅ **Lote massivo**: o "Novo lote" cria só um lote vazio (`total: 0`, sem arquivo), e as 4 tentativas falharam antes de gravar. Não há trabalho perdido nem risco de duplicidade. O usuário viu o erro na tela e não tentou de novo até 15:36. Ele precisa clicar em "Novo lote" outra vez.
-- ✅ **html-to-pdf e download de invoice**: normalizados desde 15:01.
-
-### Pendente
-
+- ✅ Callback, notify WhatsApp e acknowledge: reprocessados. Desfecho de cancelamento e espelho de ticket: sem perda.
 - ✅ **2 avaliações de confiança** que ficaram `PENDENTE` (notas `01MA2C51484ZX6GYGW46NBAEMP` e `01MA2BRVXPNHGM23NHDQG1ATDW`, COPILOT_ACTIONS): **corrigidas em 2026-12-17** com o UPDATE abaixo, aprovado e executado numa transação. Foram 2 linhas, e as duas estão agora `CANCELADA` com `desfecho_origem = BCAST_NFS_CONCLUIDA`.
   ```sql
   BEGIN;
@@ -135,20 +126,58 @@ O holerite, o email-sender e o experts-clientes-emails (experts-functions!18, in
   COMMIT;
   ```
   Serviço `prd_experts_experts_nfs_rw`. São 2 linhas em `avaliacao_confianca`, 1 por UPDATE.
-- ➖ **Copilot, emissões (7 tickets)**. Fonte: `copilot_actions` no Firestore `contabilizei-crm`. O Copilot não mostra se houve emissão manual pela plataforma.
 
-  | Ticket | O que houve | Situação |
-  | --- | --- | --- |
-  | #30759086 | Reemitida às 15:26. Às 15:31 o agente cancelou essa nota (nº 6), e uma nova emissão ficou pendente de dados | ✅ Reemitida. ⚠️ Confirmar se o cancelamento não foi duplicidade |
-  | #30760327 | Falhou às 14:53; o agente recusou a sugestão às 14:55 | ➖ Assumido pelo agente, emissão manual não confirmada |
-  | #30760553 | Falhou às 14:54; o agente recusou às 14:57 | ➖ Idem |
-  | #30760260 | Falhou às 14:54 e às 14:56; o agente recusou a outra sugestão às 15:01 | ➖ Idem |
-  | #30760088 | Falhou às 14:41; depois só houve pedido de PDF (14:48) e conversa sobre outro assunto | ❓ A confirmar |
-  | #30740741 | Falhou às 14:42; nenhuma atividade depois | ❌ Parado |
-  | #30760325 | Falhou às 14:50; já havia nota da empresa às 10:01, em outro ticket | ❌ Parado, confirmar se ainda precisa |
+### Atendimentos (escritas que falharam)
 
-- ➖ **AIDA, cancelamento** da nota `4820533951627264`: 3 tentativas entre 14:42 e 14:44, sem registro de cancelamento no experts-nfs. Conferir com o time do AIDA.
-- ➖ **Lote massivo**: avisar quem opera a emissão massiva da empresa. Não dá para identificar o usuário: a emissão massiva não grava auditoria e o log do admin não guarda o e-mail.
+
+Fonte: logs do experts-nfs (`origemId` de cada emissão), cruzados com a tabela `nota_fiscal` e com a listagem de notas da plataforma (`GET /v3/notas-fiscais/plataforma/:cnpj`). A listagem mostra também o que foi emitido direto na plataforma, e quem emitiu sai do log de alterações de cada nota. Os números de ticket são do Zendesk. Horários em BRT.
+
+**Resumo**: 16 tickets tiveram emissão com erro (20 chamadas), mais 1 cancelamento do AIDA e 1 lote massivo do admin.
+
+* ✅ 13 emitidos ou sem perda. Em 7 deles, a nota foi emitida direto na plataforma: 6 pelo agente e 1 pelo próprio cliente.
+* ➖ 1 refeito pelo agente, mas recusado pela prefeitura por outro motivo.
+* ❌ 2 sem nota depois do incidente: #30757236 (AIDA) e #30740741 (Copilot).
+* ❓ O lote massivo, que alguém precisa criar de novo.
+
+**AIDA (6 tickets, emissão)**. Segundo o time do AIDA, 5 foram transferidos para emissão manual e 1 seguiu em atendimento.
+
+| Ticket | Falhou | O que aconteceu depois | Situação |
+| --- | --- | --- | --- |
+| #30760270 | 14:50 | Agente emitiu pelo Copilot às 15:53 (nº 2) | ✅ Emitida |
+| #30760324 | 14:44 | Agente emitiu pelo Copilot às 15:53 (nº 3) | ✅ Emitida |
+| #30759304 | 14:46 | O ticket já tinha 2 notas emitidas pela IA às 14:20 e 14:26 (nº 16 e 17). A tentativa com erro era uma 3ª | ✅ Sem perda |
+| #30757236 | 14:40 | Nenhuma nota emitida depois. A última nota da empresa é de 16/12 (nº 26) | ❌ Sem nota: transferido para manual, mas a nota não foi emitida |
+| #30759821 | 14:43 | O próprio cliente emitiu na plataforma às 14:54 (nº 4) | ✅ Emitida |
+| #30759339 | 14:50 | O agente emitiu na plataforma às 15:28 (nº 5) | ✅ Emitida |
+
+**IA do WhatsApp** (`WHATSAPP_IA_V3`, 3 tickets, emissão). Estes não apareciam na contagem anterior.
+
+| Ticket | Falhou | O que aconteceu depois | Situação |
+| --- | --- | --- | --- |
+| #30760369 | 14:47 | A nota já tinha sido emitida às 14:39 (nº 27), ainda na revisão anterior. A chamada com erro era uma repetição | ✅ Sem perda |
+| #30760516 | 14:42 | Agente emitiu pelo Copilot às 15:11 (nº 29) | ✅ Emitida |
+| #30760718 | 14:56 | Agente tentou pelo Copilot às 15:04, e a prefeitura recusou: código do município do tomador inválido, sem relação com o incidente | ➖ Pendente por outro motivo |
+
+**Copilot (7 tickets, 11 chamadas, emissão)**
+
+| Ticket | Falhou | O que aconteceu depois | Situação |
+| --- | --- | --- | --- |
+| #30759086 | 14:46 e 14:47 | Reemitida às 15:26 (nº 6), cancelada às 15:31 e emitida de novo às 15:36 (nº 7). Foi uma correção, não duplicidade | ✅ Emitida |
+| #30760325 | 14:50 | O agente emitiu 2 notas na plataforma às 14:50 e às 14:51 (nº 68 e 69) | ✅ Emitidas |
+| #30760327 | 14:53 | O agente emitiu na plataforma por volta das 14:53 (nº 35) e recusou a sugestão do Copilot às 14:55 | ✅ Emitida |
+| #30760553 | 14:54 (2×) | O agente emitiu na plataforma às 14:55 (nº 6) | ✅ Emitida |
+| #30760260 | 14:54 e 14:56 | O agente emitiu as 2 notas na plataforma às 14:55 e às 14:56 (nº 2 e 3) | ✅ Emitidas |
+| #30760088 | 14:40 e 14:41 | O agente emitiu 3 notas na plataforma entre 14:41 e 14:43 (nº 32 a 34) | ✅ Emitidas |
+| #30740741 | 14:42 | Nenhuma nota emitida depois. A última nota da empresa é de 07/12 (nº 63) e está cancelada | ❌ Sem nota |
+
+**Cancelamento (AIDA, 1 nota)**: ✅ a nota **foi cancelada**.
+
+* A 1ª tentativa (14:42) cancelou na plataforma e só falhou ao gravar no experts-nfs.
+* As tentativas 2 e 3 receberam da plataforma "nota já cancelada".
+* Falta só o registro do cancelamento no histórico do experts-nfs.
+* ⚠️ A IA recebeu erro nas 3 tentativas, então o cliente pode ter ouvido que o cancelamento não deu certo.
+
+**Lote massivo (admin, 1 empresa)**: ❓ as 4 tentativas falharam antes de gravar, então não há lote nem risco de duplicidade. Quem opera precisa clicar em "Novo lote" de novo, e não dá para saber quem foi, porque a emissão massiva não grava auditoria.
 
 A lista com CNPJ de cada escrita que falhou está, só local, em `~/Downloads/tests/prd-183364/incidente-escritas-falhas.tsv`. Ela não vai para o Jira.
 
