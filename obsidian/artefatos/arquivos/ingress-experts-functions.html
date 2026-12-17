@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingress das experts-functions</title>
+<meta name="claude:search" content="Explicação visual da proposta para restringir o ingress das functions do experts-functions no Cloud Run. Um diagrama alterna entre o cenário de hoje, com as URLs abertas para a internet, e o proposto, só com tráfego interno. Traz a tabela de quem chama cada function, a exceção do html-to-pdf, o ponto de atenção do holerite e o plano de rollout com a validação em dev.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#0b0c0d,#eef1f3);--panel:light-dark(#fff,#22272b);--mute:light-dark(#4a5258,#a7b0b7);--line:light-dark(#b4bcc3,#3a4147);--red:#e8251a;--ok:light-dark(#0b0c0d,#eef1f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel)}
+.lead{font-size:18px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tog{display:flex;gap:0;margin:18px 0 14px;border:2px solid var(--ink);width:max-content;max-width:100%}
+.tog button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.verdict{border-left:6px solid var(--red);padding:10px 14px;background:var(--panel);font-weight:500}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:700px;height:auto;background:var(--panel)}
+svg text{font-family:Inter,sans-serif;font-size:14px;fill:var(--ink)}
+svg .small{font-size:12px;fill:var(--mute)}
+svg .box{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+svg .gcp{fill:none;stroke:var(--line);stroke-width:2}
+svg .caller{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+svg .a{fill:none;stroke:var(--ok);stroke-width:2;marker-end:url(#hk)}
+svg .bad{fill:none;stroke:var(--red);stroke-width:2.5;marker-end:url(#hr)}
+svg .warn{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 5;marker-end:url(#hr)}
+svg .wall{stroke:var(--red);stroke-width:7}
+svg .x{stroke:var(--red);stroke-width:3.5}
+svg .rt{fill:var(--red);font-weight:600}
+#fig[data-m=hoje] .p,#fig[data-m=prop] .h{display:none}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Inter Tight",sans-serif;font-size:15px;border-bottom:2px solid var(--ink)}
+td b{font-weight:600}
+.tag{display:inline-block;font-weight:600;font-size:14px;padding:2px 8px;border:2px solid var(--ink);white-space:nowrap}
+.tag.r{border-color:var(--red);color:var(--red)}
+.note{font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;background:var(--panel);padding:14px 16px}
+.steps li b{font-family:"Inter Tight",sans-serif}
+@media(max-width:600px){.steps li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.flow span{background:var(--bg);padding:6px 10px;font-weight:500}
+.flow i{font-style:normal;color:var(--mute)}
+.flow.bad span:nth-child(3){outline:2px solid var(--red)}
+code{font-size:14px;background:var(--bg);padding:1px 5px;overflow-wrap:anywhere}
+html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap hero">
+<div>
+<h1>Ninguém de fora precisa chamar as functions. Basta fechar a porta.</h1>
+<p class="lead">PRD-183049 · Segurança P1. Hoje as functions do <code>experts-functions</code> aceitam requisição vinda de qualquer lugar da internet. Todos os chamadores reais estão dentro do GCP.</p>
+<p class="verdict">Proposta: ingress <b>internal</b> em todas. Nenhuma precisa de LB, Cloud Armor ou Kong. O <b>email-holerites</b> passa a sair pela VPC para continuar chegando no <b>html-to-pdf</b>. Exceção por enquanto: o html-to-pdf fica <b>all</b> até o <b>experts-nfs</b>, que também o chama pela internet, sair pela VPC.</p>
+<p class="note">Validado em dev em 17/12/2026 (MR !18): 3 functions internas respondem 404 de fora; holerite, email-sender e clientes-emails funcionando.</p>
+</div>
+<div>
+<div class="tog" role="group" aria-label="Cenário">
+<button id="b-hoje" aria-pressed="true">Hoje (ingress all)</button>
+<button id="b-prop" aria-pressed="false">Proposta (internal)</button>
+</div>
+<div class="scroll">
+<svg id="fig" data-m="hoje" viewBox="0 0 900 460" role="img" aria-label="Diagrama de quem chama cada function, hoje e na proposta">
+<defs>
+<marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ok)"/></marker>
+<marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--red)"/></marker>
+</defs>
+<rect class="gcp" x="240" y="12" width="645" height="436"/>
+<text x="255" y="440" class="small">Projeto GCP contabilizei-experts-prd / -dev</text>
+<line class="wall p" x1="240" y1="12" x2="240" y2="448"/>
+<text class="rt p" x="250" y="34">ingress: internal</text>
+
+<rect class="box" x="15" y="170" width="150" height="110" rx="55"/>
+<text x="90" y="222" text-anchor="middle" font-weight="600">Internet</text>
+<text x="90" y="242" text-anchor="middle" class="small">qualquer pessoa</text>
+
+<g id="fns"></g>
+<g id="cls"></g>
+
+<g class="h">
+<path class="bad" d="M165,210 C280,130 300,63 378,63"/>
+<path class="bad" d="M165,218 C290,170 300,133 378,133"/>
+<path class="bad" d="M165,225 C290,210 300,203 378,203"/>
+<path class="bad" d="M165,232 C290,245 300,273 378,273"/>
+<path class="bad" d="M165,238 C290,290 300,343 378,343"/>
+<path class="bad" d="M165,245 C280,330 300,413 378,413"/>
+<text class="rt" x="175" y="140">chega direto</text>
+<path class="warn" d="M470,86 C470,98 120,70 120,165 M120,165 C120,150 200,110 378,124"/>
+<text class="rt" x="250" y="100" font-size="13">holerite → html-to-pdf pela internet (run.app)</text>
+</g>
+<g class="p">
+<path class="bad" d="M165,225 L228,225"/>
+<line class="x" x1="226" y1="211" x2="254" y2="239"/><line class="x" x1="254" y1="211" x2="226" y2="239"/>
+<text class="rt" x="170" y="270">404</text>
+<path class="a" d="M480,86 L480,108"/>
+<text x="492" y="102" font-size="13" font-weight="600">pela VPC</text>
+</g>
+</svg>
+</div>
+<p class="note">Setas pretas: chamadores reais, todos internos ao projeto. Setas vermelhas: tráfego vindo de fora.</p>
+</div>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap">
+<h2>Todo chamador real já é interno</h2>
+<p>Mapeado no Terraform, no catálogo de infra do vault e numa busca nos outros repositórios: nenhum sistema chama as URLs <code>run.app</code> de fora do GCP.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Function</th><th>Onde</th><th>Quem chama</th><th>Ingress</th><th>Cuidado</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</div>
+<p class="note">O ingress <b>internal</b> aceita Pub/Sub, Eventarc e Cloud Scheduler do mesmo projeto, além de quem sai por uma VPC. Requisição de fora recebe 404 antes de chegar no código.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap cols">
+<div>
+<h2>O único ponto que quebra: holerite chamando o PDF</h2>
+<p>O <b>email-holerites</b> chama o <b>html-to-pdf</b> pela URL pública <code>run.app</code>. Ele tem VPC, mas com <code>egress = PRIVATE_RANGES_ONLY</code>: só IP privado passa pela VPC. A URL <code>run.app</code> é IP público, então a chamada sai pela internet e seria barrada como externa.</p>
+<div class="flow bad"><span>email-holerites</span><i>→</i><span>internet</span><i>→</i><span>html-to-pdf</span></div>
+<p>Com <code>egress = ALL_TRAFFIC</code> só nele, tudo sai pela VPC e o html-to-pdf passa a ver a chamada como interna.</p>
+<div class="flow"><span>email-holerites</span><i>→</i><span>VPC compartilhada</span><i>→</i><span>html-to-pdf</span></div>
+<p class="note">Confirmado em dev: com <code>ALL_TRAFFIC</code>, o Pub/Sub e o html-to-pdf seguem funcionando pela subnet <code>o11y-cloudrun-subnet</code> (e2e do holerite 23/23).</p>
+</div>
+<div>
+<h2>O que muda no código</h2>
+<p>Só o Terraform, em <code>terraform/modules/cloud_run</code>:</p>
+<ul>
+<li>Variável <code>ingress</code> no módulo, com padrão <code>INGRESS_TRAFFIC_INTERNAL_ONLY</code>: todas as functions do repositório ficam internas sem repetir a config.</li>
+<li>Variável <code>vpc_egress</code>, padrão <code>PRIVATE_RANGES_ONLY</code>; só o <code>email_holerites_cr.tf</code> (dev e prd) passa <code>ALL_TRAFFIC</code>.</li>
+<li><code>html_to_pdf_cr.tf</code> (dev e prd) declara <code>INGRESS_TRAFFIC_ALL</code> enquanto o experts-nfs chamar de fora da VPC.</li>
+</ul>
+<p>As duas functions que estão em prd mas fora do Terraform (<b>pendencias-oportunidades</b> e <b>zendesk-organizations-update</b>) ficam internas por <code>gcloud run services update --ingress internal</code>, depois de confirmar o dono da segunda.</p>
+<p class="note">Voltar atrás leva segundos: <code>gcloud run services update &lt;nome&gt; --ingress all</code>.</p>
+</div>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap">
+<h2>Rollout em dev primeiro, holerite como teste principal</h2>
+<ol class="steps" id="st"></ol>
+</div>
+</section>
+
+<script>
+{
+const F=[["email-holerites",30],["html-to-pdf",100],["experts-clientes-emails",170],["email-sender",240],["pendencias-oportunidades",310],["zendesk-org-update",380]];
+const C=[["Pub/Sub push",30,[30]],["Cloud Scheduler",170,[170]],["Eventarc",310,[240,310,380]]];
+document.getElementById('fns').innerHTML=F.map(([n,y])=>`<rect class="box" x="380" y="${y}" width="200" height="56"/><text x="480" y="${y+33}" text-anchor="middle" font-weight="600">${n}</text>`).join('');
+document.getElementById('cls').innerHTML=C.map(([n,y,t])=>`<rect class="caller" x="700" y="${y}" width="170" height="56"/><text x="785" y="${y+33}" text-anchor="middle">${n}</text>`+t.map(ty=>`<path class="a" d="M700,${y+28} C650,${y+28} 640,${ty+28} 582,${ty+28}"/>`).join('')).join('');
+const R=[
+["email-holerites","dev e prd","Pub/Sub push (function-email-holerites-sub, com OIDC)","internal","Precisa de egress ALL_TRAFFIC para chegar no html-to-pdf"],
+["html-to-pdf","dev e prd","email-holerites e experts-nfs, pela URL run.app","all (por enquanto)","O experts-nfs sai pela internet: fica internal quando ele sair pela VPC"],
+["email-sender","dev e prd","Eventarc no tópico functions.p2p.email-sender","internal",""],
+["experts-clientes-emails","dev e prd","Cloud Scheduler /scheduler, com OIDC","internal",""],
+["pendencias-oportunidades","só prd","Eventarc e scheduler (pausado); fora do Terraform","internal","Pasta depreciada: aplicar por gcloud ou avaliar remover"],
+["zendesk-organizations-update","só prd","Eventarc no tópico functions.zendesk-organizations-update","internal","Fora do card e do repositório: confirmar o dono antes"]];
+document.getElementById('tb').innerHTML=R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="tag">${r[3]}</span></td><td>${r[4]?`<span class="tag r">!</span> ${r[4]}`:'Nada'}</td></tr>`).join('');
+const S=[
+["Dev, passo 1","Conferir Private Google Access na subnet e subir o email-holerites com egress ALL_TRAFFIC. Rodar o e2e do holerite: PDF gerado e e-mail publicado."],
+["Dev, passo 2","Aplicar ingress internal nas 4 functions de dev. Repetir o e2e do holerite, disparar o scheduler do clientes-emails e publicar uma mensagem de teste no email-sender."],
+["Dev, prova","curl de fora na URL run.app de cada uma deve voltar 404."],
+["Prd","Mesmo MR do Terraform no deploy de prd. Depois, gcloud nas duas functions fora do Terraform."],
+["Prd, prova","Acompanhar o próximo lote de holerites, a DLQ functions.email-holerites.dlq e os alertas que já existem. Em caso de erro, voltar com --ingress all."]];
+document.getElementById('st').innerHTML=S.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
+const fig=document.getElementById('fig'),bh=document.getElementById('b-hoje'),bp=document.getElementById('b-prop');
+const set=m=>{fig.dataset.m=m;bh.setAttribute('aria-pressed',m==='hoje');bp.setAttribute('aria-pressed',m==='prop')};
+bh.addEventListener('click',()=>set('hoje'));bp.addEventListener('click',()=>set('prop'));
+}
+</script>
+</body>
+</html>

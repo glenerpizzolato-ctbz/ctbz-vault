@@ -64,6 +64,7 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 
 ## Segurança
 
+- [[ingress-experts-functions|Ingress das experts-functions]] — PRD-183049: hoje x proposta (ingress internal), quem chama cada function e o egress ALL_TRAFFIC do email-holerites para chegar no html-to-pdf
 - [[bots-api-kong-permissoes|Kong do bots-api: permissões por consumidor]] — matriz dos 10 consumers × grupos de rotas com uso real (log do Kong de prd) e decK proposto com uma rota/grupo ACL por permissão
 
 ## Bot de WhatsApp (Ultimate)

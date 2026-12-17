@@ -20,3 +20,4 @@ Repositório em `~/repositories/experts-functions`. Notas sobre ele (como rodar 
 - [[build-e-imagem]] — Dockerfile da raiz compartilhado entre functions, tag de imagem por release
 - [[historico-mrs-experts-functions|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
 - [[dependencias-experts-functions|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[ingress-experts-functions|Artefato: ingress das experts-functions]] — proposta do PRD-183049 (ingress internal) com o mapa de chamadores
