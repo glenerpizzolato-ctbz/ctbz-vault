@@ -20,3 +20,4 @@ Repositório em `~/repositories/experts-nfs`. Notas sobre ele (como rodar localm
 - [[dependencias-experts-nfs|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
 - [[validar-saidas-de-rede]] — rotas de leitura para validar PDF (html-to-pdf), saída para App Engine e para hosts públicos via Kong depois de mudar egress/ingress
+- [[rastrear-emissao-por-ticket]] — quais tickets tiveram emissão com erro numa janela (log do guard de idempotência com `origemId`) e o que aconteceu depois (`nota_fiscal.origem_id`)
