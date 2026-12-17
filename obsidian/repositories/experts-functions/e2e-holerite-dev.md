@@ -66,6 +66,11 @@ Relacionado: [[templates-mandrill-holerite-e-guias]], [[migrar-template-do-mandr
 
 ## Execuções
 
+- **2026-12-17, prd pós-deploy do !18 (`0.1.29`, deploy-prd às 16:50:17 UTC): config 6/6 e saúde 15/15, mas sem folha liberada na janela (o P1 não prova o envio).** Ingress `internal` e egress `ALL_TRAFFIC` no holerites de prd. Evidências na PRD-183213.
+- **2026-12-17, run `20261217162125`: 23/23 OK (PRD-183049, ingress internal).**
+  - Versão: branch `feat/PRD-183049` (imagem `experts-functions:0.1.29-3bbca746-dev`, revisão `function-email-holerites-00019-6c8`), pipeline 3213565700 com `DEPLOY=true` e `DEPLOY_FROM_MR=false`.
+  - Holerites com ingress `internal` e egress `ALL_TRAFFIC`: Pub/Sub push, publish no email-service e chamada ao html-to-pdf seguem funcionando pela `o11y-cloudrun-subnet`.
+  - emailId `23836240878455333`, 2 PDFs corretos, `FAILED` 421 esperado. Evidências na PRD-183212.
 - **2026-11-24, run `20261124134723`: 17/17 OK.**
   - Versão: branch `feat/PRD-178571` (imagem `experts-functions:0.1.20-5ddb53e5-dev`, revisão `function-email-holerites-00010-zzj`), subida pela pipeline 3108775736 com `DEPLOY=true` e `DEPLOY_FROM_MR=false`.
   - O `context` falha com "Utilize DEPLOY_FROM_MR ou deploys isolados" se só passar `DEPLOY=true`, porque o `DEPLOY_FROM_MR=true` vem de variável herdada.

@@ -21,3 +21,4 @@ Repositório em `~/repositories/experts-functions`. Notas sobre ele (como rodar 
 - [[historico-mrs-experts-functions|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
 - [[dependencias-experts-functions|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[ingress-experts-functions|Artefato: ingress das experts-functions]] — proposta do PRD-183049 (ingress internal) com o mapa de chamadores
+- [[testar-functions-dev]] — como disparar email-sender (publish no tópico) e experts-clientes-emails (resume/run/pause do scheduler) em dev para validar um deploy

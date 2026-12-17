@@ -39,7 +39,7 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
-_Nada confirmado ainda._
+- `experts-nfs`: chama o `function-html-to-pdf` pela URL `run.app`, com egress `PRIVATE_RANGES_ONLY` (sai pela internet). Por isso o html-to-pdf segue com ingress `all` até o experts-nfs sair pela VPC (commit 3bbca74, PRD-183049).
 
 <!-- deps:auto:inicio (gerado por sync-repo-dependencies; não editar à mão) -->
 
