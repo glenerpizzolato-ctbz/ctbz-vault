@@ -9,7 +9,7 @@ tags:
 
 # Incidentes
 
-- [[processo-incidentes-ip]] — onde vai o relato (descrição), template de post-mortem do Outline (QD3), campos obrigatórios da transição Resolver e automação de Plano de Ação
+- [[processo-incidentes-ip]] — onde vai o relato (descrição), post-mortem só em severidade Crítico/Grave, template de post-mortem do Outline (QD3), campos obrigatórios da transição Resolver e automação de Plano de Ação
 - [[abertura-automatica-ip-grafana]] — como um alerta do Grafana vira IP (contact point opsgenie → JSM Ops; só P1/P2 abre IP), quais contact points abrem IP, por que os alertas da Ultimate não abriram o IP-4361 e quem é o responsável (Gabriel Egydio)
 - [[proposta-ajuste-alerta-ultimate-ip]] — qual alerta da Ultimate abre IP automático: dados de 40 dias, decisão de 09/11/2026 (3+ bots com Technical error ou soma ≥100 em 5 min) e as duas regras criadas no Grafana (validadas sem prioridade e com P1 desde 16/11/2026)
 - [[alerta-webhook-ultimate-scanner]] — causa do alerta diário "Webhook Ultimate respondendo erro" (20h–21h30, valor 82): scanner externo na URL antiga do ultimateai-webhook, de 30/09 a 25/10/2026, que parou sozinho
