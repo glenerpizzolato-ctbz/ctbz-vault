@@ -46,6 +46,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Segurança
 
+- [[2026-12-17-ingress-internal-experts-functions|experts-functions: ingress das functions restrito a tráfego interno (Segurança P1)]] — 2026QD3, impacto medio
 - [[2026-12-14-kong-bots-api-permissoes-por-consumer|Kong do bots-api: permissões por consumer e regressão pelo tráfego real]] — 2026QD3, impacto medio
 - [[2026-12-09-bola-consultas-agrupamento-guias|microsservico-agrupamento-guias: consultas por empresa restritas ao chamador (Farol P2, BOLA)]] — 2026QD3, impacto medio
 - [[2026-12-10-mass-assignment-rotas-mortas-agrupamento-guias|microsservico-agrupamento-guias: mass assignment resolvido removendo rotas sem consumidor (Farol P3)]] — 2026QD3, impacto medio
