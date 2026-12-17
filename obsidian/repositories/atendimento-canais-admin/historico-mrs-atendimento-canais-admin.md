@@ -22,3 +22,4 @@ tags:
 - 2026-12-08: MR !260 `fix/PRD-181542-remove-alertas-monitoring` — PRD-181542 remove alertas de queda do Cloud Monitoring em prd
 - 2026-12-16: MR !286 `fix/scroll-horizontal-auditoria` — Draft: Tira o scroll horizontal da tabela da auditoria
 - 2026-12-17: MR !287 `feat/PRD-183207` — PRD-183207 CRUD de telefone internacional na Sustentação (Interno)
+- 2026-12-17: MR !288 `perf/PRD-183208` — PRD-183208 Roda o projeto node do vitest em vmThreads
