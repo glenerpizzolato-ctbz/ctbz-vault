@@ -12,6 +12,7 @@ categorias:
   - ia
   - entrega
 impacto: alto
+atualizado_em: 2026-12-17
 fontes:
   - "[[PRD-109055]]"
   - "[[PRD-110566]]"
@@ -40,6 +41,8 @@ No `monitoria-ia`, construí a análise de comportamento e a transcrição de ar
 ## Resultado
 
 A monitoria com IA entrou em operação, com custo rastreável por label e transcrições sem duplicidade.
+
+Atuação de abr/2025 a jan/2026, com 719 dos 1.532 commits do `monitoria-ia` (~47%, contagem de 2026-12-17); épico [[PRD-109054]] com 15 demandas.
 
 ## Evidências
 

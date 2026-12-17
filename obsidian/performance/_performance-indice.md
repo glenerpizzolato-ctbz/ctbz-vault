@@ -42,6 +42,46 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 - **impacto:** `alto` (afeta clientes/negócio ou vários times), `medio` (afeta o time ou um fluxo).
 - **periodo:** `AAAAQDn` (quadrimestre: QD1 = jan–abr, QD2 = mai–ago, QD3 = set–dez), igual às [[_prds-indice|PRDs]].
 
+## Entregas relevantes
+
+Visão de portfólio: os produtos e projetos que eu criei ou conduzi, agrupados por frente, com período, tamanho e as evidências de cada um. É o ponto de partida para o texto da avaliação; o detalhe fica nas notas de [[#Evidências]]. Volume de commits contado em 2026-12-17 (meus / total do repositório); demandas = cards no épico do vault.
+
+### Produtos com IA
+
+- **Monitoria com IA** (`monitoria-ia`, abr/2025 a jan/2026): análise comportamental dos atendimentos com LLM, transcrição de arquivos, refino de prompts e custo por label na Vertex. 719 de 1.532 commits do repositório (~47%); épico [[PRD-109054]] (15 demandas). → [[2025-08-07-monitoria-ia]]
+- **Copilot (Concierge) do Zendesk para Experts** (~10 meses, jun/2025 a mar/2026, `aida-back`, `zendesk-agents`, `zendeskapp-concierge`): funções de IA próprias de Experts (impostos, guias, agenda, XML/XLSX), embeddings, envio automático de respostas com validador (RAGAS, guardrails), análise de semelhança, expansão para a carteira e troca de modelo. Maior épico do vault: [[PRD-114331]] (109 demandas); 485 commits no `aida-back`, 315 no `zendesk-agents` e 150 no `zendeskapp-concierge`. → [[2025-08-05-copilot-experts]], [[2025-12-22-copilot-envio-automatico-validador]], [[2025-10-10-copilot-acrs-qualidade]], [[2026-03-06-copilot-semelhanca-carteira-modelo]], [[2025-08-26-copilot-lib-vulneravel]]
+- **Módulo de ações do Copilot (primeiras versões)** (2026QD1): o Copilot deixou de só responder e passou a sugerir e executar ações; a primeira foi a emissão de NF (aceite/recusa no front, tool, callback, deduplicação), base para cancelamento ([[PRD-132689]]) e agendamento ([[PRD-132690]]). Épico [[PRD-132126]] (18 demandas). → [[2026-03-12-copilot-acoes-emissao-nf]]
+- **Encerramento automático de atendimentos com IA** (2025QD1, Experts). → [[2025-03-31-encerramento-automatico-ia]]
+
+### Canais de atendimento (WhatsApp, URA e Zendesk)
+
+- **Migração do atendimento Experts da Twilio para o Zendesk, com SSO** (2024QD3, épico [[PRD-78056]], 8 demandas). → [[2024-12-09-migracao-twilio-zendesk-sso]]
+- **Autoatendimento na URA do WhatsApp**: NF para o exterior automática, documentos e informe de rendimentos, bloqueio de não autenticados, URA do Plano Médicos e fim da escolha de área. → [[2024-12-27-nf-exterior-ura]], [[2025-02-07-autoatendimento-documentos-informe]], [[2024-07-23-bloqueio-nao-autenticados-ura]], [[2026-01-08-ura-plano-medicos]], [[2026-09-17-remocao-escolha-area-ura]]
+- **Clientes inativos no WhatsApp do Zendesk** (2026QD3, [[PRD-153607]], 10 demandas) e **segmentação N1 Ativação / N2 Onboarding** (2026QD2). → [[2026-09-17-clientes-inativos-whatsapp]], [[2026-07-14-segmentacao-wpp-n1-n2]]
+- **Pesquisas nativas com WhatsApp Flows e CSAT com contenção de transbordo** (2026QD2–QD3, [[PRD-159101]] e [[PRD-147775]], 10 demandas cada). → [[2026-08-07-pesquisas-whatsapp-flows]], [[2026-09-29-csat-transbordo-contencao]]
+- Base: 841 commits no `atendimento-zendesk` e 181 no `zendeskapp-whatsapp-ativo` (jul/2024 a dez/2026).
+
+### Notificações de impostos
+
+- **WhatsApp ativo e e-mail de guias para Experts** (2025QD1, [[PRD-101120]]). → [[2025-04-01-ativo-guias-imposto-experts]]
+- **Agrupamento de guias**: migração para o GCP de canais, redesenho da notificação num serviço novo criado por mim (`agrupamento-guias-service`), extensão para o plano BP e separação SN/LP, opt-out por contato. 575 de 1.449 commits do `microsservico-agrupamento-guias`. → [[2026-07-22-migracao-agrupamento-guias-gcp]], [[2026-10-15-agrupamento-guias-service-redesenho]], [[2026-10-29-agrupamento-guias-bp]], [[2026-10-08-opt-out-notificacoes-impostos]]
+- **Explicação proativa da variação do DAS** (2026QD2, [[PRD-142386]], 30 demandas). → [[2026-08-21-explicacao-proativa-das]]
+
+### Autosserviço para o negócio
+
+- **`atendimento-canais-admin`** (desde mai/2026, 337 de 2.392 commits): templates ricos de WhatsApp, dashboards, tela de e-mail adotada por outros times, telefone internacional e sustentação guiada de PRCs. → [[2026-09-22-autosservico-admin-templates]], [[2026-12-16-sustentacao-casos-numero-internacional]]
+- **Cadastro de Avisos e Mensagens**: motor de regras e API, telas no design system e o app `zendeskapp-warnings-and-messages`, criado por mim (2026QD3). → [[2026-11-27-api-avisos-e-mensagens]], [[2026-11-30-telas-avisos-e-mensagens]], [[2026-12-14-aviso-procuracao-concierge-e2e]]
+- **API de pendências do cliente por ticket** (Painel do Assessor e Central de Rotinas). → [[2026-12-07-api-pendencias-cliente]]
+
+### Adequações de plataforma
+
+- **CNPJ alfanumérico** (2026QD2, [[PRD-147635]], 17 demandas). → [[2026-05-22-cnpj-alfanumerico]]
+
+### Ferramentas e conhecimento do time (IA aplicada ao desenvolvimento)
+
+- **BahCode** (`ide-bahcode`, desde out/2026, 746 commits): ambiente de trabalho com agentes, com fila priorizada (Nexts), varredura diária de oportunidades (Opportunities), auto-approve de MRs com revisão por IA e o fluxo de MR automatizado. → [[2026-11-06-nexts-fila-priorizada]], [[2026-11-05-opportunities-scan]], [[2026-11-04-auto-approve-mrs]], [[2026-11-04-skills-fluxo-desenvolvimento]], [[2026-11-30-gasto-ia-por-funcionalidade]]
+- **Vault de conhecimento e skills corporativas**: playbooks de PRC, catálogo GCP, dependências entre repositórios e skills de diagnóstico (bots, incidentes, notificações). → [[2026-11-04-vault-conhecimento-time]], [[2026-08-24-playbooks-prc]], [[2026-10-09-skill-catalogo-gcp]], [[2026-11-19-mapa-dependencias-repositorios]], [[2026-10-27-skills-diagnostico-teste-bots]]
+
 ## Evidências
 
 ### Segurança

@@ -12,6 +12,7 @@ categorias:
   - ia
   - outros-times
 impacto: alto
+atualizado_em: 2026-12-17
 fontes:
   - "[[PRD-118179]]"
   - "[[PRD-120864]]"
@@ -41,6 +42,8 @@ Criei funções novas para a IA (busca de impostos, recálculo, análise de situ
 ## Resultado
 
 O Copilot passou a atender os agentes Experts com funções e prompts próprios, com uso medido pela métrica de cópia.
+
+Atuei no Copilot por quase 1 ano (jun/2025 a mar/2026): 485 commits no `aida-back`, 315 no `zendesk-agents` e 150 no `zendeskapp-concierge` (contagem de 2026-12-17). O épico [[PRD-114331]] tem 109 demandas, o maior do vault. As evoluções seguintes estão em [[2025-12-22-copilot-envio-automatico-validador]], [[2026-03-06-copilot-semelhanca-carteira-modelo]] e [[2026-03-12-copilot-acoes-emissao-nf]].
 
 ## Evidências
 

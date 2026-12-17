@@ -12,6 +12,7 @@ categorias:
   - ia
   - entrega
 impacto: alto
+atualizado_em: 2026-12-17
 fontes:
   - "[[PRD-132701]]"
   - "[[PRD-132702]]"
@@ -43,6 +44,8 @@ Construí o módulo de ações: sugestão de emissão de NF (inclusive parcial, 
 ## Resultado
 
 O agente passou a emitir NF a partir de uma sugestão da IA, sem sair do Zendesk.
+
+Foram as primeiras versões do módulo: a emissão de NF serviu de base para as próximas ações, já com épicos abertos para cancelamento ([[PRD-132689]]) e agendamento ([[PRD-132690]]) de NF.
 
 ## Evidências
 
