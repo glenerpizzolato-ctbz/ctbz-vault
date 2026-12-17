@@ -17,7 +17,7 @@ O que o `experts-nfs` consome e quem o consome (padrão em [[dependencias-entre-
 
 ### Repositórios internos
 
-_Nada confirmado ainda._
+- `experts-functions` (`function-html-to-pdf`): `POST` com o HTML na URL `run.app` (env `HTML_TO_PDF_URL` em `terraform/*/cloud_run.tf`), em `src/modules/internal/invoice/service/invoice.service.ts`. Com o html-to-pdf em ingress `internal` (PRD-183049), a chamada só passa com egress `ALL_TRAFFIC` pela VPC (experts-nfs!355, PRD-183364).
 
 ### Libs internas
 
