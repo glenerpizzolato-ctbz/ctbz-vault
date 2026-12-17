@@ -146,6 +146,7 @@ fontes: ["[[PRD-xxxxx]]", "[[nota]]"]
 
 ### Qualidade
 
+- [[2026-12-17-pipeline-atendimento-canais-admin|Pipeline do atendimento-canais-admin mais rápida e com log legível]] — 2026QD3, impacto medio
 - [[2026-12-15-inativo-telefone-internacional-e2e|Inativo com telefone internacional: correção validada e2e em prd e bug de loop no Count achado]] — 2026QD3, impacto medio
 - [[2026-11-26-e2e-critico-canais-fale-conosco|E2E crítico do Canais de volta à regressão (75% → 100% dos críticos ALTA em stg)]] — 2026QD3, impacto medio
 - [[2026-11-25-alertas-e-duplicatas-holerite|Fim do holerite em dobro e alertas do envio de holerite por e-mail]] — 2026QD3, impacto alto
