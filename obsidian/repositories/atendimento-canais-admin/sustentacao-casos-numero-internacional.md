@@ -46,3 +46,20 @@ Não há tela própria: os registros ficam em Configurações › Auditoria (`/a
 - **Caminho do `/find`**: o `tel-internacional.api.ts` (herdado do scriptbook) chamava `<base>/bots/whatsapp/...` sem o `/api/v1`; o gateway só tem `/zendesk/api/v1/bots/whatsapp/fluxos/experts/flags/tel-internacional`. Corrigido no !282 (2026-12-16).
 - **Dev sem a integração**: em 2026-12-16 a `ATENDIMENTO_ZENDESK_API_KEY` do Cloud Run de dev era recusada pelo Kong (401 sem consumer, também no `login-guardiao`), e a análise com número estrangeiro cai em "Não foi possível consultar a plataforma". Testes em [[sustentacao-numero-internacional-testes]].
 - **Acesso em dev**: `https://admin-dev-02.ctbz.com.br/api/atendimento-canais/...`; o Cloud Run direto redireciona para o admin de prd.
+
+## Tela direta: Telefone Internacional (PRD-183207, 2026-12-17)
+
+Além do caso guiado, o time de Canais tem a manutenção direta em `/sustentacao/telefone-internacional` (menu Sustentação (Interno) › Contatos › Telefone Internacional): busca por CNPJ (na URL, `?cnpj=`), lista, cadastra e remove.
+
+- Chaves: `sustentacao.telefone-internacional` (leitura, destino do menu) e `sustentacao.telefone-internacional.editar` (cadastrar/remover, `NON_NAV`). As rotas `/api/contatos/telefones-internacionais[/$cnpj]` saíram da chave `contatos`.
+- **Armadilha do menu**: o item é filho de "Contatos", que tem `feature: "contatos"` no pai (mesmo padrão do API Keys sob Zendesk); quem tem só a chave do telefone entra pela URL, mas não vê o item. Mover `contatos` do pai para os filhos quebra o `vocabulario.test.ts` (a chave passa a ser declarada por várias abas e o rótulo vira o da seção).
+- Auditoria: POST e DELETE registram `ok`, `bloqueado` (4xx do atendimento-zendesk) e `erro` (resto), domínio `telefone-internacional`.
+- O repo ganhou a coleção Bruno em `docs/bruno` (só essas rotas por enquanto).
+
+### Rodar local e testar a tela (2026-12-17)
+
+- **O `.env` da worktree aponta o atendimento-zendesk para prd**: `ATENDIMENTO_ZENDESK_BASE_URL` aparece duas vezes, e a segunda (`api.contabilizei.com.br`) vence. Para testar escrita, subir com as variáveis de dev no shell (`ATENDIMENTO_ZENDESK_BASE_URL`/`_API_KEY` da primeira ocorrência), que valem sobre o `.env` nesse caso, e conferir antes comparando o `GET` do BFF com o `GET .../tel-internacional/empresa/<cnpj>` direto em dev e em prd.
+- Auditoria local no Firestore de dev: `GCLOUD_PROJECT=atendimento-canais-dev ACCESS_CONTROL_DATABASE_ID=canais-admin` (sem isso o client cai no projeto do ADC e falha). Esse `GCLOUD_PROJECT` também desliga o RBAC (`isRbacDisabledOnServer`).
+- **Testar sem permissão**: o guardião de dev entra por padrão no grupo `/Tech Engenharias` (master), então tudo responde 200. O `DEV_GUARDIAO` do `.env` vence o do shell; o que funcionou foi um `.env.development.local` temporário (gitignored) com `DEV_IMPERSONATE=true` e `DEV_GUARDIAO_GROUPS=","` (lista vazia). Conferir com `GET /api/my-features` (`features: []`). Resultado esperado: 403 nas rotas e redirect da tela para "Quem sou eu".
+- O atendimento-zendesk responde **500** para número já cadastrado na empresa (chave duplicada), não 4xx: a API do admin devolve 502 genérico. A tela bloqueia o duplicado antes.
+- CNPJ de dev com dado: `12996446000105` (tem `+5511953514495` legado). Evidências do PRD-183207 em `~/Downloads/evidencias/PRD-183207/` e no comentário da sub-task PRD-183265.
