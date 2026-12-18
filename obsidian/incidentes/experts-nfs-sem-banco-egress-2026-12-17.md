@@ -199,8 +199,8 @@ A lista com CNPJ de cada escrita que falhou está, só local, em `~/Downloads/te
 
 | # | Ação | Onde | Prioridade | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Criar uma assinatura com retenção de 7 dias no `experts-nfs.dead-letter`, um alerta de mensagens na DLQ e investigar o dead-letter contínuo do `ticket-jira.nfexp` | Terraform do experts-nfs | Alta | Oportunidade criada no BahCode (favorita) |
-| 2 | **Abertura automática de incidente** (como no padrão Grafana → JSM Ops que abre IP, ver `incidentes/abertura-automatica-ip-grafana.md` no vault): alerta de taxa de 5xx do experts-nfs (ex: > 2% em 5 min, ou > N 500 por minuto, contra ~13 por dia normalmente) que abre o incidente e avisa o canal do time, principalmente logo após um deploy | Cloud Monitoring e o canal de incidentes do time | Alta | A fazer |
+| 1 | Criar uma assinatura com retenção de 7 dias no `experts-nfs.dead-letter`, um alerta de mensagens na DLQ e investigar o dead-letter contínuo do `ticket-jira.nfexp` | Terraform do experts-nfs | Alta | Analisado em 2026-12-18: [[dead-letter-pubsub]] (o 409 do ticket precisa ser corrigido antes) |
+| 2 | **Abertura automática de incidente** (como no padrão Grafana → JSM Ops que abre IP, ver `incidentes/abertura-automatica-ip-grafana.md` no vault): alerta de taxa de 5xx do experts-nfs (ex: > 2% em 5 min, ou > N 500 por minuto, contra ~13 por dia normalmente) que abre o incidente e avisa o canal do time, principalmente logo após um deploy | Grafana (pasta Experts, contact point `ATENDIMENTO CANAIS - V2`) | Alta | ✅ Regra criada em 2026-12-18 com `og_priority: P3` (validação, ainda não abre IP) |
 | 3 | **Falhar rápido sem banco**: o `DatabaseModule` deve tentar de novo o `$connect()` e, se não conseguir, derrubar o boot ou não ficar pronto (probe), em vez de registrar `prisma = null`. Assim o Cloud Run não troca o tráfego para uma revisão quebrada | experts-nfs, `src/configurations/database/index.ts` | Alta | A fazer |
 | 4 | Descobrir por que o Cloud SQL não conecta com egress `ALL_TRAFFIC` (firewall de saída e Cloud NAT da VPC compartilhada, conector do Cloud SQL) antes de qualquer nova tentativa no html-to-pdf `internal` | DevOps + experts-nfs | Alta | Em aberto, bloqueia o PRD-183364 |
 | 5 | Checklist de validação depois de mudança de rede: procurar `Can't reach database` e `Error connecting to database` no boot da revisão, exercitar uma rota que use o `prisma` injetado (ex: `GET /v3/notas-fiscais/atendimento/origem/:id`) e comparar a taxa de 5xx com a janela anterior | Vault (`repositories/experts-nfs/validar-saidas-de-rede.md`) | Média | Feito no vault |
@@ -208,6 +208,32 @@ A lista com CNPJ de cada escrita que falhou está, só local, em `~/Downloads/te
 | 7 | Fechar os pendentes do Copilot (6 tickets), o cancelamento do AIDA e o lote massivo | Atendimento, AIDA, admin | Média | A comunicar |
 | 8 | Registrar a criação de lote massivo (sucesso e falha) na auditoria do admin, com o e-mail do JWT | atendimento-canais-admin | Baixa | A fazer |
 | 9 | Corrigir o PRD-183364: "2 cancelamentos do AIDA" → 1 nota; "recorrência perdida" → era leitura | Jira | Baixa | A fazer |
+
+## Revisão dos alertas (feita em 2026-12-18)
+
+**Nenhum alerta do experts-nfs disparou no incidente.** Os dois alertas do espaço "Engenharia Canais | Alertas" daquele dia não tinham relação com os 5xx:
+
+- 13:19 BRT, `All Cloud Run - Container Memory Utilization` do `experts-async-publisher` (0,812 > 0,8): antes do incidente e de outro serviço.
+- 14:53 BRT, `functions de holerite: log ERROR` no `function-html-to-pdf`: casou com o log de auditoria ERROR da tentativa de rollback por `gcloud run services update` sem permissão. Efeito colateral do rollback, não do incidente. A política é log match com `autoClose` de 24h e ficou aberta.
+
+Por que nenhum alerta pegou os 5xx (taxa de 4 a 14% por minuto, ~150 5xx/min, de 14:40 a 14:57 BRT):
+
+| Alerta | Por que não disparou |
+| --- | --- |
+| Cloud Monitoring `Burn rate on 90% - Disponibilidade` (SLO de 90% por dia, burn rate > 10 em 1h) | Matematicamente impossível: com SLO de 90%, burn rate 10 exige 100% de erro. No incidente o burn rate máximo foi ~1,4 |
+| Grafana `HTTP Error % • CANAIS • OPSGENIE` e `• CHAT` (limiar > 10%, `for: 5m`, OTel no Mimir) | A taxa oscilou em volta de 10%. Só ficou `Pending` às 14:54:20 BRT e voltou a `Normal` às 14:57:20 com o rollback, sem completar os 5 min. Às 14:46 e 14:50 a query deu erro (`Normal (Error)`) e o `execErrState: OK` engoliu. Mesmo disparando, vai para o contact point antigo `ATENDIMENTO CANAIS`, que não abre IP ([[abertura-automatica-ip-grafana]]) |
+| `[ANY ERROR] [NFS] experts-nfs errors` e `experts_nfs - ERRORS COUNT` | Desativados |
+
+Backtest de 30 dias (18/11 a 18/12/2026, `run.googleapis.com/request_count` do Cloud Run, janelas de 5 min): o recorde fora do incidente foi 140 5xx em 5 min (0,7%). Com **> 2% de 5xx e ≥ 20 5xx em 5 min**, as únicas janelas que passam são as do incidente (zero falso positivo); com > 1% entram 2 janelas a mais (24/11 21:25 e 10/12 23:15 UTC). A regra proposta (> 2%, ≥ 30, avaliada a cada 1 min, `for: 2m`) ficaria `Firing` por volta de 14:44 BRT, ~5 min depois do início e ~6 min antes da detecção manual (14:50).
+
+### Regra criada (2026-12-18)
+
+- Grafana, pasta Experts, grupo `experts-nfs IP automático` (a cada 1 min), uid `bg7nusfuyae4ga`: `experts-nfs - Taxa de 5xx > 2% em 5 min (mín. 30 5xx) • IP`.
+- Datasource `GCP (Stackdriver)` em PromQL, projeto `contabilizei-experts-prd`: `(5xx/total*100) and on() (5xx >= 30)` sobre `run_googleapis_com:request_count` do `experts-nfs` em `[5m]`; limiar > 2, `for: 2m`, `noData: OK`, `execErrState: Error`.
+- Contact point `ATENDIMENTO CANAIS - V2` (JSM Ops), labels `team: canais`, `service: experts-nfs`, `og_priority: P3`. Com P3 o alerta só fica registrado no JSM Ops; para abrir IP, trocar o label para `P1` ou `P2` depois da validação.
+- Testada contra o incidente pelo `/api/ds/query`: passa de 2% às 17:41 UTC e ficaria `Firing` por volta de 17:43–17:44 UTC (14:43–14:44 BRT).
+- Cópia `• CHAT` (uid `fg7nv3mibk6bkc`, mesmo grupo e mesma condição) no contact point `EXPERTS` (Google Chat, o mesmo das regras `• CHAT` da Ultimate), sem `og_priority`. Ao mudar a condição, mudar nas duas.
+- Criada pela API do ruler (`POST /api/ruler/grafana/api/v1/rules/<folderUID>`), editável pela tela. A API de provisionamento (`/api/v1/provisioning/alert-rules`) dá 403 para a conta (falta `alert.provisioning.provenance:write`).
 
 ## Estado da PRD-183049 depois do incidente
 
