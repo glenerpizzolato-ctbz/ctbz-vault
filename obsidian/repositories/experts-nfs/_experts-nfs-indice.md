@@ -19,5 +19,6 @@ Repositório em `~/repositories/experts-nfs`. Notas sobre ele (como rodar localm
 - [[concierge-experts-nfs]] — o que o experts-nfs faz pelo concierge: elegibilidade v3 (cache Redis 1 h, DELETE invalida; não olha plano nem procuração), rotas de NF usadas pelo app via proxy do BFF, emissão/cancelamento pelo zendesk-agents, vitest (3125 testes) e Bruno
 - [[dependencias-experts-nfs|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
+- [[dead-letter-pubsub]] — DLQ sem assinatura (descarta tudo), por que, o 409 do espelho NFEXP e o que fazer
 - [[validar-saidas-de-rede]] — rotas de leitura para validar PDF (html-to-pdf), saída para App Engine e para hosts públicos via Kong depois de mudar egress/ingress
 - [[rastrear-emissao-por-ticket]] — quais tickets tiveram emissão com erro numa janela (log do guard de idempotência com `origemId`) e o que aconteceu depois (`nota_fiscal.origem_id`)
