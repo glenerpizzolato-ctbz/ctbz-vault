@@ -24,3 +24,4 @@ Repositório em `~/repositories/bots-api`. Notas sobre ele (como rodar localment
 - [[concierge-bots-api]] — rotas shared usadas pelo concierge (empresa/plano, horário EXPERTS, flags com `allow_concierge_experts_cd` pelo canais-adk; `list-cnaes-nbs` pelo BFF, sem uso no app), sem tela de gestão no bots-api, e como testar
 - [[dependencias-bots-api|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
+- [[job-de-migration-com-pnpm-install|Job de migration quebrando no pnpm install]] — causa (variável do repo devops pipeline com pnpm install, sincronizada em 18/12/2026) e o valor certo do before_script
