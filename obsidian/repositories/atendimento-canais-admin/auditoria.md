@@ -15,7 +15,12 @@ tags: [atendimento-canais-admin, auditoria]
 
 Relacionadas: [[status-template-email]], [[sustentacao-zendesk-merge-usuarios]].
 
-## O que não entra na auditoria (conferido em 2026-12-17)
+## Emissão massiva (domínio `emissao`, MRs !293–!295 em 2026-12-18)
 
-- A emissão massiva (`/api/emissao/lotes-massivos`) não chama `registrarAuditoria`. Nem a criação de lote nem as falhas aparecem na coleção `auditoria`.
-- O log do Cloud Run `atendimento-canais-admin-prd` (projeto `atendimento-canais-prd`) registra a chamada (`Consulta na Emissão: …` e `Falha upstream em … status 500`, campos `rota`, `status`, `erro`), mas **sem o e-mail do usuário**. Não dá para saber quem tentou. Visto no incidente do PRD-183364.
+Até 2026-12-17 a emissão massiva não gravava auditoria nenhuma, e o log do Cloud Run não tinha o e-mail do usuário: no incidente do PRD-183364 não deu para saber quem tentou criar o lote. Item 6 do plano de ação IP-4633. A corrente de MRs (em revisão em 2026-12-18) cobre:
+
+- `lote.criado`, `nota.emitida` (`/emitir` e `/emitir-atendimento`), `whatsapp.enviado` (telefone mascarado) e `nota.excluida` (retrato da nota antes, lido pela rota com `?cnpj=&idLote=`), cada uma com `ok`, `bloqueado` (4xx) ou `erro`, pelo helper `comAuditoria` de `src/server/domains/emissao/emissao.audit.ts`.
+- `planilha.importada`: **a planilha não é guardada** (tem CPF, nome e e-mail de tomadores). Ficam o SHA-256 do arquivo (prova qual arquivo foi usado), o lote e os números da leitura: linhas, notas, ignoradas por motivo, linhas de fora (amostra de até 200), valor total e tomadores distintos.
+- Não auditados de propósito: o salvamento automático das linhas (`PUT /notas-fiscais-atendimento`) e o `/draft`, que gerariam um registro por digitação.
+
+Armadilha nos testes: com a rota auditando, todo teste dela precisa mockar `#/server/audit`. Sem o mock, o `registrarAuditoria` real tenta gravar no Firestore do ADC local (`contabilizei-dev-01`), e quebra o teste que mocka `#/server/log` sem o `camposDeTrace`.

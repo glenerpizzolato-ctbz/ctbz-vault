@@ -23,3 +23,5 @@ tags:
 - 2026-12-16: MR !286 `fix/scroll-horizontal-auditoria` — Draft: Tira o scroll horizontal da tabela da auditoria
 - 2026-12-17: MR !287 `feat/PRD-183207` — PRD-183207 CRUD de telefone internacional na Sustentação (Interno)
 - 2026-12-17: MR !288 `perf/PRD-183208` — PRD-183208 Roda o projeto node do vitest em vmThreads
+- 2026-12-18: MR !293 `feat/IP-4632-1-auditoria-lote-emissao` — IP-4632 (1/3) auditoria da emissão: lote, emissão e aviso no WhatsApp (aberto)
+- 2026-12-18: MR !294 `feat/IP-4632-2-auditoria-exclusao` — IP-4632 (2/3) auditoria da exclusão de nota do lote
