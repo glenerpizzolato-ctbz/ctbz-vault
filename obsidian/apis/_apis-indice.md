@@ -11,6 +11,10 @@ tags:
 
 Como obter tokens, liberar IP e chamar APIs internas (Bruno, curl) em dev/prd. Uma nota por assunto. Nunca guardar valores de token ou cookie aqui, só o passo a passo.
 
+## App Engine sem VPN
+
+- [[app-engine-sem-vpn-rota-publica|App Engine (appspot) sem VPN]] — appspot fechado para a internet: prefixo do api-gateway por serviço e ambiente (contabilizeiapp dev-0N/hom/prd, nfe, guias-web), dica do `{{baseUrl}}` no Bruno, 403 da Azion x 404 do App Engine
+
 ## WAF
 
 - [[azion-waf-bloqueia-body|WAF da Azion bloqueando o body]] — 400 HTML "Azion - Default error page": parênteses, escapes \u e body em array (contato-service /optouts/batch); como isolar sem gravar e contornar

@@ -71,3 +71,5 @@ A request `contabilizei-sso/criar token` tem a URL de **prd** fixa e não serve 
 | 400 `No enum constant ...MotivoStatusEmpresa...` (dev) | empresa com dado inválido na página da listagem | paginar item a item pulando os que falham ([[rotas-busca-empresa]]) |
 
 Mais contexto sobre o SSO em [[sso-token-dev-prd]].
+
+Sem VPN, as URLs appspot não respondem: usar a rota pública do api-gateway em [[app-engine-sem-vpn-rota-publica]].
