@@ -104,3 +104,8 @@ O bot usa duas rotas do `atendimento-zendesk` (controller `whatsapp-identifcacao
 - **BP também passa pelos drops:** o BP em abertura vai primeiro para a AIDA [Ativação] [BP]; quando ela transfere para humano, o ticket cai no drop do status (ex: ticket 30426186, `Aguardando Cliente (Prefeitura)`, fora do mapa → Atendimento [Ativação]). O mesmo vale para Experts no rollout da IA.
 - **A transferência da IA nem sempre segue o status:** ticket 30426058 (BP, SOCI-576142 em `Em Stand-by` desde 10/11, `[SOCI] Etapa do Processo = Cadastro`) caiu em Cadastro em vez do ELSE. Provável transferência pela etapa; conferir no log da Ultimate.
 - Para validar um ticket: skill `analyze-activation-drop` ([[trilha-chamadas-bot-load-balancer]]).
+
+## Processo morto na contagem (observado em 2026-12-18)
+
+- A contagem só descarta `FINALIZADO`, então um processo antigo **`NAO_INICIADO` com pagamento `CANCELADO` e label `ArquivamentoAutomatico`** (ex: SOCI-165849, de 2023, arquivado em 2025) continua contando. Cliente sem empresa ativa (ex: BP `BASICO` inativo) com esse processo entra na Ativação Inbound como se estivesse em abertura (ticket 30771548: AIDA BP, IA transferiu com "→ Atendimento [Ativação]", não pelo drop de `NAO_INICIADO` = Pós Vendas).
+- Tickets com empresa ativa (`jiraFinalizado=true`) e um processo morto desses no telefone não passam pelos drops (menu completo); o processo só aparece no relatório da skill. Em 2026-12-18, a Ativação reportou 6 tickets assim como anomalia; 5 eram fora da Ativação (menu completo ou retorno de ativo).
