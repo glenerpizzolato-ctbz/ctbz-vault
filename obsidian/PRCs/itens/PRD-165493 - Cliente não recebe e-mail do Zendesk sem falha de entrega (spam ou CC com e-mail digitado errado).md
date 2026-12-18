@@ -17,8 +17,9 @@ acr:
 ocorrencias:
   - PRC-156467
   - PRC-156326
-qtd_ocorrencias: 2
-ultima_ocorrencia: 2026-12-09
+  - PRC-157667
+qtd_ocorrencias: 3
+ultima_ocorrencia: 2026-12-15
 ---
 
 # Cliente não recebe e-mail do Zendesk sem falha de entrega (spam ou CC com e-mail digitado errado)
@@ -38,6 +39,7 @@ ultima_ocorrencia: 2026-12-09
   - CC com perfil sem e-mail (criado pelo WhatsApp): não recebe nada.
   - E-mail citado pelo CS que existe no Zendesk, mas não está no CC do ticket.
   - Solicitante com entrega OK: a mensagem está no lixo eletrônico, na aba "Outros" ou numa regra da caixa.
+  - **E-mail citado é identidade secundária do solicitante**: o Zendesk só envia para o e-mail principal do perfil, então o Gmail citado pelo CS nunca recebe. Conferir em `GET /api/v2/users/<id>/identities.json` (principal x secundário) e nos audits de qual e-mail o solicitante responde. Solução: trocar o principal ou pôr o e-mail em CC.
   - Domínio próprio do cliente num provedor de hospedagem (ex: MX `mx.petry.net.br`): o servidor aceita e o antispam/quarentena do provedor retém depois, sem bounce. Conferir o MX com `dig +short MX <domínio>` e orientar o TI do cliente a olhar a quarentena e liberar os remetentes.
 
 ## Como confirmar
@@ -67,6 +69,7 @@ ultima_ocorrencia: 2026-12-09
 
 - PRC-156467 (2026-12-09, REINALDO DA SILVA ARAUJO, ticket 30428593 de alteração contratual, empresa 69539109000106; o CNPJ do chamado era outra empresa do casal) — 8 notificações sem falha; CC "Bianca Vieira" com `canal_suporte.chris@outllok.com`; CC "BIANCA VIEIRA | GESTÃO & SAÚDE" sem e-mail; o usuário `biancasouza1992@gmail.com` existia, mas fora do CC. Chamado citava 5 casos e só detalhou um.
 - PRC-156326 (2026-12-09, ELOAR PRODUCOES E EVENTOS, tickets 30313027, 30394884 e 30498086, solicitante financeiro@ do domínio próprio) — 6 notificações sem falha, sem CC; MX da hospedagem Petry (`mx.petry.net.br`), DMARC `p=none`. Cliente crítica (ex-detratora); entrada funcionando. Fechado em 09/12/2026 como indevido, com tabela de Message-IDs e JSON da API no comentário e orientação ao TI/provedor para rastrear na quarentena.
+- PRC-157667 (2026-12-15, PRIMO SERVICOS DE ENGENHARIA, ticket 30622065, solicitante com e-mail principal `apr***@` de domínio próprio no Google Workspace) — 19 notificações sem falha (`none`), CC `car***@` do mesmo ticket. O Gmail citado (`sal***@gmail.com`) era só identidade secundária; todas as respostas dela vieram do e-mail principal. Fechado em 18/12/2026 como indevido, com tabela de Message-IDs e orientações ao CS (trocar o principal ou pôr em CC) e à cliente.
 
 ## Evidência por ocorrência
 
