@@ -40,3 +40,6 @@ Resolve um gatilho por id, link do admin (`https://<subdominio>.zendesk.com/admi
 - 404 por id: o gatilho não existe naquele ambiente (o id de prod não existe no sandbox e vice-versa) ou foi excluído.
 - A busca por nome (`triggers/search`) usa o índice do Zendesk: se não achar por um trecho, tentar uma palavra inteira do título.
 - Ids de grupo conhecidos: ver a skill `find-zendesk-group`.
+- `--name` em prod é lento (traduz cada gatilho achado) e o índice da busca falha com títulos cheios de colchetes. Para achar pelo título exato, é mais rápido listar tudo (`GET /api/v2/triggers.json?page[size]=100`, ~2.900 gatilhos em 2026-12-18) e filtrar o `title` sem acento, reaproveitando `load_auth`/`Client` do script.
+- **Histórico de alterações não sai pela API com o token atual**: `GET /api/v2/audit_logs` volta 403 em prod (testado em 2026-12-18). Pela API só dá para ver o `updated_at` do gatilho; quem mudou e o quê fica no Admin Center → Conta → Auditoria → Log de auditoria (filtro "Gatilho"), ou nas revisões do gatilho no admin.
+- O `updated_at` muda em lote quando alguém reordena os gatilhos da categoria (vários gatilhos com o mesmo horário, ex: `2026-12-17T13:54:39Z`): não significa que as condições ou ações daquele gatilho mudaram.
