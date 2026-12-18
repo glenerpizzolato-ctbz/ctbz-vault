@@ -26,6 +26,7 @@ Repositório em `~/repositories/microsservico-agrupamento-guias`. Notas sobre el
 - [[notifications-regression-tests|Testes de regressão das notificações]] — fluxo, crons, regras de elegibilidade, templates e catálogo de cenários (Experts SN, Experts LP, BP LP, diagnósticos) com a skill `test-grouping-notifications`; só o contato de teste
 - [[agrupamento-guias-bigquery|Dados no BigQuery]] — fonte atual é o CDC (`contabilizei-data...ms_agrupamento_guias_{raw,trusted}`, trusted D-1 às 03:00 UTC); o legado `dw_ms_agrupamento_guias` está congelado desde 19/10
 - [[relatorio-notificacoes-dia-15|Relatório das notificações do dia 15]] — status em prod por segmento × canal (skill `report-grouping-notifications`): fontes, cruzamento `external_id` ↔ `mensagem_ativa.id_message_broker`, como ler, quando rodar, migração para o service e histórico
+- [[nome-whatsapp-agrupamento-experts|Qualidade do nome no WhatsApp Experts (artefato)]] — de onde sai o `{{nome}}` (`nome_responsavel` = `grupo_guia.contato.nome`, vazio já vira `DADOS_INCOMPLETO`) e quantos envios teriam o nome certo em 12 meses
 
 - [[replicar-features-no-agrupamento-guias-service|Replicar features no agrupamento-guias-service]] — **regra**: feature de notificação mergeada aqui que não exista no service vira work-item no GitLab dele; como conferir e controle do que já foi aberto
 

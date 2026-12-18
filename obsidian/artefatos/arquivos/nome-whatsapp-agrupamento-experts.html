@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nome no WhatsApp do agrupamento Experts</title>
+<meta name="claude:search" content="Relatório de qualidade do nome do responsável usado no WhatsApp do agrupamento de guias do Experts nos últimos 12 meses. Mostra quantos envios teriam a variável nome preenchida corretamente no template novo, os casos problemáticos por tipo e por competência, e recomendações de saneamento.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);--band:#0b1f4b;--mute:light-dark(#4a5a7a,#9aa6c4);--line:light-dark(#dfe4ee,#1d2a4d);--acc:#e0115f;--ok:light-dark(#0b1f4b,#8fb1ff);--panel:light-dark(#f3f5fa,#0d1838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:26px;margin:0 0 14px}
+header{background:var(--band);color:#fff;padding:40px 16px 34px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header p{max-width:70ch;color:#cfd8ee;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px}
+.kpis div{background:rgba(255,255,255,.07);padding:16px}
+.kpis b{display:block;font:700 36px/1.1 "Red Hat Display",sans-serif}
+.kpis b.a{color:#ff6fa3}
+.kpis span{color:#cfd8ee;font-size:14px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+p{max-width:70ch}
+.bars{display:grid;gap:10px}
+.r{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 5em;gap:12px;align-items:center}
+.r i{display:block;height:22px;background:var(--acc)}
+.r i.m{background:var(--mute)}
+.r em{font-style:normal;text-align:right;font-weight:600}
+.r small{display:block;color:var(--mute);font-size:13px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.p{color:var(--acc);font-weight:600}
+.scroll{overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;font-size:15px}
+ul{padding-left:20px;max-width:75ch}li{margin:6px 0}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr) 4.5em}.r i{grid-column:1/-1;grid-row:2}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>99,8% dos envios teriam o nome certo no template novo</h1>
+<p>WhatsApp do agrupamento de guias do Experts, competências 202512 a 202611 (rodadas de jan a dez/2026). O <code>{{nome}}</code> do <code>empacotamento_guias_experts_sn_default_v2</code> sairia do mesmo campo que já vai nos templates de diagnóstico: o nome do contato responsável gravado no grupo de guias.</p>
+<div class="kpis">
+<div><b>275.166</b><span>envios de WhatsApp (controles) em 12 meses</span></div>
+<div><b>274.681</b><span>com nome correto (99,82%)</span></div>
+<div><b class="a">485</b><span>com nome vazio ou errado (0,18%), ~40 por mês</span></div>
+<div><b class="a">65</b><span>teriam a mensagem barrada (vazio ou espaços demais)</span></div>
+</div>
+</div></header>
+
+<main class="w">
+<section>
+<h2>O que está errado nos 485</h2>
+<p>Cada envio cai em uma categoria só, na ordem abaixo. Os dois primeiros impedem o envio; os outros saem, mas com um texto estranho depois do "Olá".</p>
+<div class="bars" id="bars"></div>
+</section>
+
+<section>
+<h2>Estável mês a mês</h2>
+<p>Os problemas ficam entre 35 e 50 por competência. Os nomes vazios só aparecem a partir de 202609, registrados como <code>DADOS_INCOMPLETO</code>: esses clientes já não recebem hoje.</p>
+<div class="scroll"><table>
+<thead><tr><th>Competência</th><th>Envios</th><th>Nome correto</th><th>%</th><th>Com problema</th><th>Barrariam</th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+</section>
+
+<section>
+<h2>Correto, mas vale cuidar da forma</h2>
+<div class="cols">
+<div class="card"><h3>56% em MAIÚSCULAS</h3><p>154.738 dos nomes corretos estão todos em caixa alta ("Olá, JOAO DE DEUS DE SOUSA ARAUJO"). Não barra o envio, mas soa automático.</p></div>
+<div class="card"><h3>Nome completo</h3><p>Quase todos são o nome completo do responsável; só 2.321 têm uma palavra. "Olá, &lt;nome completo&gt;" fica longo.</p></div>
+<div class="card"><h3>10.395 com espaços sobrando</h3><p>Espaço no fim ou duplo, de até 4 seguidos: a Meta aceita, mas um <code>trim</code> resolve de graça.</p></div>
+</div>
+</section>
+
+<section>
+<h2>O que fazer no envio</h2>
+<ul>
+<li><b>Normalizar sempre</b>: <code>trim</code> e espaços repetidos viram um. Resolve os 31 que a Meta barraria (mais de 4 espaços seguidos) e os 10,4 mil com espaço sobrando.</li>
+<li><b>Primeiro nome com só a inicial maiúscula</b> (recomendado): "Olá, João". Resolve o tom das maiúsculas, encurta a mensagem e, de quebra, esconde boa parte dos nomes de empresa ("Ninten Consultoria Ltda" vira "Ninten").</li>
+<li><b>Nome inválido vira um texto neutro</b> (ex.: "cliente"), em vez de falhar: quando o nome tiver <code>@</code>, dígitos ou ficar vazio depois de normalizar. Hoje nome vazio já gera <code>DADOS_INCOMPLETO</code> antes de chegar no template, então não piora nada.</li>
+<li>Os 310 nomes de empresa e os 85 com caracteres estranhos ("Henrique (Adm)", "Humberto / Bruna") são cadastro: só a correção na origem do contato resolve de verdade.</li>
+</ul>
+</section>
+
+<section>
+<h2>Como foi medido</h2>
+<ul>
+<li>Banco de prd do <code>microsservico-agrupamento-guias</code> (só leitura), em 2026-12-18: <code>controle_notificacao</code> do tipo <code>WHATSAPP</code> ligado a <code>grupo_guia</code>, competências 202512 a 202611.</li>
+<li>Experts = plano <code>EXPERT_ESSENCIAL</code>/<code>EXPERT_PRO</code>. Antes de 202609 o plano não era gravado e só o Experts tinha WhatsApp, então todos os controles entram.</li>
+<li>Nome = <code>nome_responsavel</code> do controle ou, sem ele, <code>contato.nome</code> do grupo. Conta controles (tentativas): 249.479 grupos distintos. Inclui os 22.262 envios com template de diagnóstico, que já usam o nome hoje.</li>
+<li>Classificação por regra (regex), conferida por amostra: "empresa" = termos como LTDA, EIRELI, ME, consultoria, serviços, advocacia, tecnologia. É uma estimativa: pode haver nome de empresa sem esses termos, e sobrenomes como "Sá" e "Mei" foram tirados da regra.</li>
+</ul>
+</section>
+</main>
+<footer class="w">Gerado em 2026-12-18 para a troca do template do aviso de guias do Experts para Utility.</footer>
+
+<script>
+{
+const cats=[
+["Nome vazio","já vira DADOS_INCOMPLETO, não envia",34,1],
+["Mais de 4 espaços seguidos","a Meta rejeita o parâmetro; trim resolve",31,1],
+["Nome de empresa","LTDA, EIRELI, consultoria, advocacia…",310,0],
+["Caracteres estranhos","parênteses, barra, vírgula, dois-pontos",85,0],
+["E-mail ou dígitos","e-mail, telefone ou texto colado no campo",25,0]];
+const mx=Math.max(...cats.map(c=>c[2]));
+document.getElementById('bars').innerHTML=cats.map(([n,d,v,b])=>`<div class="r"><span>${n}<small>${d}</small></span><i class="${b?'':'m'}" style="width:${v/mx*100}%"></i><em>${v}</em></div>`).join('');
+const rows=[["202512",20404,20363,3,0],["202601",21322,21278,4,0],["202602",22934,22894,3,0],["202603",20084,20047,3,0],["202604",20588,20553,2,0],["202605",33649,33600,5,0],["202606",21534,21496,2,0],["202607",21879,21847,2,0],["202608",23019,22984,2,0],["202609",23021,22974,2,11],["202610",23080,23038,1,11],["202611",23652,23607,2,12]];
+const f=n=>n.toLocaleString('pt-BR');
+document.getElementById('tb').innerHTML=rows.map(([c,t,o,e,v])=>`<tr><td>${c.slice(4)}/${c.slice(0,4)}</td><td>${f(t)}</td><td>${f(o)}</td><td>${(o/t*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}%</td><td class="p">${t-o}</td><td>${e+v}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

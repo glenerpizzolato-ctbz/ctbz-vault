@@ -53,6 +53,7 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 
 - [[fluxo-microsservico-agrupamento-guias|Fluxo do agrupamento de guias]] — fluxo completo do microsservico-agrupamento-guias: gatilho do dia 15 (3 lotes do faturamento-worker), seleção de guias e parcelas, PDF, alterações, status com números de prod, diagnóstico, crons e roteamento da notificação, callbacks, retry, rotas e armadilhas
 - [[permissoes-consumer-agrupamento-guias|Permissões por consumer no agrupamento]] — onde limitar quais consumers do Kong chamam cada rota: hoje (Kong por serviço, antes do MR !107), Kong por rota ou Kong + serviço; diagramas, critérios e a brecha do cluster que nenhum fecha
+- [[nome-whatsapp-agrupamento-experts|Nome no WhatsApp do agrupamento Experts]] — 99,8% dos 275 mil envios de 12 meses teriam o `{{nome}}` correto no template Utility; 485 com problema (vazio, espaços, empresa, e-mail) e recomendação de saneamento
 
 ## Holerite / Experts
 
