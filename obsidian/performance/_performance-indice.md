@@ -64,7 +64,7 @@ Visão de portfólio: os produtos e projetos que eu criei ou conduzi, agrupados 
 ### Notificações de impostos
 
 - **WhatsApp ativo e e-mail de guias para Experts** (2025QD1, [[PRD-101120]]). → [[2025-04-01-ativo-guias-imposto-experts]]
-- **Agrupamento de guias**: migração para o GCP de canais, redesenho da notificação num serviço novo criado por mim (`agrupamento-guias-service`), extensão para o plano BP e separação SN/LP, opt-out por contato. 575 de 1.449 commits do `microsservico-agrupamento-guias`. → [[2026-07-22-migracao-agrupamento-guias-gcp]], [[2026-10-15-agrupamento-guias-service-redesenho]], [[2026-10-29-agrupamento-guias-bp]], [[2026-10-08-opt-out-notificacoes-impostos]]
+- **Agrupamento de guias**: migração para o GCP de canais, redesenho da notificação num serviço novo criado por mim (`agrupamento-guias-service`), extensão para o plano BP e separação SN/LP, opt-out por contato e recategorização do aviso do Experts para Utility na Meta (~R$ 61 mil/ano). 575 de 1.449 commits do `microsservico-agrupamento-guias`. → [[2026-12-18-recategorizacao-template-agrupamento-utility]], [[2026-07-22-migracao-agrupamento-guias-gcp]], [[2026-10-15-agrupamento-guias-service-redesenho]], [[2026-10-29-agrupamento-guias-bp]], [[2026-10-08-opt-out-notificacoes-impostos]]
 - **Explicação proativa da variação do DAS** (2026QD2, [[PRD-142386]], 30 demandas). → [[2026-08-21-explicacao-proativa-das]]
 
 ### Autosserviço para o negócio
@@ -187,6 +187,7 @@ Visão de portfólio: os produtos e projetos que eu criei ou conduzi, agrupados 
 
 ### Qualidade
 
+- [[2026-12-18-recategorizacao-template-agrupamento-utility|Aviso de guias do Experts recategorizado de Marketing para Utility na Meta (~R$ 61 mil/ano)]] — 2026QD3, impacto alto
 - [[2026-12-17-pipeline-atendimento-canais-admin|Pipeline do atendimento-canais-admin mais rápida e com log legível]] — 2026QD3, impacto medio
 - [[2026-12-15-inativo-telefone-internacional-e2e|Inativo com telefone internacional: correção validada e2e em prd e bug de loop no Count achado]] — 2026QD3, impacto medio
 - [[2026-11-26-e2e-critico-canais-fale-conosco|E2E crítico do Canais de volta à regressão (75% → 100% dos críticos ALTA em stg)]] — 2026QD3, impacto medio
