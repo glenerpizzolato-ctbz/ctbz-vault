@@ -16,3 +16,4 @@ Repositório em `~/repositories/experts-admin`. Notas sobre ele (como rodar loca
 
 - [[dependencias-experts-admin|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[avisos-chatbot-bots-api|Avisos do Chatbot]] — módulo `AvisosChatbot`: cadastro das mensagens de aviso do bot, consumindo o bots-api pelo BFF
+- [[historico-mrs-experts-admin|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
