@@ -15,6 +15,16 @@ O telefone para onde vai o WhatsApp do agrupamento é decidido **no publicador d
 3. **Gravação** (`microsservico-agrupamento-guias`, `AgrupamentoGuiasConsumer` na sub `ms-agrupamento-guias.sub.agrupar-guias` → `GrupoGuiaServiceImpl.criaGrupoGuia`): grava `contato` (jsonb) = `{nome: dto.responsavel, email: dto.email, telefone: dto.telefone}`. A rota `POST /agrupamento-guias` aceita o mesmo DTO manualmente.
 4. **Envio**: `ContatoDTO.fromJson` exige telefone não vazio (senão `DADOS_INCOMPLETO`) e o WhatsApp sai com `destino = "+55" + celular`.
 
+## Nome do contato (`{{nome}}` do WhatsApp)
+
+`responsavel` = `empresa.getResponsavel().getNome()` (`contabilizei-back-core`, `Empresa.responsavel` → entidade `Responsavel`): o **titular do cadastro/login** da empresa (CPF, e-mail e telefones próprios, acesso no SSO), definido na ativação (`CadastroAutomaticoEmpresaFacade`) ou na troca de responsável (`EmpresaFacade`, que também atualiza `nomeResponsavel`/`emailResponsavel` e o vínculo no SSO). Não é lido da lista de sócios (`Empresa.listaSocio`) no envio: na abertura/migração vem do login do processo (`criaObjetoResponsavel`), e no novo onboarding a troca de responsável (`NovoOnboardingFacade.trocarResponsavelDaEmpresa` → `EmpresaFacade.atualizarResponsavelDaEmpresaParaSocio`) copia nome e CPF de um **sócio ativo** escolhido, com e-mail e telefone digitados na tela. Costuma ser um sócio, mas o código não garante.
+
+**Telefone do responsável é opcional no back-core:** a abertura (`CadastroAutomaticoEmpresaAbertura.criaObjetoResponsavel`) cria o `Responsavel` sem telefone nenhum; a migração usa a lista que vier no JSON (pode ser vazia); a troca no novo onboarding grava o que chegar, sem validar (string vazia passa). Nada disso afeta o agrupamento, que usa o telefone da empresa. Validação de front (telas de abertura/onboarding) não conferida. O e-mail do agrupamento é o mesmo `Responsavel`; o telefone não (é o da empresa). Conferido em 2026-12-18.
+
+## Telefone notificado x telefone do responsável (2026-12-18)
+
+Telefones do responsável no BigQuery (cópia do Datastore, atualizada no dia): `contabilizei-dataflow.dw_contabilizeiapp.Empresa.responsavel` = `Responsavel.id`, `Responsavel.listaTelefone[].value` = `Telefone.id` (`numero`, `tipoTelefone`). 58 mil dos 305 mil responsáveis não têm telefone. Nas 136.185 notificações de WhatsApp Experts de 202606–202611 (cadastro atual, normalizando para DDD+número): 88,2% o telefone notificado (da empresa) é um dos do responsável, 0,1% só difere no 9º dígito, 10,6% não é, 1,0% responsável sem telefone, 0,1% sem telefone no envio. Planilha da feature "Template do agrupamento Experts para Utility".
+
 ## Armadilhas
 
 - O contato **congela na criação** do `grupo_guia`: o `reprocessar` (status de erro ou sem guia) reaproveita o registro e não atualiza `contato`; outra mensagem para a mesma empresa/período com grupo existente cai em `AgrupamentoJaExisteException`. Trocar o telefone na empresa depois do agrupamento não muda o destino daquela competência.

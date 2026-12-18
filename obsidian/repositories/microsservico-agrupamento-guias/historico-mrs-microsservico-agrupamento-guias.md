@@ -19,3 +19,4 @@ tags:
 - 2026-12-09: MR !106 `fix/bfla-rotas-jobs-lote` — Draft: fix(security): autorização do agendador nas rotas de job e lote e remoção das rotas legadas (BFLA)
 - 2026-12-09: MR !107 `fix/bola-consultas-diagnostico-guia` — Draft: fix(security): verificar o chamador nas consultas de diagnóstico e guias (BOLA)
 - 2026-12-10: MR !109 `fix/PRD-182055` — Draft: PRD-182055 Remove POST /notificacao (mass assignment da entidade ControleNotificacao)
+- 2026-12-18: MR !110 `feat/template-experts-utility` — Draft: Envia o WhatsApp do agrupamento Experts pelo template Utility com o nome (primeiro nome via `NomeUtils.primeiroNome`, fallback `cliente`)
