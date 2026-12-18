@@ -39,3 +39,7 @@ Documentados na ACR (comentário 30964764 do PRD-183160, 17/12/2026). Prioridade
 - Ultimate: no ESPECIAIS, usar o ativo mais recente (índice 0) em vez de priorizar `WORKER_CSAT`; ou tratar o texto do botão da guia no CSAT.
 - `atendimento-zendesk`: ao enviar um ativo para o telefone, desabilitar os `WORKER_CSAT` habilitados dele (o CSAT "expira"), ou a rota devolver só o mais recente no ESPECIAIS.
 - Agrupamento: não enviar ativo de guia com CSAT em aberto (adiar), regra a documentar para o atendimento.
+
+## Propostas de correção genérica (18/12/2026)
+
+Artefato [[prioridade-entre-ativos]]: a ideia de endpoint + regra "CSAT e JUMP" na Ultimate foi validada; recomendada a prioridade no `atendimento-zendesk` (GET ordenado por prioridade, perdedores com status próprio no PATCH do vencedor, sem `RESPONDIDA` nem comentário privado). Demanda no BahCode: "[ultimate] Prioridade do agrupamento sobre CSAT".

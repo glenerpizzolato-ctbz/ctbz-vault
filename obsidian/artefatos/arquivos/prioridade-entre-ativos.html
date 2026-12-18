@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prioridade entre ativos</title>
+<meta name="claude:search" content="Análise de propostas para quando o cliente tem dois WhatsApp ativos válidos ao mesmo tempo, pesquisa CSAT e aviso de guias, e a resposta cai no ativo errado no bot. Mostra a linha do tempo do conflito, a validação da ideia inicial e cinco propostas comparadas por esforço, alcance e risco, com a recomendada. Estilo de página de jornal, com linha do tempo e barras comparativas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef0);--mut:light-dark(#555c61,#9fb0b8);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb3d3);--pan:light-dark(#e3ecf0,#18262d);--rule:light-dark(#d4dbdf,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:16px}
+.lede{font-size:18px;color:var(--mut);margin-top:16px}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--pan);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--red)}
+.pan{background:var(--pan)}
+/* linha do tempo */
+.tl{position:relative;margin-top:28px;padding-bottom:8px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:10px;margin:14px 0}
+.lab{font-weight:600;font-size:14px}
+.track{position:relative;height:34px;background:linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.win{position:absolute;top:4px;height:26px;border-radius:3px;color:#fff;font-size:13px;font-weight:600;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.ax{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;font-size:13px;color:var(--mut)}
+.ax div:last-child{position:relative;height:18px}
+.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.note{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border-top:1px solid var(--rule)}
+.note div{padding:14px 16px 6px 0;border-bottom:1px solid var(--rule)}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:40px;line-height:1;color:var(--red)}
+.big+span{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+/* validação */
+.val{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px}
+.val section{border-top:1px solid var(--rule);padding:16px 0}
+.ok h3{color:var(--sl)}.ko h3{color:var(--red)}
+.val ul{margin:0;padding-left:18px}.val li{margin:6px 0}
+/* propostas */
+.ops{display:grid;gap:0}
+.op{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;border-top:1px solid var(--rule);padding:22px 0}
+.op.rec{border-top:3px solid var(--red)}
+@media(max-width:760px){.op{grid-template-columns:minmax(0,1fr)}}
+.op h3 small{display:inline-block;font:600 13px Inter,sans-serif;background:var(--red);color:#fff;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.op .where{font-size:14px;color:var(--mut);margin-bottom:8px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15px}
+.pc b{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+.pc ul{margin:0;padding-left:16px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;align-items:center;gap:8px;font-size:14px;margin:7px 0}
+.bars i{display:block;height:12px;background:var(--sl)}
+.bars .r i{background:var(--red)}
+.bars em{font-style:normal;color:var(--mut);font-size:13px}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px;counter-reset:s}
+.steps div{border-top:3px solid var(--ink);padding:12px 0}
+.steps div b{font-family:"Source Serif 4",Georgia,serif;font-size:19px;display:block;margin-bottom:4px}
+footer{font-size:13px;color:var(--mut)}
+a{color:var(--sl)}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<span class="tab">Ultimate · PRD-183160</span>
+<h1>A regra de prioridade tem que morar no backend, não na Ultimate</h1>
+<p class="lede">Sua ideia resolve o caso CSAT + guias, mas o endpoint novo é desnecessário (a rota de hoje já devolve tudo), "exatos 2, CSAT e JUMP" não generaliza e o PATCH no CSAT marca como respondida uma pesquisa que ninguém respondeu. Recomendo uma tabela de prioridade no <code>atendimento-zendesk</code>, com a Ultimate só seguindo o primeiro da lista.</p>
+
+<div class="tl" aria-label="Linha do tempo do ticket 30704467">
+  <div class="row"><span class="lab">CSAT (24h)</span><div class="track"><span class="win" style="left:0;width:72%;background:var(--sl)">WORKER_CSAT · enviado 14/12 18:23</span></div></div>
+  <div class="row"><span class="lab">Guias (72h)</span><div class="track"><span class="win" style="left:55%;width:45%;background:var(--red)">JUMP · 15/12 09:02 →</span></div></div>
+  <div class="row"><span class="lab">Cliente</span><div class="track"><span class="mk" style="left:56%"></span><span class="win" style="left:57.5%;background:transparent;color:var(--ink);padding-left:0">"Sim, quero receber" 09:09 → cai no CSAT</span></div></div>
+  <div class="ax"><div></div><div><span style="left:2%">14/12 18h</span><span style="left:55%">15/12 09h</span><span style="left:72%">CSAT expira 18:23</span></div></div>
+</div>
+
+<div class="note">
+  <div><span class="big">401</span><span>CSATs respondidos com guia mais nova válida (16/11 a 16/12), 298 só em 15/12</span></div>
+  <div><span class="big">129</span><span>responderam a guia logo depois: o grupo que quase certamente queria a guia</span></div>
+  <div><span class="big">39</span><span>tarefas de CSAT ruim abertas para assessores por respostas que eram da guia</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+<a href="#validacao">Validação da ideia</a><a href="#propostas">Propostas</a><a href="#recomendacao">Recomendação</a><a href="#perguntas">Em aberto</a>
+</nav>
+
+<section class="band pan" id="validacao">
+<div class="in">
+<h2>A ideia certa no momento certo, com quatro furos</h2>
+<p>A sua proposta: antes de seguir para o fluxo do ativo, consultar quantos ativos o telefone tem e de quais tipos; se forem exatamente 2, CSAT e guias (JUMP), dar PATCH no CSAT e seguir pelo de guias. Conferido no código de hoje do <code>atendimento-zendesk</code> e no mapa do <code>[prod] ctbz wpp main</code>:</p>
+<div class="val">
+<section class="ok"><h3>O que está certo</h3><ul>
+<li>Decidir na hora da resposta cobre também os ativos já enviados, coisa que a flag no envio não faz.</li>
+<li>O ponto de entrada é o certo: <code>Wpp Shared | Ativos Router v01</code> → <code>Outbound Especiais v14</code>, onde o branch de CSAT vem antes do de JUMP.</li>
+<li>Tirar o CSAT do caminho depois de usar a guia evita que a próxima mensagem do cliente caia de novo na pesquisa.</li>
+</ul></section>
+<section class="ko"><h3>O que não fecha</h3><ul>
+<li><b>Endpoint novo é redundante.</b> <code>GET bots/whatsapp/mensagem/ativa?fluxo=ESPECIAIS</code> já devolve a lista habilitada e válida, com <code>categoria</code>, <code>template</code> e ordenada por <code>criado_em DESC</code>. Contagem e tipos saem dessa resposta.</li>
+<li><b>Não é genérico.</b> "Exatos 2" quebra com 3 ativos, CSAT + FLOW, CSAT + ATIVOS_WORKFLOW. E a regra fica em condição de dialogue builder, sem teste.</li>
+<li><b>JUMP não é só guia.</b> A categoria agrupa outros templates; a ACR filtrou guias por <code>template</code>. Regra por categoria pega ativo errado.</li>
+<li><b>PATCH no CSAT mente.</b> O PATCH grava <code>RESPONDIDA</code> e publica em <code>atendimento-zendesk-whatsapp-ativo-comentario-privado</code>: o CSAT conta como respondido e ganha comentário no ticket. Precisa de outro status, sem o comentário.</li>
+</ul></section>
+</div>
+</div>
+</section>
+
+<section class="band" id="propostas">
+<div class="in">
+<h2>Cinco caminhos, do mais pontual ao mais completo</h2>
+<p>Barras: <b>alcance</b> = quantos conflitos futuros resolve sem mexer de novo; <b>esforço</b> e <b>risco de rotear errado</b> são estimativas, quanto maior, pior.</p>
+<div class="ops" id="ops"></div>
+</div>
+</section>
+
+<section class="band pan" id="recomendacao">
+<div class="in">
+<h2>Recomendação: prioridade no backend, a Ultimate só lê o primeiro</h2>
+<p>A proposta B mantém a sua ideia (decidir na resposta e descartar o perdedor), mas troca o "if" na Ultimate por uma regra testada num lugar só. Conflito novo vira uma linha de configuração. A flag no envio (C) entra depois, só se produto preferir evitar que os dois coexistam.</p>
+<div class="steps">
+<div><b>atendimento-zendesk</b>Mapa de prioridade por categoria + prefixo de template (guias do agrupamento acima de <code>WORKER_CSAT</code>; o resto empata e vale o mais recente). O GET do ESPECIAIS ordena por prioridade e depois por data.</div>
+<div><b>Status SUPERADA</b>Novo valor em <code>MensagemAtivaStatusValues</code> (migration do enum + <code>STATUS_ORDER</code>). No PATCH do vencedor, os de menor prioridade do mesmo telefone viram <code>habilitado = false</code> + <code>SUPERADA</code>, sem comentário privado.</div>
+<div><b>ultimate-as-a-code</b>No <code>Outbound Especiais</code>, o branch passa a olhar só a <code>categoria</code> do índice 0, em vez de "existe CSAT na lista".</div>
+<div><b>Operação</b>Revisar os 129 CSATs mais prováveis e os 39 follow-ups; documentar para o atendimento que a resposta à guia supera a pesquisa em aberto.</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="perguntas">
+<div class="in">
+<h2>Antes de começar, três respostas</h2>
+<div class="val">
+<section><ul>
+<li><b>Ordem atual dos outros especiais.</b> Hoje a Ultimate dá preferência ao CSAT sobre todos. O mapa inicial deve repetir isso (CSAT alto, guias acima) para não mudar outras combinações sem querer. Confirmar com produto.</li>
+<li><b>Texto livre.</b> Com guia acima, um cliente que digita "5" para o CSAT vai para o fluxo da guia. Aceitável? A proposta E resolveria isso.</li>
+</ul></section>
+<section><ul>
+<li><b>Conflito entre fluxos.</b> O router consulta ESPECIAIS antes de EXPERTS e CORE, então um CSAT aberto também ganha de ativos desses fluxos. Fica fora desta demanda, mas o mesmo mapa poderia cobrir se a rota aceitar vários fluxos.</li>
+<li><b>Quoted message na Ultimate.</b> Se o clique no botão chega com o id da mensagem respondida, ele casa com o <code>idMessageBroker</code> que o GET já devolve. Não verificado.</li>
+</ul></section>
+</div>
+</div>
+</section>
+
+<footer class="band"><div class="in">Fontes: ACR PRD-183160 (comentário de 17/12/2026), <code>mensagem-ativa.repository.ts</code>, <code>marcar-mensagem-ativa-recebido.service.ts</code> e <code>enum.ts</code> do <code>atendimento-zendesk</code> (origin/HEAD em 18/12/2026), <code>docs/flows/prd/mensagem-ativa.md</code> do <code>ultimate-as-a-code</code>. Esforço e risco são estimativas.</div></footer>
+
+<script>
+{
+const ops=[
+{id:'A',t:'Sua ideia, sem endpoint novo',w:'ultimate-as-a-code + 1 rota no atendimento-zendesk',d:'No Outbound Especiais, antes do branch de categoria: se a lista tem CSAT e um template de guia, segue pela guia. Em vez do PATCH, uma rota de descarte que grava outro status sem comentário privado.',p:['Rápido, cobre o caso da ACR','Reaproveita o GET de hoje'],c:['Regra fixa na Ultimate, sem teste','Cada conflito novo é outra condição'],a:25,e:25,r:35},
+{id:'B',rec:1,t:'Prioridade no backend',w:'atendimento-zendesk (ordenação, status SUPERADA, PATCH) + ultimate-as-a-code (usar o índice 0)',d:'Mapa de prioridade por categoria e template. O GET do ESPECIAIS devolve o vencedor primeiro; a Ultimate segue o índice 0. No PATCH do vencedor, o backend desabilita os perdedores do telefone com SUPERADA.',p:['Conflito novo = 1 linha de config','Regra testada, num lugar só','Sem endpoint novo, contrato igual'],c:['Migration de enum','Precisa fechar a ordem inicial com produto'],a:80,e:55,r:30},
+{id:'C',t:'Flag no envio (prioridade da ACR)',w:'atendimento-zendesk (ValidarWhatsappAtivoService) + microsservico-agrupamento-guias',d:'O envio ganha a política de conflito: cancelar o anterior, adiar o novo ou cancelar o novo. O agrupamento manda "cancelar o anterior" e o CSAT é desabilitado antes da guia sair.',p:['Evita os dois válidos ao mesmo tempo','Cada origem escolhe o comportamento'],c:['Perde a nota de quem ia responder o CSAT','Não cobre ativos já enviados','Depende de cada origem ligar a flag'],a:65,e:60,r:20},
+{id:'D',t:'O mais recente vence',w:'só ultimate-as-a-code',d:'No Outbound Especiais, usar sempre o índice 0 que a rota já ordena por data. Sem deploy de backend.',p:['Mudança mínima, sai hoje'],c:['Se o CSAT sair depois da guia, o erro inverte','CSAT continua habilitado depois'],a:40,e:10,r:55},
+{id:'E',t:'Casar pela mensagem respondida',w:'ultimate-as-a-code (a investigar) + B como fallback',d:'Quando o cliente clica num botão, o WhatsApp manda o id da mensagem respondida. Ele casa com o idMessageBroker que o GET já devolve: responde o ativo que o cliente clicou. Texto livre cai na prioridade de B.',p:['Acerta sempre que houver clique','Nenhuma regra de negócio para manter'],c:['Não sei se a Ultimate expõe o quoted message','Precisa de B para texto livre'],a:95,e:70,r:10}
+];
+const bar=(l,v,r)=>`<div class="${r?'r':''}"><span>${l}</span><span><i style="width:${v}%"></i></span><em>${v<34?'baixo':v<67?'médio':'alto'}</em></div>`;
+document.getElementById('ops').innerHTML=ops.map(o=>`<article class="op${o.rec?' rec':''}">
+<div><h3>${o.id}. ${o.t}${o.rec?'<small>Recomendada</small>':''}</h3><div class="where">${o.w}</div><p>${o.d}</p>
+<div class="pc"><div><b>Prós</b><ul>${o.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><b>Contras</b><ul>${o.c.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>
+<div class="bars">${bar('Alcance',o.a)}${bar('Esforço',o.e,1)}${bar('Risco',o.r,1)}</div></article>`).join('');
+}
+</script>
+</body>
+</html>
