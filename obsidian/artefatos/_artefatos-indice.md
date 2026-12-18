@@ -71,4 +71,5 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 
 ## Bot de WhatsApp (Ultimate)
 
+- [[avisos-antes-do-router|Avisos antes do router]] — mensagens de aviso do bot: hoje só no Menu Inic Experts; plano para movê-las antes do Journey router com público TODOS/BP/EXPERTS (bots-api, experts-admin, Ultimate)
 - [[inativo-tel-internacional-plano-sem-whatsapp|Inativo com telefone internacional]] — por que empresa inativa com telefone internacional cai em "plano sem WhatsApp" no bot main (ramo tel-internacional/find pula a autenticação) e como deveria ir ao menu de inativos

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avisos antes do router</title>
+<meta name="claude:search" content="Análise técnica de onde ficam hoje as mensagens de aviso do bot de WhatsApp na Ultimate e para onde elas vão: antes do Journey router, com separação por público (BP, Experts ou todos). Mostra o fluxo atual e o proposto lado a lado, as mudanças no back e no painel administrativo, as decisões em aberto, os riscos e a ordem de deploy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#e9edf1);--mute:light-dark(#55606b,#9aa6b2);--line:light-dark(#dfe3e8,#2a323b);--panel:light-dark(#f4f6f8,#171d24);--hi:#ffd84a;--bad:light-dark(#b42318,#ff8a7a);--ok:light-dark(#067647,#6ce0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 14px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:18px 0 6px}
+p,li{max-width:72ch}
+.lead{font-size:18px;color:var(--mute);margin:0 0 20px}
+.nav{display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-block:12px;font-size:14px}
+.nav a{color:var(--ink)}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.diag{background:var(--panel);border-radius:10px;padding:16px;overflow-x:auto}
+.diag svg{min-width:720px}
+.key{background:var(--hi);color:#101418;padding:18px 20px;border-radius:8px;margin:20px 0;max-width:900px}
+.key b{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.note{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Mensagens de aviso: do Menu Inic Experts para antes do Journey router</h1>
+<p class="lead">Hoje o aviso só aparece para quem chega ao <code>Wpp Exp | Menu Inic</code>. BP nunca vê, e o Experts que cai direto numa IA também não. A proposta move a checagem para antes do router e faz o <code>bots-api</code> filtrar o aviso por público.</p>
+
+<div class="diag">
+<figure>
+<svg viewBox="0 0 1000 430" role="img" aria-label="Fluxo atual: aviso só dentro do Menu Inic Experts. Fluxo proposto: aviso antes do Journey router, filtrado por público.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="Manrope,sans-serif" font-size="13" fill="currentColor">
+<text x="0" y="22" font-size="15" font-weight="700">Hoje</text>
+<g fill="none" stroke="currentColor" stroke-width="1.3">
+<rect x="0" y="40" width="150" height="46" rx="6"/>
+<rect x="190" y="40" width="150" height="46" rx="6"/>
+<rect x="390" y="8" width="170" height="46" rx="6"/>
+<rect x="390" y="74" width="170" height="46" rx="6"/>
+<rect x="600" y="74" width="190" height="46" rx="6"/>
+<rect x="830" y="74" width="160" height="46" rx="6"/>
+<rect x="600" y="140" width="190" height="40" rx="6" stroke-dasharray="4 3"/>
+</g>
+<rect x="602" y="76" width="186" height="42" rx="5" fill="#ffd84a" opacity=".9"/>
+<g stroke="currentColor" stroke-width="1.3" marker-end="url(#a)">
+<line x1="150" y1="63" x2="186" y2="63"/>
+<line x1="340" y1="58" x2="386" y2="34"/>
+<line x1="340" y1="68" x2="386" y2="94"/>
+<line x1="560" y1="97" x2="596" y2="97"/>
+<line x1="790" y1="97" x2="826" y2="97"/>
+<line x1="790" y1="160" x2="900" y2="124"/>
+</g>
+<text x="75" y="60" text-anchor="middle">Id Empresa Auth</text><text x="75" y="76" text-anchor="middle" fill-opacity=".7">CNPJ, inativo</text>
+<text x="265" y="68" text-anchor="middle" font-weight="700">Journey router</text>
+<text x="475" y="28" text-anchor="middle">BP → AIDA BP</text><text x="475" y="44" text-anchor="middle" fill="var(--bad)" font-weight="700">sem aviso</text>
+<text x="475" y="102" text-anchor="middle">Experts</text>
+<text x="695" y="94" text-anchor="middle" fill="#101418" font-weight="700">Menu Inic: carteira,</text><text x="695" y="110" text-anchor="middle" fill="#101418" font-weight="700">horário, AVISO</text>
+<text x="910" y="94" text-anchor="middle">menu / Triagem IA</text><text x="910" y="110" text-anchor="middle">/ Concierge</text>
+<text x="695" y="158" text-anchor="middle">outras entradas Experts</text><text x="695" y="173" text-anchor="middle" fill="var(--bad)" font-weight="700">IA sem aviso</text>
+
+<line x1="0" y1="210" x2="1000" y2="210" stroke="currentColor" stroke-opacity=".2"/>
+
+<text x="0" y="242" font-size="15" font-weight="700">Proposto</text>
+<g fill="none" stroke="currentColor" stroke-width="1.3">
+<rect x="0" y="290" width="150" height="46" rx="6"/>
+<rect x="400" y="290" width="150" height="46" rx="6"/>
+<rect x="600" y="256" width="190" height="46" rx="6"/>
+<rect x="600" y="324" width="190" height="46" rx="6"/>
+</g>
+<rect x="190" y="280" width="170" height="66" rx="6" fill="#ffd84a"/>
+<g stroke="currentColor" stroke-width="1.3" marker-end="url(#a)">
+<line x1="150" y1="313" x2="186" y2="313"/>
+<line x1="360" y1="313" x2="396" y2="313"/>
+<line x1="550" y1="306" x2="596" y2="282"/>
+<line x1="550" y1="320" x2="596" y2="345"/>
+</g>
+<text x="75" y="310" text-anchor="middle">Id Empresa Auth</text><text x="75" y="326" text-anchor="middle" fill-opacity=".7">CNPJ, inativo</text>
+<text x="275" y="302" text-anchor="middle" fill="#101418" font-weight="700">GET check-warning</text><text x="275" y="318" text-anchor="middle" fill="#101418" font-weight="700">?bp=…&amp;experts=…</text><text x="275" y="334" text-anchor="middle" fill="#101418">mostra se houver</text>
+<text x="475" y="318" text-anchor="middle" font-weight="700">Journey router</text>
+<text x="695" y="276" text-anchor="middle">BP → AIDA BP</text><text x="695" y="292" text-anchor="middle" fill="var(--ok)" font-weight="700">viu o aviso BP/Todos</text>
+<text x="695" y="344" text-anchor="middle">Experts → Menu Inic / IA</text><text x="695" y="360" text-anchor="middle" fill="var(--ok)" font-weight="700">viu o aviso Experts/Todos</text>
+<text x="820" y="300" fill-opacity=".7">Menu Inic perde</text><text x="820" y="316" fill-opacity=".7">o nó de aviso</text><text x="820" y="332" fill-opacity=".7">(senão duplica)</text>
+<text x="0" y="410" font-size="12" fill-opacity=".7">Nomes e ordem dos nós do bot [prod] ctbz wpp main lidos em nov/2026 (vault). Os caminhos Experts que hoje pulam o Menu Inic precisam ser confirmados no dashboard.</text>
+</g>
+</svg>
+<figcaption>O aviso sai de dentro do ramo Experts e vira uma etapa comum a todo cliente autenticado, antes da divisão BP x Experts.</figcaption>
+</figure>
+</div>
+
+<div class="key"><b>O que muda de fato: o aviso deixa de ser só Experts.</b> Se mover o nó sem separar por público, todo aviso cadastrado hoje (pensado para Experts) passa a aparecer para o BP. Por isso a mudança no back vem antes da mudança na Ultimate.</div>
+
+<nav class="nav scroll"><a href="#hoje">Onde está hoje</a><a href="#back">bots-api</a><a href="#admin">experts-admin</a><a href="#ultimate">Ultimate</a><a href="#decisoes">Decisões</a><a href="#riscos">Riscos</a><a href="#passos">Ordem</a></nav>
+</div></div>
+
+<div class="band" id="hoje"><div class="wrap">
+<h2>Onde está hoje: três peças</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Peça</th><th>O que faz</th><th>Onde</th></tr></thead>
+<tbody>
+<tr><td>Ultimate (bot main)</td><td>Depois de carteira e horário comercial, chama a checagem e mostra <code>message</code> se <code>hasWarningMessage</code>. Só existe dentro do Menu Inic Experts.</td><td><code>Wpp Exp | Menu Inic v56</code> (<code>6ad788b768e0b901e98023ce</code>)</td></tr>
+<tr><td>bots-api</td><td>CRUD da tabela <code>warning_messages</code> (id, created_at, starting_at, ending_at, message) e <code>GET …/check-warning-message</code>: devolve a mensagem ativa mais recente, com cache diário por data (<code>warning_message:AAAA-MM-DD</code>, 1h). Não há conflito permitido: duas mensagens não podem se sobrepor no tempo (409).</td><td><code>src/domain/ultimateai/warning-messages/</code>, migration <code>0018</code></td></tr>
+<tr><td>experts-admin</td><td>Tela “Avisos do Chatbot”: lista com filtros (ativas, agendadas, expiradas), formulário de janela + texto (500 caracteres), via BFF <code>/bff/ultimate-ai/v1/warning-messages</code> com Keycloak.</td><td><code>src/modules/AvisosChatbot/</code></td></tr>
+</tbody></table></div>
+<p class="note">A checagem não recebe nada do cliente: é global. Quem decide o público hoje é só a posição do nó no fluxo.</p>
+</div></div>
+
+<div class="band" id="back"><div class="wrap">
+<h2>bots-api: público na mensagem e filtro na checagem</h2>
+<div class="grid">
+<div>
+<h3>Modelo</h3>
+<p>Coluna nova <code>publico</code> (<code>TODOS</code> | <code>BP</code> | <code>EXPERTS</code>), <code>NOT NULL DEFAULT 'TODOS'</code>, numa migration nova do drizzle. Entra sozinha em <code>InsertWarningMessage</code> e <code>WarningMessage</code> (os schemas saem da tabela).</p>
+<h3>Checagem</h3>
+<p><code>GET /ultimate-ai/v1/warning-messages/check-warning-message?bp=true&amp;experts=false</code>. Vale a mensagem com <code>publico = TODOS</code>, ou <code>BP</code> se <code>bp=true</code>, ou <code>EXPERTS</code> se <code>experts=true</code>. Sem parâmetro nenhum, se comporta como hoje (qualquer mensagem ativa), para o Menu Inic não quebrar durante a virada.</p>
+<p>O cache continua por dia, com a lista inteira: o filtro por público é feito em memória em <code>getActiveWarningMessageResponse</code>. Nenhuma chave nova, nenhuma invalidação nova.</p>
+</div>
+<div>
+<h3>Conflito de janela</h3>
+<p>Hoje qualquer sobreposição dá 409. Com público, só conflita quando os públicos se cruzam: <code>BP</code> x <code>EXPERTS</code> podem coexistir; <code>TODOS</code> conflita com qualquer um. É um <code>where</code> a mais em <code>ensureNoTimeConflict</code>.</p>
+<h3>Também no mesmo MR</h3>
+<ul>
+<li>Specs: <code>warning-messages.dao.spec.ts</code> e <code>router.spec.ts</code> (filtro, compatibilidade sem parâmetro, conflito por público).</li>
+<li>Bruno: <code>Check Warning Message.bru</code> com os query params; <code>Create</code>/<code>Update</code> com <code>publico</code>.</li>
+<li>Kong: a rota do bot já libera <code>GET</code> nesse path; query string não muda nada.</li>
+</ul>
+</div>
+</div>
+<pre><code>// shortcut de leitura: o filtro fica no DAO, sobre a lista do dia já cacheada
+const aceita = (m) =&gt; m.publico === 'TODOS'
+  || (m.publico === 'BP' &amp;&amp; q.bp) || (m.publico === 'EXPERTS' &amp;&amp; q.experts);</code></pre>
+<p class="note">Sem parâmetros, <code>aceita</code> = tudo (comportamento atual).</p>
+</div></div>
+
+<div class="band" id="admin"><div class="wrap">
+<h2>experts-admin: escolher o público no cadastro</h2>
+<ul>
+<li>Campo “Público” no <code>AvisoFormDialog.vue</code> (Todos, BP, Experts), mais <code>publico</code> em <code>WarningMessage</code> e nos payloads de <code>interface/index.ts</code>.</li>
+<li>Badge do público em <code>AvisoListItem.vue</code>; o 409 passa a dizer “já existe aviso para esse público nesse horário”.</li>
+<li>O preview (<code>AvisoChatPreview.vue</code>) não muda.</li>
+</ul>
+<p class="note">Sem o campo no admin, toda mensagem nova nasce <code>TODOS</code> e BP passa a ver tudo assim que a Ultimate virar. Então o admin precisa ir junto ou antes da virada.</p>
+</div></div>
+
+<div class="band" id="ultimate"><div class="wrap">
+<h2>Ultimate: um nó antes da divisão BP x Experts</h2>
+<ol>
+<li>Nova versão do Journey router (v10, cópia da v09) com a integração <code>[bots-api] GET | check warning message</code> como primeiro passo, passando <code>bp={{possuiAcessoBasicoPadraoMultibeneficios}}</code> e <code>experts={{possuiAcessoExperts}}</code>. As duas variáveis já estão preenchidas pela consulta de CNPJ quando o router roda.</li>
+<li>Condição <code>hasWarningMessage is true</code> → texto <code>{{message}}</code> → segue o router. Falha da integração → segue sem aviso.</li>
+<li>Canário pelo telefone de teste no <code>Pointer | Journey router - Wpp Shared [d]</code>, como foi feito na v09.</li>
+<li>Na virada geral, nova versão do Menu Inic Experts sem o nó de aviso, senão o Experts recebe a mesma mensagem duas vezes.</li>
+</ol>
+<p class="note">Colocar o nó dentro do router (e não no fim do Id Empresa Auth) garante que toda entrada que chega ao router passe por ele. Mas o cliente que o Auth manda para outro caminho antes (inativo, Id Ativacao, CSAT com <code>jaAutenticouEmAtivoCsat</code>) continua sem aviso.</p>
+</div></div>
+
+<div class="band" id="decisoes"><div class="wrap">
+<h2>Decisões para o PO</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Pergunta</th><th>Recomendação</th><th>Por quê</th></tr></thead>
+<tbody>
+<tr><td>Multi planos: aviso só BP, só Experts ou ambos?</td><td>Os três: <code>TODOS</code>, <code>BP</code>, <code>EXPERTS</code></td><td>Cobre instabilidade geral (Todos) e comunicados de um produto só. O público é da empresa autenticada; telefone com empresas de planos diferentes vê o aviso da empresa escolhida.</td></tr>
+<tr><td>Valor padrão no formulário</td><td>Sem padrão: campo obrigatório</td><td>Evita que um aviso de Experts vire Todos por descuido.</td></tr>
+<tr><td>Avisos já cadastrados</td><td>Migrar como <code>EXPERTS</code></td><td>Era quem os via. O <code>DEFAULT 'TODOS'</code> fica só para linhas novas.</td></tr>
+<tr><td>Básico sem WhatsApp</td><td>Aviso depois do bloqueio de plano no router</td><td>O router encerra com “seu plano não possui atendimento via WhatsApp”; mostrar um aviso antes é ruído.</td></tr>
+<tr><td>Inativos, abertura (Id Ativacao), CSAT</td><td>Fora do escopo agora</td><td>Não passam pelo router. Entram depois, se o PO quiser, com o mesmo nó.</td></tr>
+<tr><td>Chat web e bot fina + avisos</td><td>Fora do escopo</td><td>Não usam a checagem, até onde o vault mostra. Confirmar.</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="band" id="riscos"><div class="wrap">
+<h2>Riscos</h2>
+<ul>
+<li><b>Aviso duplicado</b> para Experts se o Menu Inic não for atualizado na mesma virada.</li>
+<li><b>BP vendo aviso de Experts</b> se a Ultimate virar antes do back + admin.</li>
+<li><b>Volume na checagem</b>: passa a ser chamada para todo BP autenticado, não só Experts. O cache diário segura (a lista do dia é lida do banco uma vez por hora no máximo), mas vale olhar a latência do endpoint depois da virada.</li>
+<li><b>Caminhos Experts que pulam o router</b> (retorno de ativo, CSAT “Quero atendimento”, outbound especiais) seguem sem aviso. Confirmar no dashboard quais são.</li>
+<li><b>Mais de uma mensagem ativa</b> para o mesmo cliente (Todos + BP em horários que se cruzam não é permitido; BP + Experts é). Continua valendo “a mais recente”.</li>
+</ul>
+</div></div>
+
+<div class="band" id="passos"><div class="wrap">
+<h2>Ordem de entrega</h2>
+<ol class="steps">
+<li><b>bots-api</b>: migration + filtro + conflito por público, compatível sem parâmetros. Deploy em dev e prd não muda nada para o bot.</li>
+<li><b>experts-admin</b>: campo e badge de público. Cadastrar avisos já com público.</li>
+<li><b>Ultimate</b>: Journey router v10 com o nó de aviso, canário pelo telefone de teste (BP e Experts).</li>
+<li><b>Ultimate</b>: virada do pointer para v10 e Menu Inic sem o nó de aviso, juntos.</li>
+<li>Validar em prd: aviso BP só para BP, Experts só para Experts, Todos para ambos, sem duplicar.</li>
+</ol>
+<p class="note">Levantado em 18/12/2026 a partir do <code>bots-api</code> (<code>origin/master</code> a491584), do <code>experts-admin</code> local e das notas do vault sobre o bot main. O dialogue builder não foi relido nesta análise.</p>
+</div></div>
+</body>
+</html>

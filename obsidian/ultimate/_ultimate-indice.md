@@ -35,6 +35,7 @@ Notas sobre os bots da Ultimate (Zendesk AI agents): fluxos do dialogue builder,
 
 - [[ativacao-processos-abertura-teste]] — admin da Abertura (https://admin.contabilizei.com/abertura/sistema-admin/#/processosabertura); processos de teste em prd (SOCI-255767, SOCI-255830): ids, plano, como apontar o telefone do sócio para o seu e consultar como o bot
 - [[empresa-teste-bp-ativa]] — empresa de testes BP ativa em prd (CNPJ 51596322000186, AVANCADO) ligada ao telefone de teste; campos de autenticação que o bot recebe (abertura, jiraFinalizado)
+- [[avisos-chatbot-bots-api|Avisos do Chatbot]] — aviso ao cliente cadastrado no experts-admin e checado no bots-api; hoje só no Menu Inic Experts (plano: [[avisos-antes-do-router]])
 - [[menu-inic-experts-ramificacoes]] — Menu Inic Experts: `aberturaEmpresa` → tickets → `jiraFinalizado`; Finalizado vai para o menu completo e o Experts Grupo Padrão, não para a Ativação Inbound
 - [[rollout-ia-ativacao]] — `flagRolloutIAAtivExp` (~42%, segundo do relógio ≤ 24) e `flagRolloutAtivacaoInboundBP` (100%) calculadas na integração `[zd-fns] GET | config env`; decidem se a conversa de abertura vai para a AIDA Ativação
 
