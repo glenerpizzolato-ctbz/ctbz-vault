@@ -50,3 +50,21 @@ Não achamos decisão de projeto (nem relação com emissão manual ou duplicida
 - Passo 1: [experts-nfs!358](https://gitlab.com/ctbz/experts/backend/experts-nfs/-/merge_requests/358), `minimum_backoff` da `ticket-jira.nfexp` de 10 s para **60 s** (não 30 s: o Pub/Sub espaçou as entregas em ~12–26 s com mínimo de 10 s, então 30 s deixaria a 5ª entrega perto dos 2 min).
 - Passos 2 e 3: [experts-nfs!359](https://gitlab.com/ctbz/experts/backend/experts-nfs/-/merge_requests/359), assinatura pull `experts-nfs.dead-letter.sub` (dev e prd, 7 dias) e alerta `[NFS] Mensagem do Pub/Sub foi para a dead-letter`. O alerta conta o `dead_letter_message_count` por assinatura `experts-nfs.*` e manda para o canal `6388798739835665203` ("Engenharia Canais | Alertas"). Mergear depois do !358.
 - Passo 4: decidido **não reprocessar** por enquanto. O alerta só informa a origem e como ler as mensagens sem consumir.
+
+## Validação em dev (2026-12-18)
+
+- Terraform aplicado: `minimum_backoff` 60 s na `ticket-jira.nfexp` (pipeline do !358) e `experts-nfs.dead-letter.sub` criada (pipeline manual `3219368084`, `Plan: 1 to add`). Na pipeline do merge do !359 os jobs de dev saíram `skipped`; foi preciso rodar uma pipeline nova na `master` e liberar os dois manuais de dev (`service-account-dev` e depois `migrations-run-dev`, que também é manual).
+- Rota `/v3/ticket/jira` direto: evento recente de card sem nota → 409 `NOTA_AINDA_NAO_ATRELADA`; evento de 3 min → 200 `SEM_NOTA_FISCAL`.
+- Backoff medido com assinaturas pull temporárias e nack: com 10 s, entregas em 7/32/57/82/102 s (5ª antes dos 2 min, reproduz prd); com 60 s, em 4/88/176/281/399 s (a 3ª já depois dos 2 min).
+- Retenção: mensagem publicada direto no tópico ficou na `dead-letter.sub` com os atributos.
+- Filtro do alerta (`starts_with("experts-nfs.")`, por `subscription_id`) validado contra a métrica de prd de 17/12: teria avisado às 14:45 BRT (cancelamento 16, confiança 7) e mostra o ruído do ticket.
+- **Armadilha**: no teste com assinatura **pull** + nack pelo `gcloud`, depois da 5ª tentativa a mensagem não foi para a dead-letter; voltou com `deliveryAttempt` reiniciado (permissões do agente ok no projeto). Em prd, com push, o encaminhamento funciona (métrica de 17/12). Conferir em prd, depois do apply, que mensagens reais chegam na `dead-letter.sub`.
+- Para testar push em dev com assinatura temporária falta `iam.serviceAccounts.actAs` na SA do push (`contabilizei-experts-dev@appspot`).
+
+## Validação em prd (2026-12-18, [IP-4640](https://contabilizeicontabilidade.atlassian.net/browse/IP-4640))
+
+- `deploy-prd` às 15:20 BRT (pipeline `3219368084`): `Plan: 2 to add, 2 to change, 0 to destroy`. Revisão `experts-nfs-00236-v92`.
+- Espelho NFEXP, 15 min antes × depois: 214 respostas 409 e 0 "evento ignorado" → 48 respostas 409 e 19 "evento ignorado". Dead-letter: zero depois de 15:19 BRT (antes, de 2 a 6 por minuto).
+- Alerta disparou às 15:21:44 com as últimas mensagens do ciclo antigo e fechou sozinho.
+- A retenção de uma mensagem real em prd não foi observada: as últimas caíram às 15:18–15:19, antes da assinatura existir (15:19:29).
+- Revisão nova sem 5xx em 10 min. Os ~6,7 mil 405 de `GET /v3/mcp/*` são normais (clientes MCP), já existiam antes.
