@@ -10,4 +10,4 @@ tags:
 # Histórico de MRs: experts-admin
 
 ## Histórico
-- 2026-12-18: MR !17 `feat/avisos-chatbot-publico` — Draft: feat(avisos-chatbot): público (Todos/BP/Experts) nos avisos do chatbot (aberto)
+- 2026-12-18: MR !17 `feat/avisos-chatbot-publico` — Draft: feat(avisos-chatbot): público (Todos/BP/Experts) nos avisos do chatbot
