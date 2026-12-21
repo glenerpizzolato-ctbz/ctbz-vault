@@ -47,6 +47,20 @@ Ticket de WhatsApp de cliente Experts (empresa ativa, SOCI não finalizado) apar
 
 No bot (dialogue builder, `[prod] ctbz wpp main`), numa versão nova da `Ativacao Inbound` (v11) ligada pelo Pointer: antes do nó `plano`, uma condição `possuiAcessoExperts is true` → ramo Experts (`flagRolloutIAAtivExp`); senão → nó `plano` como hoje. O `statusJira` da consulta CNPJ já alimenta os drops do `Inbound Humano`. Alternativa: desviar o item 2 do menu sem Jira para o fluxo Experts.
 
+## Outras PRCs mapeadas (board de canais, 2026-12-21)
+
+Varredura das 144 PRCs com Assigned Squad Engenharia Canais criadas desde 24/10, cruzando o CNPJ de cada uma (e os tickets citados nas que não têm CNPJ) com os tickets de WhatsApp `plano:experts` que têm a assinatura do bug (`cliente_em_abertura` + `sys_grupo_carteira_desconhecida_exp` + `escalated_to_ai` + `support_ativ_migr`), pelo banco `prd_crm_atendimento_zendesk.tickets` (o dataset `sbox_bi_atendimento_zendesk` do BigQuery negou acesso nesse dia).
+
+| PRC | Bate? | Por quê |
+| --- | --- | --- |
+| PRC-157804 | Sim (origem) | Tickets 30580847 (04/12) e 30601390 (07/12). |
+| PRC-155947 | Empresa afetada, PRC de outro assunto | Ticket 30287339 (12/11) tem a assinatura e o caminho "Contabilidade → 2 Falar com minha Assessoria" no menu sem Jira; a PRC (24/11) pede o cadastro do telefone da sócia e já está na ACR PRD-169300. Não entra em `ocorrencias`. |
+| PRC-157812 | Não, causa diferente | Cliente BP (Avançado) respondendo o ativo `nf_recorrente_unica_1` do experts-nfs (tag `sys_retorno_ativo`), que tem fila de retorno fixa Faturamento [WhatsApp] Experts para qualquer plano; não passa pela Ativação Inbound e a v11 não resolve. Causa já levantada no comentário de 18/12 do chamado. Só `relates to` com a PRC-157804. |
+| PRC-155439 | Não | Tickets Experts em ROC [Ativação] [WhatsApp] [Experts], que é o destino certo do ramo Experts. |
+| Demais (incl. PRC-155205, 156004, 156810, 157230, 154768, 155961, 157547, 157912, 154066) | Não | Nenhum ticket citado tem a assinatura; causas próprias (ACRs já ligadas). |
+
+Conclusão: o bug quase não vira PRC, porque o gatilho Onboarding Carteira Desconhecida tira o ticket da AIDA BP na hora e ele é atendido no Onboarding [Experts]; o impacto real está nos ~485 tickets, não nos chamados.
+
 ## O que não é desta causa
 
 Os tickets do comentário de 18/12 (30769526, 30769773, 30770626, 30770930, 30768565) foram derrubados pelo bot em `Experts - Grupo Padrão` (`15320473247900`) ou outro grupo Experts, sem passar pela Ativação Inbound, e foram para Atendimento [Ativação] pelo gatilho `32666447499164` (criado em 17/12, inativado em 18/12). Esse segundo problema é só do gatilho. Ver também [[menu-inic-experts-ramificacoes]] e [[roteamento-n1-ativacao-soci]].
