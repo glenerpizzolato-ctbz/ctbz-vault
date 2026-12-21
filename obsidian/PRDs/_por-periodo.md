@@ -11,8 +11,10 @@ tags:
 
 Períodos em quadrimestres: QD1 = jan–abr, QD2 = mai–ago, QD3 = set–dez. A data de referência é a data de pronto (ou fim, início, teste; sem nenhuma, a criação do card no Jira). O mês (`AAAAMM`) fica na propriedade `mes` de cada nota.
 
-## 2026QD3 (105)
+## 2026QD3 (107)
 
+- [[PRD-184005]] — [Ultimate] Ativacao Inbound: Experts com empresa em abertura vai para a IA de Ativação BP (decidir pelo possuiAcessoExperts) · backlog · 2026QD3
+- [[PRD-184004]] — Cliente Experts com empresa em abertura é derrubado no grupo AIDA Ativação BP no WhatsApp (Ativacao Inbound decide Experts x BP pelo plano do processo) · pronto · 2026QD3
 - [[PRD-183550]] — Ingress restante das experts-functions (pendente de SecOps) · backlog · 2026QD3
 - [[PRD-183208]] — Acelerar a pipeline do atendimento-canais-admin · backlog · 2026QD3
 - [[PRD-183207]] — CRUD de telefone internacional na Sustentação (Interno) do atendimento-canais-admin · backlog · 2026QD3
