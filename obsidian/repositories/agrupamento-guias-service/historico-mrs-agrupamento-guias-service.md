@@ -17,3 +17,4 @@ tags:
 - 2026-11-18: MR !8 `feat/node-26-typescript-7` — Draft: feat: Node 26 e TypeScript nativo no padrão do survey-service
 - 2026-11-18: MR !9 `feat/whatsapp-validade-3-dias` — Draft: fix(notifica): validade de 3 dias no WhatsApp ativo do agrupamento
 - 2026-11-18: MR !10 `feat/templates-email-agrupamento` — Draft: feat(notifica): templates novos de e-mail do agrupamento (Experts SN, diagnóstico de faturamento e BP LP)
+- 2026-12-21: MR !11 `feat/PRD-183942` — Draft: PRD-183942 Troca o template padrão do WhatsApp Experts para o v3 com o período
