@@ -629,7 +629,7 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 
 ## ultimate — Ultimate/URA/bots de WhatsApp, menus, autenticação no chat (75)
 
-- [[PRD-184005]] — [Ultimate] Ativacao Inbound: Experts com empresa em abertura vai para a IA de Ativação BP (decidir pelo possuiAcessoExperts) · backlog · 2026QD3
+- [[PRD-184005]] — [Ultimate] Ativacao Inbound: Experts com empresa em abertura vai para a IA de Ativação BP (decidir pelo possuiAcessoExperts) · pronto · 2026QD3
 - [[PRD-184004]] — Cliente Experts com empresa em abertura é derrubado no grupo AIDA Ativação BP no WhatsApp (Ativacao Inbound decide Experts x BP pelo plano do processo) · pronto · 2026QD3
 - [[PRD-182915]] — [Ultimate] Inativo com telefone internacional cai em "plano sem WhatsApp" em vez do fluxo de inativos · backlog · 2026QD3
 - [[PRD-181978]] — [Ultimate] Id Empresa Auth: Básico com ramo COMERCIO não passa pela validação do Jira de abertura (recebia "número não cadastrado") · pronto · 2026QD3
