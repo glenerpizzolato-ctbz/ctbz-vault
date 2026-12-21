@@ -61,6 +61,19 @@ Varredura das 144 PRCs com Assigned Squad Engenharia Canais criadas desde 24/10,
 
 Conclusão: o bug quase não vira PRC, porque o gatilho Onboarding Carteira Desconhecida tira o ticket da AIDA BP na hora e ele é atendido no Onboarding [Experts]; o impacto real está nos ~485 tickets, não nos chamados.
 
+### Virada e encerramento (2026-12-21)
+
+- O Glener liberou o `Pointer | Ativacao Inbound - Wpp Shared` para todos irem à v11. Defeito PRD-184005 concluído (`Released`, pediu causa raiz `Falha de codificação`, item `Novo` e produto `Atendimento Zendesk / Identificação do Cliente`) e PRC-157804 fechado com `Solved` (N3 `Experts - CRM / WhatsApp - Comportamento não esperado`, ofensor `ultimate`, produto `Atendimento WhatsApp / Clientes Experts em Ativação`, `Devido`). Evidências do E2E no PRD-184009.
+- Falta conferir em 24–48 h que os tickets com a assinatura (`plano:experts` + `cliente_em_abertura` + `sys_grupo_carteira_desconhecida_exp` + `escalated_to_ai`) pararam de surgir.
+
+### Teste E2E da v11 (2026-12-21, 16:40 BRT)
+
+- Impersonate do CNPJ 68572982000120 (Experts, `abertura=true`, `jiraFinalizado=false`) no telefone de teste, pelo `bots-api` via Kong (rota liberada no kong-config !748, consumidor `bruno-experts-to-bots-api`).
+- WhatsApp: "Oi" → "Contabilidade" → menu sem Jira (começa em "2 Falar com minha Assessoria") → "2". Mesmo caminho do bug.
+- Ticket **30805027**: o bot derrubou em **31714889423900 (AIDA [Ativação] [Experts])**, não no 29248799750812 (BP). Depois o gatilho de Onboarding Carteira Desconhecida moveu para Onboarding [WhatsApp] [Experts] (5318567086108). **Resultado = esperado.**
+- Mesmo com o "Oi" no segundo :30, foi para a IA Experts; não testei o ramo Inbound Humano (`serviceStatus`).
+- Impersonate removido e ticket fechado sem CSAT (`zd_fechar_teste.py`).
+
 ## O que não é desta causa
 
 Os tickets do comentário de 18/12 (30769526, 30769773, 30770626, 30770930, 30768565) foram derrubados pelo bot em `Experts - Grupo Padrão` (`15320473247900`) ou outro grupo Experts, sem passar pela Ativação Inbound, e foram para Atendimento [Ativação] pelo gatilho `32666447499164` (criado em 17/12, inativado em 18/12). Esse segundo problema é só do gatilho. Ver também [[menu-inic-experts-ramificacoes]] e [[roteamento-n1-ativacao-soci]].
