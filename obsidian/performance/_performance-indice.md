@@ -187,6 +187,7 @@ Visão de portfólio: os produtos e projetos que eu criei ou conduzi, agrupados 
 
 ### Qualidade
 
+- [[2026-12-21-experts-em-abertura-ativacao-bp|Experts em abertura caindo na IA de Ativação BP: causa, correção e E2E em prd no mesmo dia (PRC-157804)]] — 2026QD3, impacto alto
 - [[2026-12-18-recategorizacao-template-agrupamento-utility|Aviso de guias do Experts recategorizado de Marketing para Utility na Meta (~R$ 61 mil/ano)]] — 2026QD3, impacto alto
 - [[2026-12-17-pipeline-atendimento-canais-admin|Pipeline do atendimento-canais-admin mais rápida e com log legível]] — 2026QD3, impacto medio
 - [[2026-12-15-inativo-telefone-internacional-e2e|Inativo com telefone internacional: correção validada e2e em prd e bug de loop no Count achado]] — 2026QD3, impacto medio
