@@ -25,3 +25,4 @@ Repositório em `~/repositories/bots-api`. Notas sobre ele (como rodar localment
 - [[dependencias-bots-api|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
 - [[job-de-migration-com-pnpm-install|Job de migration quebrando no pnpm install]] — causa (variável do repo devops pipeline com pnpm install, sincronizada em 18/12/2026) e o valor certo do before_script
+- [[testar-e2e-em-dev|Testar E2E em dev]] — port-forward no cluster privado (VPN) para chamar qualquer rota, já que o Kong só expõe parte delas e o token do Bruno de dev dá 403; banco pelo proxy dev
