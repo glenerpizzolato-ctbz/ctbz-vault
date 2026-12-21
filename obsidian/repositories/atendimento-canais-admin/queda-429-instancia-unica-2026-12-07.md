@@ -52,6 +52,7 @@ O front `atendimento-canais-admin` (Cloud Run `atendimento-canais-admin-prd`, pr
 - **Bug à parte**: importação por agente de PDF falha (16/11/2026) porque a data URL do arquivo ganha o base do app na frente (`/api/atendimento-canaisdata:application/pdf;base64,...`) e o Mastra tenta baixá-la como URL.
 - Os 502 do admin (~2.000 em 30 dias) vêm do próprio app repassando erro dos upstreams (`emissao/tomador`, `emitir-atendimento`, `address`), não do Cloud Run: não afetam o healthz.
 - **Memória**: o Cloud Run de prd tem 512 Mi e o uso do container nunca passou de 68% em 30 dias (p99 por hora), mas o Node 24 limita o heap a **~256 MB** (metade do limite do cgroup; o GC trace antes do OOM mostra `Mark-Compact 254 -> 254 MB`). O `Dockerfile` roda `node .output/server/index.mjs` sem `NODE_OPTIONS`. Ou seja, o OOM é do heap do V8, não do container: subir para 1 Gi (heap ~512 MB) ou definir `--max-old-space-size`.
+- **Depois do 1 Gi (conferido em 21/12/2026)**: prd roda com 1 Gi desde a revisão de 07/12/2026 20:46 (pipeline!3793). Último OOM em 04/12 21:30; zero `heap out of memory` de 07/12 a 21/12. Nenhum alerta de OOM foi criado no `atendimento-canais-prd` (só existem as métricas de log do ultimateai-webhook), então uma volta do OOM só aparece lendo o log.
 
 ## Correção definitiva (pendente)
 
