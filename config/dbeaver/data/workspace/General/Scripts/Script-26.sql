@@ -1,0 +1,1 @@
+select ma.template, ma.autor, ma.criado_em from mensagem_ativa ma where ma.destino = '+5512991073256' order by ma.criado_em desc

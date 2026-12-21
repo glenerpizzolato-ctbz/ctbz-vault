@@ -1,0 +1,1 @@
+select * from atendimento a where a.tick

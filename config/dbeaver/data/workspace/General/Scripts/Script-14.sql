@@ -1,0 +1,1 @@
+select * from nota_fiscal nf where order by nf."createdAt" desc

@@ -1,0 +1,1 @@
+select * from nota_fiscal n limit 5

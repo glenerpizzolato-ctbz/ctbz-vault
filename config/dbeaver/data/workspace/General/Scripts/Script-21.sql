@@ -1,0 +1,1 @@
+select * from flags_empresas f where f.cnpj = '30517507000188'

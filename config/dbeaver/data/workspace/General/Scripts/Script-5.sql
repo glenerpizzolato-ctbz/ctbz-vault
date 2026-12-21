@@ -1,0 +1,1 @@
+select le.id, le.executor_id, le.prompt, le.created_at from llm_execution le order by le.created_at desc limit 1

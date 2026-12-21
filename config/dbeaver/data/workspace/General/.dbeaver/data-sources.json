@@ -1,0 +1,659 @@
+{
+	"folders": {
+		"DEV": {},
+		"PRD": {}
+	},
+	"connections": {
+		"postgres-jdbc-197c2025fa2-22b0301f75ffabc4": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] AIDA_monitoria_ia",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5441",
+				"database": "monitoria_ia",
+				"url": "jdbc:postgresql://localhost:5441/monitoria_ia",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"properties": {
+					"connectTimeout": "20",
+					"loginTimeout": "20",
+					"escapeSyntaxCallMode": "callIfNoReturn"
+				},
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": "",
+					"@dbeaver-show-template-db@": "false",
+					"@dbeaver-show-unavailable-db@": "false",
+					"show-database-statistics": "false",
+					"@dbeaver-read-all-data-types-db@": "false",
+					"read-keys-with-columns": "false",
+					"replace-legacy-timezone": "false",
+					"@dbeaver-use-prepared-statements-db@": "false",
+					"postgresql.dd.plain.string": "false",
+					"postgresql.dd.tag.string": "false"
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-197c2038b6d-232f74000149163d": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] AIDA_monitoria_ia",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5431",
+				"database": "monitoria_ia",
+				"url": "jdbc:postgresql://localhost:5431/monitoria_ia",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-197c204945f-78e089935caa9393": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] AIDA_file_transcriber",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5431",
+				"database": "file_transcriber",
+				"url": "jdbc:postgresql://localhost:5431/file_transcriber",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-197c20500fa-530d58e91f483c39": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] AIDA_file_transcriber",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5441",
+				"database": "file_transcriber",
+				"url": "jdbc:postgresql://localhost:5441/file_transcriber",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-197c205bbda-75003ed8efeeb5f7": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] CRM_atendimento-zendesk",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5434",
+				"database": "atendimento-zendesk",
+				"url": "jdbc:postgresql://localhost:5434/atendimento-zendesk",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-197c207490d-11acf2072f0dfffe": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] CRM_atendimento-zendesk",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5444",
+				"database": "atendimento-zendesk",
+				"url": "jdbc:postgresql://localhost:5444/atendimento-zendesk",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-197c2098ebd-46ea8c9bb552e440": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] EXPERTS_experts_nfs",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5445",
+				"database": "experts_nfs",
+				"url": "jdbc:postgresql://localhost:5445/experts_nfs",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-197c20a5b75-6959237f8c4cf904": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] EXPERTS_experts_service",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5445",
+				"database": "experts_service",
+				"url": "jdbc:postgresql://localhost:5445/experts_service",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			},
+			"custom-properties": {
+				"resultset.maxrows": "2000"
+			}
+		},
+		"postgres-jdbc-197c20af7e2-4caf072ea54c6378": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] EXPERTS_experts_service",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5435",
+				"database": "experts_service",
+				"url": "jdbc:postgresql://localhost:5435/experts_service",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-197c20b5cec-75f237f6a8888fa6": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] EXPERTS_experts_nfs",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5435",
+				"database": "experts_nfs",
+				"url": "jdbc:postgresql://localhost:5435/experts_nfs",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-199ddc9fc0d-733af4848c147569": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] ISSUE_ticketing",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5437",
+				"database": "ticketing_dev",
+				"url": "jdbc:postgresql://localhost:5437/ticketing_dev",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-199e98a5e92-74dce6d91b2299f7": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] ISSUE_ticketing",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5447",
+				"database": "ticketing",
+				"url": "jdbc:postgresql://localhost:5447/ticketing",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-19b13bbcd38-244fd5bb1caa32ed": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] ATENDIMENTO_CANAIS_bots_api",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5433",
+				"database": "bots_api",
+				"url": "jdbc:postgresql://localhost:5433/bots_api",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": "",
+					"@dbeaver-show-template-db@": "false",
+					"@dbeaver-show-unavailable-db@": "false",
+					"show-database-statistics": "false",
+					"@dbeaver-read-all-data-types-db@": "false",
+					"read-keys-with-columns": "false",
+					"replace-legacy-timezone": "false",
+					"@dbeaver-use-prepared-statements-db@": "false",
+					"postgresql.dd.plain.string": "false",
+					"postgresql.dd.tag.string": "false"
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-19b13bd1edf-14d6cf7b788510c0": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] ATENDIMENTO_CANAIS_bots_api",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5443",
+				"database": "bots_api",
+				"url": "jdbc:postgresql://localhost:5443/bots_api",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			},
+			"custom-properties": {
+				"resultset.maxrows": "25000"
+			}
+		},
+		"postgres-jdbc-19cfd0999de-5ce78d5711010aa8": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] IMPOSTOS_ms_agrupamento_guias [DEPRECATED]",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5436",
+				"database": "db_agrupamento_guias",
+				"url": "jdbc:postgresql://localhost:5436/db_agrupamento_guias",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-19d1bd03cd9-7caeb9886aeef272": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] ATENDIMENTO_CANAIS_email_service",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5433",
+				"database": "email_service",
+				"url": "jdbc:postgresql://localhost:5433/email_service",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-19d1bdb383c-7697b874c6d62fca": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] ATENDIMENTO_CANAIS_email_service",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5443",
+				"database": "email_service",
+				"url": "jdbc:postgresql://localhost:5443/email_service",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-19d2b7602a3-1308a90388de97a7": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] IMPOSTOS_ms_agrupamento_guias [DEPRECATED]",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5446",
+				"database": "db_agrupamento_guias",
+				"url": "jdbc:postgresql://localhost:5446/db_agrupamento_guias",
+				"configurationType": "MANUAL",
+				"home": "/usr/bin",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			},
+			"custom-properties": {
+				"resultset.maxrows": "2000"
+			}
+		},
+		"postgres-jdbc-19db56b9413-4183b8b6d1da5245": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[LOCAL] postgres",
+			"save-password": true,
+			"configuration": {
+				"host": "localhost",
+				"port": "5432",
+				"database": "postgres",
+				"url": "jdbc:postgresql://localhost:5432/postgres",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-19e893ccd97-77bca0d1f8fa6280": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] ATENDIMENTO_CANAIS_contato_service",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5433",
+				"database": "contato_service",
+				"url": "jdbc:postgresql://localhost:5433/contato_service",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-19e8946931a-a50e11f9b1f0214": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] ATENDIMENTO_CANAIS_ms_agrupamento_guias",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5433",
+				"database": "ms_agrupamento_guias",
+				"url": "jdbc:postgresql://localhost:5433/ms_agrupamento_guias",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-19ea77b741b-385c437ceee7c3b4": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] ATENDIMENTO_CANAIS_contato_service",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5443",
+				"database": "contato_service",
+				"url": "jdbc:postgresql://localhost:5443/contato_service",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false"
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-19ea783088c-4b561a1c7733338d": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] ATENDIMENTO_CANAIS_ms_agrupamento_guias",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5443",
+				"database": "ms_agrupamento_guias",
+				"url": "jdbc:postgresql://localhost:5443/ms_agrupamento_guias",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false"
+				},
+				"auth-model": "native"
+			},
+			"custom-properties": {
+				"resultset.maxrows": "2000"
+			}
+		},
+		"postgres-jdbc-1a140d6de05-42acc05bf8844cad": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[LOCAL] agrupamento_guias_service",
+			"save-password": true,
+			"configuration": {
+				"host": "localhost",
+				"port": "5432",
+				"database": "agrupamento_guias_service",
+				"url": "jdbc:postgresql://localhost:5432/agrupamento_guias_service",
+				"configurationType": "MANUAL",
+				"home": "/usr/lib/postgresql/16",
+				"type": "dev",
+				"closeIdleConnection": false,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false"
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-1a233501de8-14600cdfad96dced": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] ATENDIMENTO_CANAIS_survey_service",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5443",
+				"database": "survey_service",
+				"url": "jdbc:postgresql://localhost:5443/survey_service",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false"
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-1a23350f6f0-211d6efa1adf41fd": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] ATENDIMENTO_CANAIS_survey_service",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5433",
+				"database": "survey_service",
+				"url": "jdbc:postgresql://localhost:5433/survey_service",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-1a2380df1d6-60c5f4122c8822ca": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[DEV] CRM_painel_assessor",
+			"save-password": true,
+			"folder": "DEV",
+			"configuration": {
+				"host": "localhost",
+				"port": "5434",
+				"database": "painel_assessor",
+				"url": "jdbc:postgresql://localhost:5434/painel_assessor",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-1a2380e7307-78e09d3256f8be6e": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "[PRD] CRM_painel_assessor",
+			"save-password": true,
+			"folder": "PRD",
+			"configuration": {
+				"host": "localhost",
+				"port": "5444",
+				"database": "painel_assessor",
+				"url": "jdbc:postgresql://localhost:5444/painel_assessor",
+				"configurationType": "MANUAL",
+				"type": "prod",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-chosen-role@": ""
+				},
+				"auth-model": "native"
+			}
+		}
+	},
+	"connection-types": {
+		"prod": {
+			"name": "Production",
+			"color": "165,29,45",
+			"colorDark": "165,29,45",
+			"description": "Production database",
+			"auto-commit": false,
+			"confirm-execute": false,
+			"confirm-data-change": true,
+			"smart-commit": false,
+			"smart-commit-recover": false,
+			"auto-close-transactions": true,
+			"close-transactions-period": 1800,
+			"auto-close-connections": true,
+			"close-connections-period": 1800
+		},
+		"dev": {
+			"name": "Development",
+			"color": "255,255,255",
+			"colorDark": "255,255,255",
+			"description": "Regular development database",
+			"auto-commit": true,
+			"confirm-execute": false,
+			"confirm-data-change": false,
+			"smart-commit": false,
+			"smart-commit-recover": true,
+			"auto-close-transactions": true,
+			"close-transactions-period": 3600,
+			"auto-close-connections": false,
+			"close-connections-period": 3600
+		}
+	}
+}

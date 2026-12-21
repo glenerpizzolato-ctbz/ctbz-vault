@@ -1,0 +1,1 @@
+select nf.tags, nf.descricao, nf.metadata from nota_fiscal nf order by nf."createdAt" desc limit 1

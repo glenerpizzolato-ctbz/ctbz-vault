@@ -1,0 +1,1 @@
+select * from ticket_jira t where t.project_key = 'NFEXP' order by t.created_at desc

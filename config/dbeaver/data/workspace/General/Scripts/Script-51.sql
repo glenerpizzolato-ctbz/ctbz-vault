@@ -1,0 +1,1 @@
+select * from mensagem_ativa ma where ma.id_message_broker = '19325272579983693'

@@ -1,0 +1,1 @@
+select * from ticket_jira tj where tj.issue_key = 'NFEXP-347483'

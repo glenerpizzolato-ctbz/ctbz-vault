@@ -1,0 +1,1 @@
+select * from feriados f where f.date > '2026-01-01'

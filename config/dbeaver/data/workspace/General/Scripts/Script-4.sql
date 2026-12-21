@@ -1,0 +1,1 @@
+select * from atendimento a where a.ticket_id = '12749'

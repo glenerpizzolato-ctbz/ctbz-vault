@@ -1,0 +1,2 @@
+SELECT id, nome, conteudo, status, categoria, linguagem, components, ativo, squad, aplicacao_consumidora
+FROM public.mensagem_ativa_template m where m.nome='disponibilizacao_guia_impostos_expert_individual';

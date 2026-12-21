@@ -1,0 +1,1 @@
+select * from flags_telefone_internacional f limit 5

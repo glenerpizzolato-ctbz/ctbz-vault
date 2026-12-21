@@ -1,0 +1,1 @@
+select * from tickets t where t.id = 27039134

@@ -1,0 +1,1 @@
+select * from mensagem_ativa_template mt where mt.nome = 'bp_diag_fator_r_01'

@@ -1,0 +1,1 @@
+select * from mensagem_ativa_grupo

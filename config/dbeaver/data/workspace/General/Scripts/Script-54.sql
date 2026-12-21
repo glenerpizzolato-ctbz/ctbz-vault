@@ -1,0 +1,1 @@
+select * from tickets t where t.organization_cnpj = '53620569000116'

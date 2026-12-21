@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<types>
+	<type id="dev" name="Development" color="255,255,255" colorDark="255,255,255" description="Regular development database" autocommit="true" confirmExecute="false" confirmDataChange="false" smartCommit="false" smartCommitRecover="true" autoCloseTransactions="true" closeTransactionsPeriod="3600" autoCloseConnections="false" closeConnectionsPeriod="3600"/>
+	<type id="test" name="Test" color="214,250,207" colorDark="64,89,66" description="Test (QA) database" autocommit="true" confirmExecute="false" confirmDataChange="true" smartCommit="false" smartCommitRecover="true" autoCloseTransactions="true" closeTransactionsPeriod="900" autoCloseConnections="true" closeConnectionsPeriod="7200"/>
+	<type id="prod" name="Production" color="165,29,45" colorDark="165,29,45" description="Production database" autocommit="false" confirmExecute="false" confirmDataChange="true" smartCommit="false" smartCommitRecover="false" autoCloseTransactions="true" closeTransactionsPeriod="1800" autoCloseConnections="true" closeConnectionsPeriod="1800"/>
+	<type id="deprecated" name="Deprecated" color="230,97,0" colorDark="230,97,0" description="Deprecated databases" autocommit="true" confirmExecute="false" confirmDataChange="false" smartCommit="false" smartCommitRecover="true" autoCloseTransactions="true" closeTransactionsPeriod="1800" autoCloseConnections="true" closeConnectionsPeriod="14400"/>
+</types>

@@ -1,0 +1,1 @@
+select * from diagnostico_aumento_imposto dai 

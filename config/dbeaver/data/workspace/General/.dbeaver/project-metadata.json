@@ -1,0 +1,453 @@
+{
+	"resources": {
+		"Scripts/Script-1.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c2025fa2-22b0301f75ffabc4",
+			"default-catalog": "monitoria_ia"
+		},
+		"Scripts/Script-10.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-199e98a5e92-74dce6d91b2299f7",
+			"default-catalog": "ticketing"
+		},
+		"Scripts/Script-11.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c2098ebd-46ea8c9bb552e440",
+			"default-catalog": "experts_nfs"
+		},
+		"Scripts/Script-12.sql": {
+			"default-datasource": "postgres-jdbc-197c2098ebd-46ea8c9bb552e440"
+		},
+		"Scripts/Script-13.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c2098ebd-46ea8c9bb552e440",
+			"default-catalog": "experts_nfs"
+		},
+		"Scripts/Script-14.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c20b5cec-75f237f6a8888fa6",
+			"default-catalog": "experts_nfs"
+		},
+		"Scripts/Script-15.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c20a5b75-6959237f8c4cf904",
+			"default-catalog": "experts_service"
+		},
+		"Scripts/Script-16.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c207490d-11acf2072f0dfffe",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-17.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c207490d-11acf2072f0dfffe",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-18.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-19.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19b13bbcd38-244fd5bb1caa32ed",
+			"default-catalog": "bots_api"
+		},
+		"Scripts/Script-2.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-198134d063e-201ad7b851d5b153",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-20.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c20b5cec-75f237f6a8888fa6",
+			"default-catalog": "experts_nfs"
+		},
+		"Scripts/Script-21.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19b13bd1edf-14d6cf7b788510c0",
+			"default-catalog": "bots_api"
+		},
+		"Scripts/Script-22.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c2098ebd-46ea8c9bb552e440",
+			"default-catalog": "experts_nfs"
+		},
+		"Scripts/Script-23.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-24.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-25.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19cfd0999de-5ce78d5711010aa8",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-26.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c207490d-11acf2072f0dfffe",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-27.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19cfd0999de-5ce78d5711010aa8",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-28.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c207490d-11acf2072f0dfffe",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-29.sql": {
+			"default-datasource": "postgres-jdbc-19b13bbcd38-244fd5bb1caa32ed"
+		},
+		"Scripts/Script-3.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-198134d063e-201ad7b851d5b153",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-30.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d1bdb383c-7697b874c6d62fca",
+			"default-catalog": "email_service"
+		},
+		"Scripts/Script-31.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d1bd03cd9-7caeb9886aeef272",
+			"default-catalog": "email_service"
+		},
+		"Scripts/Script-32.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d1bd03cd9-7caeb9886aeef272",
+			"default-catalog": "email_service"
+		},
+		"Scripts/Script-33.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d1bd03cd9-7caeb9886aeef272",
+			"default-catalog": "email_service"
+		},
+		"Scripts/Script-34.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19cfd0999de-5ce78d5711010aa8",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-35.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-36.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d2b7602a3-1308a90388de97a7",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-37.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d2b7602a3-1308a90388de97a7",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-38.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-39.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c207490d-11acf2072f0dfffe",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-4.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c2038b6d-232f74000149163d",
+			"default-catalog": "monitoria_ia"
+		},
+		"Scripts/Script-40.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c207490d-11acf2072f0dfffe",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-41.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-42.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d2b7602a3-1308a90388de97a7",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-43.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19cfd0999de-5ce78d5711010aa8",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-44.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d2b7602a3-1308a90388de97a7",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-45.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19c8bca5a41-63aa7a95458e195d",
+			"default-catalog": "db_teste"
+		},
+		"Scripts/Script-46.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19cfd0999de-5ce78d5711010aa8",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-47.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d2b7602a3-1308a90388de97a7",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-48.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19cfd0999de-5ce78d5711010aa8",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-49.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19cfd0999de-5ce78d5711010aa8",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-5.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c2038b6d-232f74000149163d",
+			"default-catalog": "monitoria_ia"
+		},
+		"Scripts/Script-50.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c207490d-11acf2072f0dfffe",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-51.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-52.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19c8bca5a41-63aa7a95458e195d",
+			"default-catalog": "db_teste"
+		},
+		"Scripts/Script-53.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19db56b9413-4183b8b6d1da5245",
+			"default-catalog": "contabilizei"
+		},
+		"Scripts/Script-54.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-55.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-56.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c20a5b75-6959237f8c4cf904",
+			"default-catalog": "experts_service"
+		},
+		"Scripts/Script-57.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c20af7e2-4caf072ea54c6378",
+			"default-catalog": "experts_service"
+		},
+		"Scripts/Script-58.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19db56b9413-4183b8b6d1da5245",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-59.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-199e98a5e92-74dce6d91b2299f7",
+			"default-catalog": "ticketing"
+		},
+		"Scripts/Script-6.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-198134d063e-201ad7b851d5b153",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-60.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-199ddc9fc0d-733af4848c147569",
+			"default-catalog": "ticketing_dev"
+		},
+		"Scripts/Script-61.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-199e98a5e92-74dce6d91b2299f7",
+			"default-catalog": "ticketing"
+		},
+		"Scripts/Script-62.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19db56b9413-4183b8b6d1da5245",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-63.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19db56b9413-4183b8b6d1da5245",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-66.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19e893ccd97-77bca0d1f8fa6280",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-67.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19e8946931a-a50e11f9b1f0214",
+			"default-catalog": "ms_agrupamento_guias"
+		},
+		"Scripts/Script-68.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19e8946931a-a50e11f9b1f0214",
+			"default-catalog": "ms_agrupamento_guias"
+		},
+		"Scripts/Script-69.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19e893ccd97-77bca0d1f8fa6280",
+			"default-catalog": "ms_agrupamento_guias"
+		},
+		"Scripts/Script-7.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c20b5cec-75f237f6a8888fa6",
+			"default-catalog": "experts_nfs"
+		},
+		"Scripts/Script-70.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19ea77b741b-385c437ceee7c3b4",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-71.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19ea77b741b-385c437ceee7c3b4",
+			"default-catalog": "ms_agrupamento_guias"
+		},
+		"Scripts/Script-72.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19ea783088c-4b561a1c7733338d",
+			"default-catalog": "ms_agrupamento_guias"
+		},
+		"Scripts/Script-73.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d2b7602a3-1308a90388de97a7",
+			"default-catalog": "db_agrupamento_guias"
+		},
+		"Scripts/Script-74.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19ea783088c-4b561a1c7733338d",
+			"default-catalog": "ms_agrupamento_guias"
+		},
+		"Scripts/Script-76.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19ea783088c-4b561a1c7733338d",
+			"default-catalog": "ms_agrupamento_guias"
+		},
+		"Scripts/Script-77.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d1bdb383c-7697b874c6d62fca",
+			"default-catalog": "email_service"
+		},
+		"Scripts/Script-78.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19ea77b741b-385c437ceee7c3b4",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-79.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c205bbda-75003ed8efeeb5f7",
+			"default-catalog": "atendimento-zendesk"
+		},
+		"Scripts/Script-8.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c20b5cec-75f237f6a8888fa6",
+			"default-catalog": "experts_nfs"
+		},
+		"Scripts/Script-80.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19ea783088c-4b561a1c7733338d",
+			"default-catalog": "ms_agrupamento_guias"
+		},
+		"Scripts/Script-81.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19e8946931a-a50e11f9b1f0214",
+			"default-catalog": "ms_agrupamento_guias"
+		},
+		"Scripts/Script-82.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-199e98a5e92-74dce6d91b2299f7",
+			"default-catalog": "ticketing"
+		},
+		"Scripts/Script-83.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-197c20af7e2-4caf072ea54c6378",
+			"default-catalog": "experts_service"
+		},
+		"Scripts/Script-84.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19b13bbcd38-244fd5bb1caa32ed",
+			"default-catalog": "bots_api"
+		},
+		"Scripts/Script-85.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-199ddc9fc0d-733af4848c147569",
+			"default-catalog": "ticketing_dev"
+		},
+		"Scripts/Script-86.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19db56b9413-4183b8b6d1da5245",
+			"default-catalog": "postgres"
+		},
+		"Scripts/Script-87.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19b13bd1edf-14d6cf7b788510c0",
+			"default-catalog": "bots_api"
+		},
+		"Scripts/Script-88.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d1bd03cd9-7caeb9886aeef272",
+			"default-catalog": "email_service"
+		},
+		"Scripts/Script-89.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19d1bdb383c-7697b874c6d62fca",
+			"default-catalog": "email_service"
+		},
+		"Scripts/Script-9.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-199ddc9fc0d-733af4848c147569",
+			"default-catalog": "ticketing_dev"
+		},
+		"Scripts/Script-91.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19ea77b741b-385c437ceee7c3b4",
+			"default-catalog": "contato_service"
+		},
+		"Scripts/Script-92.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19e893ccd97-77bca0d1f8fa6280",
+			"default-catalog": "contato_service"
+		},
+		"Scripts/Script-93.sql": {
+			"default-schema": "public",
+			"default-datasource": "postgres-jdbc-19e893ccd97-77bca0d1f8fa6280",
+			"default-catalog": "contato_service"
+		},
+		"Scripts/Script-94.sql": {
+			"default-datasource": "postgres-jdbc-19ea77b741b-385c437ceee7c3b4",
+			"default-catalog": "contato_service",
+			"default-schema": "public"
+		},
+		"Scripts/Script.sql": {
+			"default-datasource": "postgres-jdbc-197c2025fa2-22b0301f75ffabc4"
+		}
+	}
+}

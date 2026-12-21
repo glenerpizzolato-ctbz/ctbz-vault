@@ -1,0 +1,1 @@
+select * from ticket_jira tj order by tj.created_at desc

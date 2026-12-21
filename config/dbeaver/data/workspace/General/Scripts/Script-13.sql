@@ -1,0 +1,1 @@
+select * from nota_fiscal nf where nf."cnpjEmissor" = '53620569000116' order by nf."createdAt" desc

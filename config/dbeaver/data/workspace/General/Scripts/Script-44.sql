@@ -1,0 +1,1 @@
+SELECT distinct(dai.plano) FROM diagnostico_aumento_imposto dai 
