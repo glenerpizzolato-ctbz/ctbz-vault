@@ -49,6 +49,7 @@ Notas sobre os bots da Ultimate (Zendesk AI agents): fluxos do dialogue builder,
 
 - [[trilha-chamadas-bot-load-balancer]] — trilha da conversa sem a API do Zendesk: GETs do bot nos logs do load balancer (ativo, contagem, dados) e a tabela `tickets` do atendimento-zendesk (tags, telefone, transcrição); base da skill `analyze-activation-drop`
 - [[logs-conversa-ultimate]] — URL dos conversation logs do dashboard (botId + período + `platformConversationId` do Sunshine, tirado da tag `conversationid:` do ticket)
+- [[condicao-varios-valores-num-campo]] — armadilha: vários valores num só campo da condição (separados por vírgula) viram um valor único, a condição não casa e o bot cai no "Sistema temporariamente indisponível"
 
 ## Relacionadas
 
