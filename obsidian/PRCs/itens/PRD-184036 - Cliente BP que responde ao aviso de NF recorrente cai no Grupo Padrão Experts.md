@@ -54,3 +54,5 @@ Contar tickets por tag em `tickets` estoura o timeout, mesmo com faixa de id.
 Demanda de produto [[PRD-184038]], gerada pela ACR [[PRD-184036]] (classificada como melhoria, não defeito).
 
 No `sendWhatsappMessage`, quando `isClienteBP(empresa)`: `integracao: CORE`, `categoria: INBOUND`, `fila: AIDA Geral [WhatsApp] [BP]`. É a combinação que o link-ativo do `atendimento-zendesk` já usa para não Experts (`link-ativo/helpers/roteamento.ts`), e o bot escala direto para esse grupo. O tipo `SendWhatsappMessage.integracao` hoje só aceita `'EXPERTS'`. Efeito: o aviso BP deixa de ter a categoria `NFS_RECORRENTES`.
+
+Validada na thread de PRCs em 2026-12-21: de acordo com a troca da fila; os outros avisos do `experts-nfs` com a mesma fila fixa não chegam a BP. Falta achar quem usa `NFS_RECORRENTES` em relatório antes do deploy. O PRC só fecha depois da correção em produção.
