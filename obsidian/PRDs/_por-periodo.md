@@ -11,8 +11,10 @@ tags:
 
 Períodos em quadrimestres: QD1 = jan–abr, QD2 = mai–ago, QD3 = set–dez. A data de referência é a data de pronto (ou fim, início, teste; sem nenhuma, a criação do card no Jira). O mês (`AAAAMM`) fica na propriedade `mes` de cada nota.
 
-## 2026QD3 (109)
+## 2026QD3 (111)
 
+- [[PRD-184176]] — Mensagens de Aviso do WhatsApp no admin de canais, com controle de acesso, validação e autor · backlog · 2026QD3
+- [[PRD-184110]] — [Ultimate] Priorizar a resposta ao aviso de guias sobre o CSAT em aberto no WhatsApp · backlog · 2026QD3
 - [[PRD-184038]] — Rotear a resposta ao aviso de NF recorrente no WhatsApp conforme o plano do cliente (BP para a AIDA Geral, Experts para o Faturamento) · backlog · 2026QD3
 - [[PRD-184036]] — Resposta de cliente BP ao aviso de NF recorrente no WhatsApp cai no Grupo Padrão Experts (aviso sai sempre com roteamento de Experts) · pronto · 2026QD3
 - [[PRD-184005]] — [Ultimate] Ativacao Inbound: Experts com empresa em abertura vai para a IA de Ativação BP (decidir pelo possuiAcessoExperts) · pronto · 2026QD3

@@ -447,8 +447,10 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 - [[PRD-99472]] — Nova etapa descrição NF Ext · pronto · 2024QD3
 - [[PRD-90265]] — NF Ext · pronto · 2024QD3
 
-## notificacoes — WhatsApp ativo, templates, Meta Flows, e-mails, opt-out (102)
+## notificacoes — WhatsApp ativo, templates, Meta Flows, e-mails, opt-out (104)
 
+- [[PRD-184176]] — Mensagens de Aviso do WhatsApp no admin de canais, com controle de acesso, validação e autor · backlog · 2026QD3
+- [[PRD-184110]] — [Ultimate] Priorizar a resposta ao aviso de guias sobre o CSAT em aberto no WhatsApp · backlog · 2026QD3
 - [[PRD-184038]] — Rotear a resposta ao aviso de NF recorrente no WhatsApp conforme o plano do cliente (BP para a AIDA Geral, Experts para o Faturamento) · backlog · 2026QD3
 - [[PRD-184036]] — Resposta de cliente BP ao aviso de NF recorrente no WhatsApp cai no Grupo Padrão Experts (aviso sai sempre com roteamento de Experts) · pronto · 2026QD3
 - [[PRD-182047]] — Opt-out SURVEY dos CNPJs da antiga blocklist do CSAT · pronto · 2026QD3
