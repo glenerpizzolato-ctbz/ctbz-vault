@@ -21,7 +21,7 @@ ocorrencias:
   - PRC-157812
 qtd_ocorrencias: 1
 ultima_ocorrencia: 2026-12-16
-conferido_em: 2026-12-21
+conferido_em: 2026-12-22
 ---
 
 # Cliente BP que responde ao aviso de NF recorrente cai no Grupo Padrão Experts
@@ -49,10 +49,16 @@ Avisos enviados a recorrências BP (`nota_recorrente_execution`): 6 em julho, 9 
 
 Contar tickets por tag em `tickets` estoura o timeout, mesmo com faixa de id.
 
-## Correção proposta (não feita)
+## Correção (em produção desde 2026-12-22, 15:50 BRT)
 
 Demanda de produto [[PRD-184038]], gerada pela ACR [[PRD-184036]] (classificada como melhoria, não defeito).
 
 No `sendWhatsappMessage`, quando `isClienteBP(empresa)`: `integracao: CORE`, `categoria: INBOUND`, `fila: AIDA Geral [WhatsApp] [BP]`. É a combinação que o link-ativo do `atendimento-zendesk` já usa para não Experts (`link-ativo/helpers/roteamento.ts`), e o bot escala direto para esse grupo. O tipo `SendWhatsappMessage.integracao` hoje só aceita `'EXPERTS'`. Efeito: o aviso BP deixa de ter a categoria `NFS_RECORRENTES`.
 
 Validada na thread de PRCs em 2026-12-21: de acordo com a troca da fila; os outros avisos do `experts-nfs` com a mesma fila fixa não chegam a BP. Falta achar quem usa `NFS_RECORRENTES` em relatório antes do deploy. O PRC só fecha depois da correção em produção.
+
+## Encerramento
+
+PRC-157812 fechado em 2026-12-22 (`Solved`, 121) após o deploy do `experts-nfs` 1.0.402 (MR !361) e do teste de retorno em prd (ticket caiu em `AIDA Geral [WhatsApp] [BP]`). Campos: N3 `Experts - CRM / WhatsApp - Comportamento não esperado` (`39474`/`41165`), Devido (`22182`), Grau Alto - Impactou Operação (`20700`), Tipo Suporte a operação (`18048`), Funcionalidade Atendimento - WhatsApp (`28568`), Produto `Zendesk / WhatsApp Ativo` (`55794`/`55822`), Resolução Subir código (`17923`), Ofensor `experts-nfs`.
+
+Avisos enviados antes do deploy seguem na fila antiga por até 24 h. Novo chamado com aviso posterior a 2026-12-22 15:50 é regressão: conferir `integracao`, `categoria` e `nome_grupo` em `mensagem_ativa`.
