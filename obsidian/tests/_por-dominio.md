@@ -28,6 +28,7 @@ Um roteiro pode aparecer em mais de um domínio.
 
 ## ultimate — bots da Ultimate
 
+- [[csat-x-guias-ultimate]] — PRD-184110: CSAT e aviso de guias abertos juntos no Outbound Especiais, 8 cenários no telefone de teste · prd
 - [[inativos-telefone-internacional-testes]] — PRD-182915: inativo com telefone internacional (1 e 2+ empresas), regressões do fluxo de inativos BR, Básico sem Jira e ativas, bordas do atalho CNPJ no Cliente Inativo v06 · prd
 - [[clientes-inativos-cnpjs-teste]] — massa de teste do fluxo de clientes inativos (intents Id Empresa/Id Ativação e Cliente Inativo) · dev, prd
 - [[destravar-atendimento-ultimate]] — destravar sessão presa da Ultimate para testar a versão nova do fluxo · prd

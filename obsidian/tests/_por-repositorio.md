@@ -48,3 +48,7 @@ Um roteiro aparece em todos os repositórios que ele envolve.
 
 - [[clean-zendesk-test-tickets]] — coleção `zendesk-api` (credenciais e rotas de tickets)
 - [[destravar-atendimento-ultimate]] — coleção `sunhine-api-full` (Switchboard Actions e Delete Conversation)
+
+## atendimento-zendesk
+
+- [[csat-x-guias-ultimate]] — PRD-184110: envio dos ativos e PATCH do ativo escolhido pelo bot · prd
