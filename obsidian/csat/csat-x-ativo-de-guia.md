@@ -8,7 +8,7 @@ tags:
   - whatsapp-ativo
   - agrupamento-guias
 jira: PRD-183160
-atualizado_em: 2026-12-17
+atualizado_em: 2026-12-22
 ---
 
 # CSAT em aberto x ativo de guia
@@ -43,3 +43,14 @@ Documentados na ACR (comentário 30964764 do PRD-183160, 17/12/2026). Prioridade
 ## Propostas de correção genérica (18/12/2026)
 
 Artefato [[prioridade-entre-ativos]]: a ideia de endpoint + regra "CSAT e JUMP" na Ultimate foi validada; recomendada a prioridade no `atendimento-zendesk` (GET ordenado por prioridade, perdedores com status próprio no PATCH do vencedor, sem `RESPONDIDA` nem comentário privado). Demanda no BahCode: "[ultimate] Prioridade do agrupamento sobre CSAT".
+
+## Fluxo conferido na Ultimate (22/12/2026)
+
+Decisão do Glener: não alterar o envio (o empacotamento de guias é a prioridade nº 1); ajustar só a Ultimate. Sugestão em [[ajuste-csat-x-guias]].
+
+- `Outbound Especiais` (`6ad8cb86a4ab580bf5d802c9`, última versão de 21/10) testa um contador por categoria, nesta ordem: CSAT, INBOUND, ATIVOS_WORKFLOW, JUMP, ATIVACAO_MIGRACAO, CSA, REPRESENTANTES, FLOW. O primeiro >= 1 vence, sem olhar data nem mensagem.
+- A integração `[atnd-zd] GET | ativos especiais | Exp` (`6706bbcb91d67154f9cddc49`) já grava `ativosEspeciaisTotal` (`meta.total`), `ativosEspeciaisCategoria` (categoria do mais recente), os contadores por categoria e `templateAtivoEspecialJump`. Não precisa de endpoint nem contador novo.
+- `lastVisitorMessage` já está disponível nesse ponto: os fluxos de CSAT e de Jump a usam logo na entrada.
+- Botões: todos os templates de guia usam `Sim, quero receber` / `Não, obrigado`, textos exclusivos deles (conferido em `mensagem_ativa_template`).
+- BigQuery, 30 dias: 405 CSATs respondidos com guia mais nova aberta, 434 com guia mais antiga aberta (priorizar a guia sempre quebraria estes); 85 respostas a Ativos Workflow com guia aberta; 53% das respostas com mais de um especial aberto tinham 3 ou mais.
+- A contagem por self-join em `mensagem_ativa` no banco de prd derrubou o proxy: usar o BigQuery (1,2 GB).

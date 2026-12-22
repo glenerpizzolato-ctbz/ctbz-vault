@@ -21,6 +21,8 @@ retrato: "versão 1797620914-6a2c · atendimento-zendesk origin/HEAD e ultimate-
 
 Link: https://claude.ai/artifact/SGiYu8Sty6fQQjz2EL7Qfy · cópia: [arquivos/prioridade-entre-ativos.html](arquivos/prioridade-entre-ativos.html)
 
+> Recomendação substituída por [[ajuste-csat-x-guias]] em 22/12/2026 (sem mudar envio nem backend).
+
 ## O que mostra
 
 - Linha do tempo do ticket 30704467 (CSAT 24h sobreposto à guia 72h, resposta capturada pelo CSAT) e os números da ACR (401 / 129 / 39).

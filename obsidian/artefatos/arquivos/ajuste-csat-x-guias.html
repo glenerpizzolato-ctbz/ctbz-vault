@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajuste CSAT x guias</title>
+<meta name="claude:search" content="Proposta de ajuste no fluxo Outbound Especiais da Ultimate para quando o cliente tem pesquisa CSAT e aviso de guias abertos ao mesmo tempo. Mostra o fluxo de hoje e o proposto lado a lado, o que o endpoint de ativos retorna, a configuração dos nós, os números de 30 dias, os casos de teste e como publicar e voltar atrás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark floor · proposta técnica interna · mesmo visual de "Prioridade entre ativos" */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef0);--mut:light-dark(#50585d,#a3b3bb);--red:light-dark(#c90f08,#ff6a5f);--sl:light-dark(#245f7b,#7fbfdd);--pan:light-dark(#e3ecf0,#18262d);--rule:light-dark(#cbd4d9,#30424b);--on:light-dark(#fff,#10191e);--serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}.pan{background:var(--pan)}
+h1,h2,h3{text-wrap:balance;font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;overflow-wrap:break-word}
+h1{font-size:clamp(32px,4.8vw,50px)}h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:12px}h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:72ch}.lede{font-size:18px;margin-top:14px}.mut{color:var(--mut);font-size:14px}
+code{font:.88em var(--mono);overflow-wrap:anywhere}
+a{color:var(--sl)}a:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid var(--sl);outline-offset:3px}
+nav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;border-block:1px solid var(--rule);padding:4px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 44px}
+/* fluxo */
+.flow{list-style:none;margin:0;padding:0}
+.flow li{position:relative;border:1px solid var(--rule);background:var(--bg);padding:10px 14px;margin-bottom:22px}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:24px;top:100%;height:22px;width:2px;background:var(--rule)}
+.flow b{display:block}.flow span{display:block;font-size:14px;color:var(--mut)}
+.flow .new{border:2px solid var(--sl)}
+.flow .bad{background:var(--red);color:var(--on);border-color:var(--red)}.flow .good{background:var(--sl);color:var(--on);border-color:var(--sl)}
+.flow .bad span,.flow .good span{color:inherit}
+.flow .off{opacity:.62;border-style:dashed}
+pre{margin:0;overflow-x:auto;background:var(--pan);padding:16px;font:13.5px/1.55 var(--mono)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--mut);font-weight:600}th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.fix{color:var(--sl);font-weight:600}.err{color:var(--red);font-weight:600}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-bottom:16px}
+.bar b{font:600 34px/1 var(--serif)}.bar span{align-self:end}.bar i{grid-column:1/-1;height:14px;background:var(--sl)}.bar.r i{background:var(--red)}
+.nodes>div{border-top:2px solid var(--ink);padding-top:14px}
+ol,ul{margin:0 0 14px;padding-left:20px}li{margin:6px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>O botão clicado decide o ativo</h1>
+<p class="lede">Dois nós no topo do <code>Wpp Shared | Outbound Especiais</code> levam o clique em “Sim, quero receber” direto para as guias. Não muda o envio, o backend nem a integração.</p>
+<div class="two" style="margin-top:28px">
+<div><h3>Hoje</h3><ol class="flow">
+<li><b>Cliente clica “Sim, quero receber”</b><span>CSAT e guia abertos</span></li>
+<li><b>GET ativos especiais</b><span>devolve os dois; o mais novo primeiro</span></li>
+<li><b><code>ativosEspeciaisCountCsat</code> ≥ 1?</b><span>é a primeira condição do fluxo</span></li>
+<li class="bad"><b>Pesquisa CSAT</b><span>só entende “Sim”, “Não” e “Quero atendimento”: “Desculpe, não entendi”</span></li>
+<li class="off"><b>Inbound, Workflow, Jump (guias)…</b><span>nunca chega aqui</span></li>
+</ol></div>
+<div><h3>Proposto</h3><ol class="flow">
+<li><b>Cliente clica “Sim, quero receber”</b><span>CSAT e guia abertos</span></li>
+<li><b>GET ativos especiais</b><span>sem alteração</span></li>
+<li class="new"><b>Novo: a mensagem é um botão de guia?</b><span><code>lastVisitorMessage</code> em “Sim, quero receber” ou “Não, obrigado”</span></li>
+<li class="new"><b>Novo: <code>ativosEspeciaisCountJump</code> ≥ 1?</b><span>se não, segue a ordem de hoje</span></li>
+<li class="good"><b>Outbound Especiais Jump</b><span>faz o PATCH da guia e entrega</span></li>
+</ol></div>
+</div>
+</div></header>
+
+<nav aria-label="Seções"><a href="#endpoint">Endpoint</a><a href="#contador">Contador</a><a href="#nos">Nós</a><a href="#generico">Outros fluxos</a><a href="#testes">Testes</a><a href="#publicar">Publicar</a></nav>
+
+<section class="band" id="endpoint"><div class="in">
+<h2>O endpoint já entrega tudo, inclusive o contador</h2>
+<div class="two">
+<div><pre tabindex="0">GET bots/whatsapp/mensagem/ativa
+    ?telefoneCliente=…&amp;fluxo=ESPECIAIS
+
+{ "data": [
+    { "id": "…", "categoria": "JUMP",
+      "template": "experts_empacotamento_guias_impostosb",
+      "cnpj": "…", "tags": [ … ] },
+    { "id": "…", "categoria": "WORKER_CSAT",
+      "template": "csat_retorna_atendimento_0",
+      "metadados": { "csat_source": "…" } }
+  ],
+  "meta": { "total": 2, "count": 2 } }</pre><p class="mut" style="margin-top:8px">Exemplo resumido. Só vêm ativos habilitados, dentro da validade e com grupo cadastrado.</p></div>
+<div class="tw"><table><thead><tr><th>A Ultimate já grava</th><th>A partir de</th></tr></thead><tbody>
+<tr><td><code>ativosEspeciaisTotal</code></td><td><code>meta.total</code></td></tr>
+<tr><td><code>ativosEspeciaisCategoria</code></td><td>categoria do mais recente</td></tr>
+<tr><td><code>ativosEspeciaisCountCsat</code></td><td>quantidade de CSAT</td></tr>
+<tr><td><code>ativosEspeciaisCountJump</code></td><td>quantidade de JUMP</td></tr>
+<tr><td><code>templateAtivoEspecialJump</code></td><td>template do JUMP mais recente</td></tr>
+</tbody></table></div>
+</div></div></section>
+
+<section class="band pan" id="contador"><div class="in">
+<h2>Contar ativos não diz qual o cliente respondeu</h2>
+<p>CSATs respondidos nos últimos 30 dias com um ativo de guia também aberto:</p>
+<div class="two">
+<div>
+<div class="bar r"><span>A guia chegou <strong>depois</strong> do CSAT: o conflito da ACR</span><b>405</b><i style="width:93%"></i></div>
+<div class="bar"><span>A guia chegou <strong>antes</strong> do CSAT: provável resposta à pesquisa</span><b>434</b><i style="width:100%"></i></div>
+</div>
+<ul style="margin:0">
+<li><strong>Guia sempre na frente:</strong> resolve parte dos 405, mas pode jogar os 434 no menu de guias.</li>
+<li><strong>“Exatos 2”:</strong> em 53% das respostas com mais de um ativo especial aberto havia três ou mais.</li>
+<li><strong>PATCH no CSAT:</strong> marcaria como respondida uma pesquisa sem resposta. Sem ele, o CSAT segue válido até expirar.</li>
+</ul></div>
+<p class="mut" style="margin-top:14px">BigQuery, 22/11 a 22/12/2026. Os números são um teto: não descontam ativo com falha de entrega ou sem grupo, e não mostram o que o cliente escreveu.</p>
+</div></section>
+
+<section class="band" id="nos"><div class="in">
+<h2>O que mudar no fluxo</h2>
+<div class="two nodes">
+<div><h3>Etapa 1: o clique decide (recomendada)</h3>
+<p>Entre <code>started_at_root</code> e <code>ativosEspeciaisCountCsat</code>:</p>
+<ol>
+<li>Condicional em <code>lastVisitorMessage</code>, operador “é um de”, com <strong>dois itens separados</strong>: <code>Sim, quero receber</code> e <code>Não, obrigado</code>.</li>
+<li>Se casar, condicional <code>ativosEspeciaisCountJump</code> ≥ 1 → <code>Pointer | Outbound Especiais Jump - Wpp Exp [d]</code>.</li>
+<li>Os dois fallbacks → a condição de CSAT que já existe.</li>
+</ol>
+<p>Os cinco templates de guia enviados no período usam exatamente esses textos. Dos demais, só um (de migração, com um envio) chega perto, com “Não, obrigado(a)”, e o operador exato não o confunde.</p></div>
+<div><h3>Etapa 2: guia também no texto livre (opcional)</h3>
+<p>Para quem digita “oi” em vez de clicar. Dentro do ramo CSAT ≥ 1, antes do PATCH:</p>
+<ol>
+<li><code>lastVisitorMessage</code> é um botão de CSAT → CSAT, como hoje. Itens: <code>Sim</code>, <code>Não</code>, <code>Quero atendimento</code>, <code>Gostei</code>, <code>Não gostei</code>, <code>Está tudo certo</code>, <code>Sim, receber aqui</code>, <code>Não, tudo certo</code>, <code>Preciso de ajuda</code>.</li>
+<li>Senão, <code>ativosEspeciaisCategoria</code> = <code>JUMP</code> (o mais recente) → Jump.</li>
+<li>Senão → CSAT.</li>
+</ol>
+<p>O cliente recebe o menu de guias. JUMP também inclui os ativos <code>aida_*</code>, que passariam na frente quando mais recentes.</p></div>
+</div></div></section>
+
+<section class="band pan" id="generico"><div class="in">
+<h2>Para outro fluxo, um ramo a mais</h2>
+<p>O primeiro nó vira o ponto único de desempate. Cada fluxo novo entra com os textos dos seus botões e a contagem da sua categoria, que a integração já grava. Por ficar antes de tudo, a Etapa 1 também cobre guia com Ativos Workflow aberto (85 respostas no período tinham os dois).</p>
+<p><strong>Limite:</strong> só funciona se os textos forem exclusivos. “Sim” e “Não” não servem, porque CSAT e migração já os usam. Convém exigir texto próprio nos próximos templates.</p>
+</div></section>
+
+<section class="band" id="testes"><div class="in">
+<h2>Casos para validar antes de publicar</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Ativos abertos</th><th>Cliente envia</th><th>Hoje</th><th>Etapa 1</th><th>Etapas 1 e 2</th></tr></thead><tbody id="casos"></tbody></table></div>
+<p class="mut" style="margin-top:12px">Resultados deduzidos da leitura do fluxo; nenhum foi executado ainda.</p>
+</div></section>
+
+<section class="band pan" id="publicar"><div class="in">
+<h2>Publicar e voltar atrás</h2>
+<div class="two">
+<ol>
+<li>Duplicar o Outbound Especiais como nova versão e incluir os dois nós.</li>
+<li>Rodar os casos acima no “Testar diálogo” e com um telefone de teste.</li>
+<li>Apontar <code>Pointer | Outbound Especiais - Wpp Shared</code> para a nova versão.</li>
+<li>Para reverter, apontar de volta para a atual (<code>6ad8cb86a4ab580bf5d802c9</code>).</li>
+</ol>
+<ul>
+<li><strong>Prazo:</strong> publicar antes da próxima rodada do agrupamento, em 15/01.</li>
+<li><strong>Vírgulas:</strong> cada texto precisa ser um item da lista. Em 21/12, dois valores no mesmo campo derrubaram o aviso de guias no fallback.</li>
+<li><strong>Medir:</strong> repetir a contagem dos 405 depois da rodada.</li>
+<li><strong>Decidir:</strong> se a Etapa 2 entra junto ou só depois dessa medição.</li>
+</ul></div>
+</div></section>
+
+<footer class="band"><div class="in mut">Lido em 22/12/2026: fluxo Outbound Especiais (última versão, de 21/10), Outbound Especiais Jump (21/12) e Wpp Exp | CSAT do bot <code>[prod] ctbz wpp main</code>; integração <code>GET | ativos especiais</code>; código do <code>atendimento-zendesk</code>. Problema original: ACR PRD-183160. Botões de guia conferidos no cadastro de templates; os de CSAT, nas condições do fluxo.</div></footer>
+<script>
+{
+const C=[
+['CSAT + guia mais nova','Sim, quero receber','!CSAT','+Guias','+Guias'],
+['CSAT + guia mais nova','Não, obrigado','!CSAT','+Encerra a guia','+Encerra a guia'],
+['CSAT + guia mais antiga','Sim','CSAT','CSAT','CSAT'],
+['CSAT + guia mais nova','Quero atendimento','CSAT','CSAT','CSAT'],
+['CSAT + guia mais nova','oi','CSAT','CSAT','+Menu de guias'],
+['CSAT + guia mais antiga','oi','CSAT','CSAT','CSAT'],
+['Workflow + guia','Sim, quero receber','!Workflow','+Guias','+Guias'],
+['CSAT + guia + migração','Sim, quero receber','!CSAT','+Guias','+Guias'],
+['Só guia','Sim, quero receber','Guias','Guias','Guias'],
+['Só CSAT','Sim, quero receber','CSAT','CSAT','CSAT']];
+const H=['Ativos','Envia','Hoje','Etapa 1','Etapas 1 e 2'];
+document.getElementById('casos').innerHTML=C.map(r=>'<tr>'+r.map((x,i)=>`<td data-l="${H[i]}"${x[0]=='!'?' class="err"':x[0]=='+'?' class="fix"':''}>${x.replace(/^[!+]/,'')}</td>`).join('')+'</tr>').join('');
+}
+</script>
+</body></html>

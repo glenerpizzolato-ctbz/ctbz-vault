@@ -31,6 +31,7 @@ Para **compartilhar com o time** (HTML Share: como publicar, versões, marcaçõ
 
 - [[mapa-whatsapp-ativo|Mapa do WhatsApp Ativo]] — Projeto do template (squad) x Atendimento do envio (integracao): quais templates aparecem, como cada campo do envio é preenchido, número de saída, resposta e opt-out, com simulador
 - [[limpeza-templates-meta]] — limpeza dos templates inativos da Meta em prd (PRD-182468): problema, arquitetura, flag `dont_remove_in_meta`, regra de ativação e resultado 5.271 → 4.831
+- [[ajuste-csat-x-guias|Ajuste CSAT x guias]] — sugestão só na Ultimate: o botão clicado decide o ativo (dois nós no Outbound Especiais), com números, casos de teste e publicação
 - [[prioridade-entre-ativos|Prioridade entre ativos]] — conflito CSAT x aviso de guias (PRD-183160): validação da ideia e 5 propostas, recomendada a prioridade no backend
 
 ## Avisos e Mensagens
