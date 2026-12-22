@@ -48,6 +48,7 @@ _Nada confirmado ainda._
 
 Quem consome os contratos deste repositório; a revisão de MRs confere se o diff quebra algum deles.
 
+- [[_experts-nfs-indice|experts-nfs]] (aviso de NF recorrente): tópico `atendimento-zendesk.envio-whatsapp-ativo` com `integracao`, `categoria`, `fila` e `squad` — por `src/modules/internal/nota-recorrente/services/acknowledge.service.ts`. A fila de `CORE` é buscada em `zendesk_grupos` e a de `EXPERTS` em `mensagem_ativa_grupo` ([[PRD-184038]])
 - [[_atendimento-canais-admin-indice|atendimento-canais-admin]] (Sustentação, caso do número internacional): listar e incluir telefones internacionais da empresa e buscar empresas do telefone — por `src/server/clients/atendimento-zendesk/`
 - `zendeskapp-warnings-and-messages`: API de avisos e mensagens (domínio novo, PRD-179389, em desenvolvimento), via proxy do ZAF com JWT — `src/lib/http/api-client.ts` do app
 - [[_zendeskapp-concierge-indice|zendeskapp-concierge]]: `/api/v1/zendeskapps/concierge/actions/{execute,create-session,events,dados-experts/:cnpj,memoria/:cnpj,jornada-tributaria-completa/:cnpj,cindop/:cod/:nbs,recalculo-guia/*,experts-nfs/*}` e `/api/v1/zendeskapps/concierge/consultor/{mensagens,acesso,conversas/:ticketId}` pelo Kong (service `backend-zendesk-apps-concierge`, JWT do ZAF); também `fila-atendimento/{login,user}` e `app/dados-cliente/metrics` — por `src/javascripts/services/concierge-actions.service.js` e `dados-cliente.service.js` do app

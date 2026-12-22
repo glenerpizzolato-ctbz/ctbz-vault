@@ -22,3 +22,4 @@ Repositório em `~/repositories/experts-nfs`. Notas sobre ele (como rodar localm
 - [[dead-letter-pubsub]] — DLQ sem assinatura (descarta tudo), por que, o 409 do espelho NFEXP e o que fazer
 - [[validar-saidas-de-rede]] — rotas de leitura para validar PDF (html-to-pdf), saída para App Engine e para hosts públicos via Kong depois de mudar egress/ingress
 - [[rastrear-emissao-por-ticket]] — quais tickets tiveram emissão com erro numa janela (log do guard de idempotência com `origemId`) e o que aconteceu depois (`nota_fiscal.origem_id`)
+- [[testar-aviso-nf-recorrente-dev]] — E2E do aviso de NF recorrente rodando a branch local contra dev (o `deploy-dev` de MR falha por falta de imagem), com proxy para o telefone de teste

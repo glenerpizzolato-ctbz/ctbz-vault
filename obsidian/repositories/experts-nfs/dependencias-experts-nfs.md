@@ -17,6 +17,7 @@ O que o `experts-nfs` consome e quem o consome (padrão em [[dependencias-entre-
 
 ### Repositórios internos
 
+- [[_atendimento-zendesk-indice|atendimento-zendesk]]: publica no tópico `atendimento-zendesk.envio-whatsapp-ativo` (projeto do CRM) o aviso de NF recorrente, em `src/modules/internal/nota-recorrente/services/acknowledge.service.ts`. Experts: `EXPERTS` + `NFS_RECORRENTES` + `Faturamento [WHATSAPP]`; BP: `CORE` + `INBOUND` + `AIDA Geral [WhatsApp] [BP]` ([[PRD-184038]], MR !361, ainda não mergeado em 2026-12-22). O `squad` só é gravado.
 - `experts-functions` (`function-html-to-pdf`): `POST` com o HTML na URL `run.app` (env `HTML_TO_PDF_URL` em `terraform/*/cloud_run.tf`), em `src/modules/internal/invoice/service/invoice.service.ts`. Com o html-to-pdf em ingress `internal` (PRD-183049), a chamada só passa com egress `ALL_TRAFFIC` pela VPC (experts-nfs!355, PRD-183364).
 
 ### Libs internas
