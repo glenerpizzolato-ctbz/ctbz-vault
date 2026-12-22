@@ -14,3 +14,4 @@ tags:
 - 2026-12-11: MR !718 `feat/PRD-182418` — Draft: PRD-182418 Permissões por consumer do bots-api no Kong (Fase 1)
 - 2026-12-14: MR !738 `feat/PRD-182731` — Draft: PRD-182731 Remove a rota catch-all do bots-api no Kong (Fase 2)
 - 2026-12-16: MR !748 `fix/PRD-182915` — PRD-182915 bots-api: rota de escrita do impersonate só para o consumer do Bruno
+- 2026-12-22: MR !793 `feat/bots-api-avisos` — Draft: bots-api: rotas de leitura e escrita dos avisos do WhatsApp (aberto)

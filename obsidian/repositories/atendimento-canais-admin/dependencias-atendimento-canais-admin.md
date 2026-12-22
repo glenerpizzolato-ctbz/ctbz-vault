@@ -17,6 +17,7 @@ O que o `atendimento-canais-admin` consome e quem o consome (padrão em [[depend
 
 ### Repositórios internos
 
+- `bots-api`: `/ultimate-ai/v1/warning-messages` (GET, POST) e `/:id` (GET, PUT, DELETE), autor no header `x-actor` — por `src/server/clients/bots-api/bots-api.api.ts` (tela Mensagens de Aviso, em branch desde 22/12/2026)
 - `contato-service`: `POST /api/v1/optouts`, um por registro, na tela de contato — por `src/routes/api/proxy/contato-service.$.tsx` (proxy `/api/proxy/contato-service`), ver [[optout-tela-contato]]
 - `experts-nfs`: `GET /v3/empresa/:cnpj/elegibilidade` (razão social e motivo do INELEGIVEL) na análise do número internacional — por `src/server/clients/experts-nfs/experts-nfs.api.ts`, ver [[sustentacao-casos-numero-internacional]]
 - `atendimento-zendesk`: listar (`/empresa/:cnpj`) e incluir (POST na raiz) telefones internacionais da empresa, e a busca de empresas do telefone do tel-internacional — por `src/server/clients/atendimento-zendesk/`, ver [[sustentacao-casos-numero-internacional]]

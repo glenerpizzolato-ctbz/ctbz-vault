@@ -25,3 +25,4 @@ tags:
 - 2026-12-17: MR !288 `perf/PRD-183208` — PRD-183208 Roda o projeto node do vitest em vmThreads
 - 2026-12-18: MR !293 `feat/IP-4632-1-auditoria-lote-emissao` — IP-4632 (1/3) auditoria da emissão: lote, emissão e aviso no WhatsApp (aberto)
 - 2026-12-18: MR !294 `feat/IP-4632-2-auditoria-exclusao` — IP-4632 (2/3) auditoria da exclusão de nota do lote
+- 2026-12-22: MR !301 `feat/whatsapp-mensagens-de-aviso` — Draft: Tela Mensagens de Aviso do WhatsApp (aberto)
