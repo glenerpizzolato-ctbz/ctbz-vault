@@ -18,6 +18,8 @@ tags:
 
 **Armadilha:** o usuário é achado pelo **e-mail**, mas o nome e o telefone vêm do **responsável na plataforma**. Se o cadastro do responsável mistura dados de duas pessoas (ex: nome de um sócio e e-mail genérico da empresa), qualquer correção manual na Zendesk é desfeita na próxima sincronização: o usuário que ficou com aquele e-mail é renomeado com o nome do responsável. A sincronização é disparada, por exemplo, quando alguém entra na plataforma com a empresa (inclusive um admin interno acessando como a empresa). A correção definitiva é no cadastro do responsável na plataforma, não só na Zendesk.
 
+**Armadilha do e-mail principal:** se o e-mail da plataforma já existe no usuário como identidade secundária, o `PUT` responde sucesso mas o principal não muda, e as notificações seguem indo para o antigo (visto no PRC-158351, 2026-12-22). Ver [[PRD-151519 - Cliente não recebe e-mail do Zendesk - e-mail principal digitado errado (550 5.1.1)]].
+
 ## Como achar nos logs (sem a API de prd da Zendesk)
 
 ```

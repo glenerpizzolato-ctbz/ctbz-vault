@@ -57,6 +57,7 @@ Playbooks de chamados (PRC) já investigados: **uma nota por problema** (não po
 
 ## E-mail
 
+- [[PRD-151519 - Cliente não recebe e-mail do Zendesk - e-mail principal digitado errado (550 5.1.1)]] — respostas do ticket rejeitadas com 550 5.1.1 porque o e-mail principal do perfil no Zendesk tem erro de digitação e o certo ficou como secundário; tornar o certo principal e o CS reenviar; ACR PRD-151519 · 1 ocorrência
 - [[PRD-167733 - Cliente não consegue enviar email - cai no spam do atendimento.experts]] — e-mail do cliente para atendimento.experts@ cai no nosso spam (Google), sem bounce; quem abriu resgata pelo [formulário de resgate do spam](https://sites.google.com/contabilizei.com.br/resgate-spam-experts) (só acha o que caiu no spam nos últimos 30 dias; se não achar, cliente reenvia e roda de novo, e só então novo PRC); fechar na ACR PRD-167733 com a mensagem padrão marcando o reporter · 6 ocorrências
 - [[PRD-168944 - Cliente não quer receber pesquisa (CSAT e-ou NPS)]] — CSAT e NPS → opt-out `SURVEY` por contato no admin (contato-service), sem INSERT na `blocklist` (não é lida desde a virada do CSAT, PRD-182047); e-mail respeita o opt-out; vincular à ACR PRD-168944; opt-out é por par telefone + CNPJ ; duplicado → `[DUPLICADO <PRC>]` + Archived · 5 ocorrências
 - [[PRD-168171 - Cliente não consegue enviar email - bloqueio de spam no provedor do cliente]] — provedor do cliente (Microsoft) barra como spam, NDR 5.7.520 AS(4810); orientar contornos; ACR PRD-168171
