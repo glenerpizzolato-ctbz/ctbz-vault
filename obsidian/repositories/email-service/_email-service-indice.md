@@ -26,3 +26,4 @@ Repositório em `~/repositories/email-service`. Notas sobre ele (como rodar loca
 - [[dados-no-bigquery|Dados no BigQuery]] — email_replications e email_templates no trusted do CDC: partição por created_at, cluster status/template_id/application, atraso D-1, completo vs Postgres, email_templates sem a coluna status
 - [[migrar-template-do-mandrill|Migrar template do Mandrill]] — sem chave do Mandrill: HTML de um .eml real, desfazer o rastreamento (click/open), trocar valores por {{VAR}}, criar e testar pela API com o token do Bruno
 - [[dependencias-email-service|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[alertas-email-service|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

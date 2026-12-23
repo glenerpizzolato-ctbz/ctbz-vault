@@ -16,3 +16,4 @@ Repositório em `~/repositories/sentinela-atendimento` (GitLab `ctbz/inteligenci
 
 - [[super-ouvidoria-tags-observabilidade]] — tags `sys_super_ouvidoria_*` que o Sentinela grava nos tickets (via "Web service") em cada etapa do funil da Super-Ouvidoria
 - [[dependencias-sentinela-atendimento|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[alertas-sentinela-atendimento|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

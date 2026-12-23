@@ -22,3 +22,4 @@ Repositório em `~/repositories/contato-service`. Notas sobre ele (como rodar lo
 - [[dependencias-contato-service|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome; os consumidores (antes na seção Consumidores deste índice) ficam em Consumido por
 - [[optout-survey-blocklist-csat]] — artefato: migração da blocklist do CSAT para opt-out SURVEY, com o plano de requisições (empresa, contato, opt-out em lote)
 - [[azion-waf-bloqueia-body]] — em prd, o `POST /api/v1/optouts/batch` pelo api.contabilizei.com.br é bloqueado pelo WAF da Azion (400 HTML); usar o `POST /api/v1/optouts` item a item, sem parênteses no `reason`
+- [[alertas-contato-service|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

@@ -18,3 +18,4 @@ Repositório em `~/repositories/canais-certificado-digital`. Notas sobre ele (co
 - [[rodar-e-testar-canais-certificado-digital]] — pnpm 12 com token do registry, testes/typecheck/lint/arch (747 testes ok), dev local, coleção Bruno em `api/` com assinatura HMAC e o cenário de teste da empresa 12996446000105
 - [[dependencias-canais-certificado-digital|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
+- [[alertas-canais-certificado-digital|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

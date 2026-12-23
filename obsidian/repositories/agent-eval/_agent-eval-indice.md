@@ -18,3 +18,4 @@ Repositório em `~/repositories/agent-eval`. Notas sobre ele (como rodar localme
 - [[agent-eval/install-local|Install local]] — pnpm install e docker build falham no download CUDA do onnxruntime-node (404); pular com ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 - [[historico-mrs-agent-eval|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
 - [[dependencias-agent-eval|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[alertas-agent-eval|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

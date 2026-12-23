@@ -48,3 +48,4 @@ Repositório em `~/repositories/atendimento-zendesk`. Notas sobre ele (como roda
 - [[plano-pendencias-cliente|Plano da API de pendências do cliente]] — artefato do PRD-180705: de onde sai cada uma das 22 pendências (cliente_resumo, dim_empresa_inativa, Central de Rotinas) e diferenças do pedido
 - [[pendencias-incompletas-central-rotinas]] — por que as pendências saem `completo=false` ("uma das fontes não respondeu"): timeout de 2,5 s e 500 da Central de Rotinas, ~2/3 das consultas em dev e ~2% em prd
 - [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
+- [[alertas-atendimento-zendesk|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

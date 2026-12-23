@@ -17,3 +17,4 @@ Repositório em `~/repositories/kong-config`. Notas sobre ele (como rodar localm
 - [[testar-permissoes-por-consumer]] — regressão das permissões por consumer (skill `test-kong-consumer-permissions`) e armadilhas: deploy de prd manual, `x-kong-route-matched` ausente em prd, log sem nome de rota
 - [[dependencias-kong-config|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[historico-mrs-kong-config|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
+- [[alertas-kong-config|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

@@ -22,3 +22,4 @@ Repositório em `~/repositories/canais-adk`. Notas sobre ele (como rodar localme
 - [[dependencias-canais-adk|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
 - [[historico-mrs-canais-adk|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
+- [[alertas-canais-adk|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

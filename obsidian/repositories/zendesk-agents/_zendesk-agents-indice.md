@@ -20,3 +20,4 @@ Repositório em `~/repositories/ctbz_experts_atendimento-canais_zendesk-agents` 
 - [[armadilhas-zendesk-agents|Armadilhas]] — clone antigo, token do registry privado (npmrc temporário), emulador, flag `actions` na `ai_flag`, dicionário, sub fora do terraform, campo `tll`, Bruno desatualizado
 - [[dependencias-zendesk-agents|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
+- [[alertas-zendesk-agents|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

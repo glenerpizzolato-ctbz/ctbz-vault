@@ -17,3 +17,4 @@ Repositório em `~/repositories/survey-service` (GitLab `ctbz/experts/atendiment
 - [[hooks-e-registry-survey-service]] — pre-commit/pre-push (typecheck, lint, suíte inteira) exigem Node 26 e token do registry privado; como rodar sem mexer no `.npmrc`
 - Runbook da virada do CSAT: `docs/runbook/cutover-csat-prd.md` (checklist numerado e contínuo entre fases; a conferência do opt-out da blocklist saiu no MR !30, PRD-182047). O bloqueio de pesquisa é o opt-out `SURVEY` do contato-service, não a `blocklist` do experts-service: ver [[optout-survey-blocklist-csat]].
 - [[historico-mrs-survey-service|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
+- [[alertas-survey-service|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

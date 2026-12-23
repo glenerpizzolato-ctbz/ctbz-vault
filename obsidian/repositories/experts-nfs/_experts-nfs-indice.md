@@ -23,3 +23,4 @@ Repositório em `~/repositories/experts-nfs`. Notas sobre ele (como rodar localm
 - [[validar-saidas-de-rede]] — rotas de leitura para validar PDF (html-to-pdf), saída para App Engine e para hosts públicos via Kong depois de mudar egress/ingress
 - [[rastrear-emissao-por-ticket]] — quais tickets tiveram emissão com erro numa janela (log do guard de idempotência com `origemId`) e o que aconteceu depois (`nota_fiscal.origem_id`)
 - [[testar-aviso-nf-recorrente-dev]] — E2E do aviso de NF recorrente rodando a branch local contra dev (o `deploy-dev` de MR falha por falta de imagem), com proxy para o telefone de teste
+- [[alertas-experts-nfs|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

@@ -19,3 +19,4 @@ Repositório em `~/repositories/aida-back`. O projeto migrou para o GitLab, `ctb
 - [[concierge-e-copilot-aida-back|Concierge e copilot]] — fluxo da mensagem ON, ai_flag (autopilot x copilot), estratégias (Default/Jarvis, ADK, Copilot Experts legado e canais-adk), regra plano → fluxo, concierge vindo da Ultimate, envio automático, rotas, filas e flags
 - [[rodar-e-testar-aida-back|Rodar e testar]] — uv + Python 3.12, .env, subir_local.py, Redis sem senha, testes (3131 passed no módulo concierge em 2026-12-14) e como testar cada fluxo do concierge/copilot
 - [[ecossistema-concierge|Ecossistema Concierge e Copilot]] — mapa geral (pasta concierge/): onde este repo entra, planos × funcionalidades e como testar ponta a ponta
+- [[alertas-aida-back|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

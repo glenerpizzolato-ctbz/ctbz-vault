@@ -19,3 +19,4 @@ Repositório em `~/repositories/plataforma-crm-web`. Notas sobre ele (como rodar
 - [[dependencias-plataforma-crm-web|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[testar-dados-cliente-dev]] — testar a rota `{cnpj}/dados-cliente` no dev-03: firewall (`test-ip`), chamada pelo atendimento-zendesk, lentidão de 30–90 s pela contaBancaria do movimentacao-hlg (504), token de servidor logado em texto e massa de migração
 - [[historico-mrs-plataforma-crm-web|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode
+- [[alertas-plataforma-crm-web|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

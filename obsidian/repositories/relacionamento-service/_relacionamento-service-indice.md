@@ -16,3 +16,4 @@ Repositório em `~/repositories/relacionamento-service`. Notas sobre ele (como r
 
 - [[dependencias-relacionamento-service|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[latencia-e-acesso-interno|Latência e acesso interno]] — URL interna sem porta, como medir a latência pelos logs (sem VPN) e os percentis de 30/11 a 07/12/2026
+- [[alertas-relacionamento-service|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

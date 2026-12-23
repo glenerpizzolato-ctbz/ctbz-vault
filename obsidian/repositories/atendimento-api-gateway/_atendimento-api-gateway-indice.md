@@ -16,3 +16,4 @@ Clone **antigo** (Bitbucket `contabilizei-ninjas`, parado em 2026-03) em `~/repo
 
 - [[dependencias-atendimento-api-gateway|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
 - [[deploy-e-pipeline-gitlab]] — a pipeline da master no GitLab falha na criação (cloudrun-deploy precisa de release-artifact-registry), então merge não publica o Kong; como conferir se uma rota está no ar
+- [[alertas-atendimento-api-gateway|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

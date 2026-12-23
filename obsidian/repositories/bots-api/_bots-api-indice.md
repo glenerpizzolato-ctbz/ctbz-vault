@@ -18,6 +18,7 @@ caminho: ~/repositories/bots-api
 - [[bots-api-kong-permissoes]] — artefato: mapa do Kong (rotas e consumers), uso real por consumidor e decK proposto para restringir por grupo. Regressão: [[testar-permissoes-por-consumer]]; o `.env` do `docs/bruno` tem a chave do `contabilizei-agents` (dev e prd) nas variáveis `DECK_BRUNO_EXPERTS_TO_BOTS_API_*`
 - [[avisos-chatbot-bots-api]] — Avisos do Chatbot (`warning_messages`, `check-warning-message`): rotas, cache, tela no experts-admin e onde a Ultimate exibe (só Menu Inic Experts)
 - [[docker-build-local]] — `docker build` local (o `.npmrc` do repo não tem token; o 401 aparece como `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`) e onde roda em prod (GKE; o Cloud Run está parado)
+- [[alertas-bots-api|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links
 Repositório em `~/repositories/bots-api`. Notas sobre ele (como rodar localmente, como testar, como funciona cada fluxo, particularidades), uma linha por nota.
 
 - [[historico-mrs-bots-api|Histórico de MRs]] — MRs abertos e mergeados, registrados pelo BahCode

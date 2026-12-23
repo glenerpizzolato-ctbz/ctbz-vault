@@ -18,3 +18,4 @@ Repositório em `~/repositories/contabilizei-abertura`. Notas sobre ele (como ro
 - [[roteamento-n1-ativacao-soci]] — origem do `statusJira` no fluxo de processos do bot WhatsApp (telefone do sócio → empresa da Abertura → `ProcessoAbertura.status` no Datastore, sincronizado do Jira pelo `JiraSyncService`); o `ticketing-service` não entra no roteamento
 - [[processo-abertura-teste]] — como criar (Admin IS/pré-cadastro) e manipular (admin `processoabertura`) um processo de abertura de teste em dev e prd; SOCI criado à mão não serve Admin: https://admin.contabilizei.com/abertura/sistema-admin/#/processosabertura
 - [[dependencias-contabilizei-abertura|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[alertas-contabilizei-abertura|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links

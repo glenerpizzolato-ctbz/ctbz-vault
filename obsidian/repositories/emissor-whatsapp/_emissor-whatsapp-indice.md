@@ -16,3 +16,4 @@ Repositório em `~/repositories/emissor-whatsapp`. Notas sobre ele (como rodar l
 
 - [[build-e-deploy|Build e deploy]] — emissor-whatsapp: código dos Cloud Run emissor-whatsapp e emissor-whatsapp-massivo; deploy era pelo Bitbucket Pipelines, hoje sem CI; 5 testes já falham
 - [[dependencias-emissor-whatsapp|Dependências]] — o que consome (repositórios, libs internas, infra GCP, bancos, terceiros) e quem o consome
+- [[alertas-emissor-whatsapp|Alertas]] — alertas do Terraform, criados à mão, regras do Grafana e monitor do Uptime Kuma, com links
