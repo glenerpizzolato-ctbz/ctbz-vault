@@ -34,6 +34,7 @@ Playbooks de chamados (PRC) já investigados: **uma nota por problema** (não po
 
 ## Vocabulário
 
+- **comandos:** (opcional) scripts de skills que a execução de PRCs do BahCode pode rodar sozinha naquele playbook, inclusive gravando em prd; sem a lista, ela só consulta
 - **canal:** `wpp`, `email`, `chat` (lista; um problema pode envolver mais de um canal)
 - **dominio:** mesmo vocabulário dos PRDs (ver [[_prds-indice|PRDs]])
 - **sistemas:** sistemas envolvidos, em kebab-case (ex: `zendesk`, `meta`, `crm`, `contato-service`, `experts-service`, `atendimento-zendesk`)
@@ -47,7 +48,7 @@ Playbooks de chamados (PRC) já investigados: **uma nota por problema** (não po
 - [[PRD-103649 - Cliente recebe notificações WPP com dados de outra empresa]] — telefone do cliente vinculado a outra empresa; checar usuários do telefone na Zendesk, mesclar duplicados; se Zendesk ok, chamado no CRM para validar base de envios; ACR PRD-103649 · 1 ocorrência
 - [[PRD-151519 - Cliente com mais de um contato cadastrado com mesmo telefone na zendesk]] — ticket perdido por contato duplicado na Zendesk; buscar `*<8 dígitos>` no front admin e mesclar (só contatos sem org/e-mail)
 - [[PRD-151519 - Contato na Zendesk com nome de ex-sócio ou dados de outra empresa do cliente]] — contato com nome de ex-sócio ou e-mails de outra empresa do cliente; descobrir sozinho pela API da Zendesk (org por CNPJ, usuários por telefone e nome, identidades, domínio do e-mail) e pela plataforma (telefones e responsável por empresa) e propor plano de antes e depois (mesclar, mover e-mails, renomear, trocar telefone na plataforma); ACR PRD-151519 · 1 ocorrência
-- [[PRD-172999 - Cadastro de telefone internacional]] — cliente no exterior pede cadastro de telefone com DDI ≠ +55; cadastrar pelo CRUD de telefone internacional do front admin (ou direto pela API do atendimento-zendesk), vincular à ACR (Rotina) PRD-172999 e fechar com `Solved` · 4 ocorrências
+- [[PRD-172999 - Cadastro de telefone internacional]] — cliente no exterior pede cadastro de telefone com DDI ≠ +55; o Claude cadastra sozinho pela skill `create-international-phone` (sem front), vincula à ACR (Rotina) PRD-172999 e fecha com `Solved` · 6 ocorrências
 - [[PRD-174011 - Cliente não recebe notificação do agrupamento de guias]] — grupo_guia nunca chegou a SUCESSO_AGRUPAMENTO (sem guia ou guias emitidas depois do dia 15/vencimento, `GUIAS_AGUARDANDO_GERACAO` não é retentado); ou empresa sem grupo por plano; rodar a skill `analyze-company-tax-notifications`; ACRs PRD-174011 e PRD-179702 · 3 ocorrências
 - [[PRD-181977 - Cliente Básico ativo recebe número não cadastrado no WhatsApp (sem Jira de abertura finalizado)]] — desde 30/11 o reply `Wpp Shared | Id Empresa Auth` manda Básico sem Jira de abertura finalizado (empresa migrada) para Id Ativacao → OTP → "número não cadastrado"; confirmar no log da conversa da Ultimate (`jiraFinalizado: false`, `statusJira: null`); correção é no bot (defeito PRD-181978); ACR PRD-181977 · 3 ocorrências
 - [[PRD-169300 - Dado já está correto - PRC sem ação necessária]] — pedido já atendido/dado já correto (ex: nome do cliente na Zendesk já atualizado); comentar com print, vincular à ACR PRD-169300 e arquivar (`Archived`, 201) · 3 ocorrências

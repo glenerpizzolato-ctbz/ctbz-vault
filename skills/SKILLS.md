@@ -25,5 +25,5 @@ Ao criar uma skill nova:
 - [Kong](kong/_kong-indice.md) — regressão das permissões por consumer de um serviço no API gateway (sondas por rota e tráfego real no log do Kong)
 - [Notas fiscais](notas-fiscais/_notas-fiscais-indice.md) — listagem das NFS-e de uma empresa na plataforma e no experts-nfs, com o cruzamento das duas fontes
 - [Repositórios](repositorios/_repositorios-indice.md) — dependências de cada repositório (o que consome e quem o consome) no vault
-- [WhatsApp](whatsapp/_whatsapp-indice.md) — remoção segura de templates na WABA da Meta (dev e prd dividem a WABA), com backup e validação
+- [WhatsApp](whatsapp/_whatsapp-indice.md) — remoção segura de templates na WABA da Meta (dev e prd dividem a WABA), com backup e validação, e cadastro de telefone internacional
 - [Zendesk](zendesk/_zendesk-indice.md) — analisar o CSAT Transbordo de tickets, buscar grupo por id/nome, fechar tickets de teste e mapear conversas afetadas por erros da Ultimate

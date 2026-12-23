@@ -21,8 +21,11 @@ ocorrencias:
   - PRC-154248
   - PRC-155742
   - PRC-157080
-qtd_ocorrencias: 5
-ultima_ocorrencia: 2026-12-08
+  - PRC-158410
+qtd_ocorrencias: 6
+ultima_ocorrencia: 2026-12-22
+comandos:
+  - ~/ctbz-vault/skills/whatsapp/create-international-phone/scripts/telefone_internacional.py
 ---
 
 # Cadastro de telefone internacional
@@ -33,12 +36,26 @@ ultima_ocorrencia: 2026-12-08
 
 ## Como resolver
 
-- Cadastrar o telefone pelo CRUD de telefone internacional do front admin (`atendimento-canais-admin`, entregue no PRD-168230; listagem no `atendimento-zendesk`, PRD-168231) e comentar no PRC "Telefone adicionado" com o print.
-- **Alternativa sem tela (pela API, usada no PRC-155742 em 2026-11-24):** a tela só repassa para o controller `bots/whatsapp/fluxos/experts/flags/tel-internacional` do `atendimento-zendesk`, então dá para cadastrar direto:
-  - `POST https://api.contabilizei.com.br/zendesk/api/v1/bots/whatsapp/fluxos/experts/flags/tel-internacional`, body `{"cnpj": "<só dígitos>", "telefone": "+<DDI><número>"}` → `201`. Conferir com `GET .../tel-internacional/empresa/<cnpj>` (`quantidade`, `listaTelefones`). Remover: `DELETE .../empresa/<cnpj>` com body `{"telefone"}`.
-  - Autenticação: header `x-ctbz-api-gateway-token` com a `ATENDIMENTO_ZENDESK_API_KEY` de prd do `.env` do `atendimento-canais-admin` (a mesma que a tela usa). O `kong_token` do env `prod` da collection `docs/bruno` do `atendimento-zendesk` (pasta `web_v1/bots_wpp/exp/flags/tel-internacional`) está desatualizado e dá **401**.
-  - O serviço normaliza com `libphonenumber-js` e recusa número brasileiro ou inválido (400). Ele tira o `0` do prefixo nacional sozinho (ex: `+610466372466` vira `+61466372466`), mas o `create` **não** limpa o CNPJ: mandar só dígitos.
-  - Evidência no PRC: a resposta do `GET` por CNPJ no lugar do print. No banco (`flags_telefone_internacional`), o `bahcode db-query` só aceita contar por CNPJ (`telefone` é dado pessoal e não entra nem no `WHERE`).
+O Claude faz tudo, sem front admin, print nem uma pessoa, com a skill `create-international-phone` (a mesma API do `atendimento-zendesk` que a tela chama):
+
+1. **Tirar do chamado** o CNPJ e o telefone, em `+<DDI><número>`. Se o DDI, o número ou o CNPJ estiver ambíguo, não supor: o passo vira de uma pessoa.
+2. **Cadastrar:**
+
+```bash
+~/ctbz-vault/skills/whatsapp/create-international-phone/scripts/telefone_internacional.py <cnpj> '+<DDI><número>'
+```
+
+3. **Conferir a saída:** `status` tem de ser `cadastrado` ou `ja_cadastrado`, com o número em `telefones`. É a evidência, no lugar do print. Qualquer outra coisa: parar, sem comentar nem fechar.
+4. **Vincular, comentar** ("Telefone adicionado", com o número e o CNPJ) **e fechar**, como abaixo.
+
+O comando está em `comandos` no front-matter desta nota: é isso que autoriza a execução de PRCs do BahCode a rodá-lo sozinha, gravando em prd. Tirar a linha volta a exigir uma pessoa. Numa conversa, o Claude mostra o CNPJ e o número e espera o "sim".
+
+Se falhar:
+
+- **HTTP 400:** número brasileiro ou inválido (a mensagem diz qual). O serviço tira o `0` do prefixo nacional sozinho (ex: `+610466372466` vira `+61466372466`).
+- **HTTP 401/403:** chave de prd do `.env` do `atendimento-canais-admin` desatualizada. O `kong_token` do env `prod` da collection do `atendimento-zendesk` também está (401).
+- **Desfazer:** `DELETE …/tel-internacional/empresa/<cnpj>` com body `{"telefone"}`. **Nunca** o `DELETE` sem CNPJ: ele remove o número de todas as empresas.
+- **API fora do ar:** a tela usa a mesma API, então não ajuda. `INSERT` em `flags_telefone_internacional` é o último recurso: pula a validação e exige transação e aprovação da query.
 
 ## ACR para vincular
 
@@ -47,7 +64,7 @@ ultima_ocorrencia: 2026-12-08
 ## Como vincular e fechar o PRC
 
 - Link `Problem/Incident` no `createJiraIssueLink`: `inwardIssue` = PRD-172999, `outwardIssue` = PRC (o PRC **is caused by** a ACR).
-- Se o PRC estiver em `To-do`, o `Solved` não aparece: passar antes por `Started` (61, → Em Andamento); depois `Solved` é o 121. O `assignee` não está na tela do `Solved` (400 se for enviado junto): atribuir antes com `editJiraIssue`, se precisar.
+- Em `Backlog` ou `To-do`, o `Solved` não aparece: passar antes por `Em Andamento` (231, de `Backlog`) ou `Started` (61, de `To-do`); depois `Solved` é o 121. O `assignee` não está na tela do `Solved` (400 se for enviado junto): atribuir antes com `editJiraIssue`, se precisar.
 - Transição `Solved` (→ Concluído) com os campos usados nos PRCs anteriores (PRC-153094/153204):
   - Classificação do chamado (N3) (`customfield_18430`): Expert - Projetos (`31450`)
   - Devido ou Indevido? (`customfield_19805`): Devido (`22182`)
