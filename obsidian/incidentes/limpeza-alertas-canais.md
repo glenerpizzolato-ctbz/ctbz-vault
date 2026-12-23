@@ -39,3 +39,5 @@ Os espaços de alerta do time ("Engenharia Canais | Grafana" e "Engenharia Canai
 ## Como alterar regras do Grafana
 
 A conta do Glener é `Viewer` na org, mas tem `alert.rules:write` na pasta Experts. Por isso, a API de provisioning volta 403, e a alteração precisa ser feita pela ruler API (`GET`/`POST /api/ruler/grafana/api/v1/rules/<folderUID>/<grupo>`), reenviando o grupo inteiro com só a regra alterada. Detalhes em [[proposta-ajuste-alerta-ultimate-ip]].
+
+Todas as regras do time, com destino e disparos: [[grafana-alertas-experts-canais]].

@@ -21,6 +21,7 @@
 - [Design System](design-system/_design-system-indice.md) — Design System CTBZ: tokens (Sentinela), padrão visual das telas, MCP Flow Design (como o Claude acessa) e docs no Outline
 - [Bibliotecas](bibliotecas/_bibliotecas-indice.md) — comportamentos inesperados de bibliotecas (zod, event-workers) e como contornar
 - [Infra](infra/_infra-indice.md) — catálogo GCP: onde cada serviço roda (GKE, Cloud Run/functions), Pub/Sub com consumidores, Scheduler e Cloud Tasks, com repositórios que citam cada recurso
+- [Observabilidade](observabilidade/_observabilidade-indice.md) — mapa dos alertas do Grafana (empresa e Experts/Canais), cobertura por serviço e monitores do Uptime Kuma
 - [Bancos de dados](db/_db-indice.md) — bancos Cloud SQL Postgres por ambiente (dev/prd): instância, porta do proxy, database e como consultar via psql
 - [Repositórios](repositories/_repositories-indice.md) — uma pasta por repositório de `~/repositories`: como rodar localmente, como testar, fluxos e particularidades
 - [Incidentes](incidentes/_incidentes-indice.md) — gestão de incidentes (projeto IP no Jira, post-mortem no Outline)
