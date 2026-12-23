@@ -50,6 +50,7 @@ Campos: **repos** = repositórios em `~/repositories` cujo código cita o nome e
 
 ## Arquitetura (manual)
 
+- [[inventario-sistemas-engenharia-canais|Inventário de sistemas: Engenharia Canais]] — os 58 sistemas do time: onde rodam, situação, exposição à internet (com o card de cada uma), repositório e contatos
 - [[grafo-chamadas-canais|Grafo de chamadas Canais/Experts/AIDA]] — quem consome quem entre os repos do atendimento, papel e stack de cada um, fluxo do knowledge book e onde ficam envs, rotas do Kong, CI e libs
 
 ## Visões

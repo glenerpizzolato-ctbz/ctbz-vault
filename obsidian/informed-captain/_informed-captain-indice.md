@@ -15,3 +15,5 @@ Uma nota por assunto, com quem procurar: o **principal** (o primeiro a acionar) 
 | --- | --- | --- |
 | [[hubspot\|HubSpot]] (tecnologia) | Mariane Guedes | Mikael Calvalcanti, Mariane Godinho, Mayra Hashida |
 | [[abertura\|Abertura]] (tecnologia) | Alessandro Voigt Cigoline | Alysson Rodrigues Maciel |
+
+Para os sistemas do Engenharia Canais, os contatos do time (gerente, produto e devs) estão em [[inventario-sistemas-engenharia-canais#Contatos do time|Inventário de sistemas]].

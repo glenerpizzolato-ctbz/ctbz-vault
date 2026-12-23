@@ -9,6 +9,7 @@ tags:
 
 # Segurança
 
+- [[inventario-sistemas-engenharia-canais|Inventário de sistemas: exposição]] — o que está aberto na internet entre os sistemas do Engenharia Canais (sem autenticação, IAM, IAP, Kong) e o card que trata cada um
 - [[cve-2026-111497-node2shell|CVE-2026-111497 (node2shell)]] — correção nos serviços Cloud Run (pin da imagem Node), planilha de acompanhamento e como achar o repositório real de cada serviço
 - [[zendesk-apps-segredo-jwt|Segredo do JWT dos apps Zendesk]] — como o segredo chega na instalação (variável do GitLab -> zcli apps:update) e no Kong (Secret Manager); riscos: igual em dev e prd, impresso no log do deploy, variáveis sem mask
 - [[vault-roleset-binding-por-recurso|Binding por recurso no vault-roleset]] — restringir a SA de runtime a tópicos/subscriptions do Pub/Sub é possível, mas exige ação manual do DevOps na SA do Vault a cada mudança
