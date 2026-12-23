@@ -50,8 +50,18 @@ A status page `canais` tem o monitor `https://atendimento.ctbz.com.br/gateway/he
 
 Os Cloud Run sem `allUsers` de crosssell (`central-documentos-ps`, `integrador-crm-hubspot`, `pool-portal-corretor`) usam no service do `kong-config` o plugin `upstream-google-id-token` (`id_token_cache_ttl: 3500`): o Kong gera um ID token com a própria SA e manda no salto até o run.app, que precisa de `roles/run.invoker` para essa SA. O consumer do Kuma não muda.
 
+## Rota de saúde no Kong: grupo próprio e host interno
+
+Modelo atual: `zendesk-agents` (e os três serviços do kong-config !798, !799 e !800). A rota `<serviço>.health.route` tem regex exata (`~/<serviço>/healthz$`), `regex_priority: 10`, `GET`/`HEAD`, só o host `api-gateway.ctbz.<amb>` e ACL no grupo `<serviço>-health`. O consumer do Kuma recebe só esse grupo, e o do Bruno também o recebe. No padrão antigo (experts-service, acima) a chave do Kuma abre todas as rotas do serviço.
+
+## Cloud Run: `/healthz` não chega ao app, `/livez` chega
+
+Testado em 2026-12-23 em serviços públicos: `/healthz` devolve o 404 em HTML do Google, e `/livez` chega ao app. O zezu-core 0.17 já serve a `/livez`, mas ela não testa dependências (banco etc.). Serviço com ingress interno devolve 404 vazio em **qualquer** rota chamada de fora, o que não quer dizer que a rota não existe.
+
 ## Host público exige a Azion
 
 Declarar `api.contabilizei.com.br` no `hosts` só configura o Kong. A Azion só repassa os `path_prefix` liberados na regra `kong-<squad>` e na exceção do "403: Check Authorization Token"; quem cria é o DevOps (`update_azion_rules.py`). Um 403 em HTML quer dizer que a Azion ainda barra, e um 401 em JSON quer dizer que o Kong respondeu (README do `kong-config`, seção 9).
 
 Caso concreto: [[queda-429-instancia-unica-2026-12-07]] (atendimento-canais-admin, Cloud Run com `ALLOW_UNAUTHENTICATED` e `INGRESS: all`).
+
+O que já está monitorado e o que falta: [[uptime-kuma-monitores]] e [[grafana-alertas-experts-canais]].
