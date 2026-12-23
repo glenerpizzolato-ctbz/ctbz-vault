@@ -18,8 +18,9 @@ acr:
   - PRD-151519
 ocorrencias:
   - PRC-156759
-qtd_ocorrencias: 1
-ultima_ocorrencia: 2026-12-03
+  - PRC-157841
+qtd_ocorrencias: 2
+ultima_ocorrencia: 2026-12-16
 ---
 
 # Contato na Zendesk com nome de ex-sócio ou dados de outra empresa do cliente
@@ -84,6 +85,10 @@ Retrato achado: 2 usuários do Glauco na EVOXLIFE (um com `glauco08@gmail.com` e
 5. Remover o telefone da Leila do usuário da Simplifica.
 6. Renomear o usuário da Simplifica (Leila) para GLAUCO CANDIDO DE ALMEIDA.
 7. Na plataforma da Simplifica, trocar o telefone da Leila pelo do Glauco (`(11) 98793-5000`).
+
+### Variação: atendido como a empresa baixada do outro sócio (PRC-157841, em aberto)
+
+O cliente diz que "o WhatsApp não responde" ou que "esse não é meu CNPJ". O bot acha o CNPJ certo pelo telefone (plataforma), mas o ticket nasce no contato dono da identidade `messaging`/`phone_number` e herda a organização dele (`plano:básico`, `status:inativo`). O ticket fica com duas tags `cnpj:` diferentes, que é o indício mais rápido, e o atendimento em BP responde pela empresa baixada. Conferir as identidades, não só o campo `phone` do contato: mudar o telefone do contato certo não move a identidade de WhatsApp.
 
 ## ACR para vincular
 
