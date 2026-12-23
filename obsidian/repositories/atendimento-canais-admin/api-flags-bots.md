@@ -21,3 +21,11 @@ Rotas em `src/routes/api/bots/flags.*.tsx`, que repassam para a bots-api (`src/s
 - **Permissão**: chave `bots.flags`; escrita e export checam também se a tag está no escopo (403). Erros da bots-api e body inválido no lote voltam **502**.
 - Escritas e export gravam na [[auditoria]] com o e-mail do JWT.
 - O repo não tem `docs/bruno` (front). Uma collection Bruno + Postman avulsa foi gerada em 2026-12-07 em `~/Downloads/admin-bots-flags-collection.zip` (ambientes `prd` e `local`, variável secreta `jwt_token`).
+
+## Armadilha: "Erro ao adicionar flag" em Gerenciar por CNPJ (23/12/2026)
+
+- **Sintoma:** adicionar uma flag num CNPJ dá o toast "Erro ao adicionar flag" (502 do admin); consultar, remover e a adição em massa funcionam.
+- **Causa:** `BotsApiClient.addFlag` faz `POST` sem body para `https://api.contabilizei.com.br/bots-api/...`, e a Azion barra POST vazio com 400 HTML ([[azion-waf-bloqueia-body]]). A chamada não chega ao load balancer, ao Kong nem à bots-api. Nos 29 dias até 23/12, os 9 POSTs individuais encontrados no log do admin deram 502 (o primeiro em 11/12).
+- **Agravante:** o `catch` de `flags.$cnpj.$flag.tsx` descarta o erro sem logar, então o status 400 não aparece em lugar nenhum.
+- **Contorno:** aba Adição Massiva com o CNPJ (o POST leva body JSON).
+- **Correção proposta:** mandar `Content-Type: application/json` e body `{}` no `addFlag`.
