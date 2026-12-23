@@ -45,4 +45,4 @@ Nenhum encontrado.
 
 ## Uptime Kuma
 
-Sem monitor ainda (2026-12-23). Alvo previsto: `api-gateway.ctbz.prd/agrupamento-guias/actuator/health`; rota e consumer no Kong em revisão ([!799](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/799)). Falta o cadastro no Kuma: [[uptime-kuma-monitorar-servico]].
+Sem monitor ainda (2026-12-23). Alvo previsto: `api-gateway.ctbz.prd/agrupamento-guias/actuator/health`; rota e consumer no Kong em prd desde 2026-12-23 ([!799](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/799)). Falta o cadastro no Kuma: [[uptime-kuma-monitorar-servico]].

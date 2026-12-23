@@ -35,14 +35,14 @@ Só três regras do Grafana usam `monitor_status`: `[CRITICAL] Uptime — monito
 
 ## A cadastrar (Experts e Canais)
 
-Kong em três MRs do kong-config, um por serviço ([!798](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/798), [!799](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/799) e [!800](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/800)), abertos em 2026-12-23. O cadastro é por chamado ao SRE, depois do deploy de prd e do teste com a chave.
+Kong em três MRs do kong-config, um por serviço ([!798](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/798), [!799](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/799) e [!800](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/800)), em prd desde 2026-12-23; falta testar as rotas com chave (VPN). O cadastro é por chamado ao SRE, depois do deploy de prd e do teste com a chave.
 
 | Serviço | Alvo | Kong |
 | --- | --- | --- |
 | [[alertas-contato-service\|contato-service]] | `api-gateway.ctbz.prd/contato-service/healthz` | consumer já existe |
-| [[alertas-survey-service\|survey-service]] | `api-gateway.ctbz.prd/survey-service/healthz` | no !798 |
-| [[alertas-microsservico-agrupamento-guias\|microsservico-agrupamento-guias]] | `api-gateway.ctbz.prd/agrupamento-guias/actuator/health` | no !799 |
-| [[alertas-meta-webhooks\|meta-webhooks]] | `api-gateway.ctbz.prd/meta-webhooks/livez` | no !800 |
+| [[alertas-survey-service\|survey-service]] | `api-gateway.ctbz.prd/survey-service/healthz` | em prd (!798) |
+| [[alertas-microsservico-agrupamento-guias\|microsservico-agrupamento-guias]] | `api-gateway.ctbz.prd/agrupamento-guias/actuator/health` | em prd (!799) |
+| [[alertas-meta-webhooks\|meta-webhooks]] | `api-gateway.ctbz.prd/meta-webhooks/livez` | em prd (!800) |
 
 ## Dashboard no Grafana
 

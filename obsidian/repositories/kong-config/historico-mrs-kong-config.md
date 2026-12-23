@@ -15,4 +15,4 @@ tags:
 - 2026-12-14: MR !738 `feat/PRD-182731` — Draft: PRD-182731 Remove a rota catch-all do bots-api no Kong (Fase 2)
 - 2026-12-16: MR !748 `fix/PRD-182915` — PRD-182915 bots-api: rota de escrita do impersonate só para o consumer do Bruno
 - 2026-12-22: MR !793 `feat/bots-api-avisos` — Draft: bots-api: rotas de leitura e escrita dos avisos do WhatsApp
-- 2026-12-23: MR !798 `feat/uptime-kuma-canais` — Draft: Rotas de saúde e consumers do Uptime Kuma: survey-service, agrupamento-guias e meta-webhooks (aberto)
+- 2026-12-23: MR !798 `feat/uptime-kuma-canais` — Draft: Rotas de saúde e consumers do Uptime Kuma: survey-service, agrupamento-guias e meta-webhooks
