@@ -554,8 +554,9 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 - [[PRD-88592]] — Ajustes Wpp Ativo · pronto · 2024QD2
 - [[PRD-80587]] — Holerites · pronto · 2024QD2
 
-## plataforma — Débitos técnicos, migrações, infra, SSO, CNPJ alfanumérico, admins internos (69)
+## plataforma — Débitos técnicos, migrações, infra, SSO, CNPJ alfanumérico, admins internos (70)
 
+- [[PRD-184327]] — Monitores de disponibilidade no Uptime Kuma para os serviços de Experts/Canais sem monitor · backlog · 2026QD3
 - [[PRD-183208]] — Acelerar a pipeline do atendimento-canais-admin · backlog · 2026QD3
 - [[PRD-181635]] — Monitoramento do atendimento-canais-admin de prd no Uptime Kuma via Kong · pronto · 2026QD3
 - [[PRD-181542]] — Aumento de memória do atendimento-canais-admin em prd (Cloud Run 1Gi) · pronto · 2026QD3
