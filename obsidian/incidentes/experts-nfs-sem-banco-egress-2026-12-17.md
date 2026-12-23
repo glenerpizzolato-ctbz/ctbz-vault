@@ -185,7 +185,7 @@ A lista com CNPJ de cada escrita que falhou está, só local, em `~/Downloads/te
 
 - **A DLQ do experts-nfs descarta tudo**: o tópico `experts-nfs.dead-letter` (contabilizei-experts-prd) não tem nenhuma assinatura. Toda mensagem que vai para lá se perde. Isso vale sempre, não só no incidente: o `ticket-jira.nfexp` manda de 10 a 20 mensagens a cada 10 min no dia a dia.
 - **A emissão massiva do admin fica fora da auditoria**: `/api/emissao/lotes-massivos` não chama `registrarAuditoria`, e o log do Cloud Run do admin não tem o e-mail do usuário.
-- **Rollback por `gcloud` não é opção para o time**: falta `artifactregistry.repositories.downloadArtifacts` no `contabilizei-tools-production`. O caminho foi revert + pipeline, o que alongou o incidente.
+- **Rollback por `gcloud` não é opção para o time**: falta `artifactregistry.repositories.downloadArtifacts` no `contabilizei-tools-production`. O caminho foi o retry do deploy da pipeline anterior nos dois serviços (no experts-nfs, ~2 min do primeiro clique até a revisão boa assumir), e os reverts de código vieram depois: [[rollback-cloud-run-pelo-retry-do-deploy]]. (Corrigido em 2026-12-23: a nota dizia "revert + pipeline".)
 
 ## Lições
 
@@ -193,7 +193,7 @@ A lista com CNPJ de cada escrita que falhou está, só local, em `~/Downloads/te
 - Um 500 inesperado logo depois de um deploy de rede é suspeito até prova em contrário. Em dev, o 500 de `cidadeRegimeConfig` às 14:29 foi lido como "dado faltando no banco de dev" e registrado assim na validação (PRD-183364, comentário de 14:36). Era o mesmo sintoma do incidente.
 - Validar em dev com poucas requisições não prova que a revisão está saudável. Dev teve 6 requisições na revisão nova.
 - A ordem do rollback importa: voltar o experts-nfs antes do html-to-pdf causou ~5 min de download de invoice quebrado (404). Como o banco era o impacto maior, a ordem estava certa, mas os dois reverts deveriam ter subido juntos.
-- Rollback por `gcloud` não estava disponível para o time (sem permissão no Artifact Registry). O caminho foi revert + pipeline.
+- Rollback por `gcloud` não estava disponível para o time (sem permissão no Artifact Registry). O que funcionou foi o retry do deploy anterior: [[rollback-cloud-run-pelo-retry-do-deploy]].
 
 ## Ações
 

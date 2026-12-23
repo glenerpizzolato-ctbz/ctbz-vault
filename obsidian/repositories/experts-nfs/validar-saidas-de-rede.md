@@ -28,7 +28,7 @@ Usado em 2026-12-17 (PRD-183364, experts-nfs!355, egress `ALL_TRAFFIC`). Chamar 
 - O `DatabaseModule` (`src/configurations/database/index.ts`) registra `prisma = null` no container quando o `$connect()` do boot falha e não tenta de novo: toda rota com `prisma` injetado (DAOs, `CidadeRegimeConfigService`) quebra com `Cannot read properties of null (reading 'notaFiscal' | 'notaCancelada' | 'cidadeRegimeConfig')` até a instância ser trocada. Quem importa o `prisma` direto (ex: invoice) reconecta e segue funcionando.
 - Dev falhou igual (rev. `00292-kwm`), mas passou despercebido: pouco tráfego, e as rotas de validação não usam o `prisma` injetado.
 - **Validação depois de mexer em rede**: procurar `Can't reach database` e `Error connecting to database` nos logs do boot da revisão e chamar uma rota que use o `prisma` injetado (ex: `GET /v3/notas-fiscais/atendimento/origem/:id`), não só invoice, elegibilidade com CNPJ fictício e CEP.
-- Rollback por `gcloud` (update-traffic, update --ingress) não funciona para o time: falta `artifactregistry.repositories.downloadArtifacts` no `contabilizei-tools-production`. O caminho é revert + `deploy-prd`.
+- Rollback por `gcloud` (update-traffic, update --ingress) não funciona para o time: falta `artifactregistry.repositories.downloadArtifacts` no `contabilizei-tools-production`. O caminho é o retry do `service-account-prd` e do `deploy-prd` da última pipeline boa, e o revert do código depois: [[rollback-cloud-run-pelo-retry-do-deploy]].
 
 ### Como medir o estrago de uma janela de 500 (feito em 2026-12-17)
 
