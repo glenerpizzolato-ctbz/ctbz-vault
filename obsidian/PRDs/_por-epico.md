@@ -11,9 +11,10 @@ tags:
 
 Épicos ordenados pela demanda mais recente. Cada épico também tem sua própria nota em `epicos/`.
 
-## [[PRD-165450]] — [2026-QD3] CTS - Eng Canais (77)
+## [[PRD-165450]] — [2026-QD3] CTS - Eng Canais (78)
 
-- [[PRD-184327]] — Monitores de disponibilidade no Uptime Kuma para os serviços de Experts/Canais sem monitor · backlog · 2026QD3
+- [[PRD-184388]] — Corrigir erro ao adicionar tag em "Flags de empresa" no atendimento-canais-admin · backlog · 2026QD3
+- [[PRD-184327]] — Consumers do Uptime Kuma e rotas de saúde no Kong para os serviços de Experts/Canais sem monitor · pronto · 2026QD3
 - [[PRD-184176]] — Mensagens de Aviso do WhatsApp no admin de canais, com controle de acesso, validação e autor · backlog · 2026QD3
 - [[PRD-184110]] — [Ultimate] Priorizar a resposta ao aviso de guias sobre o CSAT em aberto no WhatsApp · backlog · 2026QD3
 - [[PRD-184038]] — Rotear a resposta ao aviso de NF recorrente no WhatsApp conforme o plano do cliente (BP para a AIDA Geral, Experts para o Faturamento) · backlog · 2026QD3

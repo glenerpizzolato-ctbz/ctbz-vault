@@ -117,8 +117,9 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 - [[PRD-88592]] — Ajustes Wpp Ativo · pronto · 2024QD2
 - [[PRD-77741]] — [Atendimento] [Expert] PRC's indevidos. · resolvido-outro-dev · 2024QD1
 
-## atendimento-canais (2)
+## atendimento-canais (3)
 
+- [[PRD-184388]] — Corrigir erro ao adicionar tag em "Flags de empresa" no atendimento-canais-admin · backlog · 2026QD3
 - [[PRD-177215]] — Soft delete de templates de e-mail · backlog · 2026QD3
 - [[PRD-175906]] — email-service: retentar erro passageiro na validação de e-mail e reenviar os 2 e-mails perdidos na queda do banco · backlog · 2026QD3
 
@@ -556,7 +557,7 @@ Uma demanda pode aparecer em mais de um domínio. Vocabulário fechado: `atendim
 
 ## plataforma — Débitos técnicos, migrações, infra, SSO, CNPJ alfanumérico, admins internos (70)
 
-- [[PRD-184327]] — Monitores de disponibilidade no Uptime Kuma para os serviços de Experts/Canais sem monitor · backlog · 2026QD3
+- [[PRD-184327]] — Consumers do Uptime Kuma e rotas de saúde no Kong para os serviços de Experts/Canais sem monitor · pronto · 2026QD3
 - [[PRD-183208]] — Acelerar a pipeline do atendimento-canais-admin · backlog · 2026QD3
 - [[PRD-181635]] — Monitoramento do atendimento-canais-admin de prd no Uptime Kuma via Kong · pronto · 2026QD3
 - [[PRD-181542]] — Aumento de memória do atendimento-canais-admin em prd (Cloud Run 1Gi) · pronto · 2026QD3
