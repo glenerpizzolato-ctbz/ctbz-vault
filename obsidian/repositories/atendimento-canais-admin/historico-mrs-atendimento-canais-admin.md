@@ -27,3 +27,4 @@ tags:
 - 2026-12-18: MR !294 `feat/IP-4632-2-auditoria-exclusao` — IP-4632 (2/3) auditoria da exclusão de nota do lote
 - 2026-12-22: MR !301 `feat/whatsapp-mensagens-de-aviso` — Draft: Tela Mensagens de Aviso do WhatsApp (aberto)
 - 2026-12-22: MR !304 `feat/PRD-184176-aviso-numero-principal` — PRD-184176 Informa que o aviso do WhatsApp só aparece no número principal
+- 2026-12-23: MR !312 `fix/bots-flags-post-sem-body` — Draft: Corrige a adição de flag por CNPJ bloqueada pelo WAF da Azion

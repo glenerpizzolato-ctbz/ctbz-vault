@@ -28,4 +28,6 @@ Rotas em `src/routes/api/bots/flags.*.tsx`, que repassam para a bots-api (`src/s
 - **Causa:** `BotsApiClient.addFlag` faz `POST` sem body para `https://api.contabilizei.com.br/bots-api/...`, e a Azion barra POST vazio com 400 HTML ([[azion-waf-bloqueia-body]]). A chamada não chega ao load balancer, ao Kong nem à bots-api. Nos 29 dias até 23/12, os 9 POSTs individuais encontrados no log do admin deram 502 (o primeiro em 11/12).
 - **Agravante:** o `catch` de `flags.$cnpj.$flag.tsx` descarta o erro sem logar, então o status 400 não aparece em lugar nenhum.
 - **Contorno:** aba Adição Massiva com o CNPJ (o POST leva body JSON).
-- **Correção proposta:** mandar `Content-Type: application/json` e body `{}` no `addFlag`.
+- **Corrigido em prd em 23/12/2026** (MR !312, PRD-184388): body `{}` e log do motivo da falha (`jsonPayload.log="bots-flags-http"`). Testado pela tela em prd, evidências na PRD-184392. Para provocar uma falha sem gravar: `POST /api/bots/flags/:cnpj/:flag?phone=abc` (a bots-api recusa com 400).
+- **Dev não reproduz o bloqueio:** a Azion de `api-dev` deixa passar `POST` vazio.
+- **Dev:** a `BOTS_API_KEY` do `.env` local só tem leitura de flags; escrita dá 403 da ACL do Kong, então a gravação não é testável localmente com ela.
