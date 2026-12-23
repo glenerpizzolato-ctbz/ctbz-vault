@@ -35,7 +35,7 @@ Só três regras do Grafana usam `monitor_status`: `[CRITICAL] Uptime — monito
 
 ## A cadastrar (Experts e Canais)
 
-Kong em três MRs do kong-config, um por serviço ([!798](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/798), [!799](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/799) e [!800](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/800)), em prd desde 2026-12-23; falta testar as rotas com chave (VPN). O cadastro é por chamado ao SRE, depois do deploy de prd e do teste com a chave.
+Kong em três MRs do kong-config, um por serviço ([!798](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/798), [!799](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/799) e [!800](https://gitlab.com/ctbz/devops/recursos/kong-config/-/merge_requests/800)), em prd desde 2026-12-23; falta testar as rotas com chave (VPN). Chamado aberto em 2026-12-23: [EC-1799](https://contabilizeicontabilidade.atlassian.net/browse/EC-1799). O cadastro é por chamado ao SRE, depois do deploy de prd e do teste com a chave. As chaves dos consumers do Kuma estão no Passbolt (salvas pelo Glener em 2026-12-23) e nas variáveis `DECK_UPTIME_KUMA_TO_<SERVIÇO>` do kong-config, escopo prd.
 
 | Serviço | Alvo | Kong |
 | --- | --- | --- |

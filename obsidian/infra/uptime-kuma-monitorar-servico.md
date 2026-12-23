@@ -35,7 +35,7 @@ O Uptime Kuma fica em `https://uptime-kuma.ctbz.com.br` (status page do time: `/
 
 1. **Nunca liberar rota sem autenticação num serviço alcançável pela internet** (ex.: Cloud Run com `ALLOW_UNAUTHENTICATED` e `INGRESS: all`). Nesse caso o healthz continua exigindo JWT e o monitor aceita o 302 (`200-399`, max redirects 0). Um healthz sem JWT só vale quando o serviço é alcançável apenas pelo Kong (GKE `ClusterIP`, ou Cloud Run fechado com `run.invoker` para o Kong).
 2. No `kong-config`, ter o service/route público em `api.contabilizei.com.br` com `key-auth` + `acl` e adicionar o consumer `uptime-kuma-to-<serviço>` com `DECK_UPTIME_KUMA_TO_<SERVIÇO>`.
-3. Pedir ao DevOps o valor da variável `DECK_*` (e guardar a chave no secret manager / Bitwarden do time).
+3. A pipeline da `master` do kong-config cria a variável `DECK_*` nova sozinha, após o merge. Guardar a chave no Passbolt do time; nunca colar o valor em card, chamado ou chat.
 4. No Kuma, monitor HTTP(s) na URL do Kong com o header da chave, intervalo de 60 s, retries 3, timeout 10 s, códigos 200-299 e notificação no Google Chat do time; incluir na status page `experts`.
 
 ## Exemplo do CRM: health do gateway com auth_token na query
