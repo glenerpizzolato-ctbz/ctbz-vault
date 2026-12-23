@@ -113,6 +113,7 @@ Fora do mapeamento por decisão do usuário: `back-payments-service`, `back-emai
 - [[_plataforma-importacao-notas-worker-indice|plataforma-importacao-notas-worker]]
 - [[_plataforma-monolito-indice|plataforma-monolito]]
 - [[_plataforma-web-indice|plataforma-web]]
+- [[_poc-centralizador-indice|poc-centralizador]]
 - [[_poc-iac-indice|poc-iac]]
 - [[_proxy-feature-flags-gitlab-indice|proxy-feature-flags-gitlab]]
 - [[_rbac-poc-indice|rbac-poc]]
