@@ -52,3 +52,4 @@ Não confundir com o app de Avisos e Mensagens do Zendesk (`zendeskapp-warnings-
 - **Agravante:** o `BotsApiClient` do admin guarda só o status e o `RECUSAS[400]` atribui todo 400 ao bots-api, o que esconde a página HTML da Azion.
 - **Correção:** SecOps tirar o `message` da inspeção no POST e no PUT de `api.contabilizei.com.br/bots-api/ultimate-ai/v1/warning-messages(/{id})`.
 - **Gravar direto no banco** (foi o contorno do dia, aviso 9) não invalida o cache `warning_message:AAAA-MM-DD`: o bot pode levar até 1h para ver a mudança.
+- **Liberado em 23/12/2026 às 15:24** (exceção do `message` no POST e no PUT novos). Conferido às 15:53, sem apikey: aviso real, parênteses, colchetes, quebra de linha e link chegam ao Kong (401) nos dois métodos. A exceção do caminho antigo (`/bots-api/bff/...`) será retirada.
