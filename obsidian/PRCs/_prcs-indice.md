@@ -78,4 +78,5 @@ Playbooks de chamados (PRC) já investigados: **uma nota por problema** (não po
 
 ## Chat
 
+- [[PRD-177716 - IA para de responder no chat web quando o cliente loga no meio da conversa]] — o solicitante muda de "Web User" para o cliente e as mensagens chegam pela conversa antiga; o aida-back descarta com "nao agendada (ticket inativo)"
 - [[PRD-176094 - Ticket de chat web cai na Ouvidoria sem o cliente pedir]] — `sys_grupo_ouvidoria` vem do `zen:ticket:tags` do widget (botão Reclamação/Elogio, localStorage), não da Ultimate; confirmar no `ChatStartedEvent.control_context` dos audits e no Mixpanel; navegação no widget pelos logs do crm-prd (elegibilidade → AuthController); ACR PRD-176094 · 1 ocorrência
